@@ -316,7 +316,7 @@ body.hv .ed:hover{background:#ECE5D8}
 .intro .leftcol>*,.intro #mainc>*{animation:rise .5s cubic-bezier(.44,0,0,1) both!important}
 .intro #mainc>*:nth-child(2){animation-delay:.08s!important}.intro #mainc>*:nth-child(3){animation-delay:.16s!important}
 .intro .leftcol>*:nth-child(2){animation-delay:.08s!important}.intro .leftcol>*:nth-child(3){animation-delay:.16s!important}.intro .leftcol>*:nth-child(4){animation-delay:.24s!important}.intro .leftcol>*:nth-child(5){animation-delay:.32s!important}
-@media (display-mode:standalone),(display-mode:fullscreen){.fsbtn{display:none!important}}
+@media (display-mode:standalone){.fsbtn{display:none!important}}
 :fullscreen .fsbtn{display:none!important}
 html,body{width:100%;height:100%;overflow:hidden;position:fixed;inset:0}
 #stage{background:#F6F1E8}
@@ -331,7 +331,7 @@ html,body{width:100%;height:100%;overflow:hidden;position:fixed;inset:0}
 body:not(.fsseen):not(.isfs) .tlight::before{animation:fspulse 3.6s cubic-bezier(.44,0,.56,1) infinite}
 @keyframes fspulse{0%{box-shadow:0 0 0 0 rgba(40,200,64,.26)}55%,100%{box-shadow:0 0 0 9px rgba(40,200,64,0)}}
 .tlight .ex-fs{display:none}body.isfs .tlight .ex-fs{display:block}body.isfs .tlight .go-fs{display:none}
-@media (display-mode:standalone),(display-mode:fullscreen){.tlight{display:none!important}}
+@media (display-mode:standalone){.tlight{display:none!important}}
 .kp{position:absolute;left:20px;bottom:34px;width:232px;z-index:40;background:rgba(255,253,248,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:20px;padding:12px;box-shadow:0 0 0 1px rgba(34,30,23,.06),0 24px 44px -20px rgba(34,30,23,.45);animation:rise .25s cubic-bezier(.44,0,0,1) both}
 .kp-h{font-size:14px;font-weight:650;color:var(--mute);margin:0 4px 8px}
 .kp-g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
@@ -478,6 +478,8 @@ input.kpin{pointer-events:none;caret-color:transparent;box-shadow:inset 0 0 0 2p
 .ctab .ch{height:26px!important}
 .e2start{position:relative}
 .e2start::after{content:"";position:absolute;right:-8px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 6h7.5M6.5 3l3 3-3 3' fill='none' stroke='%23837C6C' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center no-repeat;box-shadow:0 0 0 1px #EDE5D8,0 3px 8px -4px rgba(34,30,23,.3);z-index:2}
+/* Safari draws its own X over the top-left corner in full screen; keep our button clear of it */
+body.isfs .brandrow{padding-left:58px;transition:padding .3s cubic-bezier(.44,0,.56,1)}
 </style>
 <div id="stage"><div id="root"></div></div><div id="toast" hidden></div>
 <script>
@@ -703,7 +705,7 @@ const AV=(z)=>est?`<img src="${fp}${S.est}.jpg" alt="" style="width:${z}px;heigh
 // ---------- left column ----------
 const inCard=(k,lab,val,sub,btn,extra,hl,key)=>`<div class="yt" style="${hl?'box-shadow:inset 0 0 0 2px var(--c1),0 10px 22px -18px rgba(34,30,23,.3)':''}"><div style="position:relative">${S.edit===key?'':`<span class="ed" data-act="${btn==='Pick'?'pick':'edit'}" data-v="${key}" style="${btn==='Pick'?'background:var(--ink);color:#FFFCF5':''}">${btn}</span>`}<div class="lb">${I(k,22)}${lab}</div>${S.edit===key?(key==='event'?`<input class="vin" id="in-${key}" type="date" style="font-size:17px;width:200px">`:`<div style="display:flex;gap:6px;align-items:center"><input class="vin${useKP()?' kpin':''}" id="in-${key}" type="text" inputmode="${useKP()?'none':'numeric'}" ${useKP()?'readonly tabindex="-1"':''} autocomplete="off" value="${{list:S.list,price:S.price,goal:S.goal}[key]}"><button class="edbtn" data-act="commit" data-v="${key}">Done</button></div>`):`<div class="v" style="${val==='Not set'?'color:var(--dim)':''}${est&&key==='list'?';font-size:21px':''}">${val}</div>`}<div style="font-size:14px;color:var(--mute)">${sub}</div>${extra||''}</div></div>`;
 const left=`<div class="abs leftcol" style="left:20px;top:20px;bottom:34px;width:232px;display:flex;flex-direction:column">
- <div style="display:flex;align-items:center;gap:10px"><span class="tlight" data-act="fs" title="Full screen" aria-label="Full screen"><svg class="go-fs" viewBox="0 0 20 20"><path d="M3.5 7.5v-4h4M16.5 7.5v-4h-4M3.5 12.5v4h4M16.5 12.5v4h-4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="ex-fs" viewBox="0 0 20 20"><path d="M7.5 3.5v4h-4M12.5 3.5v4h4M7.5 16.5v-4h-4M12.5 16.5v-4h4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div style="font-size:17px;letter-spacing:-.01em"><b style="font-weight:700">afterharvest</b> <span style="font-weight:400;color:var(--mute)">calculator</span></div></div>
+ <div class="brandrow" style="display:flex;align-items:center;gap:10px"><span class="tlight" data-act="fs" title="Full screen" aria-label="Full screen"><svg class="go-fs" viewBox="0 0 20 20"><path d="M3.5 7.5v-4h4M16.5 7.5v-4h-4M3.5 12.5v4h4M16.5 12.5v4h-4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="ex-fs" viewBox="0 0 20 20"><path d="M7.5 3.5v4h-4M12.5 3.5v4h4M7.5 16.5v-4h-4M12.5 16.5v-4h4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div style="font-size:17px;letter-spacing:-.01em"><b style="font-weight:700">afterharvest</b> <span style="font-weight:400;color:var(--mute)">calculator</span></div></div>
  <div class="tabs3" style="margin-top:20px">${[['receipt','Estimate','estimate'],['hourglass','Plan','plan'],['flag','Goal','goal']].map(x=>`<div data-act="tab" data-v="${x[2]}" class="${TAB===x[2]?'on':''}">${icon(x[0],22)}${x[1]}</div>`).join('')}</div>
  <div class="glass" style="position:relative;margin-top:44px;padding:6px;flex:1;display:flex;flex-direction:column;gap:6px;border-top-left-radius:0">
   <div style="position:absolute;left:0;top:-32px;height:33px;width:138px;background:color-mix(in oklab,var(--c1) 13%,#F4EEE3);border-radius:16px 16px 0 0;display:flex;align-items:center;padding:0 14px;font-size:16px;font-weight:700;color:var(--ink2)">You told us</div><i style="position:absolute;left:138px;top:-14px;width:14px;height:14px;background:radial-gradient(circle at 100% 0,transparent 13.5px,color-mix(in oklab,var(--c1) 13%,#F4EEE3) 14px)"></i>
@@ -851,13 +853,15 @@ if(document.fonts)document.fonts.ready.then(fit);setTimeout(fit,300);setTimeout(
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2600);}
 function commit(key){const el=document.getElementById('in-'+key);if(!el)return;if(key==='event'){if(el.value){const d=new Date(el.value+'T12:00:00');const dow=(d.getDay()+6)%7;d.setDate(d.getDate()-dow);S.event=d.getTime();}}else{const v=Math.round(parseFloat(String(el.value).replace(/[^0-9.]/g,'')));if(v>0){if(key==='list'){S.list=v;S.est=null}else S[key]=v;}}S.edit=null;render();}
 const isFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
-function reqFS(explicit){const e=document.documentElement,go=e.requestFullscreen||e.webkitRequestFullscreen;if(!go){if(explicit)toast('For full screen: tap Share, then Add to Home Screen');S.wantFS=false;return;}
- try{const p=go.call(e);if(p&&p.catch)p.catch(()=>{if(explicit){toast('For full screen: tap Share, then Add to Home Screen');S.wantFS=false;}});}catch(x){if(explicit){toast('For full screen: tap Share, then Add to Home Screen');S.wantFS=false;}}}
+function reqFS(explicit){const e=document.documentElement,list=[e.requestFullscreen,e.webkitRequestFullscreen].filter(f=>typeof f==='function');
+ const fail=err=>{if(!explicit)return;S.wantFS=false;toast(list.length?'Safari did not allow full screen'+(err&&err.name?' ('+err.name+')':'')+'. Tap the green button again.':'For full screen: tap Share, then Add to Home Screen');};
+ if(!list.length)return fail();
+ try{const p=list[0].call(e);if(p&&typeof p.then==='function')p.catch(fail);}catch(x){if(list[1]){try{list[1].call(e);}catch(y){fail(y);}}else fail(x);}}
 function exitFS(){const d=document;if(isFS())(d.exitFullscreen||d.webkitExitFullscreen).call(d);}
 ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{document.body.classList.toggle('isfs',isFS());setTimeout(fit,60);}));
 // stay full screen: any tap puts it back if the iPad dropped it, until the green button turns it off
 try{if(localStorage.getItem('ah_fsseen'))document.body.classList.add('fsseen')}catch(x){}
-let fsWait=0;['touchend','click'].forEach(ev=>document.addEventListener(ev,e=>{if(S.wantFS&&!isFS()&&Date.now()-fsWait>900&&!(e.target.closest&&e.target.closest('[data-act=fs]'))){fsWait=Date.now();reqFS(false);}},true));
+let fsWait=0;['click'].forEach(ev=>document.addEventListener(ev,e=>{if(S.wantFS&&!isFS()&&Date.now()-fsWait>900&&!(e.target.closest&&e.target.closest('[data-act=fs]'))){fsWait=Date.now();reqFS(false);}},true));
 ['pageshow','focus'].forEach(ev=>addEventListener(ev,()=>document.body.classList.toggle('isfs',isFS())));
 const useKP=()=>isFS()||!S.hwkb&&(document.body.classList.contains('touch')||document.body.classList.contains('pen')||!matchMedia('(pointer:fine)').matches);
 function kpTarget(){return S.edit&&S.edit!=='event'?document.getElementById('in-'+S.edit):(S.menu?document.getElementById('ownrate'):null);}
