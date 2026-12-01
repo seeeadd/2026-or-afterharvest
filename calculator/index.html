@@ -682,6 +682,18 @@ body.hv .au-v:hover{box-shadow:inset 0 0 0 1.5px var(--c1)}body.hv .au-m:hover{t
 .gp-x::before{content:"";position:absolute;inset:-7px}
 body.hv .gp-x:hover{background:rgba(34,30,23,.14);color:var(--ink)}
 .au-h{padding-right:34px}.kp-h{padding-right:34px!important;flex-direction:column-reverse;align-items:flex-start!important;gap:1px}
+/* cautious case + break-even */
+.low-tg{margin-left:10px;height:24px;padding:0 10px;border-radius:12px;display:inline-flex;align-items:center;font-size:12.5px!important;font-weight:700!important;color:var(--ink2)!important;background:#fff;box-shadow:inset 0 0 0 1px #E6DDCC;cursor:pointer}
+.low-tg.on{background:var(--ink);color:#FFFCF5!important;box-shadow:none}
+.dash{display:inline-block;width:14px;height:0!important;border-top:2px dashed #6E6554;border-radius:0!important;background:none!important;vertical-align:middle;margin-right:6px}
+.low-card{position:absolute;left:78px;top:46px;z-index:2;width:214px;padding:10px 12px;border-radius:14px;background:rgba(255,253,248,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 1px #E8DFCF,0 10px 24px -14px rgba(34,30,23,.4);animation:cbin .3s cubic-bezier(.44,0,0,1) both}
+.lc-r{display:flex;align-items:baseline;justify-content:space-between;font-size:13px;font-weight:650;color:var(--ink2)}.lc-r b{font-size:16px;color:var(--ink)}
+.lc-s{font-size:11.5px;color:var(--mute);line-height:15px;margin:1px 0 6px}
+.lc-cost{padding-top:6px;border-top:1px solid #EFE8DC;cursor:pointer}.lc-cost u{font-size:13px;color:color-mix(in oklab,var(--c1) 70%,#5A3A0A)}
+.lc-v{font-size:12px;line-height:16px;font-weight:650;margin-top:4px}.lc-v.ok{color:#3E7A2E}.lc-v.no{color:#9A4A1A}
+.lc-in{display:flex;gap:6px;margin-top:6px}.lc-in input{height:34px!important;font-size:15px!important;margin:0!important}.lc-ok{height:34px;padding:0 12px;border-radius:10px;background:var(--ink);color:#FFFCF5;font-size:13px;font-weight:700;display:flex;align-items:center}
+.be-line{position:absolute;left:0;right:0;height:0;border-top:1.5px dashed #B4532A;pointer-events:none;z-index:1}
+.be-line span{position:absolute;right:4px;top:-20px;font-size:11.5px;font-weight:700;color:#B4532A;background:rgba(255,253,248,.9);padding:1px 6px;border-radius:6px}
 /* Block sizes: ONE table, one row per state. Later rows win (same specificity), so the order is the rule:
    nothing tapped -> rates open -> a block tapped -> a block enlarged. */
 .blk1{height:424px}.blk2{height:292px}
@@ -811,7 +823,8 @@ const band=p=>p<998?0:p<1998?1:p<3000?2:3,buyRate=(p,s)=>s===0?BUY[band(p)]:BUY[
 const fmt=n=>Math.floor(n).toLocaleString('en-US'),money=n=>'$'+fmt(n);
 const pct=bp=>(bp%100===0?bp/100:(bp/100).toFixed(1))+'%',pct1=bp=>(bp/100).toFixed(1)+'%';
 const fl5=x=>Math.floor(x/5000)*5000;
-function run(list,price,s,o,xr){o=o||{};const rr=o.reg??REG[s],br=o.buy??buyRate(price,s),sh=o.show??SHOW,vt=o.vip??VIPT;const reg=Math.floor(list*rr/10000)+(xr||0),show=Math.floor(reg*sh/10000),buy=Math.floor(reg*br/10000),vip=Math.floor(reg*vt/10000);return {list,rr,br,sh,vt,reg,show,buy,vip,buyCash:buy*price,vipCash:vip*VIPP,total:buy*price+vip*VIPP};}
+// s=2: the cautious case, the engine's documented LOW set (registration 8%, buyer rate x 0.7, VIP 7%), never a floor
+function run(list,price,s,o,xr){o=o||{};const rr=o.reg??(s===2?800:REG[s]),br=o.buy??(s===2?BUY[band(price)]*0.7:buyRate(price,s)),sh=o.show??SHOW,vt=o.vip??(s===2?700:VIPT);const reg=Math.floor(list*rr/10000)+(xr||0),show=Math.floor(reg*sh/10000),buy=Math.floor(reg*br/10000),vip=Math.floor(reg*vt/10000);return {list,rr,br,sh,vt,reg,show,buy,vip,buyCash:buy*price,vipCash:vip*VIPP,total:buy*price+vip*VIPP};}
 let T,a,b;
 // ===== WHO YOU CAN REACH. Only the email list is required. Every other source is turned into list-equivalent
 // people with the follower-to-list rates on file (sops/02_lead_sourcing.md:221: YouTube 15-20%, Instagram 5-8%,
@@ -819,12 +832,12 @@ let T,a,b;
 // follower count, replace it: those are the people actually watching. Paid ads add sign-ups directly at a cost per
 // registrant at the creator's OWN cost per registrant (no default: it varies widely by business, so ads count only once both are entered).
 // rate on file, so they are noted and NOT counted; open and click rates are noted only (Apple Mail inflates opens).
-const AUD0={yt:0,ytv:0,ig:0,igv:0,pod:0,oth:0,ads:0,cpr:0,open:0,ctr:0};
+const AUD0={costs:0,yt:0,ytv:0,ig:0,igv:0,pod:0,oth:0,ads:0,cpr:0,open:0,ctr:0};
 function reach(){const A=S.aud,act=(f,v)=>v?(f?Math.min(f,v):v):f,yt=act(A.yt,A.ytv),ig=act(A.ig,A.igv);
  const P=[['email',S.list,S.list],['yt',Math.floor(yt*.15),Math.floor(yt*.20)],['ig',Math.floor(ig*.05),Math.floor(ig*.08)],['pod',Math.floor(A.pod*.20),Math.floor(A.pod*.25)]];
  const r=P.reduce((t,p)=>t+p[1],0),o=P.reduce((t,p)=>t+p[2],0),ads=A.ads&&A.cpr?Math.floor(A.ads/A.cpr):0;
  return {r,o,P,ads,extra:r!==S.list||o!==S.list||ads>0};}
-const AUDL={list:'Email list',aud_open:'Open rate, %',aud_ctr:'Click rate, %',aud_yt:'YouTube subscribers',aud_ytv:'Views per video',aud_ig:'Instagram followers',aud_igv:'Views per post',aud_pod:'Listeners per episode',aud_oth:'TikTok, X, LinkedIn followers',aud_ads:'Ad budget, $',aud_cpr:'Cost per registrant, $'};
+const AUDL={list:'Email list',aud_open:'Open rate, %',aud_ctr:'Click rate, %',aud_yt:'YouTube subscribers',aud_ytv:'Views per video',aud_ig:'Instagram followers',aud_igv:'Views per post',aud_pod:'Listeners per episode',aud_oth:'TikTok, X, LinkedIn followers',aud_costs:'Your other costs, $',aud_ads:'Ad budget, $',aud_cpr:'Cost per registrant, $'};
 const ORDER='BBYAAAAAYYAAAYYAYAYABYAA'.split('');  // 24 plan rows: 8 you, 3 shared, 13 us
 const k5=x=>{const r=fl5(x);return r>=1e6?(Math.floor(r/1e4)/100).toFixed(2)+'M':(r/1000)+'K';};                  // $25,000 -> $25K (same rounded value)
 // ================= theme =================
@@ -886,7 +899,7 @@ function photoColors(src){return new Promise(res=>{const im=new Image();im.onloa
 function soften(hex){let [h,s2,l]=rgb2hsl(...hex2rgb(hex));h=(h+28)%360;l=Math.min(.78,l+.12);return rgb2hex(...hsl2rgb(h,s2,l)).toUpperCase();}
 const subsN=v=>Math.round(parseFloat(v)*(v.endsWith('M')?1e6:1e3));
 const IS_IPAD=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const S={allTasks:false,aud:Object.assign({},AUD0),audOpen:false,audMore:{},a2hs:(()=>{try{return IS_IPAD&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone&&!localStorage.getItem('ah_a2hs_seen')}catch(x){return false}})(),pos:{},calM:null,calSel:null,chartBig:false,rates:false,wantFS:false,hwkb:false,focus:null,full:false,brand:null,tab:'estimate',list:12000,price:997,goal:100000,event:null,ov:[{},{}],menu:null,edit:null,drawer:false,est:null,hi:'Teach 3 live days',saved:0};
+const S={lowOn:false,allTasks:false,aud:Object.assign({},AUD0),audOpen:false,audMore:{},a2hs:(()=>{try{return IS_IPAD&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone&&!localStorage.getItem('ah_a2hs_seen')}catch(x){return false}})(),pos:{},calM:null,calSel:null,chartBig:false,rates:false,wantFS:false,hwkb:false,focus:null,full:false,brand:null,tab:'estimate',list:12000,price:997,goal:100000,event:null,ov:[{},{}],menu:null,edit:null,drawer:false,est:null,hi:'Teach 3 live days',saved:0};
 try{S.saved=JSON.parse(localStorage.getItem('ah-saved')||'[]').length}catch(e){}
 const GMAP={'Call and intake form':'Onboarding call','Approve drafts':'Pages and emails','Set up checkout':'Set up checkout','Promote to your list':'Promotion','Teach 3 live days':'Teach 3 live days'};
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -894,7 +907,12 @@ const wk=n=>{if(!S.event)return 'W'+n;const d=new Date(S.event);d.setDate(d.getD
 const niceUp=v=>{const p=Math.pow(10,Math.floor(Math.log10(v)));for(const m of [1,1.5,2,2.5,3,4,5,6,8,10])if(m*p>=v)return m*p;return 10*p;};
 const short=v=>v>=1e6?'$'+(v/1e6).toFixed(v%1e6?1:0)+'M':v>=1000?'$'+Math.round(v/1000)+'K':'$'+v;
 const shortN=v=>v>=1e6?(v/1e6).toFixed(1)+'M':v>=1000?Math.round(v/1000)+'K':String(v);
-function chartData(){const L0=Math.max(a.list,b.list),X=4*niceUp(Math.max(L0*2,5000)/4),N=80,pts=[];for(let i=0;i<=N;i++){const L=Math.round(X*i/N);pts.push([L,run(L,S.price,0,S.ov[0]).total,run(L,S.price,1,S.ov[1]).total]);}const Y=4*niceUp(Math.max(...pts.map(p=>p[2]),1)/4);return {X,Y,pts};}
+function chartData(){const L0=Math.max(a.list,b.list),X=4*niceUp(Math.max(L0*2,5000)/4),N=80,pts=[];for(let i=0;i<=N;i++){const L=Math.round(X*i/N);pts.push([L,run(L,S.price,0,S.ov[0]).total,run(L,S.price,1,S.ov[1]).total,run(L,S.price,2,{}).total]);}const Y=4*niceUp(Math.max(...pts.map(p=>p[2]),S.lowOn?costTotal()*1.15:0,1)/4);return {X,Y,pts};}
+// the creator's own costs: their ad budget (from the audience panel) + any other costs they type. Our own terms are never shown here.
+const costTotal=()=>(S.aud.ads||0)+(S.aud.costs||0);
+function lowCase(){const c=run(T.list,S.price,2,{},S.est?0:reach().ads),cost=costTotal(),need=cost>0?Math.ceil(cost/S.price):0;
+ let be=null;if(cost>0){const {X}=chartData();for(let L=0;L<=X*4;L+=100){if(run(L,S.price,2,{}).total>=cost){be=L;break;}}}
+ return {c,cost,need,be,ok:cost>0&&c.total>=cost};}
 // ---------- calendar: Monday weeks, the event is the week you tap; each month carries its usual launch and a tip
 const DAY=864e5,mondayOf=d=>{const x=new Date(d);x.setHours(12,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x.getTime();};
 const fmtD=t=>{const d=new Date(t);return MON[d.getMonth()]+' '+d.getDate();};
@@ -963,6 +981,12 @@ function audHTML(){const A=S.aud,R=reach(),row=(ic,t,note,key,val,more,unit)=>`<
  ${row(`<span class="au-trio">${sicon('tiktok',16)}${sicon('xlogo',16)}${sicon('linkedin',16)}</span>`,'TikTok, X, LinkedIn','noted, not counted yet: no rate on file','aud_oth',A.oth)}
  ${row(sicon('megaphone',22),'Paid ads',A.ads&&A.cpr?'budget ÷ $'+A.cpr.toFixed(2)+' per registrant':(A.ads?'add your cost per registrant to count these':'optional: your budget and your cost per registrant'),'aud_ads',A.ads,sub('aud_cpr',A.cpr,'Cost per registrant','from your own past ads; it differs a lot by business','$'),'$')}
  </div><div class="au-f"><div><span>People you can invite</span><b>${R.r===R.o?fmt(R.r):fmt(R.r)+' to '+fmt(R.o)}</b></div><div><span>Registrants</span><b>${fmt(a.reg)} to ${fmt(b.reg)}</b>${R.ads?`<small>incl. ${fmt(R.ads)} from ads</small>`:''}</div></div></div>`;}
+function lowCard(){const L=lowCase(),c=L.c,k=v=>v>=5000?money(fl5(v)):'under $5,000';
+ return `<div class="low-card"><div class="lc-r"><span><i class="dash"></i>Cautious case</span><b>${k(c.total)}</b></div>
+  <div class="lc-s">${fmt(c.reg)} registrants, ${fmt(c.buy)} buyers</div>
+  <div class="lc-r lc-cost" data-act="edit" data-v="aud_costs"><span>Your costs</span><b>${L.cost?money(L.cost):'<u>add</u>'}</b></div>
+  ${L.cost?`<div class="lc-v ${L.ok?'ok':'no'}">${L.ok?`Covered with room to spare: ${fmt(L.need)} buyer${L.need>1?'s':''} pays for it.`:`Break-even needs ${fmt(L.need)} buyer${L.need>1?'s':''}${L.be!=null?` (about ${fmt(L.be)} people on the cautious rates)`:''}.`}</div>`:'<div class="lc-s">Ads, team, tools: add them to see where you break even.</div>'}
+  ${S.edit==='aud_costs'?`<div class="lc-in"><input class="vin${useKP()?' kpin':''}" id="in-aud_costs" type="text" inputmode="${useKP()?'none':'numeric'}" ${useKP()?'readonly tabindex="-1"':''} autocomplete="off" value="${S.aud.costs||''}" placeholder="$"><span class="lc-ok" data-act="commit" data-v="aud_costs">OK</span></div>`:''}</div>`;}
 function heroLine(k){const {X,Y,pts}=chartData(),W=1000,H=200,px=L=>L/X*W,py=v=>H-v/Y*H*.9;
  const line=pts.map((p,i)=>(i?'L':'M')+px(p[0]).toFixed(1)+' '+py(p[k]).toFixed(1)).join(''),o=k===1?a:b;
  return `<div class="hline"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="hlg${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
@@ -972,7 +996,7 @@ function chartHTML(big){const {X,Y,pts}=chartData(),W=1000,H=200,px=L=>L/X*W,py=
  const line=k=>pts.map((p,i)=>(i?'L':'M')+px(p[0]).toFixed(1)+' '+py(p[k]).toFixed(1)).join(''),area=k=>line(k)+`L${W} ${H}L0 ${H}Z`;
  const yt=[0,.25,.5,.75,1].map(f=>f*Y),xt=[0,.25,.5,.75,1].map(f=>f*X);
  return `<div class="rchart${big?' big':''}" id="rchart" data-x="${X}" data-y="${Y}" style="grid-column:1/4">
-  <div class="rch-head"><span><i style="background:var(--c2)"></i>Realistic</span><span><i style="background:var(--c1)"></i>Optimistic</span><span class="rch-note">Drag along the line to compare list sizes.</span></div>
+  <div class="rch-head">${S.lowOn?'<span><i class="dash"></i>Cautious</span>':''}<span><i style="background:var(--c2)"></i>Realistic</span><span><i style="background:var(--c1)"></i>Optimistic</span><span class="rch-note">Drag along the line to compare list sizes.</span></div>
   <div class="rch-plot">
    ${yt.map((v,k)=>`<div class="rch-gl" style="bottom:${v/Y*100}%"><span>${big&&k?`<em class="stack" style="--sh:${(k/(yt.length-1)).toFixed(2)}">${Array.from({length:k},()=>sicon('cash',34,k/(yt.length-1))).join('')}${twinkles(k+(k>2?1:0),'g')}</em>`:''}${short(v)}</span></div>`).join('')}
    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs>
@@ -981,7 +1005,9 @@ function chartHTML(big){const {X,Y,pts}=chartData(),W=1000,H=200,px=L=>L/X*W,py=
     <path d="${area(2)}" fill="url(#fa1)"/><path d="${area(1)}" fill="url(#fa2)"/>
     <path d="${line(2)}" fill="none" stroke="color-mix(in oklab,var(--c1) 85%,#5A3A0A)" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
     <path d="${line(1)}" fill="none" stroke="color-mix(in oklab,var(--c2) 80%,#2A3A10)" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+    ${S.lowOn?`<path d="${line(3)}" fill="none" stroke="#6E6554" stroke-width="2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`:''}
    </svg>
+   ${S.lowOn&&costTotal()>0?`<div class="be-line" style="bottom:${Math.min(100,costTotal()/Y*100)}%"><span>Your costs ${money(costTotal())}</span></div>`:''}
    <div class="rch-you" style="left:${a.list/X*100}%"><span>You</span></div>
    <i class="rch-pt" style="left:${a.list/X*100}%;bottom:${a.total/Y*100}%;background:color-mix(in oklab,var(--c2) 80%,#2A3A10)"></i>
    <i class="rch-pt" style="left:${b.list/X*100}%;bottom:${b.total/Y*100}%;background:color-mix(in oklab,var(--c1) 85%,#5A3A0A)"></i>
@@ -1125,7 +1151,7 @@ const est2=`<div class="card blk blk1 e2" data-blk="sheet">${XB2}<div class="min
  <div class="full e2in">
   <div class="e2head"><div class="h3 two sec-h">${secIc('cash')}<em>What it <span>could make</span></em></div></div>
   <div class="e2top"><div class="e2start">${est?`<div class="e2lab">${AV(22)}Estimated email list</div><div class="startv gt" style="font-size:30px;line-height:36px;font-weight:300;letter-spacing:-.03em">${fmt(lR)}<br>${fmt(lO)}</div>`:(RCH.extra?`<div class="e2lab">${I('aud',18)}Your audience</div><div class="startv gt" style="font-size:30px;line-height:35px;font-weight:300;letter-spacing:-.03em">${fmt(RCH.r)}${RCH.r!==RCH.o?'<br>'+fmt(RCH.o):''}</div><div class="e2sub">people you can invite</div>`:`<div class="e2lab">${I('aud',18)}Your audience</div><div class="startv gt" style="font-size:50px;line-height:54px;font-weight:300;letter-spacing:-.035em">${fmt(S.list)}</div><div class="e2sub">people to invite</div>`)}</div>${heroesE}</div>
-  <div class="e2mid"><div class="e2chart"><div class="e2cap">Cash by list size<span>Drag along the lines</span></div><span class="cbig" data-act="chartbig" title="Enlarge the graph"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9" fill="none" stroke="#221E17" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${S.chartBig?'':chartHTML()}</div>${ctab}</div>
+  <div class="e2mid"><div class="e2chart"><div class="e2cap">Cash by list size<span class="low-tg${S.lowOn?' on':''}" data-act="lowcase">${S.lowOn?'✓ ':''}If it lands low</span></div>${S.lowOn&&!S.chartBig?lowCard():''}<span class="cbig" data-act="chartbig" title="Enlarge the graph"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9" fill="none" stroke="#221E17" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${S.chartBig?'':chartHTML()}</div>${ctab}</div>
  </div></div>`;
 const cmp=`<div class="cmp"><div class="cmp-side"><div class="h3 two sec-h">${secIc('timeline')}<em>Your part <span>and ours</span></em></div><div style="font-size:14px;color:var(--mute);margin-top:8px">only about</div><div class="cmp-h" style="margin-top:0"><span class="gt">15–20</span></div><div style="font-size:15px;color:var(--mute);line-height:19px">hours of your time,<br>across all 8 weeks</div><div class="cmp-tap">Tap to see the 8 weeks ›</div></div>
  <div class="cmp-tl" id="cmptl">
@@ -1235,7 +1261,7 @@ const useKP=()=>isFS()||!S.hwkb&&(document.body.classList.contains('touch')||doc
 function kpTarget(){return S.edit&&S.edit!=='event'?document.getElementById('in-'+S.edit):(S.menu?document.getElementById('ownrate'):null);}
 const gpPos=n=>S.pos[n]?`left:${S.pos[n].l}px;top:${S.pos[n].t}px;bottom:auto`:'';
 // the keypad opens beside the audience panel (never under it); a keypad the user has moved stays where they put it
-const kpPos=()=>{if(S.pos.kp||!S.audOpen||!(S.edit==='list'||/^aud_/.test(S.edit||'')))return gpPos('kp');const app=document.getElementById('app'),aw=app?app.offsetWidth:1194,l=S.pos.aud?S.pos.aud.l:268,t=S.pos.aud?S.pos.aud.t:20;const x=l+432+248>aw-8?Math.max(8,l-260):l+432;return `left:${x}px;top:${Math.max(8,t+60)}px;bottom:auto`;};
+const kpPos=()=>{if(!S.pos.kp&&S.edit==='aud_costs')return 'left:auto;right:300px;top:330px;bottom:auto';if(S.pos.kp||!S.audOpen||!(S.edit==='list'||/^aud_/.test(S.edit||'')))return gpPos('kp');const app=document.getElementById('app'),aw=app?app.offsetWidth:1194,l=S.pos.aud?S.pos.aud.l:268,t=S.pos.aud?S.pos.aud.t:20;const x=l+432+248>aw-8?Math.max(8,l-260):l+432;return `left:${x}px;top:${Math.max(8,t+60)}px;bottom:auto`;};
 const kpHTML=()=>`<div class="kp gp" id="kp" data-panel="kp" style="${kpPos()}"><div class="gp-grip" data-drag title="Drag to move"><i></i></div><span class="gp-x" data-act="kp" data-v="cancel" title="Close" aria-label="Close"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div class="kp-h"><span>${S.edit?(AUDL[S.edit]||{price:'Offer price',goal:'Goal'}[S.edit]):'Your own rate, %'}</span><em>Keypad</em></div><div class="kp-g">${['1','2','3','4','5','6','7','8','9',S.edit&&!/aud_(cpr|open|ctr)/.test(S.edit)?'00':'.','0','del'].map(k=>`<span class="kp-k${k==='del'?' del':''}" data-act="kp" data-v="${k}">${k==='del'?'<svg width="22" height="16" viewBox="0 0 22 16"><path d="M7 1h13a1 1 0 011 1v12a1 1 0 01-1 1H7L1 8z" fill="none" stroke="#221E17" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 5l6 6M16 5l-6 6" stroke="#221E17" stroke-width="1.6" stroke-linecap="round"/></svg>':k}</span>`).join('')}</div><div class="kp-b"><span class="kp-c" data-act="kp" data-v="cancel">Cancel</span><span class="kp-ok" data-act="kp" data-v="ok">Done</span></div></div>`;
 function act(k,el){
  if(k==='tab'){S.tab=el.dataset.v;S.menu=null;S.edit=null;}
@@ -1251,6 +1277,7 @@ function act(k,el){
  else if(k==='resetbrand'){setTheme('F2B829','9DBB7A');S.brand=null;}
  else if(k==='hi'){S.hi=el.dataset.v;}
  else if(k==='alltasks'){S.allTasks=!S.allTasks;S.menu=null;}
+ else if(k==='lowcase'){S.lowOn=!S.lowOn;}
  else if(k==='chartbig'){S.chartBig=!S.chartBig;S.menu=null;}
  else if(k==='cal'){const v=el.dataset.v;
   if(v==='prev'||v==='next'){let [y,m]=S.calM;m+=v==='next'?1:-1;if(m<0){m=11;y--;}if(m>11){m=0;y++;}S.calM=[y,m];}
