@@ -898,13 +898,19 @@ if(document.fonts)document.fonts.ready.then(fit);setTimeout(fit,300);setTimeout(
 
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2600);}
 function commit(key){const el=document.getElementById('in-'+key);if(!el)return;if(key==='event'){if(el.value){const d=new Date(el.value+'T12:00:00');const dow=(d.getDay()+6)%7;d.setDate(d.getDate()-dow);S.event=d.getTime();}}else{const v=Math.round(parseFloat(String(el.value).replace(/[^0-9.]/g,'')));if(v>0){if(key==='list'){S.list=v;S.est=null}else S[key]=v;}}S.edit=null;render();}
+// ?debug: a small on-screen log of what Safari does with full screen
+const DBG=/[?&]debug/.test(location.search);
+function dlog(m){if(!DBG)return;let p=document.getElementById('dbg');if(!p){p=document.createElement('div');p.id='dbg';p.style.cssText='position:fixed;right:8px;bottom:8px;z-index:99999;width:360px;max-height:46vh;overflow:auto;background:rgba(20,18,14,.88);color:#fff;font:12px/16px ui-monospace,Menlo,monospace;padding:8px 10px;border-radius:10px;pointer-events:none;white-space:pre-wrap';document.body.appendChild(p);}
+ const d=document,st=`fsEnabled=${d.fullscreenEnabled} wkEnabled=${d.webkitFullscreenEnabled} fsEl=${d.fullscreenElement?d.fullscreenElement.tagName:null} wkEl=${d.webkitFullscreenElement?d.webkitFullscreenElement.tagName:null} wantFS=${S.wantFS} standalone=${matchMedia('(display-mode: standalone)').matches} inner=${innerWidth}x${innerHeight} screen=${screen.width}x${screen.height}`;
+ p.textContent=st+'\n'+((p.dataset.l||'')+'\n'+new Date().toTimeString().slice(0,8)+' '+m).split('\n').filter(Boolean).slice(-10).join('\n');p.dataset.l=p.textContent.split('\n').slice(1).join('\n');}
 const isFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
-function reqFS(explicit){const e=document.documentElement,list=[e.requestFullscreen,e.webkitRequestFullscreen].filter(f=>typeof f==='function');
- const fail=err=>{if(!explicit)return;S.wantFS=false;toast(list.length?'Safari did not allow full screen'+(err&&err.name?' ('+err.name+')':'')+'. Tap the green button again.':'For full screen: tap Share, then Add to Home Screen');};
+function reqFS(explicit){dlog('reqFS explicit='+explicit);const e=document.documentElement,list=[e.requestFullscreen,e.webkitRequestFullscreen].filter(f=>typeof f==='function');
+ const fail=err=>{dlog('request failed: '+(err&&(err.name+' '+err.message)));if(!explicit)return;S.wantFS=false;toast(list.length?'Safari did not allow full screen'+(err&&err.name?' ('+err.name+')':'')+'. Tap the green button again.':'For full screen: tap Share, then Add to Home Screen');};
  if(!list.length)return fail();
- try{const p=list[0].call(e);if(p&&typeof p.then==='function')p.catch(fail);}catch(x){if(list[1]){try{list[1].call(e);}catch(y){fail(y);}}else fail(x);}}
-function exitFS(){const d=document;if(isFS())(d.exitFullscreen||d.webkitExitFullscreen).call(d);}
-['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{document.body.classList.toggle('isfs',isFS());setTimeout(fit,60);}));
+ try{const p=list[0].call(e);dlog('request returned '+(p&&typeof p.then==='function'?'a promise':String(p)));if(p&&typeof p.then==='function')p.then(()=>dlog('request resolved'),fail);}catch(x){if(list[1]){try{list[1].call(e);}catch(y){fail(y);}}else fail(x);}}
+function exitFS(){dlog('exitFS');const d=document;if(isFS())(d.exitFullscreen||d.webkitExitFullscreen).call(d);}
+['fullscreenerror','webkitfullscreenerror'].forEach(ev=>document.addEventListener(ev,e=>dlog(ev)));
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{dlog(ev+' isFS='+isFS());document.body.classList.toggle('isfs',isFS());setTimeout(fit,60);}));
 // stay full screen: any tap puts it back if the iPad dropped it, until the green button turns it off
 try{if(localStorage.getItem('ah_fsseen'))document.body.classList.add('fsseen')}catch(x){}
 let fsWait=0;['click'].forEach(ev=>document.addEventListener(ev,e=>{if(S.wantFS&&!isFS()&&Date.now()-fsWait>900&&!(e.target.closest&&e.target.closest('[data-act=fs]'))){fsWait=Date.now();reqFS(false);}},true));
@@ -927,7 +933,7 @@ function act(k,el){
  else if(k==='setrate'){const m=S.menu,v=+el.dataset.v,dflt={reg:REG[m.s],show:SHOW,buy:m.s?BUY[band(S.price)]*4/3:BUY[band(S.price)],vip:VIPT}[m.k];if(Math.abs(v-dflt)<.01)delete S.ov[m.s][m.k];else S.ov[m.s][m.k]=v;S.menu=null;}
  else if(k==='own'){const v=parseFloat(document.getElementById('ownrate').value);if(v>0&&v<=100){S.ov[S.menu.s][S.menu.k]=v*100;S.menu=null;}else{toast('Type a rate between 0 and 100');return;}}
  else if(k==='save'){try{const L=JSON.parse(localStorage.getItem('ah-saved')||'[]');L.push({list:S.list,price:S.price,ov:S.ov,at:Date.now()});localStorage.setItem('ah-saved',JSON.stringify(L));S.saved=L.length;toast('Saved on this device');}catch(e){toast('Saving is not available in this browser');}}
- else if(k==='fs'){document.body.classList.add('fsseen');try{localStorage.setItem('ah_fsseen','1')}catch(x){}if(isFS()){S.wantFS=false;exitFS();}else{S.wantFS=true;reqFS(true);}return;}
+ else if(k==='fs'){dlog('green button tapped, isFS='+isFS());document.body.classList.add('fsseen');try{localStorage.setItem('ah_fsseen','1')}catch(x){}if(isFS()){S.wantFS=false;exitFS();}else{S.wantFS=true;reqFS(true);}return;}
  else if(k==='kp'){const t=kpTarget(),v=el.dataset.v;if(!t)return;
   if(v==='ok'){if(S.edit)return commit(S.edit);return act('own');}
   if(v==='cancel'){S.edit=null;S.menu=null;render();return;}
@@ -936,6 +942,8 @@ function act(k,el){
  else if(k==='full'){const v=el.dataset.v;if(S.full&&S.focus===v){S.full=false;}else{S.full=true;S.focus=v;}const m=document.getElementById('mainc');m.classList.toggle('full',S.full);m.dataset.focus=S.focus||'';return;}
  render();
 }
+document.addEventListener('click',e=>{if(DBG&&e.target.closest&&e.target.closest('.tlight'))dlog('click reached the button');},true);
+if(DBG)setTimeout(()=>dlog('debug on'),500);
 document.getElementById('root').addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(el){e.stopPropagation();act(el.dataset.act,el);return;}if(S.menu&&!e.target.closest('.menu')){S.menu=null;render();return;}
  const m=document.getElementById('mainc');if(!m||S.tab==='plan'||e.target.closest('input,label'))return;const blk=e.target.closest('.blk');
  if(blk){if(S.focus!==blk.dataset.blk){S.focus=blk.dataset.blk;m.dataset.focus=S.focus;}}
