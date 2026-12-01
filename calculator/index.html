@@ -575,6 +575,40 @@ body.hv .gp-grip:hover i,.gp.drag .gp-grip i{width:60px;background:rgba(34,30,23
 .cal-m span.on{background:var(--ink);color:#FFFCF5}
 .cal-w{height:34px!important}
 @media (prefers-reduced-motion:reduce){.tw,.cal-art img{animation:none!important}}
+/* touch: no double-tap zoom or tap delay, no rubber-band page, pictures can't be dragged out */
+html,body{touch-action:manipulation;overscroll-behavior:none}
+img,svg{-webkit-user-drag:none}img.ic,.hline,.tw{pointer-events:none}
+/* small controls get a finger-sized (44px) hit area without changing how they look */
+.dd.sm,.cal-n,.cbig,.rbtn,.cal-m span{position:relative}
+.dd.sm::before,.cal-n::before,.cbig::before,.rbtn::before,.cal-m span::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+/* Home Screen guide: three pictures of the real steps, a finger tap walks through them in turn */
+.a2hs{position:absolute;left:50%;top:50%;width:780px;transform:translate(-50%,-50%);z-index:46;border-radius:28px;padding:26px 26px 20px;
+ background:linear-gradient(160deg,rgba(255,253,248,.94),rgba(255,251,242,.86));-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);
+ box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(34,30,23,.07),0 40px 80px -30px rgba(34,30,23,.55);animation:cbin .36s cubic-bezier(.44,0,0,1) both}
+.a2-head b{display:block;font-size:24px;letter-spacing:-.015em}.a2-head span{display:block;font-size:15px;line-height:21px;color:var(--ink2);margin-top:4px;max-width:620px}
+.a2-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 16px}
+.a2-pic{height:170px;border-radius:18px;background:#EEE9E0;box-shadow:inset 0 0 0 1px rgba(34,30,23,.06);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.a2-tx{display:flex;gap:10px;margin-top:10px}.a2-tx em{font-style:normal;width:24px;height:24px;flex:none;border-radius:12px;background:var(--ink);color:#FFFCF5;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.a2-tx b{display:block;font-size:15px;line-height:20px}.a2-tx span{font-size:13px;line-height:17px;color:var(--mute)}
+.m-bar{height:38px;margin:10px 10px 0;border-radius:12px;background:#fff;display:flex;align-items:center;gap:8px;padding:0 8px;box-shadow:0 1px 3px rgba(34,30,23,.12)}
+.m-dots i{display:inline-block;width:5px;height:5px;border-radius:3px;background:#C9C2B2;margin-right:3px}
+.m-url{flex:1;height:22px;border-radius:7px;background:#F2EEE7;font-size:9.5px;color:#7E7462;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.m-share{position:relative;width:30px;height:30px;display:flex;align-items:center;justify-content:center}
+.m-page{flex:1;margin:10px;border-radius:10px;background:#FBF8F3;padding:10px;display:flex;flex-direction:column;gap:7px}.m-page i{height:8px;border-radius:4px;background:#E8E1D4}.m-page i:nth-child(2){width:70%}.m-page i:nth-child(3){width:45%}
+.m-sheet{margin:12px;border-radius:14px;background:#fff;box-shadow:0 6px 16px -8px rgba(34,30,23,.35);padding:4px 0}
+.m-row{height:32px;display:flex;align-items:center;gap:9px;padding:0 12px;font-size:12px;font-weight:600;color:#4A4336;border-bottom:1px solid #F1ECE3;position:relative}
+.m-row:last-child{border:0}.m-row i{width:14px;height:14px;border-radius:4px;background:#E6DFD2}.m-row.hi{background:color-mix(in oklab,var(--c1) 18%,#fff);color:var(--ink)}
+.m-home{background:linear-gradient(160deg,#C9B8E8,#F2C9A8)!important;padding:16px}
+.m-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 10px}.m-grid i{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.55);justify-self:center}
+.m-app{position:relative;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:3px}.m-app img{width:38px;height:38px;border-radius:10px;box-shadow:0 3px 8px -3px rgba(34,30,23,.4)}.m-app small{font-size:9px;color:#fff;font-weight:600}
+/* the finger: one tap ring per step, in turn (transform + opacity only) */
+.tap::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:rgba(42,123,244,.28);box-shadow:0 0 0 2px rgba(42,123,244,.55);opacity:0;transform:scale(.4);animation:tapr 4.5s cubic-bezier(.44,0,.56,1) infinite;pointer-events:none}
+.tap.t2::after{animation-delay:1.5s}.tap.t3::after{animation-delay:3s;top:38%}
+@keyframes tapr{0%{opacity:0;transform:scale(.4)}6%{opacity:1;transform:scale(1)}16%{opacity:0;transform:scale(1.5)}100%{opacity:0;transform:scale(1.5)}}
+.a2-btns{display:flex;align-items:center;justify-content:space-between}
+.a2-skip{font-size:14px;font-weight:650;color:var(--mute);padding:12px 4px;text-decoration:underline;text-underline-offset:3px}
+.a2-ok{flex:none!important;padding:0 28px;height:50px!important}
+@media (prefers-reduced-motion:reduce){.tap::after{animation:none}}
 /* Block sizes: ONE table, one row per state. Later rows win (same specificity), so the order is the rule:
    nothing tapped -> rates open -> a block tapped -> a block enlarged. */
 .blk1{height:424px}.blk2{height:292px}
@@ -761,7 +795,8 @@ function photoColors(src){return new Promise(res=>{const im=new Image();im.onloa
  res([hex(first[0]),second?hex(second[0]):null]);};im.onerror=()=>res(null);im.src=src;});}
 function soften(hex){let [h,s2,l]=rgb2hsl(...hex2rgb(hex));h=(h+28)%360;l=Math.min(.78,l+.12);return rgb2hex(...hsl2rgb(h,s2,l)).toUpperCase();}
 const subsN=v=>Math.round(parseFloat(v)*(v.endsWith('M')?1e6:1e3));
-const S={pos:{},calM:null,calSel:null,chartBig:false,rates:false,wantFS:false,hwkb:false,focus:null,full:false,brand:null,tab:'estimate',list:12000,price:997,goal:100000,event:null,ov:[{},{}],menu:null,edit:null,drawer:false,est:null,hi:'Teach 3 live days',saved:0};
+const IS_IPAD=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const S={a2hs:(()=>{try{return IS_IPAD&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone&&!localStorage.getItem('ah_a2hs_seen')}catch(x){return false}})(),pos:{},calM:null,calSel:null,chartBig:false,rates:false,wantFS:false,hwkb:false,focus:null,full:false,brand:null,tab:'estimate',list:12000,price:997,goal:100000,event:null,ov:[{},{}],menu:null,edit:null,drawer:false,est:null,hi:'Teach 3 live days',saved:0};
 try{S.saved=JSON.parse(localStorage.getItem('ah-saved')||'[]').length}catch(e){}
 const GMAP={'Call and intake form':'Onboarding call','Approve drafts':'Pages and emails','Set up checkout':'Set up checkout','Promote to your list':'Promotion','Teach 3 live days':'Teach 3 live days'};
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -844,7 +879,7 @@ function wireTL(PH,YL,UL){
    if(follow)tip.style.top=Math.max(40,Math.min(t.offsetHeight-150,(e.clientY-r.top)/z+18))+'px';
    tip.innerHTML=`<b>${S.event?'Week of '+wk(w):'Week '+w}<span>${ph[0]}</span></b><div><i style="background:var(--c1)"></i><em>You</em>${you.length?lc(you):'Nothing new'}</div><div><i style="background:#CFC5B3"></i><em>Us</em>${lc(us)}</div>`;
    tip.classList.toggle('lft',w>=6);x.classList.add('on');};
-  t.addEventListener('pointermove',show);t.addEventListener('pointerdown',show);t.addEventListener('pointerleave',()=>x.classList.remove('on'));};
+  scrubbable(t,show,()=>x.classList.remove('on'));};
  const c=document.getElementById('cmptl');if(c)one(c,[...c.querySelectorAll('.ct-wk span')],false);
  const L=document.querySelector('.tl');if(L)one(L,[...L.querySelectorAll('.tl-wk em')],true);}
 function wireChart(){const c=document.getElementById('rchart');if(!c)return;const plot=c.querySelector('.rch-plot'),cr=document.getElementById('rcross'),tip=document.getElementById('rtip'),X=+c.dataset.x,Y=+c.dataset.y;
@@ -852,7 +887,7 @@ function wireChart(){const c=document.getElementById('rchart');if(!c)return;cons
   cr.style.left=(f*100)+'%';cr.querySelector('.p2').style.bottom=(vr/Y*100)+'%';cr.querySelector('.p1').style.bottom=(vo/Y*100)+'%';cr.classList.add('on');
   tip.innerHTML=`<b>${fmt(L)} on your list</b><div><i style="background:var(--c2)"></i>Realistic<span>${money(vr)}</span></div><div><i style="background:var(--c1)"></i>Optimistic<span>${money(vo)}</span></div>`;
   tip.style.left=Math.min(76,Math.max(1,f*100+(f>.6?-26:2)))+'%';tip.classList.add('on');};
- plot.addEventListener('pointermove',show);plot.addEventListener('pointerdown',show);plot.addEventListener('pointerleave',()=>{cr.classList.remove('on');tip.classList.remove('on');});}
+ scrubbable(plot,show,()=>{cr.classList.remove('on');tip.classList.remove('on');});}
 let lastVals=null;
 function flashChanged(){const els=[...document.querySelectorAll('.sh .c > span:last-child, .cashbar b, .wk-big, .yt .v')];const now=els.map(e=>e.textContent);
  if(lastVals&&lastVals.length===now.length&&!S.intro){els.forEach((e,i)=>{if(now[i]!==lastVals[i]){e.classList.remove('chg');void e.offsetWidth;e.classList.add('chg');}});}lastVals=now;}
@@ -1013,7 +1048,7 @@ const drawer=S.drawer?`<div class="scrim" data-act="close"></div><div class="dra
   <div style="margin-top:14px;font-size:13px;line-height:18px;color:var(--mute)">Public counts, 21 Nov 2026. *TikTok followers, 20 Nov 2026; no list estimate for TikTok yet.</div></div>`:'';
 document.getElementById('root').innerHTML=`<div class="app${S.intro?' intro':''}" id="app">${left}
 <div class="abs${S.full?' full':''}${TAB==='estimate'?' est':''}${S.rates?' rts':''}" id="mainc" data-focus="${TAB==='plan'?'':(S.focus||'')}" style="top:20px;right:20px;bottom:34px;display:flex;flex-direction:column;gap:10px">${header}${{estimate,plan,goal}[TAB]}</div>
-${menu}${drawer}${S.chartBig&&TAB==='estimate'?`<div class="cb-scrim" data-act="chartbig"></div><div class="cb-sheet"><div class="cb-head"><div class="h3 two sec-h">${secIc('cash')}<em>Cash by <span>list size</span></em></div><span class="cb-note">More notes, more cash. Drag along the lines to compare list sizes.</span><span class="ed cb-x" data-act="chartbig">Close</span></div>${chartHTML(true)}</div>`:''}${((S.edit&&S.edit!=='event')||S.menu)&&useKP()?kpHTML():''}${S.edit==='event'?calHTML():''}</div>`;
+${menu}${drawer}${S.a2hs?`<div class="cb-scrim"></div><div class="a2hs"><div class="a2-head"><b>Make it an app on your iPad</b><span>One time, about 10 seconds. It then opens full screen every time: no Safari bars, nothing pops it out, no typing warning.</span></div><div class="a2-steps"><div class="a2-st"><div class="a2-pic"><div class="m-bar"><span class="m-dots"><i></i><i></i><i></i></span><span class="m-url">2026-or-afterharvest.vercel.app</span><span class="m-share tap t1"><svg width="18" height="22" viewBox="0 0 22 26"><path d="M11 2v14M6.5 6.5L11 2l4.5 4.5" fill="none" stroke="#2A7BF4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 10H4.5A1.5 1.5 0 003 11.5v11A1.5 1.5 0 004.5 24h13a1.5 1.5 0 001.5-1.5v-11a1.5 1.5 0 00-1.5-1.5H15" fill="none" stroke="#2A7BF4" stroke-width="2.2" stroke-linecap="round"/></svg></span></div><div class="m-page"><i></i><i></i><i></i></div></div><div class="a2-tx"><em>1</em><div><b>Tap Share</b><span>top right in Safari, or under the ··· button</span></div></div></div><div class="a2-st"><div class="a2-pic"><div class="m-sheet"><div class="m-row"><i></i>Copy</div><div class="m-row"><i></i>Add to Reading List</div><div class="m-row hi tap t2"><svg width="16" height="16" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="#221E17" stroke-width="2"/><path d="M12 7v10M7 12h10" stroke="#221E17" stroke-width="2" stroke-linecap="round"/></svg>Add to Home Screen</div><div class="m-row"><i></i>Add Bookmark</div></div></div><div class="a2-tx"><em>2</em><div><b>Tap Add to Home Screen</b><span>then tap Add</span></div></div></div><div class="a2-st"><div class="a2-pic m-home"><div class="m-grid">${'<i></i>'.repeat(7)}<span class="m-app tap t3"><img src="icon-180.png" alt="" onerror="this.style.visibility='hidden'"><small>Calculator</small></span></div></div><div class="a2-tx"><em>3</em><div><b>Open it from your Home Screen</b><span>it opens full screen, every time</span></div></div></div></div><div class="a2-btns"><span class="a2-skip" data-act="fsanyway">Not now, use Safari full screen</span><span class="kp-ok a2-ok" data-act="a2hs">I've added it</span></div></div>`:''}${S.chartBig&&TAB==='estimate'?`<div class="cb-scrim" data-act="chartbig"></div><div class="cb-sheet"><div class="cb-head"><div class="h3 two sec-h">${secIc('cash')}<em>Cash by <span>list size</span></em></div><span class="cb-note">More notes, more cash. Drag along the lines to compare list sizes.</span><span class="ed cb-x" data-act="chartbig">Close</span></div>${chartHTML(true)}</div>`:''}${((S.edit&&S.edit!=='event')||S.menu)&&useKP()?kpHTML():''}${S.edit==='event'?calHTML():''}</div>`;
 fit();wireChart();wireTL(PH,YL,UL);flashChanged();
 const f=document.querySelector('.vin');if(f&&!f.classList.contains('kpin')){f.focus();if(f.type==='date'){try{f.showPicker()}catch(e){}}}
 const ow=document.getElementById('ownrate');if(ow)ow.addEventListener('keydown',e=>{if(e.key==='Enter')act('own')});
@@ -1032,6 +1067,32 @@ const DBG=/[?&]debug/.test(location.search);
 function dlog(m){if(!DBG)return;let p=document.getElementById('dbg');if(!p){p=document.createElement('div');p.id='dbg';p.style.cssText='position:fixed;right:8px;bottom:8px;z-index:99999;width:360px;max-height:46vh;overflow:auto;background:rgba(20,18,14,.88);color:#fff;font:12px/16px ui-monospace,Menlo,monospace;padding:8px 10px;border-radius:10px;pointer-events:none;white-space:pre-wrap';document.body.appendChild(p);}
  const d=document,st=`fsEnabled=${d.fullscreenEnabled} wkEnabled=${d.webkitFullscreenEnabled} fsEl=${d.fullscreenElement?d.fullscreenElement.tagName:null} wkEl=${d.webkitFullscreenElement?d.webkitFullscreenElement.tagName:null} wantFS=${S.wantFS} standalone=${matchMedia('(display-mode: standalone)').matches} inner=${innerWidth}x${innerHeight} screen=${screen.width}x${screen.height}`;
  p.textContent=st+'\n'+((p.dataset.l||'')+'\n'+new Date().toTimeString().slice(0,8)+' '+m).split('\n').filter(Boolean).slice(-10).join('\n');p.dataset.l=p.textContent.split('\n').slice(1).join('\n');}
+// ===== TOUCH RULES (iPad). One place, used by every control:
+// 1. a TAP is a press and release that moves less than TAP_SLOP px; anything that moves more is a drag or a scrub
+//    and never ALSO counts as a tap (iOS works the same way: a button fires on release, only if the finger stayed put);
+// 2. the chart and timeline lines only follow a finger once it clearly slides sideways (SCRUB_START px) or is held
+//    (HOLD_MS); a plain tap there is just a tap;
+// 3. the same control can't fire twice within REPEAT_MS (an accidental double tap), except keypad and calendar keys;
+// 4. a block can't change size again while the last change is still animating (FOCUS_LOCK_MS).
+const TAP_SLOP=10,SCRUB_START=8,HOLD_MS=220,REPEAT_MS=350,FOCUS_LOCK_MS=450;
+const TG={x:0,y:0,t:0,id:-1,moved:false,scrub:false};
+const isHover=e=>e.pointerType==='mouse'||(e.pointerType==='pen'&&e.buttons===0);
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;Object.assign(TG,{x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId,moved:false,scrub:false});},true);
+document.addEventListener('pointermove',e=>{if(e.pointerId!==TG.id||TG.moved)return;if(Math.hypot(e.clientX-TG.x,e.clientY-TG.y)>TAP_SLOP)TG.moved=true;},true);
+let lastAct={k:'',t:0};
+document.addEventListener('click',e=>{
+ if(TG.id!==-1&&Date.now()-TG.t<2000&&(TG.moved||TG.scrub)){e.stopPropagation();e.preventDefault();TG.id=-1;return;}
+ const el=e.target.closest&&e.target.closest('[data-act]');if(!el||el.closest('.gp'))return;
+ const k=el.dataset.act+'|'+(el.dataset.v||'');if(k===lastAct.k&&Date.now()-lastAct.t<REPEAT_MS){e.stopPropagation();e.preventDefault();return;}lastAct={k,t:Date.now()};},true);
+// a line that follows the finger (chart, timeline): hover with mouse or a hovering Apple Pencil; with a finger only after a clear sideways slide or a hold
+function scrubbable(el,show,hide){let st=null,lp=0;
+ el.addEventListener('pointerdown',e=>{if(isHover(e)){show(e);return;}st={x:e.clientX,y:e.clientY,on:false};clearTimeout(lp);const ev={clientX:e.clientX,clientY:e.clientY};lp=setTimeout(()=>{if(st&&!st.on&&!TG.moved){st.on=true;TG.scrub=true;show(ev);}},HOLD_MS);});
+ el.addEventListener('pointermove',e=>{if(isHover(e)){show(e);return;}if(!st)return;const dx=Math.abs(e.clientX-st.x),dy=Math.abs(e.clientY-st.y);
+  if(!st.on&&dx>SCRUB_START&&dx>dy){st.on=true;TG.scrub=true;clearTimeout(lp);}if(st.on)show(e);});
+ const end=e=>{clearTimeout(lp);if(st){st=null;hide();}};
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);el.addEventListener('pointerleave',e=>{if(isHover(e))hide();});}
+// iPad: Safari's own full screen mode treats quick taps as "typing" and shows its anti-phishing warning, which a page
+// cannot switch off. The iPad's full screen is the Home Screen app instead (no Safari bars, no warning, nothing exits it).
 const isFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
 function reqFS(explicit){dlog('reqFS explicit='+explicit);const e=document.documentElement,list=[e.requestFullscreen,e.webkitRequestFullscreen].filter(f=>typeof f==='function');
  const fail=err=>{dlog('request failed: '+(err&&(err.name+' '+err.message)));if(!explicit)return;S.wantFS=false;toast(list.length?'Safari did not allow full screen'+(err&&err.name?' ('+err.name+')':'')+'. Tap the green button again.':'For full screen: tap Share, then Add to Home Screen');};
@@ -1042,7 +1103,7 @@ function exitFS(){dlog('exitFS');const d=document;if(isFS())(d.exitFullscreen||d
 ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{dlog(ev+' isFS='+isFS());document.body.classList.toggle('isfs',isFS());setTimeout(fit,60);}));
 // stay full screen: any tap puts it back if the iPad dropped it, until the green button turns it off
 try{if(localStorage.getItem('ah_fsseen'))document.body.classList.add('fsseen')}catch(x){}
-let fsWait=0;['click'].forEach(ev=>document.addEventListener(ev,e=>{if(S.wantFS&&!isFS()&&Date.now()-fsWait>900&&!(e.target.closest&&e.target.closest('[data-act=fs]'))){fsWait=Date.now();reqFS(false);}},true));
+let fsWait=0;if(!IS_IPAD)['click'].forEach(ev=>document.addEventListener(ev,e=>{if(S.wantFS&&!isFS()&&Date.now()-fsWait>900&&!(e.target.closest&&e.target.closest('[data-act=fs]'))){fsWait=Date.now();reqFS(false);}},true));
 ['pageshow','focus'].forEach(ev=>addEventListener(ev,()=>document.body.classList.toggle('isfs',isFS())));
 const useKP=()=>isFS()||!S.hwkb&&(document.body.classList.contains('touch')||document.body.classList.contains('pen')||!matchMedia('(pointer:fine)').matches);
 function kpTarget(){return S.edit&&S.edit!=='event'?document.getElementById('in-'+S.edit):(S.menu?document.getElementById('ownrate'):null);}
@@ -1070,6 +1131,9 @@ function act(k,el){
  else if(k==='setrate'){const m=S.menu,v=+el.dataset.v,dflt={reg:REG[m.s],show:SHOW,buy:m.s?BUY[band(S.price)]*4/3:BUY[band(S.price)],vip:VIPT}[m.k];if(Math.abs(v-dflt)<.01)delete S.ov[m.s][m.k];else S.ov[m.s][m.k]=v;S.menu=null;}
  else if(k==='own'){const v=parseFloat(document.getElementById('ownrate').value);if(v>0&&v<=100){S.ov[S.menu.s][S.menu.k]=v*100;S.menu=null;}else{toast('Type a rate between 0 and 100');return;}}
  else if(k==='save'){try{const L=JSON.parse(localStorage.getItem('ah-saved')||'[]');L.push({list:S.list,price:S.price,ov:S.ov,at:Date.now()});localStorage.setItem('ah-saved',JSON.stringify(L));S.saved=L.length;toast('Saved on this device');}catch(e){toast('Saving is not available in this browser');}}
+ else if(k==='fs'&&IS_IPAD&&!isFS()){document.body.classList.add('fsseen');try{localStorage.setItem('ah_fsseen','1')}catch(x){}S.a2hs=true;}
+ else if(k==='a2hs'){S.a2hs=false;try{localStorage.setItem('ah_a2hs_seen','1')}catch(x){}}
+ else if(k==='fsanyway'){try{localStorage.setItem('ah_a2hs_seen','1')}catch(x){}S.a2hs=false;S.wantFS=false;render();reqFS(true);return;}
  else if(k==='fs'){dlog('green button tapped, isFS='+isFS());document.body.classList.add('fsseen');try{localStorage.setItem('ah_fsseen','1')}catch(x){}if(isFS()){S.wantFS=false;exitFS();}else{S.wantFS=true;reqFS(true);}return;}
  else if(k==='kp'){const t=kpTarget(),v=el.dataset.v;if(!t)return;
   if(v==='ok'){if(S.edit)return commit(S.edit);return act('own');}
@@ -1083,12 +1147,12 @@ document.addEventListener('click',e=>{if(DBG&&e.target.closest&&e.target.closest
 if(DBG)setTimeout(()=>dlog('debug on'),500);
 document.getElementById('root').addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(el){e.stopPropagation();act(el.dataset.act,el);return;}if(e.target.closest('.gp'))return;if(S.menu&&!e.target.closest('.menu')){S.menu=null;render();return;}
  const m=document.getElementById('mainc');if(!m||S.tab==='plan'||e.target.closest('input,label'))return;const blk=e.target.closest('.blk');
- if(blk){if(S.focus!==blk.dataset.blk){S.focus=blk.dataset.blk;m.dataset.focus=S.focus;}}
+ if(blk){if(S.focus!==blk.dataset.blk&&Date.now()-(window._fT||0)>FOCUS_LOCK_MS){window._fT=Date.now();S.focus=blk.dataset.blk;m.dataset.focus=S.focus;}}
  else if(!e.target.closest('.drawer')){S.focus=null;S.full=false;m.classList.remove('full');m.dataset.focus='';}});
 // drag a panel by its handle; moves with a transform (smooth), lands as left/top and is remembered
 let drg=null;
 document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('[data-drag]');if(!g)return;const p=g.closest('.gp'),app=document.getElementById('app').getBoundingClientRect(),r=p.getBoundingClientRect();
- drg={p,x0:e.clientX,y0:e.clientY,l:(r.left-app.left)/K,t:(r.top-app.top)/K,w:r.width/K,h:r.height/K,aw:app.width/K,ah:app.height/K,dx:0,dy:0};p.classList.add('drag');try{g.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault();});
+ TG.scrub=true;drg={p,x0:e.clientX,y0:e.clientY,l:(r.left-app.left)/K,t:(r.top-app.top)/K,w:r.width/K,h:r.height/K,aw:app.width/K,ah:app.height/K,dx:0,dy:0};p.classList.add('drag');try{g.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault();});
 document.addEventListener('pointermove',e=>{if(!drg)return;drg.dx=Math.min(drg.aw-8-drg.w-drg.l,Math.max(8-drg.l,(e.clientX-drg.x0)/K));drg.dy=Math.min(drg.ah-8-drg.h-drg.t,Math.max(8-drg.t,(e.clientY-drg.y0)/K));drg.p.style.transform=`translate(${drg.dx}px,${drg.dy}px)`;});
 ['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,()=>{if(!drg)return;const d=drg;drg=null;const l=Math.round(d.l+d.dx),t=Math.round(d.t+d.dy);S.pos[d.p.dataset.panel]={l,t};
  Object.assign(d.p.style,{left:l+'px',top:t+'px',bottom:'auto',transform:''});d.p.classList.remove('drag');}));
