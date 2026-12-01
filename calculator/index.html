@@ -927,9 +927,9 @@ function calHTML(){const today=dayNoon(Date.now()),live=S.calSel,start=S.calStar
  const [y,mo]=S.calM,first=new Date(y,mo,1,12),st0=mondayOf(first),rows=[];
  for(let r=0;r<6;r++){const m=st0+r*7*DAY;if(r>3&&new Date(m).getMonth()!==mo)break;rows.push(m);}
  const L=LAUNCH[mo],notes=live?weekNote(live):[],wks=(a,b)=>Math.round((b-a)/(7*DAY));
- const promo=live?live-14*DAY:null,cartEnd=live?live+6*DAY:null;
+ const promo=live?live-14*DAY:null,cartEnd=live?live+9*DAY:null;
  const cls=d=>{let c='';if(live&&d>=live&&d<=live+2*DAY)c+=' on'+(d===live?' l1':'')+(d===live+2*DAY?' l3':'');else if(d===start)c+=' st';else if(live&&d>live+2*DAY&&d<=cartEnd)c+=' ca';else if(live&&d>=promo&&d<live)c+=' pr';else if(live&&d>=build&&d<promo)c+=' sp';else if(live&&start&&d>start&&d<build)c+=' pp';if(d<today)c+=' past';return c;};
- let plan='';if(live){plan=`<b>Live: ${fmtR(live)} (Day 1 to Day 3)</b><span>We build from ${fmtD(build)}. Promotion runs the 14 days before Day 1, from ${fmtD(promo)}. The cart stays open until ${fmtD(cartEnd)}: many buyers come after the live days.</span>`;
+ let plan='';if(live){plan=`<b>Live: ${fmtR(live)} (Day 1 to Day 3)</b><span>We build from ${fmtD(build)}. Promotion runs the 14 days before Day 1, from ${fmtD(promo)}. The cart stays open 7 days after Day 3, until ${fmtD(cartEnd)}: many buyers come after the live days.</span>`;
   if(start){if(start>=live)plan+=`<em>Your start date is on or after Day 1.</em>`;else if(start<build)plan+=`<span>You start ${fmtD(start)}: ${wks(start,build)||'under 1'} extra week${wks(start,build)>1?'s':''} for your own prep before the build.</span>`;else if(start>build)plan+=`<em>Starting ${fmtD(start)} leaves ${Math.max(1,wks(start,live))} weeks. The plan is built for 8, so it would be tight.</em>`;}}
  return `<div class="cal gp" data-panel="cal" style="${gpPos('cal')}"><div class="gp-grip" data-drag title="Drag to move"><i></i></div>
  <div class="cal-top"><b>${pick==='start'?'When can you start working on it?':'When do you plan to go live?'}</b>
