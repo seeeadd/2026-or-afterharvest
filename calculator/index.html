@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Calculator">
 <meta name="theme-color" content="#F6F1E8">
 <link rel="manifest" href="manifest.webmanifest">
@@ -316,6 +316,10 @@ body.hv .ed:hover{background:#ECE5D8}
 .intro .leftcol>*,.intro #mainc>*{animation:rise .5s cubic-bezier(.44,0,0,1) both!important}
 .intro #mainc>*:nth-child(2){animation-delay:.08s!important}.intro #mainc>*:nth-child(3){animation-delay:.16s!important}
 .intro .leftcol>*:nth-child(2){animation-delay:.08s!important}.intro .leftcol>*:nth-child(3){animation-delay:.16s!important}.intro .leftcol>*:nth-child(4){animation-delay:.24s!important}.intro .leftcol>*:nth-child(5){animation-delay:.32s!important}
+@media (display-mode:standalone),(display-mode:fullscreen){.fsbtn{display:none!important}}
+:fullscreen .fsbtn{display:none!important}
+html,body{width:100%;height:100%;overflow:hidden;position:fixed;inset:0}
+#stage{background:#F6F1E8}
 </style>
 <div id="stage"><div id="root"></div></div><div id="toast" hidden></div>
 <script>
@@ -549,6 +553,7 @@ const header=`<div style="display:flex;align-items:center;gap:12px;height:44px">
   ${AV(34)}<div style="font-size:23px;line-height:30px;font-weight:650;letter-spacing:-.025em;white-space:nowrap">${TITLE}</div>
   ${S.event?`<span style="font-size:15px;color:var(--mute);font-weight:500;white-space:nowrap">Live week of ${wk(8)}</span>`:""}
   <span class="btn card brandc" style="margin-left:auto;height:44px;border-radius:12px;gap:6px;padding:0 12px"><span style="font-size:14px;color:var(--mute);font-weight:600;white-space:nowrap">Brand</span><label class="sw2" style="background:#${C1}"><input type="color" id="pick-c1" value="#${C1}"></label><label class="sw2" style="background:#${C2}"><input type="color" id="pick-c2" value="#${C2}"></label>${S.brand?'<span data-act="resetbrand" style="font-size:15px;color:var(--mute);padding-left:2px">✕</span>':''}</span>
+  <span class="btn card fsbtn" data-act="fs" style="height:44px;border-radius:12px;padding:0 14px" title="Full screen"><svg width="18" height="18" viewBox="0 0 16 16"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="#221E17" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   <span class="btn card" data-act="save" style="height:44px;border-radius:12px">${icon('bookmark',20)}Save<span style="color:var(--mute);font-weight:500;margin-left:2px">${S.saved||""}</span></span>
   <span class="seg sw card" style="background:#fff;border-radius:14px"><span class="on" style="background:var(--ink);color:#FFFCF5;line-height:38px">Simple</span><span data-act="toast" data-v="The Advanced view is built as a storyboard; it comes next in the app." style="line-height:38px">Advanced</span></span></div>`;
 // ---------- estimate ----------
@@ -648,8 +653,13 @@ fit();wireChart();flashChanged();
 const f=document.querySelector('.vin');if(f){f.focus();if(f.type==='date'){try{f.showPicker()}catch(e){}}}
 const ow=document.getElementById('ownrate');if(ow)ow.addEventListener('keydown',e=>{if(e.key==='Enter')act('own')});
 }
-function fit(){const app=document.getElementById('app');if(!app)return;const W=innerWidth,H=innerHeight,k=Math.min(W/1194,H/834);app.style.transform=`scale(${k})`;const r=document.getElementById('root');r.style.left=Math.max(0,(W-1194*k)/2)+'px';r.style.top=Math.max(0,(H-834*k)/2)+'px';}
-addEventListener('resize',fit);
+let K=1;
+function fit(){const app=document.getElementById('app');if(!app)return;const vv=window.visualViewport,W=Math.round(vv?vv.width:innerWidth),H=Math.round(vv?vv.height:innerHeight);
+ let k=H/834,w=W/k;if(w<1100){k=W/1100;w=1100;}if(w>1480)w=1480;const h=Math.max(834,H/k);K=k;
+ app.style.width=w+'px';app.style.height=h+'px';app.style.transform=`scale(${k})`;const r=document.getElementById('root');r.style.left=Math.max(0,(W-w*k)/2)+'px';r.style.top='0px';}
+['resize','orientationchange','pageshow'].forEach(ev=>addEventListener(ev,()=>{fit();setTimeout(fit,250);}));if(window.visualViewport)visualViewport.addEventListener('resize',fit);
+if(document.fonts)document.fonts.ready.then(fit);setTimeout(fit,300);setTimeout(fit,1000);
+
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2600);}
 function commit(key){const el=document.getElementById('in-'+key);if(!el)return;if(key==='event'){if(el.value){const d=new Date(el.value+'T12:00:00');const dow=(d.getDay()+6)%7;d.setDate(d.getDate()-dow);S.event=d.getTime();}}else{const v=Math.round(parseFloat(el.value));if(v>0){if(key==='list'){S.list=v;S.est=null}else S[key]=v;}}S.edit=null;render();}
 function act(k,el){
@@ -662,11 +672,14 @@ function act(k,el){
  else if(k==='face'){const key=el.dataset.v;S.est=key;S.drawer=false;S.tab='estimate';render();photoColors(fp+key+'.jpg').then(c=>{if(S.est!==key)return;if(c){setTheme(c[0],c[1]||soften(c[0]));S.brand=DREAM[key][0]+'’s colours';toast('List estimated from '+DREAM[key][0]+'’s public count. Colours taken from their profile picture.');}else{setTheme('F2B829','9DBB7A');S.brand=null;toast('List estimated from '+DREAM[key][0]+'’s public count. No clear brand colour in their photo, so AfterHarvest colours are used.');}render();});return;}
  else if(k==='resetbrand'){setTheme('F2B829','9DBB7A');S.brand=null;}
  else if(k==='hi'){S.hi=el.dataset.v;}
- else if(k==='rate'){const app=document.getElementById('app').getBoundingClientRect(),q=el.getBoundingClientRect(),z=app.width/1194;const s2=+el.dataset.s;S.menu={s:s2,k:el.dataset.k,x:Math.round((s2?q.left-app.left:q.right-app.left)/z)+(s2?-316:16),y:Math.round((q.top-app.top)/z)-40};}
+ else if(k==='rate'){const app=document.getElementById('app').getBoundingClientRect(),q=el.getBoundingClientRect(),z=K;const s2=+el.dataset.s;S.menu={s:s2,k:el.dataset.k,x:Math.round((s2?q.left-app.left:q.right-app.left)/z)+(s2?-316:16),y:Math.round((q.top-app.top)/z)-40};}
  else if(k==='setrate'){const m=S.menu,v=+el.dataset.v,dflt={reg:REG[m.s],show:SHOW,buy:m.s?BUY[band(S.price)]*4/3:BUY[band(S.price)],vip:VIPT}[m.k];if(Math.abs(v-dflt)<.01)delete S.ov[m.s][m.k];else S.ov[m.s][m.k]=v;S.menu=null;}
  else if(k==='own'){const v=parseFloat(document.getElementById('ownrate').value);if(v>0&&v<=100){S.ov[S.menu.s][S.menu.k]=v*100;S.menu=null;}else{toast('Type a rate between 0 and 100');return;}}
  else if(k==='save'){try{const L=JSON.parse(localStorage.getItem('ah-saved')||'[]');L.push({list:S.list,price:S.price,ov:S.ov,at:Date.now()});localStorage.setItem('ah-saved',JSON.stringify(L));S.saved=L.length;toast('Saved on this device');}catch(e){toast('Saving is not available in this browser');}}
  else if(k==='view'){S.graph=el.dataset.v==='graph';}
+ else if(k==='fs'){const d=document,e=d.documentElement,on=d.fullscreenElement||d.webkitFullscreenElement;
+  if(on){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return;}
+  const go=e.requestFullscreen||e.webkitRequestFullscreen;const tip=()=>toast('For full screen: tap Share, then Add to Home Screen');if(go){try{const p=go.call(e);if(p&&p.catch)p.catch(tip);}catch(x){tip();}}else tip();return;}
  else if(k==='toast'){toast(el.dataset.v);return;}
  else if(k==='full'){const v=el.dataset.v;if(S.full&&S.focus===v){S.full=false;}else{S.full=true;S.focus=v;}const m=document.getElementById('mainc');m.classList.toggle('full',S.full);m.dataset.focus=S.focus||'';return;}
  render();
