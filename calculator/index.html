@@ -725,6 +725,14 @@ body.hv .gp-x:hover{background:rgba(34,30,23,.14);color:var(--ink)}
 .cal-w .cd.sp6{background:repeating-linear-gradient(135deg,color-mix(in oklab,var(--c1) 26%,transparent) 0 5px,color-mix(in oklab,var(--c1) 10%,transparent) 5px 10px)}
 .k-sp6{background:repeating-linear-gradient(135deg,color-mix(in oklab,var(--c1) 40%,#fff) 0 3px,#fff 3px 6px);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--c1) 40%,#fff)}
 .ccash{grid-template-columns:minmax(0,1fr) auto auto!important;column-gap:12px!important}.ccv b,.ccv span{white-space:nowrap}
+/* calendar plan: a 2x2 list that doubles as the colour key */
+.cal-plan{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:2px 0 4px}
+.cal-plan>div{display:grid;grid-template-columns:12px 1fr;column-gap:7px;align-items:start;padding:7px 9px;border-radius:12px;background:rgba(255,255,255,.65)}
+.cal-plan i{width:12px;height:12px;border-radius:4px;margin-top:3px}
+.cal-plan b{font-size:13px;line-height:18px;color:var(--ink)}
+.cal-plan span{grid-column:2;font-size:13px;font-weight:650;color:var(--ink2);line-height:17px}
+.cal-plan small{display:block;font-size:11px;font-weight:500;color:var(--mute);line-height:14px}
+.cal-s>span,.cal-s>em{font-size:12.5px;line-height:17px}
 /* Block sizes: ONE table, one row per state. Later rows win (same specificity), so the order is the rule:
    nothing tapped -> rates open -> a block tapped -> a block enlarged. */
 .blk1{height:428px}.blk2{height:296px}
@@ -982,7 +990,7 @@ function calHTML(){const today=dayNoon(Date.now()),live=S.calSel,start=S.calStar
  const L=LAUNCH[mo],notes=live?weekNote(live):[],wks=(a,b)=>Math.round((b-a)/(7*DAY));
  const promo=live?live-14*DAY:null,cartEnd=live?live+9*DAY:null,build6=live?live-35*DAY:null;
  const cls=d=>{let c='';if(live&&d>=live&&d<=live+2*DAY)c+=' on'+(d===live?' l1':'')+(d===live+2*DAY?' l3':'');else if(d===start)c+=' st';else if(live&&d>live+2*DAY&&d<=cartEnd)c+=' ca';else if(live&&d>=promo&&d<live)c+=' pr';else if(live&&d>=build&&d<promo)c+=' sp';else if(live&&start&&d>start&&d<build)c+=' pp';if(d<today)c+=' past';return c;};
- let plan='';if(live){plan=`<b>Live: ${fmtR(live)} (Day 1 to Day 3)</b><span>We build from ${fmtD(build)}, 8 weeks before Day 1 (6 weeks is the shortest, from ${fmtD(build6)}). Promotion runs the 14 days before Day 1, from ${fmtD(promo)}. The cart stays open 7 days after Day 3, until ${fmtD(cartEnd)}: many buyers come after the live days.</span>`;
+ let plan='';if(live){plan=`<div class="cal-plan"><div><i class="k-sp"></i><b>Build</b><span>${fmtD(build)} – ${fmtD(promo-DAY)}<small>6 to 8 weeks</small></span></div><div><i class="k-pr"></i><b>Promotion</b><span>${fmtD(promo)} – ${fmtD(live-DAY)}<small>14 days before Day 1</small></span></div><div><i class="k-on"></i><b>Live</b><span>${fmtR(live)}<small>Day 1 to Day 3</small></span></div><div><i class="k-ca"></i><b>Cart open</b><span>${fmtD(live+3*DAY)} – ${fmtD(cartEnd)}<small>buyers keep coming</small></span></div></div>`;
   if(start){if(start>=live)plan+=`<em>Your start date is on or after Day 1.</em>`;else if(start<build)plan+=`<span>You start ${fmtD(start)}: ${wks(start,build)||'under 1'} extra week${wks(start,build)>1?'s':''} for your own prep before the build.</span>`;else if(start>live-35*DAY)plan+=`<em>Starting ${fmtD(start)} leaves ${Math.max(1,wks(start,live))} weeks. The plan needs 6 to 8, so it would be tight.</em>`;else if(start>build)plan+=`<span>Starting ${fmtD(start)} gives a ${wks(start,live)+1}-week plan. That works.</span>`;}}
  return `<div class="cal gp" data-panel="cal" style="${gpPos('cal')}"><div class="gp-grip" data-drag title="Drag to move"><i></i></div><span class="gp-x" data-act="cal" data-v="cancel" title="Close" aria-label="Close"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
  <div class="cal-top"><b>${pick==='start'?'When can you start working on it?':'When do you plan to go live?'}</b>
@@ -992,7 +1000,7 @@ function calHTML(){const today=dayNoon(Date.now()),live=S.calSel,start=S.calStar
  <div class="cal-m">${MONTHS.map((n,k)=>`<span class="${k===mo?'on'+(LAUNCH[k][4]?' dk':''):''}" ${k===mo?`style="background:${LAUNCH[k][3]}"`:''} data-act="cal" data-v="m${k}">${n.slice(0,3)}</span>`).join('')}</div>
  <div class="cal-grid"><div class="cal-d">${['Mo','Tu','We','Th','Fr','Sa','Su'].map(d=>`<i>${d}</i>`).join('')}</div>
  ${rows.map(m=>`<div class="cal-w">${[0,1,2,3,4,5,6].map(k=>{const d=m+k*DAY,dd=new Date(d);return `<span class="cd${dd.getMonth()!==mo?' o':''}${d===today?' t':''}${cls(d)}" ${d<today?'':`data-act="cal" data-v="d${d}"`}>${dd.getDate()}</span>`;}).join('')}</div>`).join('')}</div>
- <div class="cal-key"><span><i class="k-sp"></i>Build</span><span><i class="k-pr"></i>Promotion</span><span><i class="k-on"></i>Live</span><span><i class="k-ca"></i>Cart open</span>${start?'<span><i class="k-st"></i>You start</span>':''}</div>
+ ${live?'':'<div class="cal-key"><span><i class="k-sp"></i>Build</span><span><i class="k-pr"></i>Promotion</span><span><i class="k-on"></i>Live</span><span><i class="k-ca"></i>Cart open</span></div>'}
  <div class="cal-f"><div class="cal-s">${plan||'<span>Tap the date of Day 1. Your 3 live days start that day.</span>'}${notes.map(n=>`<em>${n}</em>`).join('')}</div>
  <div class="kp-b"><span class="kp-c" data-act="cal" data-v="cancel">Cancel</span><span class="kp-ok${live?'':' off'}" ${live?'data-act="cal" data-v="ok"':''}>Use these dates</span></div></div></div>`;}
 const audSummary=R=>{const n={email:'email',yt:'YouTube',ig:'Instagram',pod:'podcast'},p=R.P.filter(x=>x[1]||x[2]).map(x=>n[x[0]]);if(R.ads)p.push('ads');return p.join(' + ')+', estimated';};
