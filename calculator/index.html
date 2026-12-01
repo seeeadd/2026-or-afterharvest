@@ -921,6 +921,20 @@ body.qv-glass #mainc.est:not([data-focus=work]):not(.full) .glass-tag{display:fl
  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85),inset 2px 3px 2px -1px #fff,inset -2px -3px 6px -2px rgba(34,30,23,.14),0 12px 28px -14px rgba(34,30,23,.45);font-size:14px;font-weight:650;color:var(--ink2)}
 .glass-tag b{color:var(--ink)}.glass-tag .gt-dot{width:8px;height:8px;border-radius:4px;display:inline-block;margin-right:5px}
 .glass-tag .gt-go{background:var(--ink);color:#FFFCF5;border-radius:16px;padding:5px 12px;font-weight:700}
+/* E: liquid glass. Not an overlay: the timeline itself turns to glass (tinted, rim-lit, see-through) until tapped */
+body.qv-liquid #mainc.est:not([data-focus=work]):not(.full) .blk2>*{opacity:1}
+body.qv-liquid #mainc.est:not([data-focus=work]):not(.full) .blk2::after{content:none}
+body.qv-liquid #mainc.est:not([data-focus=work]):not(.full) .blk2{background:#fff}
+body.qv-liquid #mainc.est:not([data-focus=work]):not(.full) .cmp-tl{background:radial-gradient(60% 90% at 12% 20%,color-mix(in oklab,var(--c1) 26%,transparent),transparent 70%),radial-gradient(55% 90% at 88% 85%,color-mix(in oklab,var(--c2) 26%,transparent),transparent 70%),linear-gradient(135deg,#FBF6EC,#F4EFE6)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.8)!important}
+body.qv-liquid #mainc.est:not([data-focus=work]):not(.full) .ct-grid i{border-left-color:rgba(255,255,255,.7)}
+body.qv-liquid #mainc.est:not([data-focus=work]):not(.full) .cmp-c,body.qv-liquid #mainc.est:not([data-focus=work]):not(.full) .cmp-u,body.qv-liquid #mainc.est:not([data-focus=work]):not(.full) .ct-ph b{position:relative;backdrop-filter:none;transition:background .35s,box-shadow .35s,color .35s}
+body.qv-liquid #mainc.est:not([data-focus=work]):not(.full) .cmp-c{background:linear-gradient(180deg,color-mix(in oklab,var(--c1) 30%,rgba(255,255,255,.55)),color-mix(in oklab,var(--c1) 14%,rgba(255,255,255,.35)))!important;color:var(--ink)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 -2px 4px -1px color-mix(in oklab,var(--c1) 45%,transparent),0 4px 10px -7px color-mix(in oklab,var(--c1) 80%,#5A3A0A)!important}
+body.qv-liquid #mainc.est:not([data-focus=work]):not(.full) .cmp-u{background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.28))!important;color:#4A4236!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),inset 0 1.5px 1px #fff,inset 0 -2px 4px -1px rgba(90,81,69,.25),0 4px 10px -7px rgba(34,30,23,.45)!important}
+body.qv-liquid #mainc.est:not([data-focus=work]):not(.full) .cmp-c.lvc{background:linear-gradient(180deg,color-mix(in oklab,var(--c1) 70%,rgba(255,255,255,.4)),color-mix(in oklab,var(--c1) 45%,rgba(255,255,255,.2)))!important}
+body.qv-liquid #mainc.est:not([data-focus=work]):not(.full) .ct-ph b{border-bottom-color:rgba(255,255,255,.9)!important}
+body.qv-liquid #mainc.est:not([data-focus=work]):not(.full) .cmp-l i{box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
 /* Block sizes: ONE table, one row per state. Later rows win (same specificity), so the order is the rule:
    nothing tapped -> rates open -> a block tapped -> a block enlarged. */
 .blk1{height:428px}.blk2{height:296px}
@@ -1628,7 +1642,7 @@ function exitFS(){dlog('exitFS');const d=document;if(isFS())(d.exitFullscreen||d
 ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{dlog(ev+' isFS='+isFS());document.body.classList.toggle('isfs',isFS());setTimeout(fit,60);}));
 // stay full screen: any tap puts it back if the iPad dropped it, until the green button turns it off
 try{if(localStorage.getItem('ah_fsseen'))document.body.classList.add('fsseen')}catch(x){}
-document.body.classList.add('qv-glass');
+document.body.classList.add('qv-liquid');
 let fsWait=0;if(!IS_IPAD)['click'].forEach(ev=>document.addEventListener(ev,e=>{if(S.wantFS&&!isFS()&&Date.now()-fsWait>900&&!(e.target.closest&&e.target.closest('[data-act=fs]'))){fsWait=Date.now();reqFS(false);}},true));
 ['pageshow','focus'].forEach(ev=>addEventListener(ev,()=>document.body.classList.toggle('isfs',isFS())));
 const useKP=()=>isFS()||!S.hwkb&&(document.body.classList.contains('touch')||document.body.classList.contains('pen')||!matchMedia('(pointer:fine)').matches);
