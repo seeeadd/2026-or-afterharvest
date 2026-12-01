@@ -741,6 +741,12 @@ body.hv .gp-x:hover{background:rgba(34,30,23,.14);color:var(--ink)}
 .e2leg i{display:inline-block;width:8px;height:8px;border-radius:4px;margin-right:5px}.e2leg i.dash{width:12px;height:0;border-radius:0}
 .e2chart .low-card{top:52px;left:70px;width:190px;padding:8px 10px}.e2chart .lc-r b{font-size:15px}.e2chart .lc-s{margin-bottom:4px}
 .rch-you{z-index:3}
+/* the live days are the creator's main event: solid brand colour, full week, a live dot */
+.cmp-c.lvc,.tc.ty.lvc{background:var(--c1)!important;color:var(--ink)!important;font-weight:800!important;box-shadow:0 4px 10px -5px color-mix(in oklab,var(--c1) 80%,#5A3A0A),inset 0 0 0 1px color-mix(in oklab,var(--c1) 70%,#5A3A0A)!important;position:relative}
+.cmp-c.lvc{justify-content:center;padding:0 6px!important}
+.cmp-c.lvc::before{content:"";width:6px;height:6px;border-radius:3px;background:#C0391B;margin-right:5px;flex:none;animation:lvdot 1.6s ease-in-out infinite}
+.tc.ty.lvc::after{content:"LIVE";position:absolute;top:-7px;right:-4px;font-size:9px;font-weight:800;letter-spacing:.06em;color:#fff;background:#C0391B;border-radius:6px;padding:1px 5px}
+@keyframes lvdot{0%,100%{opacity:1}50%{opacity:.35}}
 /* Block sizes: ONE table, one row per state. Later rows win (same specificity), so the order is the rule:
    nothing tapped -> rates open -> a block tapped -> a block enlarged. */
 .blk1{height:428px}.blk2{height:296px}
@@ -1181,7 +1187,7 @@ const UL=[[['Strategy + research',1,2],['Sign-up funnel + pages',3,5],['Pre-laun
 // the full list (Thea's slide, 1 Dec 2026): what the creator does vs everything AfterHarvest does
 const YOU_ALL=['Bring your expertise + examples','Review what we build','Invite your audience','Teach live'];
 const AH_ALL=['Launch strategy blueprint','Offer architecture + pricing','Buyer psychology research','Revenue projection modelling','Market + competitor positioning','Three-day narrative arc','Conversion copywriting','Registration funnel engineering','Objection research + mapping','Bonus stack design','Payment plan + upsell strategy','Full slide decks, built','Pitch scripting + rehearsal','Tracking + attribution setup','Producer run of show','Show-up + attendance system','Full email campaign, written','Pre-launch hype campaign','Affiliate + partner program','Deadline + scarcity strategy','Creator voice codification','Audience language mining','Objection-handling scripts','Checkout + sales page build','Visual design system','Live launch dashboard','Payment + platform pre-flight','Live room + chat operations','Live checkout monitoring','Tech checks + dry runs','Cart-close sales sequence','Post-event recovery funnel','Evergreen funnel conversion','Daily debriefs + fixes','Fact + compliance lock','Launch debrief + case study'];
-const chip=(t,you)=>{const span=t[2]-t[1]+1,end=t[1]===8&&span===1;return `<span class="tc ${you?'ty':'tu'}${span>1?' wide':''}" style="grid-column:${t[1]+1}/${t[2]+2};justify-self:${span>1?'stretch':(end?'end':'start')}">${you?icon(t[3],span>1?17:15):'<svg width="11" height="11" viewBox="0 0 12 12"><path d="M2.5 6.3l2.3 2.3 4.7-5" fill="none" stroke="#7E7462" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>'}${t[0]}</span>`;};
+const chip=(t,you)=>{const span=t[2]-t[1]+1,end=t[1]===8&&span===1;return `<span class="tc ${you?'ty':'tu'}${span>1?' wide':''}${you&&t[1]===8?' lvc':''}" style="grid-column:${t[1]+1}/${t[2]+2};justify-self:${span>1?'stretch':(end?'end':'start')}">${you?icon(t[3],span>1?17:15):'<svg width="11" height="11" viewBox="0 0 12 12"><path d="M2.5 6.3l2.3 2.3 4.7-5" fill="none" stroke="#7E7462" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>'}${t[0]}</span>`;};
 const tlWk=w=>S.event?wk(w):'W'+w;
 const timeline=`<div class="tl">
   <div class="tl-bg"><span></span>${[1,2,3,4,5,6,7,8].map(w=>`<i class="${w<=3?'b':w<=7?'p':'l'}"></i>`).join('')}</div>
@@ -1220,7 +1226,7 @@ const cmp=`<div class="cmp"><div class="cmp-side"><div class="h3 two sec-h">${se
   <div class="ct-grid">${[1,2,3,4,5,6,7,8].map(w=>`<i class="${w===8?'lv':''}" style="grid-column:${w+1}"></i>`).join('')}</div>
   <div class="cmp-r ct-ph"><span></span>${PH.map(p=>`<b class="${p[0]==='Live'?'lv':''}" style="grid-column:${p[1]+1}/${p[2]+2}"><em>${p[0]}</em></b>`).join('')}</div>
   <div class="cmp-r ct-wk"><span></span>${[1,2,3,4,5,6,7,8].map(w=>`<span style="grid-column:${w+1}">${S.event?wk(w):'Week '+w}</span>`).join('')}</div>
-  ${YL.map((r,i)=>`<div class="cmp-r">${i===0?'<span class="cmp-l"><i style="background:var(--c1)"></i>You</span>':'<span></span>'}${r.map(t=>`<span class="cmp-c" style="grid-column:${t[1]+1}/${t[2]+2};justify-self:${t[2]>t[1]?'stretch':(t[1]===8?'end':'start')}">${t[0]}</span>`).join('')}</div>`).join('')}
+  ${YL.map((r,i)=>`<div class="cmp-r">${i===0?'<span class="cmp-l"><i style="background:var(--c1)"></i>You</span>':'<span></span>'}${r.map(t=>`<span class="cmp-c${t[1]===8?' lvc':''}" style="grid-column:${t[1]+1}/${t[2]+2};justify-self:${t[2]>t[1]||t[1]===8?'stretch':'start'}">${t[0]}</span>`).join('')}</div>`).join('')}
   ${UL.map((r,i)=>`<div class="cmp-r us">${i===0?'<span class="cmp-l"><i style="background:#5A5145"></i>Us</span>':'<span></span>'}${r.map(u=>`<span class="cmp-u" style="grid-column:${u[1]+1}/${u[2]+2};justify-self:${u[2]>u[1]?'stretch':(u[1]===8?'end':'start')}">${u[0]}</span>`).join('')}</div>`).join('')}
    </div></div>`;
 const estimate=`${est2}
