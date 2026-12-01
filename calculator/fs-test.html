@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Full screen test</title>
+<style>body{font:18px/26px -apple-system,system-ui,sans-serif;margin:0;padding:30px;background:#F6F1E8;color:#221E17}button{font:600 20px -apple-system,system-ui;padding:18px 26px;border-radius:16px;border:0;background:#28C840;color:#fff;margin:0 12px 12px 0}button.b{background:#221E17}pre{background:#fff;padding:14px;border-radius:12px;white-space:pre-wrap;font-size:14px;line-height:20px}</style></head><body>
+<h2>Full screen test</h2><p>Tap each button once. Then send a screenshot of this page.</p>
+<button onclick="go('requestFullscreen')">1. Standard</button><button class="b" onclick="go('webkitRequestFullscreen')">2. Webkit</button><button class="b" onclick="out()">3. Exit</button>
+<pre id="log"></pre>
+<script>
+const L=document.getElementById('log');function log(m){L.textContent+=new Date().toTimeString().slice(0,8)+'  '+m+'\n';}
+const d=document,e=d.documentElement;
+log('userAgent: '+navigator.userAgent);
+log('fullscreenEnabled='+d.fullscreenEnabled+'  webkitFullscreenEnabled='+d.webkitFullscreenEnabled);
+log('requestFullscreen: '+typeof e.requestFullscreen+'  webkitRequestFullscreen: '+typeof e.webkitRequestFullscreen);
+log('standalone (home screen app): '+matchMedia('(display-mode: standalone)').matches);
+['fullscreenchange','webkitfullscreenchange','fullscreenerror','webkitfullscreenerror'].forEach(n=>d.addEventListener(n,()=>log('event '+n+'  element='+(d.fullscreenElement||d.webkitFullscreenElement?'html':'none'))));
+function go(f){if(typeof e[f]!=='function'){log(f+' does not exist');return;}try{const p=e[f]();log(f+' called, returned '+(p&&p.then?'a promise':String(p)));if(p&&p.then)p.then(()=>log(f+' resolved'),x=>log(f+' rejected: '+x.name+' '+x.message));}catch(x){log(f+' threw: '+x.name+' '+x.message);}}
+function out(){const f=d.exitFullscreen||d.webkitExitFullscreen;if(f){try{const p=f.call(d);if(p&&p.then)p.catch(x=>log('exit rejected: '+x.name));}catch(x){log('exit threw '+x.name)}}}
+</script></body></html>
