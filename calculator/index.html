@@ -554,7 +554,7 @@ body.hv .gp-grip:hover i,.gp.drag .gp-grip i{width:60px;background:rgba(34,30,23
 .cal-s b{font-size:14px;color:var(--ink)}.cal-s em{font-style:normal;color:#9A4A1A;font-weight:600}
 /* smooth motion: each block and the money cards get their own compositor layer, so a size change
    repaints only what changed (measured at 6x CPU slowdown: 40-45 fps before, see the hand-off) */
-.blk,.leftcol,.hero{will-change:transform}
+
 /* twinkles: stars that pop in and out, transform + opacity only (cheap) */
 .tw{position:absolute;width:var(--s,10px);height:var(--s,10px);margin:calc(var(--s,10px)/-2);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0C5.4 3.6 6.4 4.6 10 5 6.4 5.4 5.4 6.4 5 10 4.6 6.4 3.6 5.4 0 5 3.6 4.6 4.6 3.6 5 0Z' fill='%23FFF6D8'/%3E%3C/svg%3E") center/contain no-repeat;opacity:0;transform:scale(0);animation:tw 2.6s ease-in-out infinite;will-change:transform,opacity;pointer-events:none}
 .tw.g{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0C5.4 3.6 6.4 4.6 10 5 6.4 5.4 5.4 6.4 5 10 4.6 6.4 3.6 5.4 0 5 3.6 4.6 4.6 3.6 5 0Z' fill='%23E8B32E'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 2px rgba(255,214,90,.8))}
@@ -726,7 +726,7 @@ body.hv .gp-x:hover{background:rgba(34,30,23,.14);color:var(--ink)}
 .cb-plot .low-card{left:170px;top:54px;width:240px}
 .cb-sheet .cb-note{margin-left:4px}
 .rch-xl{position:absolute;right:100%;top:3px;margin-right:12px;display:flex;align-items:center;gap:4px;font-style:normal;font-size:11.5px;font-weight:700;color:var(--mute);white-space:nowrap}
-.rchart.big .rch-xl{right:auto;left:50%;top:24px;transform:translateX(-50%);margin:0;font-size:14px;gap:7px}
+.rchart.big .rch-xl{right:auto;left:50%;top:24px;transform:translateX(-50%);margin:0;font-size:12.5px;gap:6px}
 .rchart.big .rch-x{height:50px}
 .cal-w .cd.sp6{background:repeating-linear-gradient(135deg,color-mix(in oklab,var(--c1) 26%,transparent) 0 5px,color-mix(in oklab,var(--c1) 10%,transparent) 5px 10px)}
 .k-sp6{background:repeating-linear-gradient(135deg,color-mix(in oklab,var(--c1) 40%,#fff) 0 3px,#fff 3px 6px);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--c1) 40%,#fff)}
@@ -936,6 +936,7 @@ body.qv-liquid #mainc.est:not([data-focus=work]):not(.full) .blk2{background:tra
  box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),inset calc(2px - var(--lx,0)*1.5px) calc(2px - var(--ly,0)*1.5px) 1px -1px rgba(255,255,255,.6),inset calc(-2px - var(--lx,0)*2px) calc(-2px - var(--ly,0)*2px) 1px -1px rgba(255,255,255,.3),inset 0 -10px 22px -16px rgba(34,30,23,.22),0 0 0 .5px rgba(34,30,23,.1),0 22px 44px -28px rgba(34,30,23,.35)!important}
 body.qv-liquid #mainc.est:not([data-focus=work]):not(.full) .blk2::before{content:"";position:absolute;left:14px;right:40%;top:4px;transform:translate(calc(var(--lx,0)*36%),calc(var(--ly,0)*3px));transition:transform .25s linear;height:30px;border-radius:30px 30px 60% 60%/30px 30px 100% 100%;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0));pointer-events:none;z-index:6;opacity:.35;filter:blur(2px)}
 body.qv-liquid #mainc.est:not([data-focus=work]):not(.full) .cmp-tl{background:transparent!important;box-shadow:none!important;filter:url(#lglens)!important}
+body.no-lens #mainc.est .cmp-tl{filter:none!important}
 body.qv-liquid #mainc.est:not([data-focus=work]):not(.full) .ct-grid i{border-left-color:rgba(34,30,23,.08)}
 body.qv-liquid #mainc.est:not([data-focus=work]):not(.full) .cmp-c,body.qv-liquid #mainc.est:not([data-focus=work]):not(.full) .cmp-u{transition:background .35s,box-shadow .35s,color .35s}
 body.qv-liquid #mainc.est:not([data-focus=work]):not(.full) .cmp-c{background:color-mix(in oklab,var(--c1) 16%,transparent)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset calc(1.5px - var(--lx,0)*1px) calc(1.5px - var(--ly,0)*1px) 0 -.5px rgba(255,255,255,.55),inset calc(-1px - var(--lx,0)*1px) calc(-1px - var(--ly,0)*1px) 0 -.5px rgba(255,255,255,.3),inset 0 -1px 2px rgba(34,30,23,.12),0 3px 7px -5px color-mix(in oklab,var(--c1) 70%,#5A3A0A)!important}
@@ -965,6 +966,17 @@ body.qv-liquid #mainc.est:not([data-focus=work]):not(.full) .lq-open:active{tran
 #mainc.est[data-focus=work] .blk1{height:200px}#mainc.est[data-focus=work] .blk2{height:524px}
 #mainc.full[data-focus=sheet] .blk1{height:652px}#mainc.full[data-focus=sheet] .blk2{height:72px}
 #mainc.full[data-focus=work] .blk1{height:72px}#mainc.full[data-focus=work] .blk2{height:652px}
+
+/* ===== block 1: liquid glass controls and glass text ===== */
+:is(.low-tg,.rbtn,.cbig,#mainc .blk1 .xbtn){background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.3))!important;-webkit-backdrop-filter:blur(4px) saturate(1.8);backdrop-filter:blur(4px) saturate(1.8);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),inset calc(1.2px - var(--lx,0)*1px) calc(1.2px - var(--ly,0)*1px) 0 -.3px rgba(255,255,255,.95),inset 0 -2px 5px -2px rgba(34,30,23,.16),0 0 0 .5px rgba(34,30,23,.1),0 5px 12px -7px rgba(34,30,23,.35)!important}
+.low-tg{background:linear-gradient(180deg,rgba(255,236,228,.8),rgba(250,205,190,.32))!important;color:#A63D1E!important;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.low-tg.on{background:linear-gradient(180deg,rgba(190,90,50,.88),rgba(160,64,30,.8))!important;color:#FFF6EE!important;text-shadow:none}
+.rbtn.on{background:linear-gradient(180deg,rgba(60,54,45,.9),rgba(34,30,23,.82))!important;color:#FFFCF5!important}
+.e2leg,.rch-x span,.rch-gl>span,.rch-xl,.e2cap{color:rgba(34,30,23,.56)!important;font-weight:600;text-shadow:0 1px 0 rgba(255,255,255,.85)}
+.e2leg i{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 0 0 .5px rgba(34,30,23,.15)}
+.rch-xl img.ic{opacity:.8}
+.rch-you span{background:linear-gradient(180deg,rgba(60,54,45,.9),rgba(34,30,23,.82));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 10px -5px rgba(34,30,23,.5)}
 </style>
 <div id="stage"><div id="root"></div></div><div id="toast" hidden></div>
 <script>
@@ -1018,7 +1030,7 @@ const ST_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden
   <stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
  <linearGradient id="stShade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="16" y2="16">
   <stop offset=".45" stop-color="#3A2408" stop-opacity="0"/><stop offset="1" stop-color="#3A2408" stop-opacity=".22"/></linearGradient>
- <filter id="stSet" filterUnits="userSpaceOnUse" x="-2" y="-2" width="20" height="21"><feDropShadow dx=".1" dy=".45" stdDeviation=".45" flood-color="#5A3A0A" flood-opacity=".22"/></filter>
+ <filter id="stSet" filterUnits="userSpaceOnUse" x="-2" y="-2" width="20" height="21"><feDropShadow dx=".1" dy=".45" stdDeviation=".22" flood-color="#5A3A0A" flood-opacity=".2"/></filter>
 </defs></svg>`;
 // thread colours: A brand, B brand light, C wheat, D umber (AfterHarvest kit: wheat #C89B4B, umber #6E6554)
 const ST_COL = {
@@ -1061,7 +1073,7 @@ function stitchURL(name,tone){const key=name+'|'+C1+'|'+C2+'|'+(tone||0);if(_icC
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 18 18" width="72" height="72"><defs>
 <linearGradient id="h" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="9" y2="9"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <linearGradient id="d" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="16" y2="16"><stop offset=".45" stop-color="#3A2408" stop-opacity="0"/><stop offset="1" stop-color="#3A2408" stop-opacity=".22"/></linearGradient>
-<filter id="s" filterUnits="userSpaceOnUse" x="-2" y="-2" width="20" height="21"><feDropShadow dx=".1" dy=".45" stdDeviation=".45" flood-color="#5A3A0A" flood-opacity=".22"/></filter>
+<filter id="s" filterUnits="userSpaceOnUse" x="-2" y="-2" width="20" height="21"><feDropShadow dx=".1" dy=".45" stdDeviation=".22" flood-color="#5A3A0A" flood-opacity=".2"/></filter>
 <clipPath id="c">${clip}</clipPath></defs><g filter="url(#s)">
 <g fill="none" stroke-linecap="round" stroke-width=".56">${under}</g><g fill="none" stroke-linecap="round" stroke-width=".6">${over}</g>
 <g fill="none" stroke-linecap="round" stroke-width=".2" opacity=".95">${hi}</g><g fill="none" stroke="#fff" stroke-linecap="round" stroke-width=".3" opacity=".7">${top}</g>
@@ -1413,8 +1425,8 @@ function chartHTML(big){const {X,Y,pts}=chartData(),W=1000,H=200,px=L=>L/X*W,py=
     <linearGradient id="fa2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--c2)" stop-opacity=".28"/><stop offset="1" stop-color="var(--c2)" stop-opacity="0"/></linearGradient>
     <linearGradient id="fa1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--c1)" stop-opacity=".3"/><stop offset="1" stop-color="var(--c1)" stop-opacity="0"/></linearGradient></defs>
     <path d="${area(2)}" fill="url(#fa1)"/><path d="${area(1)}" fill="url(#fa2)"/>
-    <path d="${line(2)}" fill="none" stroke="color-mix(in oklab,var(--c1) 85%,#5A3A0A)" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
-    <path d="${line(1)}" fill="none" stroke="color-mix(in oklab,var(--c2) 80%,#2A3A10)" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+    <g class="gline"><path d="${line(2)}" fill="none" stroke="color-mix(in oklab,var(--c1) 85%,#5A3A0A)" stroke-width="8" stroke-opacity=".16" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/><path d="${line(2)}" fill="none" stroke="color-mix(in oklab,var(--c1) 85%,#5A3A0A)" stroke-width="3" stroke-opacity=".9" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/><path d="${line(2)}" fill="none" stroke="#fff" stroke-width="1" stroke-opacity=".8" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round" transform="translate(0,-.45)"/></g>
+    <g class="gline"><path d="${line(1)}" fill="none" stroke="color-mix(in oklab,var(--c2) 80%,#2A3A10)" stroke-width="8" stroke-opacity=".16" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/><path d="${line(1)}" fill="none" stroke="color-mix(in oklab,var(--c2) 80%,#2A3A10)" stroke-width="3" stroke-opacity=".9" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/><path d="${line(1)}" fill="none" stroke="#fff" stroke-width="1" stroke-opacity=".8" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round" transform="translate(0,-.45)"/></g>
     ${S.lowOn?`<path d="${line(3)}" fill="none" stroke="#6E6554" stroke-width="2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`:''}
    </svg>
    ${S.lowOn&&costTotal()>0?`<div class="be-line" style="bottom:${Math.min(100,costTotal()/Y*100)}%"><span>Your costs ${money(costTotal())}</span></div>`:''}
@@ -1424,7 +1436,7 @@ function chartHTML(big){const {X,Y,pts}=chartData(),W=1000,H=200,px=L=>L/X*W,py=
    <div class="rch-cross" id="rcross"><i class="p2"></i><i class="p1"></i></div>
    <div class="rch-tip" id="rtip"></div>
   </div>
-  <div class="rch-x">${xt.map(v=>`<span style="left:${v/X*100}%">${shortN(v)}</span>`).join('')}<em class="rch-xl" title="Your audience: people you can invite">${sicon('people',big?20:15)}${big?'Your audience: people you can invite':'people'}</em></div>
+  <div class="rch-x">${xt.map(v=>`<span style="left:${v/X*100}%">${shortN(v)}</span>`).join('')}<em class="rch-xl" title="Your audience: people you can invite">${sicon('people',big?15:11)}${big?'Your audience: people you can invite':'people'}</em></div>
  </div>`;}
 const lc=a=>a.map((t,i)=>i?t.charAt(0).toLowerCase()+t.slice(1):t).join(', ');
 function wireTL(PH,YL,UL){
@@ -1662,7 +1674,7 @@ function exitFS(){dlog('exitFS');const d=document;if(isFS())(d.exitFullscreen||d
 ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{dlog(ev+' isFS='+isFS());document.body.classList.toggle('isfs',isFS());setTimeout(fit,60);}));
 // stay full screen: any tap puts it back if the iPad dropped it, until the green button turns it off
 try{if(localStorage.getItem('ah_fsseen'))document.body.classList.add('fsseen')}catch(x){}
-document.body.classList.add('qv-liquid');
+document.body.classList.add('qv-liquid');if(/AppleWebKit/.test(navigator.userAgent)&&!/Chrome|Chromium|Edg\//.test(navigator.userAgent))document.body.classList.add('no-lens');
 document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="lglens" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feImage href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeAAAADICAIAAAC/PqUtAAACzElEQVR42u3cwYrCMBiF0V/pg/vaBZu4KEIxaaGLgEnOQaQzm4EMfFwi+FjXV45IESliq71S7cfqeyqej69cPFffc/F8fEXtOb7v1QdgeGcFuOjGz6vsT/W9rFk6qd9FLc/qevz9/leWSP65AP9IoAEEGoB7gd4cAoBAA3Aj0G+HAGBBAyDQAP0H2hUHgAUNgEADCDQAAg0g0AAINAACDSDQAAg0wMiB9n3QABY0ABY0gAUNgAUNYEEDYEEDYEEDWNAACDSAQAMg0ADsgfYhIYAFDYBAAwwQ6OwQACxoAAQaQKABaBRod9AAFjQAAg0wQKBdcQBY0ABY0AACDUCrQLviALCgARBoAIEGQKABBBoAgQZAoAEEGgCBBhBoAAQagIiIpyMAsKABsKABLGgALGgACxoACxoAgQbojCsOAAsaAIEGEGgABBpAoAEQaAAEGkCgARBoAIEGQKABEGgAgQZAoAEEGgCBBhBoAAQaAIEGEGgABBpAoAEQaAAEGkCgARBoAIEGQKABBBoAgQZAoAEEGgCBBhBoAAQaAIEGEGgABBpAoAEQaACBdgQAAg2AQAMINAACDSDQAAg0AAININAACDSAQAMg0AAINIBAAyDQAAINgEADCDQAAg2AQAMINAACDSDQAAg0AAININAACDSAQAMg0ADzWiI7BAALGgCBBuidKw4ACxoACxrAggbAggawoAGwoAEQaACBBkCgAQQaAIEGQKABBBoAgQYQaAAEGmDSQCeHAGBBAyDQAP0H2hUHgAUNgAUNINAAtAq0Kw4ACxoAgQYQaABaBdodNIAFDYBAAwwQ6M0hAFjQAAg0gEADINAAcwXah4QAFjQAFjSABQ2ABQ1gQQNgQQNgQQNY0AAINIBAAyDQAAg0gEADINAAAg2AQANMGei3QwCwoAEQaID+A+2KA8CCBkCgAQYItO+DBhBoAAQaoHsfge/9CmSWXc4AAAAASUVORK5CYII=" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="0.016" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>');
 // ---- tilt light for the liquid glass: --lx/--ly in -1..1 on <body>
 (function(){let tx=0,ty=0,cx=0,cy=0,raf=0;const B=document.body.style;
