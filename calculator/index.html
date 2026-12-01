@@ -486,7 +486,7 @@ input{-webkit-user-select:text;user-select:text}
 
 
 /* the scenario's own graph line behind its number (same curve as the chart below) */
-.hline{position:absolute;left:8%;right:16px;top:30%;bottom:10%;pointer-events:none;opacity:.75;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.hline{position:absolute;left:0;right:0;top:30%;bottom:10%;pointer-events:none;opacity:.75;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
 .hline svg{position:absolute;inset:0;width:100%;height:100%}
 .hline i{position:absolute;width:7px;height:7px;margin:0 0 -3.5px -3.5px;border-radius:50%;background:#fff;opacity:.9;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
 /* lane labels sit small so the eight weeks get the width */
@@ -733,6 +733,14 @@ body.hv .gp-x:hover{background:rgba(34,30,23,.14);color:var(--ink)}
 .cal-plan span{grid-column:2;font-size:13px;font-weight:650;color:var(--ink2);line-height:17px}
 .cal-plan small{display:block;font-size:11px;font-weight:500;color:var(--mute);line-height:14px}
 .cal-s>span,.cal-s>em{font-size:12.5px;line-height:17px}
+/* small chart header: title, low-case button, legend in one wrapping row (never on top of each other) */
+.e2chart .rch-head{display:none!important}
+.e2chart .e2cap{height:auto!important;flex-wrap:wrap;align-items:center!important;row-gap:4px;padding-right:44px}
+.e2chart .low-tg{margin-left:0!important}
+.e2leg{margin-left:auto;display:flex;gap:10px;font-size:12px;font-weight:650;color:var(--ink2);white-space:nowrap}
+.e2leg i{display:inline-block;width:8px;height:8px;border-radius:4px;margin-right:5px}.e2leg i.dash{width:12px;height:0;border-radius:0}
+.e2chart .low-card{top:52px;left:70px;width:190px;padding:8px 10px}.e2chart .lc-r b{font-size:15px}.e2chart .lc-s{margin-bottom:4px}
+.rch-you{z-index:3}
 /* Block sizes: ONE table, one row per state. Later rows win (same specificity), so the order is the rule:
    nothing tapped -> rates open -> a block tapped -> a block enlarged. */
 .blk1{height:428px}.blk2{height:296px}
@@ -1024,7 +1032,7 @@ function lowCard(){const L=lowCase(),c=L.c,k=v=>v>=5000?money(fl5(v)):'under $5,
  return `<div class="low-card"><div class="lc-r"><span><i class="dash"></i>Cautious case</span><b>${k(c.total)}</b></div>
   <div class="lc-s">${fmt(c.reg)} registrants, ${fmt(c.buy)} buyers</div>
   <div class="lc-r lc-cost" data-act="edit" data-v="aud_costs"><span>Your costs</span><b>${L.cost?money(L.cost):'<u>add</u>'}</b></div>
-  ${L.cost?`<div class="lc-v ${L.ok?'ok':'no'}">${L.ok?`Covered with room to spare: ${fmt(L.need)} buyer${L.need>1?'s':''} pays for it.`:`Break-even needs ${fmt(L.need)} buyer${L.need>1?'s':''}${L.be!=null?` (about ${fmt(L.be)} people on the cautious rates)`:''}.`}</div>`:'<div class="lc-s">Ads, team, tools: add them to see where you break even.</div>'}
+  ${L.cost?`<div class="lc-v ${L.ok?'ok':'no'}">${L.ok?`Covered with room to spare: ${fmt(L.need)} buyer${L.need>1?'s':''} pays for it.`:`Break-even needs ${fmt(L.need)} buyer${L.need>1?'s':''}${L.be!=null?` (about ${fmt(L.be)} people on the cautious rates)`:''}.`}</div>`:'<div class="lc-s">Add ads, team, tools to see break-even.</div>'}
   ${S.edit==='aud_costs'?`<div class="lc-in"><input class="vin${useKP()?' kpin':''}" id="in-aud_costs" type="text" inputmode="${useKP()?'none':'numeric'}" ${useKP()?'readonly tabindex="-1"':''} autocomplete="off" value="${S.aud.costs||''}" placeholder="$"><span class="lc-ok" data-act="commit" data-v="aud_costs">OK</span></div>`:''}</div>`;}
 // ---------- history (this device only): a snapshot a moment after each change; Save pins one
 const HK='ah-history';
@@ -1044,7 +1052,7 @@ function heroLine(k){const {X,Y,pts}=chartData(),W=1000,H=200,px=L=>L/X*W,py=v=>
  const line=pts.map((p,i)=>(i?'L':'M')+px(p[0]).toFixed(1)+' '+py(p[k]).toFixed(1)).join(''),o=k===1?a:b;
  return `<div class="hline"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="hlg${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
   <path d="${line}L${W} ${H}L0 ${H}Z" fill="url(#hlg${k})"/><path d="${line}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
-  <i style="left:100%;bottom:${(1-py(pts[pts.length-1][k])/H)*100}%"></i></div>`;}
+  <i style="left:calc(100% - 9px);bottom:${(1-py(pts[pts.length-1][k])/H)*100}%"></i></div>`;}
 function chartHTML(big){const {X,Y,pts}=chartData(),W=1000,H=200,px=L=>L/X*W,py=v=>H-v/Y*H;
  const line=k=>pts.map((p,i)=>(i?'L':'M')+px(p[0]).toFixed(1)+' '+py(p[k]).toFixed(1)).join(''),area=k=>line(k)+`L${W} ${H}L0 ${H}Z`;
  const DV=big?8:4,yt=Array.from({length:DV+1},(_,i)=>i/DV*Y),xt=Array.from({length:DV+1},(_,i)=>i/DV*X);
@@ -1205,7 +1213,7 @@ const est2=`<div class="card blk blk1 e2" data-blk="sheet">${XB2}<div class="min
  <div class="full e2in">
   <div class="e2head"><div class="h3 two sec-h">${secIc('cash')}<em>What it <span>could make</span></em></div></div>
   <div class="e2top"><div class="e2start">${est?`<div class="e2lab">${AV(22)}${est[0].split(' ')[0]}’s audience</div><div class="startv gt" style="font-size:30px;line-height:36px;font-weight:300;letter-spacing:-.03em">${fmt(lR)}${lR!==lO?'<br>'+fmt(lO):''}</div><div class="e2sub">people they can invite</div>`:(RCH.extra?`<div class="e2lab">${I('aud',18)}Your audience</div><div class="startv gt" style="font-size:30px;line-height:35px;font-weight:300;letter-spacing:-.03em">${fmt(RCH.r)}${RCH.r!==RCH.o?'<br>'+fmt(RCH.o):''}</div><div class="e2sub">people you can invite</div>`:`<div class="e2lab">${I('aud',18)}Your audience</div><div class="startv gt" style="font-size:50px;line-height:54px;font-weight:300;letter-spacing:-.035em">${fmt(S.list)}</div><div class="e2sub">people to invite</div>`)}</div>${heroesE}</div>
-  <div class="e2mid"><div class="e2chart"><div class="e2cap">Cash by audience size<span class="low-tg${S.lowOn?' on':''}" data-act="lowcase"><svg width="13" height="13" viewBox="0 0 14 14"><path d="M2 3.5l4 4 2.5-2.5L12 9.5M12 9.5H8.5M12 9.5V6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>${S.lowOn?'Hide low case':'If it lands low'}</span></div>${S.lowOn&&!S.chartBig?lowCard():''}<span class="cbig" data-act="chartbig" title="Enlarge the graph"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9" fill="none" stroke="#221E17" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${S.chartBig?'':chartHTML()}</div>${ctab}</div>
+  <div class="e2mid"><div class="e2chart"><div class="e2cap">Cash by audience size<span class="low-tg${S.lowOn?' on':''}" data-act="lowcase"><svg width="13" height="13" viewBox="0 0 14 14"><path d="M2 3.5l4 4 2.5-2.5L12 9.5M12 9.5H8.5M12 9.5V6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>${S.lowOn?'Hide low case':'If it lands low'}</span><span class="e2leg">${S.lowOn?'<span><i class="dash"></i>Cautious</span>':''}<span><i style="background:var(--c2)"></i>Realistic</span><span><i style="background:var(--c1)"></i>Optimistic</span></span></div>${S.lowOn&&!S.chartBig?lowCard():''}<span class="cbig" data-act="chartbig" title="Enlarge the graph"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9" fill="none" stroke="#221E17" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${S.chartBig?'':chartHTML()}</div>${ctab}</div>
  </div></div>`;
 const cmp=`<div class="cmp"><div class="cmp-side"><div class="h3 two sec-h">${secIc('timeline')}<em>Your part <span>and ours</span></em></div><div style="font-size:14px;color:var(--mute);margin-top:8px">only about</div><div class="cmp-h" style="margin-top:0"><span class="gt">15–20</span></div><div style="font-size:15px;color:var(--mute);line-height:19px">hours of your time,<br>across 6 to 8 weeks</div><div class="cmp-tap">Tap to see the weeks ›</div></div>
  <div class="cmp-tl" id="cmptl">
