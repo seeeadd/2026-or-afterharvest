@@ -747,6 +747,15 @@ body.hv .gp-x:hover{background:rgba(34,30,23,.14);color:var(--ink)}
 .cmp-c.lvc::before{content:"";width:6px;height:6px;border-radius:3px;background:#C0391B;margin-right:5px;flex:none;animation:lvdot 1.6s ease-in-out infinite}
 .tc.ty.lvc::after{content:"LIVE";position:absolute;top:-7px;right:-4px;font-size:9px;font-weight:800;letter-spacing:.06em;color:#fff;background:#C0391B;border-radius:6px;padding:1px 5px}
 @keyframes lvdot{0%,100%{opacity:1}50%{opacity:.35}}
+/* cash rain in the money cards */
+.rainbox{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.rain{position:absolute;top:-30px;opacity:0;animation:rain linear infinite;will-change:transform,opacity}
+.rain img{filter:saturate(.8) brightness(1.15) drop-shadow(0 2px 3px rgba(20,14,6,.18))}
+@keyframes rain{0%{transform:translate(0,0) rotate(var(--rt));opacity:0}12%{opacity:.55}50%{transform:translate(var(--sw),95px) rotate(calc(var(--rt) * -1))}88%{opacity:.5}100%{transform:translate(calc(var(--sw) * -.4),200px) rotate(var(--rt));opacity:0}}
+@media (prefers-reduced-motion:reduce){.rain{animation:none;opacity:.35;top:20%}}
+.hero .htag{z-index:3}.hero .num{z-index:2}.rainbox{z-index:0}
+/* Teach live: its icon sits on a white disc so it shows on the brand colour */
+.tc.ty.lvc img.ic,.cmp-c.lvc img.ic{background:#fff;border-radius:50%;padding:2px;box-shadow:0 1px 3px rgba(34,30,23,.2)}
 /* Block sizes: ONE table, one row per state. Later rows win (same specificity), so the order is the rule:
    nothing tapped -> rates open -> a block tapped -> a block enlarged. */
 .blk1{height:428px}.blk2{height:296px}
@@ -1054,6 +1063,12 @@ function histHTML(){const L=histLoad(),row=(h,i)=>`<div class="hi-r"><div class=
  return `<div class="hist gp" data-panel="hist" style="${gpPos('hist')}"><div class="gp-grip" data-drag title="Drag to move"><i></i></div><span class="gp-x" data-act="history" title="Close"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
  <div class="hi-h"><b>History</b><span>Your past inputs, kept on this device. Tap Use to go back to one.</span></div>
  <div class="hi-body">${sv.length?`<div class="hi-cap">Saved</div>${sv.map(x=>row(...x)).join('')}`:''}<div class="hi-cap">Recent</div>${rc.length?rc.map(x=>row(...x)).join(''):'<div class="hi-empty">Nothing yet. Every change you make shows up here.</div>'}</div></div>`;}
+// cash drifting down through each money card, behind the number: a few notes for Realistic, more for Optimistic.
+// Transform + opacity only, so it costs almost nothing; still for people who ask for reduced motion.
+function cashRain(n,seed){let r=seed*9301+49297;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280;};let h='';
+ for(let i=0;i<n;i++){const x=6+rnd()*84,sz=16+rnd()*10,dur=7+rnd()*5,dl=-(rnd()*dur),sw=(rnd()*2-1)*28,rot=(rnd()*2-1)*35;
+  h+=`<i class="rain" style="left:${x.toFixed(1)}%;--sw:${sw.toFixed(0)}px;--rt:${rot.toFixed(0)}deg;animation-duration:${dur.toFixed(1)}s;animation-delay:${dl.toFixed(1)}s">${sicon('cash',Math.round(sz))}</i>`;}
+ return `<div class="rainbox">${h}</div>`;}
 function heroLine(k){const {X,Y,pts}=chartData(),W=1000,H=200,px=L=>L/X*W,py=v=>H-v/Y*H*.9;
  const line=pts.map((p,i)=>(i?'L':'M')+px(p[0]).toFixed(1)+' '+py(p[k]).toFixed(1)).join(''),o=k===1?a:b;
  return `<div class="hline"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="hlg${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
@@ -1167,7 +1182,7 @@ const sheet=(mini,heroes,startLab,startVal,startSub,rows,cashLab,cashCells)=>`<d
     <div class="l" style="height:44px;font-size:16px;font-weight:700;color:#FFFCF5">${cashLab}</div>${cashCells}</div>
   </div></div>`;
 const estimateRows=ROWS_E.map((r,ri)=>`<div class="l">${I(r[0],22)}<div>${r[1]}<small>${r[2]}</small></div></div>${SC.map(([o,c],si)=>`<div class="c"><span class="dd${S.ov[si][r[0]==='live'?'show':r[0]]!=null?' mine':''}" data-act="rate" data-s="${si}" data-k="${r[0]==='live'?'show':r[0]}">${r[4](o)}</span>${r[5]==='dots'?DT(o.buy,c):''}<span style="min-width:70px;text-align:right;line-height:18px">${r[3](o)}${r[6]?`<span style="display:block;font-size:13px;font-weight:600;color:var(--mute)">${money(r[6](o))}</span>`:''}</span></div>`).join('')}<div class="ln"></div>`).join('');
-const heroesE=hero('Realistic',a.total,a,deepen(C2,3.0),`linear-gradient(165deg,color-mix(in oklab,#${C2} 45%,#fff),color-mix(in oklab,#${C2} 75%,#fff))`).replace('<div class="num"',heroLine(1)+'<div class="num"')+hero('Optimistic',b.total,b,deepen(C1,3.0),`linear-gradient(195deg,color-mix(in oklab,#${C1} 45%,#fff),color-mix(in oklab,#${C1} 80%,#fff))`).replace('<div class="num"',heroLine(2)+'<div class="num"');
+const heroesE=hero('Realistic',a.total,a,deepen(C2,3.0),`linear-gradient(165deg,color-mix(in oklab,#${C2} 45%,#fff),color-mix(in oklab,#${C2} 75%,#fff))`).replace('<div class="num"',cashRain(4,1)+heroLine(1)+'<div class="num"')+hero('Optimistic',b.total,b,deepen(C1,3.0),`linear-gradient(195deg,color-mix(in oklab,#${C1} 45%,#fff),color-mix(in oklab,#${C1} 80%,#fff))`).replace('<div class="num"',cashRain(8,2)+heroLine(2)+'<div class="num"');
 const cashE=SC.map(([o])=>`<div class="c" style="height:46px;font-size:15px;color:var(--mute);font-weight:550">${money(o.total)}<span style="color:var(--dim)">→</span><b style="font-size:21px;letter-spacing:-.01em;color:var(--ink)">${money(fl5(o.total))}</b></div>`).join('');
 const gantt=(hi,nohead)=>`<div style="flex:1;min-width:0">
    <div style="display:${nohead?'none':'flex'};align-items:center;gap:14px"><div class="h3">Your plan, 6 to 8 weeks</div><span style="margin-left:auto;display:flex;gap:10px;font-size:13px;font-weight:650;color:var(--ink2)"><span><i class="lg" style="background:var(--c1)"></i>You</span><span><i class="lg" style="background:#DCD3C3"></i>Us</span><span><i class="lg" style="background:linear-gradient(90deg,var(--c1) 50%,#DCD3C3 50%)"></i>Both</span></span></div>
