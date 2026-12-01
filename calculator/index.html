@@ -813,14 +813,14 @@ let T,a,b;
 // people with the follower-to-list rates on file (sops/02_lead_sourcing.md:221: YouTube 15-20%, Instagram 5-8%,
 // podcast 20-25%; low end for Realistic, high end for Optimistic). Views per video/post, when lower than the
 // follower count, replace it: those are the people actually watching. Paid ads add sign-ups directly at a cost per
-// sign-up (default $38.60, one AfterHarvest launch, sops/01_ah_business.md:175). TikTok, X and LinkedIn have no
+// registrant at the creator's OWN cost per registrant (no default: it varies widely by business, so ads count only once both are entered).
 // rate on file, so they are noted and NOT counted; open and click rates are noted only (Apple Mail inflates opens).
-const AUD0={yt:0,ytv:0,ig:0,igv:0,pod:0,oth:0,ads:0,cpr:38.6,open:0,ctr:0};
+const AUD0={yt:0,ytv:0,ig:0,igv:0,pod:0,oth:0,ads:0,cpr:0,open:0,ctr:0};
 function reach(){const A=S.aud,act=(f,v)=>v?(f?Math.min(f,v):v):f,yt=act(A.yt,A.ytv),ig=act(A.ig,A.igv);
  const P=[['email',S.list,S.list],['yt',Math.floor(yt*.15),Math.floor(yt*.20)],['ig',Math.floor(ig*.05),Math.floor(ig*.08)],['pod',Math.floor(A.pod*.20),Math.floor(A.pod*.25)]];
  const r=P.reduce((t,p)=>t+p[1],0),o=P.reduce((t,p)=>t+p[2],0),ads=A.ads&&A.cpr?Math.floor(A.ads/A.cpr):0;
  return {r,o,P,ads,extra:r!==S.list||o!==S.list||ads>0};}
-const AUDL={list:'Email list',aud_open:'Open rate, %',aud_ctr:'Click rate, %',aud_yt:'YouTube subscribers',aud_ytv:'Views per video',aud_ig:'Instagram followers',aud_igv:'Views per post',aud_pod:'Listeners per episode',aud_oth:'TikTok, X, LinkedIn followers',aud_ads:'Ad budget, $',aud_cpr:'Cost per sign-up, $'};
+const AUDL={list:'Email list',aud_open:'Open rate, %',aud_ctr:'Click rate, %',aud_yt:'YouTube subscribers',aud_ytv:'Views per video',aud_ig:'Instagram followers',aud_igv:'Views per post',aud_pod:'Listeners per episode',aud_oth:'TikTok, X, LinkedIn followers',aud_ads:'Ad budget, $',aud_cpr:'Cost per registrant, $'};
 const ORDER='BBYAAAAAYYAAAYYAYAYABYAA'.split('');  // 24 plan rows: 8 you, 3 shared, 13 us
 const k5=x=>{const r=fl5(x);return r>=1e6?(Math.floor(r/1e4)/100).toFixed(2)+'M':(r/1000)+'K';};                  // $25,000 -> $25K (same rounded value)
 // ================= theme =================
@@ -957,7 +957,7 @@ function audHTML(){const A=S.aud,R=reach(),row=(ic,t,note,key,val,more,unit)=>`<
  ${row(sicon('instagram',22),'Instagram followers',pct(5,8),'aud_ig',A.ig,moreLink('ig','views per post')+(S.audMore.ig?sub('aud_igv',A.igv,'Views per post','if lower than followers, we count views'):''))}
  ${row(sicon('mic',22),'Podcast listeners','per episode, '+pct(20,25),'aud_pod',A.pod)}
  ${row(`<span class="au-trio">${sicon('tiktok',16)}${sicon('xlogo',16)}${sicon('linkedin',16)}</span>`,'TikTok, X, LinkedIn','noted, not counted yet: no rate on file','aud_oth',A.oth)}
- ${row(sicon('megaphone',22),'Paid ads','budget ÷ $'+A.cpr.toFixed(2)+' per sign-up','aud_ads',A.ads,moreLink('ads','cost per sign-up')+(S.audMore.ads?sub('aud_cpr',A.cpr,'Cost per sign-up','$38.60 is one of our launches','$'):''),'$')}
+ ${row(sicon('megaphone',22),'Paid ads',A.ads&&A.cpr?'budget ÷ $'+A.cpr.toFixed(2)+' per registrant':(A.ads?'add your cost per registrant to count these':'optional: your budget and your cost per registrant'),'aud_ads',A.ads,sub('aud_cpr',A.cpr,'Cost per registrant','from your own past ads; it differs a lot by business','$'),'$')}
  </div><div class="au-f"><div><span>People you can invite</span><b>${R.r===R.o?fmt(R.r):fmt(R.r)+' to '+fmt(R.o)}</b></div><div><span>Registrants</span><b>${fmt(a.reg)} to ${fmt(b.reg)}</b>${R.ads?`<small>incl. ${fmt(R.ads)} from ads</small>`:''}</div></div></div>`;}
 function heroLine(k){const {X,Y,pts}=chartData(),W=1000,H=200,px=L=>L/X*W,py=v=>H-v/Y*H*.9;
  const line=pts.map((p,i)=>(i?'L':'M')+px(p[0]).toFixed(1)+' '+py(p[k]).toFixed(1)).join(''),o=k===1?a:b;
@@ -1182,7 +1182,7 @@ function fit(){const app=document.getElementById('app');if(!app)return;if(docume
 if(document.fonts)document.fonts.ready.then(fit);setTimeout(fit,300);setTimeout(fit,1000);
 
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2600);}
-function commit(key){const el=document.getElementById('in-'+key);if(!el)return;if(key==='event'){if(el.value){const d=new Date(el.value+'T12:00:00');const dow=(d.getDay()+6)%7;d.setDate(d.getDate()-dow);S.event=d.getTime();}}else if(key.slice(0,4)==='aud_'){const f=key.slice(4),v=parseFloat(String(el.value).replace(/[^0-9.]/g,''));S.aud[f]=isNaN(v)?0:(f==='cpr'?Math.round(v*100)/100:(f==='open'||f==='ctr'?Math.min(100,Math.round(v*10)/10):Math.round(v)));if(f==='cpr'&&!S.aud.cpr)S.aud.cpr=AUD0.cpr;}
+function commit(key){const el=document.getElementById('in-'+key);if(!el)return;if(key==='event'){if(el.value){const d=new Date(el.value+'T12:00:00');const dow=(d.getDay()+6)%7;d.setDate(d.getDate()-dow);S.event=d.getTime();}}else if(key.slice(0,4)==='aud_'){const f=key.slice(4),v=parseFloat(String(el.value).replace(/[^0-9.]/g,''));S.aud[f]=isNaN(v)?0:(f==='cpr'?Math.round(v*100)/100:(f==='open'||f==='ctr'?Math.min(100,Math.round(v*10)/10):Math.round(v)));}
  else{const v=Math.round(parseFloat(String(el.value).replace(/[^0-9.]/g,'')));if(v>0){if(key==='list'){S.list=v;S.est=null}else S[key]=v;}}S.edit=null;render();}
 // ?debug: a small on-screen log of what Safari does with full screen
 const DBG=/[?&]debug/.test(location.search);
