@@ -3373,6 +3373,10 @@ html.ccx-lb-on,html.ccx-lb-on body{overflow:hidden}
 
 /* copy C heading: hand-set break (2026-11-27) */
 #d2-h span{display:block}
+/* the live dot is red (Sean 2026-12-01: "make the dot red on the page too"), matching the share cards; white ring for the greens */
+.cb-live{background:#F2392B!important;box-shadow:0 0 0 2px rgba(255,255,255,.92),0 0 9px rgba(242,57,43,.55)}
+.cb-live::after{background:#F2392B!important}
+.closing-live-pill .closing-status-light{background:#F2392B!important;box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(242,57,43,.22),0 0 8px rgba(242,57,43,.5)!important}
 
 /* The day plates' motion (art/make_days.py draws them; site-cb.js adds .cb-motion to <html> and .is-in to a plate the
    first time it is on screen, and starts its SMIL). Without .cb-motion, or with reduced motion, every plate is simply
