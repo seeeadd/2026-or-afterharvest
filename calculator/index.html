@@ -866,10 +866,10 @@ body.hv .rw-u:hover,body.hv .rw-y:hover,body.hv .rm-pin:hover{transform:translat
 .rd-you{margin-top:8px;font-size:12.5px;line-height:17px;color:var(--ink2);background:color-mix(in oklab,var(--c1) 14%,#fff);border-radius:10px;padding:7px 10px}
 /* focus: on the Estimate tab the money block leads; "Your part and ours" stays quiet until it is tapped */
 #mainc.est .blk2{transition:height .45s cubic-bezier(.44,0,.56,1),box-shadow .35s,background-color .35s}
-#mainc.est:not([data-focus=work]):not(.full) .blk2{background:color-mix(in oklab,#fff 62%,transparent);box-shadow:inset 0 0 0 1px rgba(34,30,23,.05)}
-#mainc.est:not([data-focus=work]):not(.full) .blk2>*{opacity:.42;filter:saturate(.35);transition:opacity .35s cubic-bezier(.44,0,.56,1),filter .35s}
+#mainc.est:not([data-focus=work]):not(.full) .blk2{background:color-mix(in oklab,#fff 55%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--c1) 30%,#fff)}
+#mainc.est:not([data-focus=work]):not(.full) .blk2>*{opacity:.55;transition:opacity .35s cubic-bezier(.44,0,.56,1)}
 #mainc.est:not([data-focus=work]):not(.full) .blk2 .cmp-tap{opacity:1}
-body.hv #mainc.est:not([data-focus=work]):not(.full) .blk2:hover>*{opacity:.75;filter:saturate(.8)}
+body.hv #mainc.est:not([data-focus=work]):not(.full) .blk2:hover>*{opacity:.8}
 #mainc.est:not([data-focus=work]):not(.full) .blk2::after{content:"Tap to see your part and ours";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:14px;font-weight:700;color:var(--ink);background:#fff;padding:9px 16px;border-radius:20px;box-shadow:0 0 0 1px #E8DFCF,0 8px 20px -10px rgba(34,30,23,.4);pointer-events:none;white-space:nowrap;transition:opacity .3s}
 #mainc.est[data-focus=sheet]:not(.full) .blk2::after,#mainc.est.rts:not(.full):not([data-focus=work]) .blk2::after{content:none}
 #mainc.est:not([data-focus=work]):not(.full) .blk1{box-shadow:0 1px 2px rgba(34,30,23,.04),0 18px 40px -24px rgba(34,30,23,.32)}
