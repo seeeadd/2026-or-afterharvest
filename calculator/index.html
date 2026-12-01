@@ -910,14 +910,15 @@ body.qv-glass #mainc.est:not([data-focus=work]):not(.full) .blk2{background:#fff
 body.qv-glass #mainc.est:not([data-focus=work]):not(.full) .blk2::after{content:none}
 body.qv-glass .cmp-tl{position:relative}
 body.qv-glass .cmp-tl::after{content:"";position:absolute;inset:0;z-index:5;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s cubic-bezier(.44,0,.56,1);
- background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,.1) 55%,rgba(255,255,255,.24));
- -webkit-backdrop-filter:blur(2.5px) saturate(1.5);backdrop-filter:blur(2.5px) saturate(1.5);
- box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.6),inset 0 -12px 24px -18px rgba(34,30,23,.18)}
+ background:radial-gradient(120% 70% at 20% 0%,rgba(255,255,255,.38),rgba(255,255,255,0) 55%),linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.06));
+ -webkit-backdrop-filter:blur(1.4px) saturate(1.35) brightness(1.04);backdrop-filter:blur(1.4px) saturate(1.35) brightness(1.04);
+ box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75),inset 3px 3px 2px -1px rgba(255,255,255,.95),inset -3px -3px 6px -2px rgba(34,30,23,.12),inset 0 -14px 28px -22px rgba(34,30,23,.25)}
 body.qv-glass #mainc.est:not([data-focus=work]):not(.full) .cmp-tl::after{opacity:1}
 body.qv-glass #mainc.est:not([data-focus=work]):not(.full) .cmp-tl{overflow:hidden}
 .glass-tag{display:none}
-body.qv-glass #mainc.est:not([data-focus=work]):not(.full) .glass-tag{display:flex;position:absolute;z-index:6;left:50%;top:56%;transform:translate(-50%,-50%);align-items:center;gap:12px;padding:9px 10px 9px 16px;border-radius:24px;white-space:nowrap;
- background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgba(34,30,23,.12),0 10px 26px -12px rgba(34,30,23,.45);font-size:14px;font-weight:650;color:var(--ink2)}
+body.qv-glass #mainc.est:not([data-focus=work]):not(.full) .glass-tag{display:flex;position:absolute;z-index:6;left:50%;top:56%;transform:translate(-50%,-50%);align-items:center;gap:12px;padding:9px 10px 9px 16px;border-radius:26px;white-space:nowrap;
+ background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.28));-webkit-backdrop-filter:blur(6px) saturate(1.8) brightness(1.06);backdrop-filter:blur(6px) saturate(1.8) brightness(1.06);
+ box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85),inset 2px 3px 2px -1px #fff,inset -2px -3px 6px -2px rgba(34,30,23,.14),0 12px 28px -14px rgba(34,30,23,.45);font-size:14px;font-weight:650;color:var(--ink2)}
 .glass-tag b{color:var(--ink)}.glass-tag .gt-dot{width:8px;height:8px;border-radius:4px;display:inline-block;margin-right:5px}
 .glass-tag .gt-go{background:var(--ink);color:#FFFCF5;border-radius:16px;padding:5px 12px;font-weight:700}
 /* Block sizes: ONE table, one row per state. Later rows win (same specificity), so the order is the rule:
