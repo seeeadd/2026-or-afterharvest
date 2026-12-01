@@ -320,6 +320,94 @@ body.hv .ed:hover{background:#ECE5D8}
 :fullscreen .fsbtn{display:none!important}
 html,body{width:100%;height:100%;overflow:hidden;position:fixed;inset:0}
 #stage{background:#F6F1E8}
+
+/* ---- 1 Dec (Thea): one focused view ---- */
+.hchip{font-size:14px!important;height:28px!important;line-height:28px!important;padding:0 12px!important}
+.hchip .lh{font-weight:500;opacity:.66;font-size:13px}
+.tlight{width:44px;height:44px;margin:-10px -10px -10px -12px;display:flex;align-items:center;justify-content:center;border-radius:22px;flex:none;position:relative}
+.tlight::before{content:"";position:absolute;width:15px;height:15px;border-radius:50%;background:#28C840;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.25)}
+.tlight svg{position:relative;width:10px;height:10px;opacity:0;transition:opacity .15s}
+body:not(.hv) .tlight svg,.tlight:hover svg{opacity:1}
+.tlight .ex-fs{display:none}body.isfs .tlight .ex-fs{display:block}body.isfs .tlight .go-fs{display:none}
+@media (display-mode:standalone),(display-mode:fullscreen){.tlight{display:none!important}}
+.kp{position:absolute;left:20px;bottom:34px;width:232px;z-index:40;background:rgba(255,253,248,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:20px;padding:12px;box-shadow:0 0 0 1px rgba(34,30,23,.06),0 24px 44px -20px rgba(34,30,23,.45);animation:rise .25s cubic-bezier(.44,0,0,1) both}
+.kp-h{font-size:14px;font-weight:650;color:var(--mute);margin:0 4px 8px}
+.kp-g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.kp-k{height:52px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;box-shadow:0 1px 1px rgba(34,30,23,.08)}
+.kp-k.del{background:#EFE9DE}
+.kp-b{display:flex;gap:6px;margin-top:6px}.kp-c,.kp-ok{flex:1;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700}
+.kp-c{background:#EFE9DE}.kp-ok{background:#221E17;color:#FFFCF5}
+.e2in{height:100%;display:flex;flex-direction:column;gap:12px}
+.e2top{display:grid;grid-template-columns:186px minmax(0,1fr) minmax(0,1fr);column-gap:12px;flex:none}
+.e2 .hero{height:136px!important}.e2 .hero .num{top:52px!important}.e2 .hsub{display:none}
+.e2start{display:flex;flex-direction:column;justify-content:center;padding-left:4px}
+.e2mid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:20px}
+.ctab{display:flex;flex-direction:column;justify-content:center}
+.ctab .ch,.ctab .cr{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);column-gap:8px;align-items:center}
+.ctab .ch{height:26px;font-size:14px;font-weight:700;color:var(--mute)}.ctab .ch span{text-align:right}
+.ctab .cr{height:52px;border-top:1px solid #F0EAE0}
+.cl{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600;white-space:nowrap}
+.cc{display:flex;align-items:center;justify-content:flex-end;gap:8px}.cc b{font-size:18px;font-weight:700;min-width:46px;text-align:right}
+.e2chart{min-width:0;display:flex}.e2chart .rchart{height:auto!important;flex:1;margin:0;padding:0}.e2chart .rch-note{display:none}
+.e2cash{grid-template-columns:186px minmax(0,1fr) minmax(0,1fr)!important;column-gap:12px;margin:0!important;flex:none}
+.cmp{display:none;height:100%;gap:16px;align-items:stretch}
+.cmp-side{width:186px;flex:none;display:flex;flex-direction:column;justify-content:center;padding-left:8px}
+.cmp-h{font-size:15px;color:var(--mute);margin-top:2px;white-space:nowrap;display:flex;align-items:baseline;gap:6px}.cmp-h .gt{font-size:32px;line-height:36px;font-weight:300;letter-spacing:-.03em}
+.cmp-tap{margin-top:6px;font-size:14px;font-weight:650;color:var(--ink)}
+.cmp-tl{flex:1;min-width:0;background:#FAF7F1;border-radius:14px;padding:9px 12px;display:flex;flex-direction:column;justify-content:center;gap:5px;opacity:.7;filter:saturate(.7);transition:opacity .3s,filter .3s}
+body.hv .blk2:hover .cmp-tl{opacity:.95;filter:none}
+.cmp-r{display:grid;grid-template-columns:70px repeat(8,minmax(0,1fr));column-gap:4px;align-items:center;height:22px}
+.cmp-ph b{height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#EFE8DC}
+.cmp-ph b:nth-child(3){background:color-mix(in oklab,var(--c1) 24%,#fff)}.cmp-ph b.lv{background:var(--c1)}
+.cmp-l{font-size:13px;font-weight:700;white-space:nowrap}.cmp-l i{display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:5px}
+.cmp-c{height:21px;border-radius:7px;padding:0 8px;display:flex;align-items:center;font-size:13px;font-weight:650;white-space:nowrap;overflow:hidden;background:color-mix(in oklab,var(--c1) 30%,#fff)}
+.cmp-u{height:21px;border-radius:7px;padding:0 8px;display:flex;align-items:center;font-size:13px;font-weight:600;color:var(--ink2);white-space:nowrap;overflow:hidden;background:#fff;box-shadow:0 0 0 1px #EBE3D5}
+#mainc.est.est:not(.full) .blk1{height:560px!important}
+#mainc.est.est:not(.full) .blk2{height:156px!important}
+#mainc.est.est:not(.full)[data-focus=work] .blk1{height:232px!important}
+#mainc.est.est:not(.full)[data-focus=work] .blk2{height:484px!important}
+#mainc.est.est[data-focus=work] .e2mid{display:none}
+#mainc.est.est:not(.full) .blk1 .full{display:flex!important}#mainc.est.est:not(.full) .blk1 .mini{display:none!important}
+#mainc.est.est .blk2 .mini{display:none!important}
+#mainc.est.est:not([data-focus=work]) .blk2 .full{display:none!important}
+#mainc.est.est:not(.full):not([data-focus=work]) .blk2 .cmp{display:flex}
+#mainc.est.est:not(.full):not([data-focus=work]) .blk2>.xbtn{display:none}
+#mainc.est.est.full[data-focus=sheet] .blk2 .mini{display:flex!important}
+#mainc.est.est.full[data-focus=sheet] .e2 .hero{height:190px!important}#mainc.est.est.full[data-focus=sheet] .e2 .hero .num{top:60px!important;transform:scale(var(--ns))!important}
+.e2cash .l{display:flex;align-items:center}
+.e2cash .c{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding-right:8px;height:46px}
+.cmp-c{min-width:max-content;overflow:visible}
+.cmp-side{width:176px}
+#mainc.est.est:not(.full)[data-focus=work] .blk1{height:236px!important}
+#mainc.est.est:not(.full)[data-focus=work] .blk2{height:480px!important}
+#mainc.est.est:not(.full)[data-focus=work] .e2 .hero{height:136px!important}
+#mainc.est.est:not(.full)[data-focus=work] .e2 .hero .num{top:52px!important;transform:none!important}
+.vin{width:auto!important;flex:1;min-width:0}.edbtn{flex:none;padding:0 12px!important}
+#root:has(.kp) .edbtn{display:none}
+.crc2{flex:none;margin-top:10px;background:#fff;border-radius:15px;padding:12px 14px 12px;box-shadow:0 1px 2px rgba(34,30,23,.05),0 10px 22px -18px rgba(34,30,23,.3)}
+.crc2-h{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:650;color:var(--ink)}
+.crf{display:flex;gap:6px;margin-top:10px}
+.fb{width:44px;height:44px;border-radius:22px;flex:none;display:flex;align-items:center;justify-content:center;background:#F3EEE6;box-shadow:inset 0 0 0 2px #fff,0 0 0 1px #E6DDCC}
+.fb img{width:40px;height:40px;border-radius:20px;object-fit:cover}
+.fb.more{font-size:14px;font-weight:700;color:var(--ink2);background:#EFE9DE}
+.crc2-s{font-size:13px;color:var(--mute);margin-top:8px}
+body.hv .fb:hover{transform:translateY(-2px) scale(1.04)}
+.wk-cnt{margin-top:18px;display:flex;flex-direction:column;gap:4px}
+.wk-cnt div{display:flex;justify-content:space-between;font-size:14px;font-weight:650;color:var(--ink2)}.wk-cnt b{font-size:15px;color:var(--ink)}
+.wk-cnt i{display:block;height:8px;border-radius:4px;margin-bottom:6px}.wk-cnt small{font-size:13px;color:var(--mute)}
+.wk-pick{margin-top:14px;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:22px;background:#221E17;color:#FFFCF5;font-size:14px;font-weight:650;width:max-content}
+.wk-cnt,.wk-pick{display:none}
+#mainc[data-focus=work] .wk-cnt{display:flex}#mainc[data-focus=work] .wk-pick{display:inline-flex}
+.tl-ms{position:relative;height:0;overflow:hidden}
+.tl-ms i{font-style:normal;font-size:13px;font-weight:700;color:var(--ink2);display:flex;align-items:center;justify-content:center;gap:5px;height:24px;border-radius:12px;background:rgba(255,255,255,.85);box-shadow:0 0 0 1px #EBE3D5;white-space:nowrap}
+.tl-ms i::before{content:"";width:7px;height:7px;transform:rotate(45deg);background:var(--c1);border-radius:1px}
+.tl-ms i.lv{justify-self:end;padding:0 8px}
+#mainc[data-focus=work] .tl-ms,#mainc.full .tl-ms{height:30px;overflow:visible}
+#mainc[data-focus=work] .tl{justify-content:space-between}
+#mainc[data-focus=work] .tl-lane{flex:1;justify-content:center}
+.crf{justify-content:space-between}.crc2-h span{white-space:nowrap;font-size:15px}
+.fb{width:46px;height:46px}.fb img{width:42px;height:42px}.fb.more{width:auto;padding:0 12px;border-radius:23px}
+.wk-pick{width:100%!important;justify-content:center;padding:0 10px!important}
 </style>
 <div id="stage"><div id="root"></div></div><div id="toast" hidden></div>
 <script>
@@ -457,7 +545,7 @@ function heroD(label,str,sub,core,edge,p,dollar){const cols=[...str].reduce((t,c
   <div class="num" style="--ns:${ns.toFixed(3)};position:absolute;left:0;right:0;top:${dollar?50:58}px;display:flex;justify-content:center;align-items:flex-start;gap:8px;color:#fff">${dollar?`<span style="font-size:40px;line-height:40px;font-weight:600;margin-top:-4px;text-shadow:0 1px 2px rgba(20,14,6,.3)">$</span>`:''}${dots(str,p,'#FFFFFF',1)}</div>
   <div class="hsub" style="position:absolute;left:0;right:0;bottom:9px;text-align:center;font-size:14px;font-weight:650;color:#fff;text-shadow:0 1px 3px rgba(20,14,6,.45)">${sub}</div>
  </div>`;}
-function hero(label,val,o,core,edge){return heroD(label+(label==='Realistic'?' · low end':' · high end'),k5(val),'<b style="font-weight:800">'+money(o.total)+'</b> <span style="opacity:.78">before rounding</span>',core,edge,9,1);}
+function hero(label,val,o,core,edge){return heroD(label+(label==='Realistic'?'<span class="lh"><svg width=\"11\" height=\"11\" viewBox=\"0 0 12 12\" style=\"margin:0 3px 0 6px;vertical-align:-1px\"><path d=\"M6 2v8M2.5 6.8L6 10.2l3.5-3.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>low end</span>':'<span class="lh"><svg width=\"11\" height=\"11\" viewBox=\"0 0 12 12\" style=\"margin:0 3px 0 6px;vertical-align:-1px\"><path d=\"M6 10V2M2.5 5.2L6 1.8l3.5 3.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>high end</span>'),k5(val),'<b style="font-weight:800">'+money(o.total)+'</b> <span style="opacity:.78">before rounding</span>',core,edge,9,1);}
 const bars=ORDER.map(k=>{const y='var(--c1)',g='#E4DED2';return k==='B'?`<div style="flex:1;height:46px;border-radius:4px;background:linear-gradient(${y} 0 50%,${g} 50%)"></div>`:`<div style="flex:1;border-radius:4px;height:${k==='Y'?24:46}px;background:${k==='Y'?y:g}"></div>`}).join('');
 const weeks=[1,2,3,4,5,6,7,8].map(w=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:${w===8?12:8}px;height:${w===8?12:8}px;border-radius:50%;background:${w<=3?'var(--c2)':w<=7?'var(--c1l)':'var(--c1)'};${w===8?'box-shadow:0 0 0 5px color-mix(in oklab,var(--c1) 25%,transparent)':''}"></div><div style="font-size:13px;color:var(--mute);font-weight:600">W${w}</div></div>`).join('');
 const GANTT=[['Onboarding call',[[1,1,'b']]],['Pages and emails',[[1,3,'b']]],['Set up checkout',[[2,3,'b']]],['Promotion',[[4,7,'b']]],['Reminders',[[7,8,'u']]],['Teach 3 live days',[[8,8,'y']]],['Run the live room',[[8,8,'u']]]];
@@ -474,7 +562,7 @@ function photoColors(src){return new Promise(res=>{const im=new Image();im.onloa
  res([hex(first[0]),second?hex(second[0]):null]);};im.onerror=()=>res(null);im.src=src;});}
 function soften(hex){let [h,s2,l]=rgb2hsl(...hex2rgb(hex));h=(h+28)%360;l=Math.min(.78,l+.12);return rgb2hex(...hsl2rgb(h,s2,l)).toUpperCase();}
 const subsN=v=>Math.round(parseFloat(v)*(v.endsWith('M')?1e6:1e3));
-const S={graph:false,focus:null,full:false,brand:null,tab:'estimate',list:12000,price:997,goal:100000,event:null,ov:[{},{}],menu:null,edit:null,drawer:false,est:null,hi:'Teach 3 live days',saved:0};
+const S={wantFS:false,hwkb:false,graph:false,focus:null,full:false,brand:null,tab:'estimate',list:12000,price:997,goal:100000,event:null,ov:[{},{}],menu:null,edit:null,drawer:false,est:null,hi:'Teach 3 live days',saved:0};
 try{S.saved=JSON.parse(localStorage.getItem('ah-saved')||'[]').length}catch(e){}
 const GMAP={'Call and intake form':'Onboarding call','Approve drafts':'Pages and emails','Set up checkout':'Set up checkout','Promote to your list':'Promotion','Teach 3 live days':'Teach 3 live days'};
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -535,9 +623,9 @@ const ROWS=GROUPS.flatMap(g=>g[2]),nY=ROWS.filter(r=>r[3]).length,nA=ROWS.filter
 const TITLE={estimate:est?est[0]+'’s 3-day event':'Your 3-day event',plan:est?est[0]+'’s plan':'Your plan',goal:est?est[0]+'’s goal':'Your goal'}[TAB];
 const AV=(z)=>est?`<img src="${fp}${S.est}.jpg" alt="" style="width:${z}px;height:${z}px;border-radius:${z/2}px;object-fit:cover;flex:none;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--c1)">`:'';
 // ---------- left column ----------
-const inCard=(k,lab,val,sub,btn,extra,hl,key)=>`<div class="yt" style="${hl?'box-shadow:inset 0 0 0 2px var(--c1),0 10px 22px -18px rgba(34,30,23,.3)':''}"><div style="position:relative">${S.edit===key?'':`<span class="ed" data-act="${btn==='Pick'?'pick':'edit'}" data-v="${key}" style="${btn==='Pick'?'background:var(--ink);color:#FFFCF5':''}">${btn}</span>`}<div class="lb">${I(k,22)}${lab}</div>${S.edit===key?(key==='event'?`<input class="vin" id="in-${key}" type="date" style="font-size:17px;width:200px">`:`<div style="display:flex;gap:6px;align-items:center"><input class="vin" id="in-${key}" type="number" inputmode="numeric" value="${{list:S.list,price:S.price,goal:S.goal}[key]}"><button class="edbtn" data-act="commit" data-v="${key}">Done</button></div>`):`<div class="v" style="${val==='Not set'?'color:var(--dim)':''}${est&&key==='list'?';font-size:21px':''}">${val}</div>`}<div style="font-size:14px;color:var(--mute)">${sub}</div>${extra||''}</div></div>`;
+const inCard=(k,lab,val,sub,btn,extra,hl,key)=>`<div class="yt" style="${hl?'box-shadow:inset 0 0 0 2px var(--c1),0 10px 22px -18px rgba(34,30,23,.3)':''}"><div style="position:relative">${S.edit===key?'':`<span class="ed" data-act="${btn==='Pick'?'pick':'edit'}" data-v="${key}" style="${btn==='Pick'?'background:var(--ink);color:#FFFCF5':''}">${btn}</span>`}<div class="lb">${I(k,22)}${lab}</div>${S.edit===key?(key==='event'?`<input class="vin" id="in-${key}" type="date" style="font-size:17px;width:200px">`:`<div style="display:flex;gap:6px;align-items:center"><input class="vin" id="in-${key}" type="text" inputmode="${useKP()?'none':'numeric'}" autocomplete="off" value="${{list:S.list,price:S.price,goal:S.goal}[key]}"><button class="edbtn" data-act="commit" data-v="${key}">Done</button></div>`):`<div class="v" style="${val==='Not set'?'color:var(--dim)':''}${est&&key==='list'?';font-size:21px':''}">${val}</div>`}<div style="font-size:14px;color:var(--mute)">${sub}</div>${extra||''}</div></div>`;
 const left=`<div class="abs leftcol" style="left:20px;top:20px;bottom:34px;width:232px;display:flex;flex-direction:column">
- <div style="font-size:17px;letter-spacing:-.01em"><b style="font-weight:700">afterharvest</b> <span style="font-weight:400;color:var(--mute)">calculator</span></div>
+ <div style="display:flex;align-items:center;gap:10px"><span class="tlight" data-act="fs" title="Full screen" aria-label="Full screen"><svg class="go-fs" width="12" height="12" viewBox="0 0 12 12"><path d="M3 7.5V9h1.5M3 9l2.6-2.6M9 4.5V3H7.5M9 3L6.4 5.6" fill="none" stroke="#0B4A12" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="ex-fs" width="12" height="12" viewBox="0 0 12 12"><path d="M5.3 9.3V6.7H2.7M5.3 6.7L2.5 9.5M6.7 2.7v2.6h2.6M6.7 5.3L9.5 2.5" fill="none" stroke="#0B4A12" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div style="font-size:17px;letter-spacing:-.01em"><b style="font-weight:700">afterharvest</b> <span style="font-weight:400;color:var(--mute)">calculator</span></div></div>
  <div class="tabs3" style="margin-top:20px">${[['receipt','Estimate','estimate'],['hourglass','Plan','plan'],['flag','Goal','goal']].map(x=>`<div data-act="tab" data-v="${x[2]}" class="${TAB===x[2]?'on':''}">${icon(x[0],22)}${x[1]}</div>`).join('')}</div>
  <div class="glass" style="position:relative;margin-top:44px;padding:6px;flex:1;display:flex;flex-direction:column;gap:6px;border-top-left-radius:0">
   <div style="position:absolute;left:0;top:-32px;height:33px;width:138px;background:color-mix(in oklab,var(--c1) 13%,#F4EEE3);border-radius:16px 16px 0 0;display:flex;align-items:center;padding:0 14px;font-size:16px;font-weight:700;color:var(--ink2)">You told us</div><i style="position:absolute;left:138px;top:-14px;width:14px;height:14px;background:radial-gradient(circle at 100% 0,transparent 13.5px,color-mix(in oklab,var(--c1) 13%,#F4EEE3) 14px)"></i>
@@ -546,14 +634,14 @@ const left=`<div class="abs leftcol" style="left:20px;top:20px;bottom:34px;width
   ${inCard('offer','Course price',money(S.price),'','Edit',0,0,'price')}
   ${TAB==='goal'?'':inCard('cal','Event week',S.event?'Week of '+wk(8):'Not set',S.event?'your 3 live days':'sets the dates below',S.event?'Change':'Pick',0,0,'event')}
  </div>
- ${TAB==='goal'?'':(est?`<div class="crc" data-act="creators"><div style="display:flex;align-items:center;gap:12px"><img class="fc" src="${fp}${S.est}.jpg" alt="" style="width:52px;height:52px;border-radius:26px"><div style="min-width:0"><div style="font-size:16px;font-weight:700;line-height:20px">${est[0]}</div><div style="font-size:14px;color:var(--ink2);line-height:18px">${est[1]} YouTube subscribers</div></div></div><div style="display:flex;gap:8px;margin-top:10px"><span style="flex:1;height:38px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:650">Change</span><span data-act="clearest" style="flex:1;height:38px;border-radius:12px;background:rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:650">Use my list</span></div></div>`:`<div class="crc" data-act="creators"><div style="display:flex;align-items:center"><span style="display:flex">${['aliabdaal','marieforleo','TiagoForte','VanessaLau','patflynn'].map((f,i)=>`<img class="fc" src="${fp}${f}.jpg" alt="" style="margin-left:${i?-12:0}px;z-index:${9-i};position:relative">`).join('')}</span><span style="margin-left:auto;height:28px;padding:0 10px;border-radius:14px;background:rgba(255,255,255,.7);font-size:13px;font-weight:700;display:flex;align-items:center">19</span></div><div style="font-size:17px;font-weight:700;margin-top:10px;line-height:22px">Try a creator’s audience</div><div style="font-size:14px;color:var(--ink2);line-height:19px;margin-top:2px">See what theirs could make ›</div></div>`)}
- <div style="padding:10px 4px;line-height:18px"><span style="font-size:13px;color:var(--mute)">Estimates, not promises. Our planning rates unless you change them. ${PER===1?'Each dot is a buyer.':'Each dot is '+PER+' buyers.'}${TAB==='goal'?' List sizes rounded up to the nearest 500.':''}</span></div><span class="btn" data-act="toast" data-v="The plan form is the next screen to build." style="background:var(--ink);color:#FFFCF5;height:58px;border-radius:18px;font-size:17px;justify-content:center">Get this mapped for me</span>
+ ${TAB==='goal'?'':(est?`<div class="crc" data-act="creators"><div style="display:flex;align-items:center;gap:12px"><img class="fc" src="${fp}${S.est}.jpg" alt="" style="width:52px;height:52px;border-radius:26px"><div style="min-width:0"><div style="font-size:16px;font-weight:700;line-height:20px">${est[0]}</div><div style="font-size:14px;color:var(--ink2);line-height:18px">${est[1]} YouTube subscribers</div></div></div><div style="display:flex;gap:8px;margin-top:10px"><span style="flex:1;height:38px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:650">Change</span><span data-act="clearest" style="flex:1;height:38px;border-radius:12px;background:rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:650">Use my list</span></div></div>`:`<div class="crc2"><div class="crc2-h">${icon('podium',20)}<span>Try a creator’s audience</span></div><div class="crf">${['aliabdaal','marieforleo','patflynn'].map(f=>`<span class="fb" data-act="face" data-v="${f}" title="${DREAM[f][0]}"><img src="${fp}${f}.jpg" alt="${DREAM[f][0]}"></span>`).join('')}<span class="fb more" data-act="creators">+${Object.keys(DREAM).length-3}</span></div><div class="crc2-s">Tap a face. Switch back anytime.</div></div>`)}
+ <div style="padding:10px 4px;line-height:18px"><span style="font-size:13px;color:var(--mute)">Estimates, not promises. Our planning rates unless you change them. ${TAB==='goal'?(PER===1?' Each dot is a buyer.':' Each dot is '+PER+' buyers.'):''}${TAB==='goal'?' List sizes rounded up to the nearest 500.':''}</span></div><span class="btn" data-act="toast" data-v="The plan form is the next screen to build." style="background:var(--ink);color:#FFFCF5;height:58px;border-radius:18px;font-size:17px;justify-content:center">Get this mapped for me</span>
 </div>`;
 const header=`<div style="display:flex;align-items:center;gap:12px;height:44px">
   ${AV(34)}<div style="font-size:23px;line-height:30px;font-weight:650;letter-spacing:-.025em;white-space:nowrap">${TITLE}</div>
   ${S.event?`<span style="font-size:15px;color:var(--mute);font-weight:500;white-space:nowrap">Live week of ${wk(8)}</span>`:""}
   <span class="btn card brandc" style="margin-left:auto;height:44px;border-radius:12px;gap:6px;padding:0 12px"><span style="font-size:14px;color:var(--mute);font-weight:600;white-space:nowrap">Brand</span><label class="sw2" style="background:#${C1}"><input type="color" id="pick-c1" value="#${C1}"></label><label class="sw2" style="background:#${C2}"><input type="color" id="pick-c2" value="#${C2}"></label>${S.brand?'<span data-act="resetbrand" style="font-size:15px;color:var(--mute);padding-left:2px">✕</span>':''}</span>
-  <span class="btn card fsbtn" data-act="fs" style="height:44px;border-radius:12px;padding:0 14px" title="Full screen"><svg width="18" height="18" viewBox="0 0 16 16"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="#221E17" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  
   <span class="btn card" data-act="save" style="height:44px;border-radius:12px">${icon('bookmark',20)}Save<span style="color:var(--mute);font-weight:500;margin-left:2px">${S.saved||""}</span></span>
   <span class="seg sw card" style="background:#fff;border-radius:14px"><span class="on" style="background:var(--ink);color:#FFFCF5;line-height:38px">Simple</span><span data-act="toast" data-v="The Advanced view is built as a storyboard; it comes next in the app." style="line-height:38px">Advanced</span></span></div>`;
 // ---------- estimate ----------
@@ -575,7 +663,7 @@ const sheet=(mini,heroes,startLab,startVal,startSub,rows,cashLab,cashCells)=>`<d
   </div></div>`;
 const estimateRows=ROWS_E.map((r,ri)=>`<div class="l">${I(r[0],22)}<div>${r[1]}<small>${r[2]}</small></div></div>${SC.map(([o,c],si)=>`<div class="c"><span class="dd${S.ov[si][r[0]==='live'?'show':r[0]]!=null?' mine':''}" data-act="rate" data-s="${si}" data-k="${r[0]==='live'?'show':r[0]}">${r[4](o)}</span>${r[5]==='dots'?DT(o.buy,c):''}<span style="min-width:70px;text-align:right;line-height:18px">${r[3](o)}${r[6]?`<span style="display:block;font-size:13px;font-weight:600;color:var(--mute)">${money(r[6](o))}</span>`:''}</span></div>`).join('')}<div class="ln"></div>`).join('');
 const heroesE=hero('Realistic',a.total,a,deepen(C2,3.0),`linear-gradient(165deg,color-mix(in oklab,#${C2} 45%,#fff),color-mix(in oklab,#${C2} 75%,#fff))`)+hero('Optimistic',b.total,b,deepen(C1,3.0),`linear-gradient(195deg,color-mix(in oklab,#${C1} 45%,#fff),color-mix(in oklab,#${C1} 80%,#fff))`);
-const cashE=SC.map(([o])=>`<div class="c" style="height:44px;font-size:15px;color:var(--mute);font-weight:550">${money(o.total)}<span style="color:var(--dim)">→</span><b style="font-size:21px;letter-spacing:-.01em;color:var(--ink)">${money(fl5(o.total))}</b></div>`).join('');
+const cashE=SC.map(([o])=>`<div class="c" style="height:46px;font-size:15px;color:var(--mute);font-weight:550">${money(o.total)}<span style="color:var(--dim)">→</span><b style="font-size:21px;letter-spacing:-.01em;color:var(--ink)">${money(fl5(o.total))}</b></div>`).join('');
 const gantt=(hi,nohead)=>`<div style="flex:1;min-width:0">
    <div style="display:${nohead?'none':'flex'};align-items:center;gap:14px"><div class="h3">The 8 weeks</div><span style="margin-left:auto;display:flex;gap:10px;font-size:13px;font-weight:650;color:var(--ink2)"><span><i class="lg" style="background:var(--c1)"></i>You</span><span><i class="lg" style="background:#DCD3C3"></i>Us</span><span><i class="lg" style="background:linear-gradient(90deg,var(--c1) 50%,#DCD3C3 50%)"></i>Both</span></span></div>
    <div class="gw" style="margin-top:${nohead?0:8}px;font-size:13px;font-weight:650;text-align:center"><div></div>${[['Build',3,'#F1EADD'],['Promote',4,'color-mix(in oklab,var(--c1) 28%,#fff)'],['Live',1,'var(--c1)']].map(p=>`<div style="grid-column:span ${p[1]};background:${p[2]};border-radius:8px;height:24px;line-height:24px">${p[0]}</div>`).join('')}</div>
@@ -595,6 +683,7 @@ const timeline=`<div class="tl">
   <div class="tl-bg"><span></span>${[1,2,3,4,5,6,7,8].map(w=>`<i class="${w<=3?'b':w<=7?'p':'l'}"></i>`).join('')}</div>
   <div class="tl-r tl-ph"><span></span><b style="grid-column:2/5">Build</b><b style="grid-column:5/9">Promote</b><b class="lv" style="grid-column:9/10">Live</b></div>
   <div class="tl-r tl-wk"><span></span>${[1,2,3,4,5,6,7,8].map(w=>`<em>${tlWk(w)}</em>`).join('')}</div>
+  <div class="tl-r tl-ms"><span></span><i style="grid-column:6/8">Sign-ups open</i><i class="lv" style="grid-column:9/10">Cart opens</i></div>
   <div class="tl-lane you"><span class="tl-lab"><i style="background:var(--c1)"></i>You</span>${YL.map(r=>`<div class="tl-r">${r.map(t=>chip(t,1)).join('')}</div>`).join('')}</div>
   <div class="tl-lane us"><span class="tl-lab"><i style="background:#CFC5B3"></i>AfterHarvest</span>${UL.map(r=>`<div class="tl-r">${r.map(t=>chip(t,0)).join('')}</div>`).join('')}</div>
  </div>`;
@@ -605,13 +694,30 @@ const work=`<div class="card blk blk2" data-blk="work"><span class="xbtn" data-a
    <div class="wk-hours"><span style="font-size:15px;color:var(--mute)">about</span><span class="gt wk-big">15–20</span></div>
    <div style="font-size:17px;font-weight:600;line-height:22px;margin-top:2px;color:var(--mute)">hours of your time</div>
    <div style="font-size:15px;color:var(--mute);line-height:20px;margin-top:4px">We do the rest.</div>
+   <div class="wk-cnt"><div><span>You</span><b>${YL.flat().length}</b></div><i style="width:${YL.flat().length/(YL.flat().length+UL.flat().length)*100}%;background:var(--c1)"></i>
+    <div><span>AfterHarvest</span><b>${UL.flat().length}</b></div><i style="width:100%;background:#D8CFBE"></i><small>tasks on the 8 weeks</small></div>
+   ${S.event?'':'<span class="wk-pick" data-act="pick" data-v="event">'+icon('calendar',18)+'Pick event week</span>'}
    <span class="wk-link" data-act="tab" data-v="plan">See every task ›</span>
   </div>
   ${timeline}
  </div></div>`;
 
-const estimate=`${sheet(`<div class="h3" style="white-space:nowrap">What it could make</div>${[['Realistic',a,'--c2'],['Optimistic',b,'--c1']].map(x=>`<span class="mchip" style="background:color-mix(in oklab,var(${x[2]}) 30%,#fff)">${x[0]} <b>${money(fl5(x[1].total))}</b></span>`).join('')}<span class="mgo">Tap to open</span>`,heroesE,est?`<span style="display:flex;align-items:center;gap:8px">${AV(30)}Estimated list</span>`:'Starting from',est?`<span style="font-size:24px;line-height:30px;display:block">${fmt(lR)}<br>${fmt(lO)}</span>`:fmt(S.list),est?'15% and 20% of subscribers':'people on your list',estimateRows,'Cash in<small style="display:inline;margin-left:6px">course + VIP</small>',cashE)}
- ${work}
+const SHORT={reg:'Sign up',live:'Show up live',buy:'Buy the course',vip:'Buy VIP'};
+const ctab=`<div class="ctab"><div class="ch"><span></span><span>Realistic</span><span>Optimistic</span></div>${ROWS_E.map(r=>`<div class="cr"><span class="cl">${I(r[0],20)}${SHORT[r[0]]}</span>${SC.map(([o],si)=>`<span class="cc"><span class="dd${S.ov[si][r[0]==='live'?'show':r[0]]!=null?' mine':''}" data-act="rate" data-s="${si}" data-k="${r[0]==='live'?'show':r[0]}">${r[4](o)}</span><b>${r[3](o)}</b></span>`).join('')}</div>`).join('')}</div>`;
+const XB2=`<span class="xbtn" data-act="full" data-v="sheet" title="Enlarge"><svg width="16" height="16" viewBox="0 0 16 16"><path class="xo" d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9" fill="none" stroke="#221E17" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path class="xi" d="M13 7H9V3M9 7l4.5-4.5M3 9h4v4M7 9l-4.5 4.5" fill="none" stroke="#221E17" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+const est2=`<div class="card blk blk1 e2" data-blk="sheet">${XB2}<div class="mini"><div class="h3" style="white-space:nowrap">What it could make</div>${[['Realistic',a,'--c2'],['Optimistic',b,'--c1']].map(x=>`<span class="mchip" style="background:color-mix(in oklab,var(${x[2]}) 30%,#fff)">${x[0]} <b>${money(fl5(x[1].total))}</b></span>`).join('')}<span class="mgo">Tap to open</span></div>
+ <div class="full e2in">
+  <div class="e2top"><div class="e2start">${est?`<div style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:650;color:var(--mute)">${AV(26)}Estimated</div><div class="startv gt" style="font-size:30px;line-height:36px;font-weight:300;letter-spacing:-.03em">${fmt(lR)}<br>${fmt(lO)}</div>`:`<div class="startv gt" style="font-size:52px;line-height:56px;font-weight:300;letter-spacing:-.035em">${fmt(S.list)}</div>`}<div style="font-size:16px;color:var(--mute);font-weight:500">on your list</div></div>${heroesE}</div>
+  <div class="e2mid">${ctab}<div class="e2chart">${chartHTML()}</div></div>
+  <div class="cashbar e2cash" style="display:grid;background:#221E17;border-radius:14px;padding:0 4px 0 16px"><div class="l" style="height:46px;font-size:16px;font-weight:700;color:#FFFCF5">Cash in</div>${cashE}</div>
+ </div></div>`;
+const cmp=`<div class="cmp"><div class="cmp-side"><div class="h3 two" style="white-space:nowrap">Your part <span>and ours</span></div><div class="cmp-h"><span class="gt">15–20</span></div><div style="font-size:15px;color:var(--mute);line-height:19px">hours of your time</div><div class="cmp-tap">Tap to see the 8 weeks ›</div></div>
+ <div class="cmp-tl"><div class="cmp-r cmp-ph"><span></span><b style="grid-column:2/5">Build</b><b style="grid-column:5/9">Promote</b><b class="lv" style="grid-column:9/10">Live</b></div>
+  ${YL.map((r,i)=>`<div class="cmp-r">${i===0?'<span class="cmp-l"><i style="background:var(--c1)"></i>You</span>':'<span></span>'}${r.map(t=>`<span class="cmp-c" style="grid-column:${t[1]+1}/${t[2]+2};justify-self:${t[2]>t[1]?'stretch':(t[1]===8?'end':'start')}">${t[0]}</span>`).join('')}</div>`).join('')}
+  <div class="cmp-r"><span class="cmp-l"><i style="background:#CFC5B3"></i>Us</span><span class="cmp-u" style="grid-column:2/10">Research, pages, emails, slides, checkout, room, reminders and the cart</span></div>
+ </div></div>`;
+const estimate=`${est2}
+ ${work.replace('<div class="mini">',cmp+'<div class="mini">')}
 `;
 // ---------- goal ----------
 const gHero=(label,o,core,edge)=>heroD(label,fmt(o.list),'people on your list',core,edge,7,0);
@@ -640,28 +746,38 @@ const menu=MENU?(()=>{const m=MENU,o=m.s?b:a,L=o.list,base=run(L,S.price,m.s),
   return `<div class="menu" style="left:${m.x}px;top:${m.y}px;width:300px"><div style="height:auto;padding:6px 12px 4px;font-size:13px;font-weight:650;color:var(--mute)">${m.s?'Optimistic':'Realistic'} · ${name}</div>
   ${opts.map(p=>`<div class="opt${Math.abs(p[0]-cur)<.01?' cur':''}" data-act="setrate" data-v="${p[0]}">${(p[0]/100).toFixed(p[0]%100?1:0)}%<span>${p[1]} → ${people(p[0])}</span></div>`).join('')}
   <div style="height:auto;display:block;padding:8px 12px 0;font-size:13px;color:var(--mute);font-weight:500">Your own rate</div>
-  <div class="own" style="height:auto"><input id="ownrate" type="number" inputmode="decimal" step="0.1" placeholder="e.g. 15"><button data-act="own">Use %</button></div>
+  <div class="own" style="height:auto"><input id="ownrate" type="text" inputmode="${useKP()?'none':'decimal'}" autocomplete="off" placeholder="e.g. 15"><button data-act="own">Use %</button></div>
   <div style="height:auto;display:block;padding:2px 12px 10px;font-size:13px;color:var(--mute);font-weight:500;line-height:18px">${m.k==='reg'?'Very engaged list? Try the optimistic rate, or type your own. ':''}A changed rate is marked.</div></div>`;})():'';
 const drawer=S.drawer?`<div class="scrim" data-act="close"></div><div class="drawer">
   <div style="display:flex;align-items:flex-start;justify-content:space-between"><div><div style="font-size:26px;font-weight:700;letter-spacing:-.02em">Try a creator’s audience</div><div style="font-size:15px;color:var(--ink2);margin-top:4px;line-height:21px">Tap a face to use their public YouTube count. Subscribers are not an email list, so we estimate one: 15% of subscribers for Realistic, 20% for Optimistic, labelled Estimated.</div></div><span class="ed" data-act="close" style="position:static;flex:none;margin-left:12px">Close</span></div>
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px">${Object.entries(DREAM).map(([k,v])=>`<div class="face${v[2]?' off':''}" ${v[2]?'':`data-act="face" data-v="${k}"`}><img src="${fp}${k}.jpg" alt=""><div style="font-size:16px;font-weight:700;margin-top:6px">${v[1]}${v[2]?'*':''}</div><div style="font-size:13px;color:var(--ink2);line-height:17px">${v[0]}</div></div>`).join('')}</div>
   <div style="margin-top:14px;font-size:13px;line-height:18px;color:var(--mute)">Public counts, 21 Nov 2026. *TikTok followers, 20 Nov 2026; no list estimate for TikTok yet.</div></div>`:'';
 document.getElementById('root').innerHTML=`<div class="app${S.intro?' intro':''}" id="app">${left}
-<div class="abs${S.full?' full':''}" id="mainc" data-focus="${TAB==='plan'?'':(S.focus||'')}" style="top:20px;right:20px;bottom:34px;display:flex;flex-direction:column;gap:10px">${header}${{estimate,plan,goal}[TAB]}</div>
-${menu}${drawer}</div>`;
+<div class="abs${S.full?' full':''}${TAB==='estimate'?' est':''}" id="mainc" data-focus="${TAB==='plan'?'':(S.focus||'')}" style="top:20px;right:20px;bottom:34px;display:flex;flex-direction:column;gap:10px">${header}${{estimate,plan,goal}[TAB]}</div>
+${menu}${drawer}${((S.edit&&S.edit!=='event')||S.menu)&&useKP()?kpHTML():''}</div>`;
 fit();wireChart();flashChanged();
 const f=document.querySelector('.vin');if(f){f.focus();if(f.type==='date'){try{f.showPicker()}catch(e){}}}
 const ow=document.getElementById('ownrate');if(ow)ow.addEventListener('keydown',e=>{if(e.key==='Enter')act('own')});
 }
 let K=1;
-function fit(){const app=document.getElementById('app');if(!app)return;const vv=window.visualViewport,W=Math.round(vv?vv.width:innerWidth),H=Math.round(vv?vv.height:innerHeight);
+function fit(){const app=document.getElementById('app');if(!app)return;if(document.activeElement&&document.activeElement.tagName==='INPUT'&&window.visualViewport&&visualViewport.height<innerHeight*.8)return;const vv=window.visualViewport,W=Math.round(vv?vv.width:innerWidth),H=Math.round(vv?vv.height:innerHeight);
  let k=H/834,w=W/k;if(w<1100){k=W/1100;w=1100;}if(w>1480)w=1480;const h=Math.max(834,H/k);K=k;
  app.style.width=w+'px';app.style.height=h+'px';app.style.transform=`scale(${k})`;const r=document.getElementById('root');r.style.left=Math.max(0,(W-w*k)/2)+'px';r.style.top='0px';}
 ['resize','orientationchange','pageshow'].forEach(ev=>addEventListener(ev,()=>{fit();setTimeout(fit,250);}));if(window.visualViewport)visualViewport.addEventListener('resize',fit);
 if(document.fonts)document.fonts.ready.then(fit);setTimeout(fit,300);setTimeout(fit,1000);
 
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2600);}
-function commit(key){const el=document.getElementById('in-'+key);if(!el)return;if(key==='event'){if(el.value){const d=new Date(el.value+'T12:00:00');const dow=(d.getDay()+6)%7;d.setDate(d.getDate()-dow);S.event=d.getTime();}}else{const v=Math.round(parseFloat(el.value));if(v>0){if(key==='list'){S.list=v;S.est=null}else S[key]=v;}}S.edit=null;render();}
+function commit(key){const el=document.getElementById('in-'+key);if(!el)return;if(key==='event'){if(el.value){const d=new Date(el.value+'T12:00:00');const dow=(d.getDay()+6)%7;d.setDate(d.getDate()-dow);S.event=d.getTime();}}else{const v=Math.round(parseFloat(String(el.value).replace(/[^0-9.]/g,'')));if(v>0){if(key==='list'){S.list=v;S.est=null}else S[key]=v;}}S.edit=null;render();}
+const isFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+function reqFS(explicit){const e=document.documentElement,go=e.requestFullscreen||e.webkitRequestFullscreen;if(!go){if(explicit)toast('For full screen: tap Share, then Add to Home Screen');S.wantFS=false;return;}
+ try{const p=go.call(e);if(p&&p.catch)p.catch(()=>{if(explicit){toast('For full screen: tap Share, then Add to Home Screen');S.wantFS=false;}});}catch(x){if(explicit){toast('For full screen: tap Share, then Add to Home Screen');S.wantFS=false;}}}
+function exitFS(){const d=document;if(isFS())(d.exitFullscreen||d.webkitExitFullscreen).call(d);}
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{document.body.classList.toggle('isfs',isFS());setTimeout(fit,60);}));
+// stay full screen: any tap puts it back if the iPad dropped it, until the green button turns it off
+['pointerup','click'].forEach(ev=>document.addEventListener(ev,e=>{if(S.wantFS&&!isFS()&&!(e.target.closest&&e.target.closest('[data-act=fs]')))reqFS(false);},true));
+const useKP=()=>!S.hwkb&&(document.body.classList.contains('touch')||document.body.classList.contains('pen')||!matchMedia('(pointer:fine)').matches);
+function kpTarget(){return S.edit&&S.edit!=='event'?document.getElementById('in-'+S.edit):(S.menu?document.getElementById('ownrate'):null);}
+const kpHTML=()=>`<div class="kp" id="kp"><div class="kp-h">${S.edit?{list:'Email list',price:'Course price',goal:'Goal'}[S.edit]:'Your own rate, %'}</div><div class="kp-g">${['1','2','3','4','5','6','7','8','9',S.edit?'00':'.','0','del'].map(k=>`<span class="kp-k${k==='del'?' del':''}" data-act="kp" data-v="${k}">${k==='del'?'<svg width="22" height="16" viewBox="0 0 22 16"><path d="M7 1h13a1 1 0 011 1v12a1 1 0 01-1 1H7L1 8z" fill="none" stroke="#221E17" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 5l6 6M16 5l-6 6" stroke="#221E17" stroke-width="1.6" stroke-linecap="round"/></svg>':k}</span>`).join('')}</div><div class="kp-b"><span class="kp-c" data-act="kp" data-v="cancel">Cancel</span><span class="kp-ok" data-act="kp" data-v="ok">Done</span></div></div>`;
 function act(k,el){
  if(k==='tab'){S.tab=el.dataset.v;S.menu=null;S.edit=null;}
  else if(k==='edit'||k==='pick'){S.edit=el.dataset.v;}
@@ -677,9 +793,11 @@ function act(k,el){
  else if(k==='own'){const v=parseFloat(document.getElementById('ownrate').value);if(v>0&&v<=100){S.ov[S.menu.s][S.menu.k]=v*100;S.menu=null;}else{toast('Type a rate between 0 and 100');return;}}
  else if(k==='save'){try{const L=JSON.parse(localStorage.getItem('ah-saved')||'[]');L.push({list:S.list,price:S.price,ov:S.ov,at:Date.now()});localStorage.setItem('ah-saved',JSON.stringify(L));S.saved=L.length;toast('Saved on this device');}catch(e){toast('Saving is not available in this browser');}}
  else if(k==='view'){S.graph=el.dataset.v==='graph';}
- else if(k==='fs'){const d=document,e=d.documentElement,on=d.fullscreenElement||d.webkitFullscreenElement;
-  if(on){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return;}
-  const go=e.requestFullscreen||e.webkitRequestFullscreen;const tip=()=>toast('For full screen: tap Share, then Add to Home Screen');if(go){try{const p=go.call(e);if(p&&p.catch)p.catch(tip);}catch(x){tip();}}else tip();return;}
+ else if(k==='fs'){if(S.wantFS||isFS()){S.wantFS=false;exitFS();}else{S.wantFS=true;reqFS(true);}return;}
+ else if(k==='kp'){const t=kpTarget(),v=el.dataset.v;if(!t)return;
+  if(v==='ok'){if(S.edit)return commit(S.edit);return act('own');}
+  if(v==='cancel'){S.edit=null;S.menu=null;render();return;}
+  let x=String(t.value);if(v==='del')x=x.slice(0,-1);else if(v==='.'){if(!x.includes('.'))x=(x||'0')+'.';}else{if(x==='0')x='';x=(x+v).slice(0,9);}t.value=x;return;}
  else if(k==='toast'){toast(el.dataset.v);return;}
  else if(k==='full'){const v=el.dataset.v;if(S.full&&S.focus===v){S.full=false;}else{S.full=true;S.focus=v;}const m=document.getElementById('mainc');m.classList.toggle('full',S.full);m.dataset.focus=S.focus||'';return;}
  render();
@@ -689,6 +807,7 @@ document.getElementById('root').addEventListener('click',e=>{const el=e.target.c
  if(blk){if(S.focus!==blk.dataset.blk){S.focus=blk.dataset.blk;m.dataset.focus=S.focus;}}
  else if(!e.target.closest('.drawer')){S.focus=null;S.full=false;m.classList.remove('full');m.dataset.focus='';}});
 let hT;const canHover=()=>document.body.classList.contains('hv');
+document.addEventListener('keydown',e=>{if(!S.hwkb&&/^[0-9.]$|^Backspace$/.test(e.key)&&e.isTrusted){S.hwkb=true;const p=document.getElementById('kp');if(p)p.remove();const t=kpTarget();if(t){t.setAttribute('inputmode','numeric');t.focus();}}},true);
 document.getElementById('root').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('vin'))commit(e.target.id.slice(3));if(e.key==='Escape'){S.menu=null;S.edit=null;S.drawer=false;S.focus=null;S.full=false;render();}});
 document.getElementById('root').addEventListener('change',e=>{if(e.target.type==='date')commit('event');if(e.target.type==='color'){const v=e.target.value.slice(1).toUpperCase();if(e.target.id==='pick-c1')setTheme(v,C2);else setTheme(C1,v);S.brand='Custom';render();}});
 S.intro=true;render();
