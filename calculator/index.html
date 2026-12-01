@@ -526,7 +526,7 @@ input{-webkit-user-select:text;user-select:text}
 .gp-grip{height:26px;margin:0 -12px 2px;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none}
 .gp-grip i{width:46px;height:5px;border-radius:3px;background:rgba(34,30,23,.24);transition:width .2s,background .2s}
 body.hv .gp-grip:hover i,.gp.drag .gp-grip i{width:60px;background:rgba(34,30,23,.42)}.gp.drag .gp-grip{cursor:grabbing}
-.kp{width:248px!important;background:none}
+.kp{width:248px!important;background:none;z-index:48!important}
 .kp-h{display:flex;align-items:baseline;justify-content:space-between;padding-right:2px;color:var(--ink)!important;font-size:15px!important;font-weight:700!important}
 .kp-h em{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in oklab,var(--c1) 70%,#5A3A0A)}
 .gp .kp-k{background:rgba(255,255,255,.78);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(34,30,23,.14)}
@@ -618,7 +618,12 @@ img,svg{-webkit-user-drag:none}img.ic,.hline,.tw{pointer-events:none}
 .cmp-r.us .cmp-u{min-width:max-content}
 /* who you can reach */
 .vrange{font-size:24px;letter-spacing:-.02em;white-space:nowrap}
-.aud{left:268px;top:20px;bottom:auto;width:420px;padding-bottom:14px!important}
+.aud{left:268px;top:20px;bottom:auto;width:420px;padding-bottom:14px!important;max-height:calc(100% - 40px);display:flex;flex-direction:column}
+.au-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -6px;padding:0 6px;-webkit-mask-image:linear-gradient(#000 calc(100% - 14px),transparent);mask-image:linear-gradient(#000 calc(100% - 14px),transparent)}
+.au-h,.au-f,.aud .gp-grip{flex:none}
+.au-v.editing input{width:112px!important;flex:none!important;margin:0!important;font-size:16px!important}
+.au-s>div{min-width:0}
+body.hv .au-v:hover{box-shadow:inset 0 0 0 1.5px var(--c1)}body.hv .au-m:hover{text-decoration:underline}
 .au-h{display:flex;gap:14px;align-items:center;margin:0 2px 10px}
 .au-done{flex:none;height:40px;padding:0 20px;border-radius:20px;background:var(--ink);color:#FFFCF5;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;align-self:flex-start;margin-top:2px}.au-h>div>b{display:block;font-size:19px;letter-spacing:-.01em}.au-h>div>span{display:block;font-size:13px;line-height:18px;color:var(--ink2);margin-top:2px}
 .au-r{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border-radius:14px;background:rgba(255,255,255,.7);margin-bottom:6px}
@@ -626,10 +631,10 @@ img,svg{-webkit-user-drag:none}img.ic,.hline,.tw{pointer-events:none}
 .au-i{min-width:26px;height:26px;flex:none;display:flex;align-items:center;justify-content:center;margin-top:2px}
 .au-t{flex:1;min-width:0}.au-t>b{display:block;font-size:15px;line-height:19px}.au-t>span{display:block;font-size:12.5px;line-height:16px;color:var(--mute)}
 .au-m{display:inline-block;margin-top:4px;font-size:12.5px;font-weight:700;color:color-mix(in oklab,var(--c1) 70%,#5A3A0A);padding:4px 0}
-.au-s{display:flex;align-items:center;gap:8px;margin-top:6px;padding:6px 8px;border-radius:10px;background:rgba(246,241,232,.9)}.au-s>div{flex:1}.au-s b{display:block;font-size:13px}.au-s span{font-size:11.5px;color:var(--mute);line-height:15px;display:block}
+.au-s{display:flex;align-items:center;gap:8px;margin-top:6px;padding:6px 8px;border-radius:10px;background:rgba(246,241,232,.9)}.au-s>div{flex:1}.au-s>div>b{display:block;font-size:13px}.au-s>div>span{font-size:11.5px;color:var(--mute);line-height:15px;display:block}
 .au-v{flex:none;min-width:84px;height:36px;padding:0 12px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px #E8DFCF;display:flex;align-items:center;justify-content:flex-end;font-size:16px;font-weight:700;margin-top:1px}
 .au-v.add{color:var(--mute);font-weight:600;font-size:14px;justify-content:center;background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1px dashed #E8DFCF;border:1px dashed #D9CFBE}
-.au-v.ed{padding:0}.au-v.ed input{width:110px;height:36px;border-radius:12px;font-size:16px;font-weight:700;text-align:right;padding:0 10px;border:0}
+.au-v.editing{padding:0}.au-v.editing input{width:110px;height:36px;border-radius:12px;font-size:16px;font-weight:700;text-align:right;padding:0 10px;border:0}
 .au-f{display:flex;gap:8px;margin-top:4px}.au-f>div{flex:1;padding:8px 12px;border-radius:14px;background:var(--ink);color:#FFFCF5}
 .au-f span{display:block;font-size:12px;color:#B9B0A0}.au-f b{font-size:17px}.au-f small{display:block;font-size:11px;color:#B9B0A0}
 /* Block sizes: ONE table, one row per state. Later rows win (same specificity), so the order is the rule:
@@ -881,7 +886,7 @@ function calHTML(){const today=mondayOf(Date.now());if(!S.calM){const b=new Date
  <div class="kp-b"><span class="kp-c" data-act="cal" data-v="cancel">Cancel</span><span class="kp-ok${sel?'':' off'}" ${sel?'data-act="cal" data-v="ok"':''}>Use this week</span></div></div></div>`;}
 const audSummary=R=>{const n={email:'email',yt:'YouTube',ig:'Instagram',pod:'podcast'},p=R.P.filter(x=>x[1]||x[2]).map(x=>n[x[0]]);if(R.ads)p.push('ads');return p.join(' + ')+', estimated';};
 function audField(key,val,unit){const ed=S.edit===key,show=val?(unit==='$'?'$'+(+val).toLocaleString('en-US'):fmt(val)+(unit==='%'?'%':'')):'add';
- return ed?`<span class="au-v ed"><input class="vin${useKP()?' kpin':''}" id="in-${key}" type="text" inputmode="${useKP()?'none':'decimal'}" ${useKP()?'readonly tabindex="-1"':''} autocomplete="off" value="${val||''}"></span>`
+ return ed?`<span class="au-v editing"><input class="vin${useKP()?' kpin':''}" id="in-${key}" type="text" inputmode="${useKP()?'none':'decimal'}" ${useKP()?'readonly tabindex="-1"':''} autocomplete="off" value="${val||''}"></span>`
   :`<span class="au-v${val?'':' add'}" data-act="edit" data-v="${key}">${show}</span>`;}
 function audHTML(){const A=S.aud,R=reach(),row=(ic,t,note,key,val,more,unit)=>`<div class="au-r"><span class="au-i">${ic}</span><div class="au-t"><b>${t}</b><span>${note}</span>${more||''}</div>${audField(key,val,unit)}</div>`;
  const moreLink=(k,t)=>`<span class="au-m" data-act="audmore" data-v="${k}">${S.audMore[k]?'− hide':'+ '+t}</span>`;
@@ -889,13 +894,13 @@ function audHTML(){const A=S.aud,R=reach(),row=(ic,t,note,key,val,more,unit)=>`<
  const pct=(lo,hi)=>`counted at ${lo}% (low) to ${hi}% (high)`;
  return `<div class="aud gp" data-panel="aud" style="${gpPos('aud')}"><div class="gp-grip" data-drag title="Drag to move"><i></i></div>
  <div class="au-h"><div><b>Who you can reach</b><span>Only your email list is needed. Add the rest if you have it. Each one is counted at a cautious rate.</span></div><span class="au-done" data-act="audclose">Done</span></div>
- ${row(sicon('rsvp',22),'Email list','people on your list','list',S.list,moreLink('email','open and click rates')+(S.audMore.email?sub('aud_open',A.open,'Open rate','noted, not in the math: Apple Mail inflates opens','%')+sub('aud_ctr',A.ctr,'Click rate','noted for the plan','%'):''))}
+ <div class="au-body">${row(sicon('rsvp',22),'Email list','people on your list','list',S.list,moreLink('email','open and click rates')+(S.audMore.email?sub('aud_open',A.open,'Open rate','noted, not in the math: Apple Mail inflates opens','%')+sub('aud_ctr',A.ctr,'Click rate','noted for the plan','%'):''))}
  ${row(sicon('youtube',22),'YouTube subscribers',pct(15,20),'aud_yt',A.yt,moreLink('yt','views per video')+(S.audMore.yt?sub('aud_ytv',A.ytv,'Views per video','if lower than subscribers, we count views'):''))}
  ${row(sicon('instagram',22),'Instagram followers',pct(5,8),'aud_ig',A.ig,moreLink('ig','views per post')+(S.audMore.ig?sub('aud_igv',A.igv,'Views per post','if lower than followers, we count views'):''))}
  ${row(sicon('mic',22),'Podcast listeners','per episode, '+pct(20,25),'aud_pod',A.pod)}
  ${row(`<span class="au-trio">${sicon('tiktok',16)}${sicon('xlogo',16)}${sicon('linkedin',16)}</span>`,'TikTok, X, LinkedIn','noted, not counted yet: no rate on file','aud_oth',A.oth)}
  ${row(sicon('megaphone',22),'Paid ads','budget ÷ $'+A.cpr.toFixed(2)+' per sign-up','aud_ads',A.ads,moreLink('ads','cost per sign-up')+(S.audMore.ads?sub('aud_cpr',A.cpr,'Cost per sign-up','$38.60 is one of our launches','$'):''),'$')}
- <div class="au-f"><div><span>People you can invite</span><b>${R.r===R.o?fmt(R.r):fmt(R.r)+' to '+fmt(R.o)}</b></div><div><span>Sign-ups</span><b>${fmt(a.reg)} to ${fmt(b.reg)}</b>${R.ads?`<small>incl. ${fmt(R.ads)} from ads</small>`:''}</div></div></div>`;}
+ </div><div class="au-f"><div><span>People you can invite</span><b>${R.r===R.o?fmt(R.r):fmt(R.r)+' to '+fmt(R.o)}</b></div><div><span>Sign-ups</span><b>${fmt(a.reg)} to ${fmt(b.reg)}</b>${R.ads?`<small>incl. ${fmt(R.ads)} from ads</small>`:''}</div></div></div>`;}
 function heroLine(k){const {X,Y,pts}=chartData(),W=1000,H=200,px=L=>L/X*W,py=v=>H-v/Y*H*.9;
  const line=pts.map((p,i)=>(i?'L':'M')+px(p[0]).toFixed(1)+' '+py(p[k]).toFixed(1)).join(''),o=k===1?a:b;
  return `<div class="hline"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="hlg${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
@@ -1164,7 +1169,9 @@ let fsWait=0;if(!IS_IPAD)['click'].forEach(ev=>document.addEventListener(ev,e=>{
 const useKP=()=>isFS()||!S.hwkb&&(document.body.classList.contains('touch')||document.body.classList.contains('pen')||!matchMedia('(pointer:fine)').matches);
 function kpTarget(){return S.edit&&S.edit!=='event'?document.getElementById('in-'+S.edit):(S.menu?document.getElementById('ownrate'):null);}
 const gpPos=n=>S.pos[n]?`left:${S.pos[n].l}px;top:${S.pos[n].t}px;bottom:auto`:'';
-const kpHTML=()=>`<div class="kp gp" id="kp" data-panel="kp" style="${gpPos('kp')}"><div class="gp-grip" data-drag title="Drag to move"><i></i></div><div class="kp-h"><span>${S.edit?(AUDL[S.edit]||{price:'Course price',goal:'Goal'}[S.edit]):'Your own rate, %'}</span><em>Keypad</em></div><div class="kp-g">${['1','2','3','4','5','6','7','8','9',S.edit&&!/aud_(cpr|open|ctr)/.test(S.edit)?'00':'.','0','del'].map(k=>`<span class="kp-k${k==='del'?' del':''}" data-act="kp" data-v="${k}">${k==='del'?'<svg width="22" height="16" viewBox="0 0 22 16"><path d="M7 1h13a1 1 0 011 1v12a1 1 0 01-1 1H7L1 8z" fill="none" stroke="#221E17" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 5l6 6M16 5l-6 6" stroke="#221E17" stroke-width="1.6" stroke-linecap="round"/></svg>':k}</span>`).join('')}</div><div class="kp-b"><span class="kp-c" data-act="kp" data-v="cancel">Cancel</span><span class="kp-ok" data-act="kp" data-v="ok">Done</span></div></div>`;
+// the keypad opens beside the audience panel (never under it); a keypad the user has moved stays where they put it
+const kpPos=()=>{if(S.pos.kp||!S.audOpen||!(S.edit==='list'||/^aud_/.test(S.edit||'')))return gpPos('kp');const app=document.getElementById('app'),aw=app?app.offsetWidth:1194,l=S.pos.aud?S.pos.aud.l:268,t=S.pos.aud?S.pos.aud.t:20;const x=l+432+248>aw-8?Math.max(8,l-260):l+432;return `left:${x}px;top:${Math.max(8,t+60)}px;bottom:auto`;};
+const kpHTML=()=>`<div class="kp gp" id="kp" data-panel="kp" style="${kpPos()}"><div class="gp-grip" data-drag title="Drag to move"><i></i></div><div class="kp-h"><span>${S.edit?(AUDL[S.edit]||{price:'Course price',goal:'Goal'}[S.edit]):'Your own rate, %'}</span><em>Keypad</em></div><div class="kp-g">${['1','2','3','4','5','6','7','8','9',S.edit&&!/aud_(cpr|open|ctr)/.test(S.edit)?'00':'.','0','del'].map(k=>`<span class="kp-k${k==='del'?' del':''}" data-act="kp" data-v="${k}">${k==='del'?'<svg width="22" height="16" viewBox="0 0 22 16"><path d="M7 1h13a1 1 0 011 1v12a1 1 0 01-1 1H7L1 8z" fill="none" stroke="#221E17" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 5l6 6M16 5l-6 6" stroke="#221E17" stroke-width="1.6" stroke-linecap="round"/></svg>':k}</span>`).join('')}</div><div class="kp-b"><span class="kp-c" data-act="kp" data-v="cancel">Cancel</span><span class="kp-ok" data-act="kp" data-v="ok">Done</span></div></div>`;
 function act(k,el){
  if(k==='tab'){S.tab=el.dataset.v;S.menu=null;S.edit=null;}
  else if(k==='edit'&&el.dataset.v==='audp'){S.audOpen=true;S.edit=null;S.menu=null;}
