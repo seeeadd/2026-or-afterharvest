@@ -757,6 +757,55 @@ body.hv .gp-x:hover{background:rgba(34,30,23,.14);color:var(--ink)}
 /* Teach live: its icon sits on a white disc so it shows on the brand colour */
 .tc.ty.lvc img.ic,.cmp-c.lvc img.ic{background:#fff;border-radius:50%;padding:2px;box-shadow:0 1px 3px rgba(34,30,23,.2)}
 /* ===== roadmap ===== */
+.tk{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
+.tk-line{position:relative;height:104px;flex:none;margin:0 30px 0 40px}
+.tk-rail{position:absolute;left:0;right:0;top:50px;height:8px;border-radius:4px;background:repeating-linear-gradient(90deg,#E6DED0 0 10px,#F1EBE1 10px 16px)}
+.tk-rail i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,color-mix(in oklab,var(--c1) 60%,#fff),var(--c1));transition:width .6s cubic-bezier(.44,0,.56,1)}
+.tk-pk{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;z-index:3;pointer-events:none}
+.tk-pk span{font-size:11px;font-weight:800;color:#FFFCF5;background:#C0391B;border-radius:8px;padding:2px 8px;white-space:nowrap;box-shadow:0 4px 10px -4px rgba(192,57,27,.6)}
+.tk-pk em{width:34px;height:34px;margin-top:2px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #C0391B,0 6px 14px -6px rgba(34,30,23,.5);animation:tkbob 2.4s cubic-bezier(.44,0,.56,1) infinite}
+@keyframes tkbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.tk-n{position:absolute;top:36px;transform:translateX(-18px);display:flex;align-items:center;gap:6px;cursor:pointer;z-index:2}
+.tk-dot{width:36px;height:36px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px #E2D9C9,0 3px 8px -5px rgba(34,30,23,.4);transition:transform .2s cubic-bezier(.44,0,.56,1)}
+.tk-n.done .tk-dot{box-shadow:inset 0 0 0 2.5px var(--c1)}.tk-n.now .tk-dot{box-shadow:inset 0 0 0 3px #C0391B}
+.tk-n.lv .tk-dot{background:var(--c1)}.tk-n.lv .tk-dot img.ic{background:#fff;border-radius:50%;padding:1px}
+.tk-n.sel .tk-dot{transform:scale(1.15);box-shadow:inset 0 0 0 3px var(--ink),0 6px 14px -6px rgba(34,30,23,.5)}
+.tk-lb{position:absolute;left:-6px;top:-30px;white-space:nowrap;line-height:13px}.tk-n.dn .tk-lb{top:42px}
+.tk-lb b{font-size:12.5px;display:block}.tk-lb small{font-size:10.5px;color:var(--mute);font-weight:600}
+.tk-n.sel .tk-lb b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--c1)}
+.rb{flex:none;display:flex;gap:6px;margin:0 30px 0 14px}
+.rb-dh{display:flex;flex-direction:column;gap:2px;padding-top:16px}.rb-dh i{font-style:normal;height:18px;width:20px;font-size:10px;font-weight:700;color:var(--mute);display:flex;align-items:center}
+.rb-g{flex:1;display:grid;gap:3px}
+.rb-w{display:flex;flex-direction:column;gap:2px}.rb-m{height:14px;font-size:10.5px;font-weight:800;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}
+.rb-c{position:relative;height:18px;border-radius:5px;background:var(--ph);display:flex;align-items:center;gap:4px;padding:0 4px;cursor:pointer;overflow:hidden}
+.rb-c.ph-a{--ph:#EFE9DF}.rb-c.ph-n{--ph:transparent;cursor:default}.rb-c.ph-n em{color:#D3CBBD}
+.rb-c em{font-style:normal;font-size:9.5px;font-weight:700;color:var(--ink2);width:13px}
+.rb-c i{flex:1;height:4px;border-radius:2px;background:radial-gradient(circle,#5A5145 1.3px,transparent 1.8px) 0 0/5px 4px repeat-x;max-width:calc(var(--n)*5px)}
+.rb-c.you{background:#fff;box-shadow:inset 0 0 0 2px var(--c1)}.rb-c.you em{color:var(--ink)}
+.rb-c.lv{background:var(--ink)}.rb-c.lv em{color:#FFFCF5}
+.rb-c.td{outline:2px solid #C0391B;outline-offset:-2px}
+.rb-c.sl{filter:saturate(1.25)}.rb-c:not(.sl):not(.ph-n){opacity:.62}
+.tk-status{flex:1;min-height:0;display:grid;grid-template-columns:1.15fr 1fr .9fr;gap:12px}
+.tk-status>div{border-radius:16px;background:#FBF8F3;box-shadow:inset 0 0 0 1px #F0E9DD;padding:12px 14px;min-height:0;overflow:hidden}
+.tk-hero{display:flex!important;gap:12px;align-items:flex-start;background:linear-gradient(160deg,color-mix(in oklab,var(--c1) 18%,#fff),#FFFDF8)!important}
+.tk-anim{position:relative;width:70px;height:70px;flex:none;border-radius:20px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px -10px rgba(34,30,23,.45)}
+.tk-anim img{animation:tkwork 2.8s cubic-bezier(.44,0,.56,1) infinite}
+.tk-anim i{position:absolute;width:6px;height:6px;border-radius:3px;background:var(--c1);opacity:0;animation:tkspark 2.4s ease-out infinite}
+.tk-anim i:nth-of-type(1){top:8px;right:8px}.tk-anim i:nth-of-type(2){bottom:10px;left:7px;animation-delay:.8s}.tk-anim i:nth-of-type(3){top:12px;left:10px;animation-delay:1.6s}
+@keyframes tkwork{0%,100%{transform:rotate(-4deg) translateY(1px)}50%{transform:rotate(4deg) translateY(-2px)}}
+@keyframes tkspark{0%{opacity:0;transform:scale(.3)}30%{opacity:1;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.6)}}
+.tk-k{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#C0391B}
+.tk-h{font-size:21px;font-weight:800;letter-spacing:-.015em;line-height:25px;margin:2px 0 4px}
+.tk-ht p{font-size:13px;line-height:18px;color:var(--ink2);margin:0 0 10px}
+.tk-prog{height:6px;border-radius:3px;background:#E9E1D3;overflow:hidden}.tk-prog i{display:block;height:100%;background:var(--c1);border-radius:3px}
+.tk-ch{display:flex;align-items:baseline;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:8px}.tk-ch span{font-size:11.5px;color:var(--mute);font-weight:650}
+.tk-jobs{display:flex;flex-wrap:wrap;gap:5px;max-height:calc(100% - 26px);overflow-y:auto}
+.tk-j{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:650;color:#FFFCF5;background:#5A5145;border-radius:9px;padding:4px 9px;cursor:pointer}.tk-j i{font-style:normal;color:#B9F06A;font-weight:800}
+.tk-col.you{background:#fff!important;box-shadow:inset 0 0 0 2px color-mix(in oklab,var(--c1) 55%,#fff)!important}
+.tk-y{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:11px;background:color-mix(in oklab,var(--c1) 12%,#fff);margin-bottom:6px;cursor:pointer}
+.tk-y b{display:block;font-size:13px;line-height:15px}.tk-y small{font-size:11.5px;color:var(--mute);font-weight:650}
+.tk-y.lv{background:var(--c1)}.tk-y.lv img.ic{background:#fff;border-radius:50%;padding:1px}
+.tk-none{font-size:13px;color:var(--mute);line-height:18px}
 .rm-wsum b{font-size:13px!important;min-width:0!important}
 .rw-y{flex-direction:column!important;align-items:flex-start!important;gap:4px!important;padding:8px 9px!important}
 .rw-y b{font-size:12.5px!important}.rw-y small{font-size:11px!important;line-height:13px}
@@ -1020,7 +1069,7 @@ function photoColors(src){return new Promise(res=>{const im=new Image();im.onloa
 function soften(hex){let [h,s2,l]=rgb2hsl(...hex2rgb(hex));h=(h+28)%360;l=Math.min(.78,l+.12);return rgb2hex(...hsl2rgb(h,s2,l)).toUpperCase();}
 const subsN=v=>Math.round(parseFloat(v)*(v.endsWith('M')?1e6:1e3));
 const IS_IPAD=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const S={rmView:'month',rmMonth:null,rmWeek:null,rmTask:null,mine:null,hist:false,lowOn:false,allTasks:false,aud:Object.assign({},AUD0),audOpen:false,audMore:{},a2hs:(()=>{try{return IS_IPAD&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone&&!localStorage.getItem('ah_a2hs_seen')}catch(x){return false}})(),pos:{},calM:null,calSel:null,chartBig:false,rates:false,wantFS:false,hwkb:false,focus:null,full:false,brand:null,tab:'estimate',list:12000,price:997,goal:100000,event:null,ov:[{},{}],menu:null,edit:null,drawer:false,est:null,hi:'Teach 3 live days',saved:0};
+const S={rmStage:null,rmView:'month',rmMonth:null,rmWeek:null,rmTask:null,mine:null,hist:false,lowOn:false,allTasks:false,aud:Object.assign({},AUD0),audOpen:false,audMore:{},a2hs:(()=>{try{return IS_IPAD&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone&&!localStorage.getItem('ah_a2hs_seen')}catch(x){return false}})(),pos:{},calM:null,calSel:null,chartBig:false,rates:false,wantFS:false,hwkb:false,focus:null,full:false,brand:null,tab:'estimate',list:12000,price:997,goal:100000,event:null,ov:[{},{}],menu:null,edit:null,drawer:false,est:null,hi:'Teach 3 live days',saved:0};
 try{S.saved=histLoad().filter(h=>h.saved).length}catch(e){}
 const GMAP={'Call and intake form':'Onboarding call','Approve drafts':'Pages and emails','Set up checkout':'Set up checkout','Promote to your list':'Promotion','Teach 3 live days':'Teach 3 live days'};
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -1188,37 +1237,68 @@ const RM_MS=[[-49,'Kickoff'],[-14,'Sign-ups open'],[0,'Day 1'],[2,'Day 3'],[9,'C
 function rmD(){if(S.event)return {D:S.event,ex:false};const t=new Date();t.setHours(12,0,0,0);t.setDate(t.getDate()+63+((9-t.getDay())%7));return {D:t.getTime(),ex:true};}
 const rmPhase=o=>o<-49||o>9?'':o<-14?'b':o<0?'p':o<=2?'l':'c';
 const rmName={b:'Build',p:'Promotion',l:'Live',c:'Cart open'};
-function rmDetail(D){const id=S.rmTask;if(!id)return '';const y=RM_YOU.find(x=>x.id===id),u=RM_US.find(x=>x.id===id),o=y||u;if(!o)return '';
+function rmDetail(D){const id=S.rmTask;if(!id)return '';const y=YOUD(D).find(x=>x.id===id),u=RM_US.find(x=>x.id===id),o=y||u;if(!o)return '';
  const a=y?y.d:u.a,b=y?y.d+(y.len||1)-1:u.b,dr=a===b?fmtD(D+a*DAY):fmtD(D+a*DAY)+' – '+fmtD(D+b*DAY);
  return `<div class="rm-det gp" data-panel="rmdet" style="${gpPos('rmdet')}"><div class="gp-grip" data-drag title="Drag to move"><i></i></div><span class="gp-x" data-act="rmtask" data-v="" title="Close"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
  <div class="rd-tag ${y?'you':'us'}">${y?'Your part':'AfterHarvest'}<span>${dr}</span></div><div class="rd-t">${y?sicon(y.ic,26):''}${o.t}</div>
  ${y?`<div class="rd-time">${y.time}</div><p>${y.what}</p><div class="rd-h">Your steps</div><ol>${y.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`
-   :`<div class="rd-h">What we do</div><p>${u.what}</p><div class="rd-h">Why it matters</div><p>${u.why}</p><div class="rd-h">What you’ll see</div><p>${u.see}</p><div class="rd-you">Your part this week: ${(()=>{const ys=RM_YOU.filter(x=>x.d<=u.b&&x.d+(x.len||1)-1>=u.a);return ys.length?ys.map(x=>x.t.toLowerCase()+' ('+x.time.toLowerCase()+')').join(', '):'nothing new'})()}.</div>`}</div>`;}
+   :`<div class="rd-h">What we do</div><p>${u.what}</p><div class="rd-h">Why it matters</div><p>${u.why}</p><div class="rd-h">What you’ll see</div><p>${u.see}</p><div class="rd-you">Your part this week: ${(()=>{const ys=YOUD(D).filter(x=>x.d<=u.b&&x.d+(x.len||1)-1>=u.a);return ys.length?ys.map(x=>x.t.toLowerCase()+' ('+x.time.toLowerCase()+')').join(', '):'nothing new'})()}.</div>`}</div>`;}
+// ---------- the tracker: follow the launch like a delivery. The line is the calendar: each week is one column of the
+// ribbon below (Mon-Sun), stage stops sit above the week they start, the marker shows where the launch is today,
+// and the status panel shows the chosen stage: what AfterHarvest is doing, and the creator's few small steps.
+const RM_ST=[
+ {k:'plan',a:-49,b:-43,ic:'calendar',t:'Kickoff',h:'Getting to know your audience',s:'Research, strategy and your numbers. We study your buyers, your space and how you talk.'},
+ {k:'shape',a:-42,b:-36,ic:'tag',t:'Offer',h:'Shaping your offer',s:'The offer, the bonuses, the price options and the story of the three days.'},
+ {k:'build',a:-35,b:-15,ic:'plandoc',t:'Build',h:'Building your launch',s:'Pages, emails, slides and checkout, written in your voice and tested end to end.'},
+ {k:'promo',a:-14,b:-1,ic:'send',t:'Promotion',h:'Inviting your audience',s:'Sign-ups are open. Invites, posts and reminders go out on schedule.'},
+ {k:'live',a:0,b:2,ic:'live',t:'Live',h:'You’re live',s:'Three days of teaching. We run the room, the chat and the checkout around you.'},
+ {k:'cart',a:3,b:9,ic:'receipt',t:'Cart',h:'Welcoming your buyers',s:'The offer stays open for 7 days. Cart emails and follow-ups go out for you.'},
+ {k:'done',a:10,b:13,ic:'flag',t:'Results',h:'Wrapping up your results',s:'Your numbers, what worked, and what to do next.'}];
+// the creator's steps on real dates: a step that would fall on a weekend moves to the Friday before (live days never move)
+const YOUD=D=>{if(YOUD.k===D)return YOUD.v;YOUD.k=D;return YOUD.v=RM_YOU.map(y=>{if(y.live)return y;const wd=new Date(D+y.d*DAY).getDay();const sh=wd===6?-1:wd===0?-2:0;return sh?Object.assign({},y,{d:y.d+sh}):y;});};
+function trackerHTML(D){const today=dayNoon(Date.now()),ot=Math.round((today-D)/DAY),N=RM_ST.length;
+ const m0=mondayOf(D-49*DAY),NW=Math.round((mondayOf(D+13*DAY)-m0)/(7*DAY))+1;
+ // x of a day on the line = its week column + its place in the week, so the line and the ribbon agree
+ const xOf=o=>{const t=D+o*DAY,c=Math.round((mondayOf(t)-m0)/(7*DAY)),wd=(new Date(t).getDay()+6)%7;return (c+wd/7)/NW*100;};
+ const cur=RM_ST.findIndex(s=>ot>=s.a&&ot<=s.b),pre=ot<RM_ST[0].a,post=ot>RM_ST[N-1].b;
+ const sel=S.rmStage!=null?S.rmStage:(cur>=0?cur:0),st=RM_ST[sel];
+ const at=pre?xOf(RM_ST[0].a):post?100:xOf(ot)+100/NW/14;
+ const node=(s,i)=>{const done=!pre&&(post||i<cur),now=i===cur,d1=fmtD(D+s.a*DAY);
+  return `<div class="tk-n${done?' done':''}${now?' now':''}${i===sel?' sel':''}${s.k==='live'?' lv':''}${i%2?' dn':''}" style="left:${xOf(s.a)}%" data-act="rmstage" data-v="${i}"><span class="tk-dot">${sicon(s.ic,20)}</span><span class="tk-lb"><b>${s.t}</b><small>${d1}</small></span></div>`;};
+ // the ribbon: one column per week, one row per weekday
+ const usN=o=>{const wd=new Date(D+o*DAY).getDay();return wd===0||wd===6?0:RM_US.filter(u=>o>=u.a&&o<=u.b).length;};
+ let cols='';for(let c=0;c<NW;c++){let cells='';const mon=m0+c*7*DAY;
+  for(let r=0;r<7;r++){const t=mon+r*DAY,o=Math.round((t-D)/DAY),in_=o>=-49&&o<=13,ph=in_?rmPhase(o)||'a':'n',n=in_?usN(o):0,y=in_?YOUD(D).find(x=>o>=x.d&&o<=x.d+(x.len||1)-1&&(!x.len||o===x.d)):null,sl=o>=st.a&&o<=st.b;
+   cells+=`<span class="rb-c ph-${ph}${y?' you':''}${y&&y.live?' lv':''}${t===today?' td':''}${sl?' sl':''}" ${y?`data-act="rmtask" data-v="${y.id}"`:`data-act="rmweek" data-v="${mon}"`} title="${fmtD(t)}${y?': '+y.t:''}"><em>${new Date(t).getDate()}</em>${n?`<i style="--n:${Math.min(n,10)}"></i>`:''}</span>`;}
+  const d=new Date(mon),newM=c===0||new Date(mon-7*DAY).getMonth()!==d.getMonth()||d.getDate()<=7;
+  cols+=`<div class="rb-w"><div class="rb-m">${newM?MONTHS[d.getMonth()].slice(0,3):''}</div>${cells}</div>`;}
+ const us=RM_US.filter(u=>u.a<=st.b&&u.b>=st.a),ys=YOUD(D).filter(y=>y.d<=st.b&&y.d+(y.len||1)-1>=st.a);
+ const prog=sel<cur||post?100:sel>cur||pre?0:Math.max(6,Math.round(((ot-st.a+.5)/(st.b-st.a+1))*100));
+ return `<div class="tk">
+  <div class="tk-line"><div class="tk-rail"><i style="width:${at.toFixed(1)}%"></i></div>
+   ${pre?'':`<div class="tk-pk" style="left:${at.toFixed(1)}%"><span>${post?'Done':'You are here'}</span><em>${sicon('plandoc',24)}</em></div>`}
+   ${RM_ST.map(node).join('')}</div>
+  <div class="rb"><div class="rb-dh">${['M','T','W','T','F','S','S'].map(d=>`<i>${d}</i>`).join('')}</div><div class="rb-g" style="grid-template-columns:repeat(${NW},1fr)">${cols}</div></div>
+  <div class="tk-status">
+   <div class="tk-hero"><div class="tk-anim a-${st.k}">${sicon(st.ic,50)}<i></i><i></i><i></i></div>
+    <div class="tk-ht"><div class="tk-k">${pre&&sel===0?'Starts '+fmtD(D+st.a*DAY)+' · first week':(sel===cur?'Now':(sel<cur||post)?'Done':'Coming up')+' · '+fmtD(D+st.a*DAY)+(st.a!==st.b?' – '+fmtD(D+st.b*DAY):'')}</div><div class="tk-h">${st.h}</div><p>${st.s}</p><div class="tk-prog"><i style="width:${prog}%"></i></div></div></div>
+   <div class="tk-col us"><div class="tk-ch">AfterHarvest is on it<span>${us.length} jobs</span></div><div class="tk-jobs">${us.map(u=>`<span class="tk-j" data-act="rmtask" data-v="${u.id}"><i>✓</i>${u.t}</span>`).join('')}</div></div>
+   <div class="tk-col you"><div class="tk-ch">Your part<span>${ys.length?ys.length+' step'+(ys.length>1?'s':''):'nothing new'}</span></div>
+    ${ys.length?ys.map(y=>`<span class="tk-y${y.live?' lv':''}" data-act="rmtask" data-v="${y.id}">${sicon(y.ic,20)}<span><b>${y.t}</b><small>${y.time} · ${fmtD(D+Math.max(y.d,st.a)*DAY)}</small></span></span>`).join(''):'<div class="tk-none">Nothing for you here. We are working on it.</div>'}</div></div></div>`;}
+
 function roadmapHTML(){const {D,ex}=rmD(),view=S.rmView||'month',st=D-49*DAY,en=D+13*DAY;
  const usOn=d=>{const o=Math.round((d-D)/DAY),wd=new Date(d).getDay();return RM_US.filter(u=>o>=u.a&&o<=u.b).length*(wd===0||wd===6?0:1);};
- const youOn=d=>{const o=Math.round((d-D)/DAY);return RM_YOU.filter(y=>o>=y.d&&o<=y.d+(y.len||1)-1);};
+ const youOn=d=>{const o=Math.round((d-D)/DAY);return YOUD(D).filter(y=>o>=y.d&&o<=y.d+(y.len||1)-1);};
  const top=`<div class="rm-top"><div><div class="h3 two sec-h">${secIc('timeline')}<em>Your <span>roadmap</span></em></div>
   <div class="rm-sub">${ex?`Example dates. <span class="rm-pick" data-act="pick" data-v="event">Pick your live days ›</span>`:`Live ${fmtR(D)} · built 6 to 8 weeks ahead`}</div></div>
-  <div class="rm-cnt"><div><span>Your part</span><b>${RM_YOU.length} steps</b><small>about 15–20 hours in all</small></div><div class="rm-bar"><i style="width:${RM_YOU.length/RM_US.length*100}%"></i></div><div class="us"><span>AfterHarvest</span><b>${RM_US.length} jobs</b><small>every weekday</small></div></div>
-  <div class="seg rm-seg"><span class="${view==='month'?'on':''}" data-act="rmview" data-v="month">Month</span><span class="${view==='week'?'on':''}" data-act="rmview" data-v="week">Week</span></div></div>`;
+  <div class="rm-cnt"><div><span>Your part</span><b>${YOUD(D).length} steps</b><small>about 15–20 hours in all</small></div><div class="rm-bar"><i style="width:${YOUD(D).length/RM_US.length*100}%"></i></div><div class="us"><span>AfterHarvest</span><b>${RM_US.length} jobs</b><small>every weekday</small></div></div>
+  <div class="seg rm-seg"><span class="${view!=='week'?'on':''}" data-act="rmview" data-v="month">Roadmap</span><span class="${view==='week'?'on':''}" data-act="rmview" data-v="week">Week</span></div></div>`;
  let body='';
- if(view==='month'){const mons=[];let c=new Date(st);c.setDate(1);while(c.getTime()<=en){mons.push([c.getFullYear(),c.getMonth()]);c.setMonth(c.getMonth()+1);}
-  if(!S.rmMonth||!mons.some(m=>m[0]===S.rmMonth[0]&&m[1]===S.rmMonth[1])){const t=new Date();const tm=mons.find(m=>m[0]===t.getFullYear()&&m[1]===t.getMonth());S.rmMonth=tm||mons[0];}
-  const [y,mo]=S.rmMonth,mi=mons.findIndex(m=>m[0]===y&&m[1]===mo),f0=mondayOf(new Date(y,mo,1,12).getTime()),rows=[];for(let r=0;r<6;r++){const m=f0+r*7*DAY;if(r>3&&new Date(m).getMonth()!==mo)break;rows.push(m);}
-  const today=dayNoon(Date.now());
-  body=`<div class="rm-nav"><span class="cal-n${mi>0?'':' off'}" ${mi>0?'data-act="rmmon" data-v="-1"':''}>‹</span><b>${MONTHS[mo]} ${y}</b><span class="rm-mi">${mons.map((m,i)=>`<i class="${i===mi?'on':''}" data-act="rmmon" data-v="${i-mi}">${MON[m[1]]}</i>`).join('')}</span><span class="cal-n${mi<mons.length-1?'':' off'}" ${mi<mons.length-1?'data-act="rmmon" data-v="1"':''}>›</span>
-   <span class="rm-key"><span><i class="k-b"></i>Build</span><span><i class="k-p"></i>Promotion</span><span><i class="k-l"></i>Live</span><span><i class="k-c"></i>Cart</span><span><i class="k-u"></i>AfterHarvest at work</span><span><i class="k-y"></i>You</span></span></div>
-  <div class="rm-dh">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<i>${d}</i>`).join('')}</div>
-  <div class="rm-grid" style="grid-template-rows:repeat(${rows.length},1fr)">${rows.map(m=>[0,1,2,3,4,5,6].map(k=>{const d=m+k*DAY,o=Math.round((d-D)/DAY),ph=rmPhase(o),n=usOn(d),ys=youOn(d),ms=RM_MS.find(x=>x[0]===o),out=new Date(d).getMonth()!==mo;
-   return `<div class="rm-day ph-${ph||'n'}${out?' out':''}${d===today?' today':''}" data-act="rmweek" data-v="${mondayOf(d)}">
-    <div class="rm-dn">${new Date(d).getDate()}${ms?`<em class="ms">${ms[1]}</em>`:''}</div>
-    ${ys.filter(x=>!x.len||x.d===o||new Date(d).getDay()===1).slice(0,2).map(x=>`<span class="rm-pin${x.live?' lv':''}" data-act="rmtask" data-v="${x.id}">${sicon(x.ic,15)}<b>${x.t}</b></span>`).join('')}
-    ${ys.some(x=>x.len&&x.d!==o&&new Date(d).getDay()!==1)?'<span class="rm-cont"></span>':''}
-    ${n?`<span class="rm-us" title="${n} AfterHarvest jobs today">${'<i></i>'.repeat(Math.min(n,12))}<small>${n}</small></span>`:''}</div>`;}).join('')).join('')}</div>`;}
+ if(view!=='week'){body=trackerHTML(D);}
  else{const w0=mondayOf(st),wn=Math.round((mondayOf(en)-w0)/(7*DAY))+1;let wk=S.rmWeek&&S.rmWeek>=w0&&S.rmWeek<=w0+(wn-1)*7*DAY?S.rmWeek:null;
   if(!wk){const tw=mondayOf(Date.now());wk=tw>=w0&&tw<=w0+(wn-1)*7*DAY?tw:w0;}S.rmWeek=wk;const wi=Math.round((wk-w0)/(7*DAY));
   const days=[0,1,2,3,4,5,6].map(k=>wk+k*DAY),o0=Math.round((wk-D)/DAY),ph=rmPhase(o0+3)||rmPhase(o0)||rmPhase(o0+6);
-  const ys=RM_YOU.filter(y=>y.d<=o0+6&&y.d+(y.len||1)-1>=o0),us=RM_US.filter(u=>u.a<=o0+6&&u.b>=o0);
+  const ys=YOUD(D).filter(y=>y.d<=o0+6&&y.d+(y.len||1)-1>=o0),us=RM_US.filter(u=>u.a<=o0+6&&u.b>=o0);
   const col=(a,b)=>`grid-column:${Math.max(0,a-o0)+1}/${Math.min(6,b-o0)+2}`;
   body=`<div class="rm-nav"><span class="cal-n${wi>0?'':' off'}" ${wi>0?`data-act="rmweek" data-v="${wk-7*DAY}"`:''}>‹</span><b>Week ${wi+1} of ${wn}</b><span class="rm-ph ph-${ph||'n'}">${rmName[ph]||'Before the plan'}</span><span class="cal-n${wi<wn-1?'':' off'}" ${wi<wn-1?`data-act="rmweek" data-v="${wk+7*DAY}"`:''}>›</span>
    <span class="rm-wsum">This week: <b>${ys.length?ys.length+' step'+(ys.length>1?'s':'')+' for you':'nothing for you'}</b> · <b>${us.length} jobs</b> for AfterHarvest</span></div>
@@ -1514,6 +1594,7 @@ function act(k,el){
  else if(k==='hi'){S.hi=el.dataset.v;}
  else if(k==='alltasks'){S.allTasks=!S.allTasks;S.menu=null;}
  else if(k==='rmview'){S.rmView=el.dataset.v;}
+ else if(k==='rmstage'){S.rmStage=+el.dataset.v;}
  else if(k==='rmmon'){const {D}=rmD(),st=new Date(D-49*DAY);st.setDate(1);const mons=[];const c=new Date(st);while(c.getTime()<=D+13*DAY){mons.push([c.getFullYear(),c.getMonth()]);c.setMonth(c.getMonth()+1);}const mi=Math.max(0,mons.findIndex(m=>S.rmMonth&&m[0]===S.rmMonth[0]&&m[1]===S.rmMonth[1]));S.rmMonth=mons[Math.min(mons.length-1,Math.max(0,mi+(+el.dataset.v)))];}
  else if(k==='rmweek'){S.rmWeek=+el.dataset.v;S.rmView='week';}
  else if(k==='rmtask'){S.rmTask=el.dataset.v||null;}
