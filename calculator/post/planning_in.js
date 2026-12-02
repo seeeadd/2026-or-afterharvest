@@ -8,9 +8,9 @@
 // Every window looks out over a high-rise city, throws a shaft of sun and lays a patch of light on the floor.
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {P,rnd,canvas,woodTex,plasterTex,mat,crystalMat,geo,rbox,add,box} from './kit.js?v=1202095324';
-import * as PL from './plants.js?v=1202095324';
-import {tx,screenMat,chair,rug,pendant,track,BLACK,SCR} from './building.js?v=1202095324';
+import {P,rnd,canvas,woodTex,plasterTex,mat,crystalMat,geo,rbox,add,box} from './kit.js?v=1202131006';
+import * as PL from './plants.js?v=1202131006';
+import {tx,screenMat,chair,rug,pendant,track,BLACK,SCR} from './building.js?v=1202131006';
 const FONT="'Hanken Grotesk',system-ui,sans-serif";const V=(x,y,z)=>new THREE.Vector3(x,y,z);const DS=THREE.DoubleSide;
 
 /* ---------- the view: a high-rise city in daylight, as if the room were thirty floors up ---------- */

@@ -1290,6 +1290,12 @@ document.head.insertAdjacentHTML("beforeend",`<style>
 .isl-tx{padding:10px 14px 12px;height:66px;flex:none}.isl-tx b{display:block;font-size:15px;font-weight:700}.isl-tx span{display:block;font-size:12.5px;color:var(--mute);line-height:17px;margin-top:2px}
 .isl-ov{position:fixed;inset:0;z-index:80;background:#F7F1E6}.isl-ov iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .isl-x{position:absolute;left:50%;top:18px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:22px;background:#221E17;color:#FFFCF5;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 12px 30px -10px rgba(20,16,10,.6)}
+.wld{gap:10px!important}.wld-h{display:flex;align-items:center;gap:14px}.wld-sub{font-size:13px;color:var(--mute)}
+.wld-big{margin-left:auto;display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:12px;background:#221E17;color:#FFFCF5;font-size:14px;font-weight:650;cursor:pointer;white-space:nowrap}
+.wld-slot{flex:1;min-height:0;border-radius:16px;background:linear-gradient(180deg,#B9D0EA,#F3E9E2);display:flex;align-items:center;justify-content:center}.wld-ph{font-size:14px;font-weight:600;color:rgba(34,30,23,.5)}
+#wld{position:fixed;z-index:5;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px rgba(34,30,23,.06)}#wld iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+#wld.full{inset:0;width:auto;height:auto;border-radius:0;z-index:90}
+.wld-back{display:none;position:absolute;right:18px;top:calc(18px + env(safe-area-inset-top,0px));align-items:center;gap:7px;height:44px;padding:0 16px;border-radius:22px;background:#221E17;color:#FFFCF5;font:650 14px "Hanken Grotesk",system-ui,sans-serif;cursor:pointer;box-shadow:0 12px 30px -10px rgba(20,16,10,.6)}#wld.full .wld-back{display:flex}
 </style>`);
 document.body.insertAdjacentHTML("afterbegin",ST_DEFS);
 icon=(n,z)=>sicon(n,Math.round(z*1.2));
@@ -1597,6 +1603,16 @@ function trackerHTML(D){const today=dayNoon(Date.now()),ot=Math.round((today-D)/
    <div class="tk-col you"><div class="tk-ch">Your part<span>${ys.length?ys.length+' step'+(ys.length>1?'s':''):'nothing new'}</span></div>
     ${ys.length?ys.map(y=>`<span class="tk-y${y.live?' lv':''}" data-act="rmtask" data-v="${y.id}">${sicon(y.ic,20)}<span><b>${y.t}</b><small>${y.time} · ${fmtD(D+Math.max(y.d,st.a)*DAY)}</small></span></span>`).join(''):'<div class="tk-none">Nothing for you here. We are working on it.</div>'}</div></div></div>`;}
 
+function worldHTML(){return `<div class="card rm wld"><div class="wld-h"><div class="h3 two sec-h">${secIc('timeline')}<em>Your launch <span>world</span></em></div><span class="wld-sub">Every stage of your launch is an island, in the order it runs. Tap one to look inside.</span><span class="wld-big" data-act="wldfull"><svg width="15" height="15" viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Full screen</span></div><div class="wld-slot" id="wldslot"><span class="wld-ph">Loading the islands</span></div></div>`;}
+function syncWorld(){let w=document.getElementById('wld');const slot=document.getElementById('wldslot');
+ if(!w){if(!slot)return;w=document.createElement('div');w.id='wld';w.innerHTML='<iframe src="world/index.html" title="Your launch world" allow="fullscreen"></iframe><span class="wld-back" data-wb><svg width="15" height="15" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to your dashboard</span>';document.body.appendChild(w);w.querySelector('[data-wb]').onclick=()=>{S.wldFull=false;syncWorld();};}
+ const fr=w.querySelector('iframe'),say=m=>{try{fr.contentWindow.postMessage(m,'*');}catch(e){}};
+ const over=S.menu||S.drawer||S.hist||S.calM||S.edit||S.a2hs;
+ if(S.tab!=='plan'||!slot||(over&&!S.wldFull)){w.style.visibility='hidden';w.style.pointerEvents='none';say({pause:true});return;}
+ w.style.visibility='visible';w.style.pointerEvents='auto';say({pause:false});
+ if(S.wldFull){w.className='full';w.style.left=w.style.top='0px';w.style.width=w.style.height='';}
+ else{const r=slot.getBoundingClientRect();w.className='';w.style.left=r.left+'px';w.style.top=r.top+'px';w.style.width=r.width+'px';w.style.height=r.height+'px';}}
+addEventListener('resize',()=>requestAnimationFrame(syncWorld));
 function roadmapHTML(){const {D,ex}=rmD(),view=S.rmView||'month',st=D-49*DAY,en=D+13*DAY;
  const usOn=d=>{const o=Math.round((d-D)/DAY),wd=new Date(d).getDay();return RM_US.filter(u=>o>=u.a&&o<=u.b).length*(wd===0||wd===6?0:1);};
  const youOn=d=>{const o=Math.round((d-D)/DAY);return YOUD(D).filter(y=>o>=y.d&&o<=y.d+(y.len||1)-1);};
@@ -1903,7 +1919,7 @@ const goal=`${sheet(`<div class="h3" style="white-space:nowrap">To make ${money(
   ${[[est?'You have today (estimated)':'You have today',T.list,'#CFC6B5',''],['Realistic needs',ga.list,'var(--c2)',ga.list>T.list?fmt(ga.list-T.list)+' more':'you have it'],['Optimistic needs',gb.list,'var(--c1)',gb.list>T.list?fmt(gb.list-T.list)+' more':'you have it']].map(x=>`<div style="display:grid;grid-template-columns:150px 1fr 110px;align-items:center;gap:12px;margin-top:8px"><div style="font-size:15px;font-weight:600">${x[0]}<div style="font-size:14px;color:var(--mute);font-weight:500">${fmt(x[1])}</div></div><div class="sqs" style="display:flex;flex-wrap:wrap;gap:2px">${Array.from({length:Math.ceil(x[1]/UNIT)},(_,q)=>`<i style="width:7px;height:13px;border-radius:2px;background:${x[3]&&q<Math.ceil(T.list/UNIT)?'#D6CDBC':x[2]}"></i>`).join('')}</div><div style="text-align:right;font-size:15px;font-weight:650">${x[3]}</div></div>`).join('')}
 </div> </div>`;
 // ---------- plan ----------
-const plan=roadmapHTML();
+const plan=worldHTML();
 const menu=MENU?(()=>{const m=MENU,o=m.s?b:a,L=o.list,base=run(L,S.price,m.s),
   opts={reg:[[REG[0],'realistic'],[REG[1],'optimistic']],show:[[SHOW,'planning rate']],buy:[[BUY[band(S.price)],'realistic'],[BUY[band(S.price)]*4/3,'optimistic']],vip:[[VIPT,'planning rate']]}[m.k],
   name={reg:'registered, of your list',show:'showed up live, of registered',buy:'bought, of registered',vip:'VIP tickets, of registered'}[m.k],
@@ -1937,7 +1953,7 @@ function commit(key){const el=document.getElementById('in-'+key);if(!el)return;i
  else{const v=Math.round(parseFloat(String(el.value).replace(/[^0-9.]/g,'')));if(key==='list'&&S.est&&!(v>0)){S.list=0;}else if(v>0){if(key==='list'){S.list=v;}else S[key]=v;}}S.edit=null;render();}
 // keep every scrolled panel where it was when a tap re-renders the screen
 {const R0=render;render=function(){const m={},n={};document.querySelectorAll('#root *').forEach(el=>{if(el.scrollTop>0||el.scrollLeft>0){const k=el.id||el.className;n[k]=(n[k]||0)+1;m[k+'|'+n[k]]=[el.scrollTop,el.scrollLeft];}});
- const r=R0.apply(this,arguments);const c={};document.querySelectorAll('#root *').forEach(el=>{const k=el.id||el.className;c[k]=(c[k]||0)+1;const v=m[k+'|'+c[k]];if(v){el.scrollTop=v[0];el.scrollLeft=v[1];}});return r;};}
+ const r=R0.apply(this,arguments);requestAnimationFrame(syncWorld);const c={};document.querySelectorAll('#root *').forEach(el=>{const k=el.id||el.className;c[k]=(c[k]||0)+1;const v=m[k+'|'+c[k]];if(v){el.scrollTop=v[0];el.scrollLeft=v[1];}});return r;};}
 // ?debug: a small on-screen log of what Safari does with full screen
 const DBG=/[?&]debug/.test(location.search);
 function dlog(m){if(!DBG)return;let p=document.getElementById('dbg');if(!p){p=document.createElement('div');p.id='dbg';p.style.cssText='position:fixed;right:8px;bottom:8px;z-index:99999;width:360px;max-height:46vh;overflow:auto;background:rgba(20,18,14,.88);color:#fff;font:12px/16px ui-monospace,Menlo,monospace;padding:8px 10px;border-radius:10px;pointer-events:none;white-space:pre-wrap';document.body.appendChild(p);}
@@ -2048,7 +2064,7 @@ function act(k,el){
  else if(k==='advfull'){S.advFull=el.dataset.v||null;S.edit=null;S.menu=null;}
  else if(k==='ev'){S.ev=+el.dataset.v;}
  else if(k==='latr'){S.laterReal=el.dataset.v==='1';}
- else if(k==='island'){S.island=el.dataset.v||null;}else if(k==='ladcase'){S.ladCase=+el.dataset.v;}else if(k==='mcase'){S.mCase=+el.dataset.v;}
+ else if(k==='island'){S.island=el.dataset.v||null;}else if(k==='wldfull'){S.wldFull=true;}else if(k==='ladcase'){S.ladCase=+el.dataset.v;}else if(k==='mcase'){S.mCase=+el.dataset.v;}
  else if(k==='adv'){S.adv=true;S.tab='estimate';S.menu=null;S.edit=null;}
  else if(k==='simple'){S.adv=false;S.menu=null;S.edit=null;}
  else if(k==='uselast'){const LL=S.lastList,LB=S.lastBuy,o=run(reach().r,S.price,0,S.ov[0]);if(LL&&LB)S.ov[0].buy=Math.round(LB/LL*1e8/o.rr);}
