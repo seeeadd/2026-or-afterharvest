@@ -6,10 +6,10 @@
 // the ribbed oval desk, the tiger chair corner). Outside: warm red brick, black shopfront windows, gold lettering.
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {P,rnd,canvas,woodTex,plasterTex,mat,crystalMat,geo,rbox,add,box} from './kit.js';
-import * as PL from './plants.js';
-import {tx,screenMat,chair,rug,pendant,track,BLACK,SCR} from './building.js';
-import {cityWindow,bookStack,cup,laptop,lamp,framed,photo,hangingPlant,officeChair,macbook,ipad,wallPlane,BOOKC} from './planning_in.js';
+import {P,rnd,canvas,woodTex,plasterTex,mat,crystalMat,geo,rbox,add,box} from './kit.js?v=1202091507';
+import * as PL from './plants.js?v=1202091507';
+import {tx,screenMat,chair,rug,pendant,track,BLACK,SCR} from './building.js?v=1202091507';
+import {cityWindow,bookStack,cup,laptop,lamp,framed,photo,hangingPlant,officeChair,macbook,ipad,wallPlane,BOOKC} from './planning_in.js?v=1202091507';
 
 export const W=26,D=11,F=4.4,BACK=-D/2,TOP=2*F;
 const FONT="'Fraunces',Georgia,serif";const V=(x,y,z)=>new THREE.Vector3(x,y,z);const DS=THREE.DoubleSide;
@@ -376,3 +376,4 @@ export function buildOffer(B){const X=tx();const A={screens:[],holo:[]};const in
   noor:{x:9.6,y:F+.09,z:-3.9,ry:Math.PI,room:'samples',shot:'board'},
   gus:{x:11.2,y:F+.09,z:3.2,ry:-2.3,room:'samples',seat:.58,shot:'facing'}};
  return A;}
+export {gardenView,planks,brickOut,giftBox,paper};

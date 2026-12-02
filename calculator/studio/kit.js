@@ -10,6 +10,7 @@ import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
 export const P={egg:'#F9F9F7',sand:'#E8E0CF',ink:'#262119',yolk:'#C98F2E',wheat:'#C89B4B',sage:'#8A9068',dusk:'#B6AFC4',plum:'#6E6079',rose:'#C77E82',rust:'#B06A4A',poppy:'#B0503C',olive:'#5C5340',umber:'#58513F'};
 export const U={time:{value:0}};
@@ -19,7 +20,7 @@ const rnd=(()=>{let s=11;return ()=>(s=(s*16807)%2147483647)/2147483647;})();exp
 /* ---------- renderer, light, post ---------- */
 export function setup(el,{fov=24}={}){
  const R=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});const TOUCH=(navigator.maxTouchPoints||0)>1;R.setPixelRatio(Math.min(TOUCH?1.5:2,devicePixelRatio||1));R.setSize(innerWidth,innerHeight);
- R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.NoToneMapping;el.appendChild(R.domElement);
+ R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.NoToneMapping;el.appendChild(R.domElement);
  const scene=new THREE.Scene();scene.background=skyTex();
  const pm=new THREE.PMREMGenerator(R);const env=pm.fromScene(new RoomEnvironment(),.04).texture;ENV.tex=env;
  const cam=new THREE.PerspectiveCamera(fov,innerWidth/innerHeight,1,800);
@@ -33,14 +34,18 @@ export function setup(el,{fov=24}={}){
  const tilt=new ShaderPass(TILT);comp.addPass(tilt);
  comp.addPass(new OutputPass());
  const grade=new ShaderPass(GRADE);comp.addPass(grade);
- addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight);comp.setSize(innerWidth,innerHeight);});
- window.__kit={R,scene,cam,sun,comp,ao};return {R,scene,cam,sun,comp,env,tilt,ao,bloom};}
+ addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight);comp.setSize(innerWidth,innerHeight);R.shadowMap.needsUpdate=true;});
+ const Q={lvl:0,frames:0,acc:0,last:0,max:TOUCH?1.5:2};
+ const steps=[()=>{ao.enabled=false;},()=>{R.setPixelRatio(Math.min(1.25,devicePixelRatio||1));comp.setPixelRatio(R.getPixelRatio());},()=>{tilt.enabled=false;bloom.strength=.2;},()=>{R.setPixelRatio(1);comp.setPixelRatio(1);R.shadowMap.type=THREE.PCFShadowMap;sun.shadow.mapSize.set(1024,1024);sun.shadow.map?.dispose();sun.shadow.map=null;}];
+ let sf=0;const render0=comp.render.bind(comp);comp.render=(d)=>{const t=performance.now();if(sf<4){sf++;R.shadowMap.needsUpdate=true;}if(Q.last){const dt=t-Q.last;if(dt<250){Q.acc+=dt;Q.frames++;}}Q.last=t;
+  if(Q.frames>=90){const avg=Q.acc/Q.frames;Q.acc=0;Q.frames=0;if(avg>24&&Q.lvl<steps.length){steps[Q.lvl++]();R.shadowMap.needsUpdate=true;}}render0(d);};
+ window.__kit={R,scene,cam,sun,comp,ao,Q,shadowsNow:()=>{R.shadowMap.needsUpdate=true;}};return {R,scene,cam,sun,comp,env,tilt,ao,bloom};}
 // tilt-shift: sharp band in the middle, soft above and below (a miniature on a table)
 const TILT={uniforms:{tDiffuse:{value:null},focus:{value:.52},band:{value:.26},amt:{value:1.5},res:{value:new THREE.Vector2(1,1)}},
  vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
  fragmentShader:`uniform sampler2D tDiffuse;uniform float focus,band,amt;varying vec2 vUv;
  void main(){float d=max(0.,abs(vUv.y-focus)-band)/(1.-band);float r=d*d*amt/600.;vec4 c=vec4(0.);float t=0.;
-  for(int i=-3;i<=3;i++)for(int j=-3;j<=3;j++){vec2 o=vec2(float(i),float(j))*r;float w=1.-length(vec2(i,j))/5.;c+=texture2D(tDiffuse,vUv+o)*w;t+=w;}
+  for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++){vec2 o=vec2(float(i),float(j))*r*1.5;float w=1.-length(vec2(i,j))/3.6;c+=texture2D(tDiffuse,vUv+o)*w;t+=w;}
   gl_FragColor=c/t;}`};
 // warm grade: lifted, slightly warm shadows, creamy highlights, a touch less saturation, soft vignette
 const GRADE={uniforms:{tDiffuse:{value:null}},vertexShader:TILT.vertexShader,
@@ -90,8 +95,8 @@ export function mat(col,o={}){const k=col+JSON.stringify(o,(k2,v)=>v&&v.isTextur
  const m=new THREE.MeshStandardMaterial({color:col,roughness:o.rough??.86,metalness:0,map:o.map||null,bumpMap:o.bump?(o.map||null):null,bumpScale:o.bump||0,transparent:!!o.opacity,opacity:o.opacity??1,side:o.side||THREE.FrontSide,emissive:o.glow||'#000',emissiveIntensity:o.glow?1:0});return MC[k]=m;}
 export function crystalMat(col){const k='cr'+col;if(MC[k])return MC[k];const c=new THREE.Color(col);
  // clear quartz: nearly colourless, bright facet edges, a faint tint from the brand colour and a soft rainbow sheen
- const tint=new THREE.Color('#F7F5FB').lerp(c,.12);
- const m=new THREE.MeshPhysicalMaterial({color:tint,roughness:.04,metalness:.12,clearcoat:1,clearcoatRoughness:.02,flatShading:true,transparent:true,opacity:.82,emissive:tint,emissiveIntensity:.16,iridescence:.45,iridescenceIOR:1.5,iridescenceThicknessRange:[300,700],specularIntensity:1,envMap:ENV.tex,envMapIntensity:2.2,depthWrite:true});
+ const tint=new THREE.Color('#FBF0F0').lerp(c,.05).lerp(new THREE.Color('#E99B98'),.24);// a soft rose blush, never green
+ const m=new THREE.MeshPhysicalMaterial({color:tint,roughness:.04,metalness:0,clearcoat:1,clearcoatRoughness:.02,flatShading:true,transparent:true,opacity:.84,emissive:new THREE.Color('#E58E8A'),emissiveIntensity:.34,iridescence:0,sheen:.8,sheenColor:new THREE.Color('#F09A94'),sheenRoughness:.25,attenuationColor:new THREE.Color('#E8A0A0'),specularIntensity:1,specularColor:new THREE.Color('#FFD6D2'),envMap:ENV.tex,envMapIntensity:.55,depthWrite:true});
  return MC[k]=m;}
 
 /* ---------- shapes ---------- */
@@ -160,3 +165,35 @@ export function glints(parent,targets,n=6){const t=canvas(64,64,(c)=>{const g=c.
  const sm=new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});const out=[];
  for(let i=0;i<n;i++){const s=new THREE.Sprite(sm.clone());s.scale.setScalar(.9);parent.add(s);out.push({s,i,tg:targets[i%targets.length],ph:rnd()*10});}
  return t2=>out.forEach(o=>{const k=((t2*.35+o.ph)%3)/3;const p=o.tg();o.s.position.set(p.x,p.y,p.z);o.s.material.opacity=Math.max(0,Math.sin(k*Math.PI*2))**3;o.s.material.rotation=t2;});}
+
+/* ============ performance: bake static meshes, a light budget, adaptive quality ============
+   bake(root,{keep}) turns every static mesh under root into a handful of meshes, one per material (and shadow flag),
+   in root's own space. Anything animated must be listed in keep (its whole subtree is left alone); InstancedMeshes,
+   invisible meshes and materials with their own shader hooks (swaying leaves) are left alone too. */
+export function collectRefs(...objs){const out=new Set(),seen=new Set();const walk=(v,d)=>{if(!v||typeof v!=='object'||seen.has(v)||d>4)return;seen.add(v);if(v.isObject3D){out.add(v);return;}if(v.isTexture||v.isMaterial||v.isBufferGeometry)return;for(const k in v)walk(v[k],d+1);};objs.forEach(o=>walk(o,0));return out;}
+const VCM={};
+export function bake(root,{keep=new Set(),minCaster=.12,freezeKept=false}={}){root.updateMatrixWorld(true);if(freezeKept)keep.forEach(k=>k.traverse&&k.traverse(o=>{if(o.isMesh&&o!==root)o.castShadow=false;}));const inv=new THREE.Matrix4().copy(root.matrixWorld).invert();
+ const skip=new Set();keep.forEach(k=>k.traverse&&k.traverse(o=>skip.add(o)));
+ const buckets=new Map(),done=[];const m4=new THREE.Matrix4(),sph=new THREE.Sphere();
+ const visible=o=>{for(let p=o;p&&p!==root;p=p.parent)if(!p.visible)return false;return true;};
+ const prep=(g,mx)=>{let n=g.index?g.toNonIndexed():g.clone();for(const k of Object.keys(n.attributes))if(!['position','normal','uv'].includes(k))n.deleteAttribute(k);n.morphAttributes={};
+  if(!n.attributes.normal)n.computeVertexNormals();if(!n.attributes.uv)n.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(n.attributes.position.count*2),2));
+  n.applyMatrix4(mx);if(mx.determinant()<0){const p=n.attributes.position.array,no=n.attributes.normal.array,uv=n.attributes.uv.array;for(let i=0;i<p.length;i+=9){for(let k=0;k<3;k++){[p[i+3+k],p[i+6+k]]=[p[i+6+k],p[i+3+k]];[no[i+3+k],no[i+6+k]]=[no[i+6+k],no[i+3+k]];}const j=i/9*6;[uv[j+2],uv[j+4]]=[uv[j+4],uv[j+2]];[uv[j+3],uv[j+5]]=[uv[j+5],uv[j+3]];}}return n;};
+ const slice=(g,start,count)=>{const s=new THREE.BufferGeometry();for(const k of ['position','normal','uv']){const a=g.attributes[k];s.setAttribute(k,new THREE.BufferAttribute(a.array.slice(start*a.itemSize,(start+count)*a.itemSize),a.itemSize));}return s;};
+ // plain-colour materials (no textures, opaque) share one material per finish, with the colour baked into the vertices
+ const plain=m=>!m.transparent&&!m.map&&!m.bumpMap&&!m.alphaMap&&!m.emissiveMap&&!m.normalMap&&!m.envMap&&m.visible&&(m.type==='MeshStandardMaterial'||m.type==='MeshBasicMaterial')&&(m.type==='MeshBasicMaterial'||!m.emissive||m.emissiveIntensity===0||m.emissive.getHex()===0);
+ const push=(m,g,cast)=>{let key,mm=m;
+  if(plain(m)){key=(m.type==='MeshBasicMaterial'?'B':'S')+'|'+(m.roughness??0).toFixed(2)+'|'+(m.metalness??0).toFixed(2)+'|'+m.side+'|'+(m.flatShading?1:0)+'|'+(m.toneMapped?1:0);mm=VCM[key]||(VCM[key]=m.type==='MeshBasicMaterial'?new THREE.MeshBasicMaterial({vertexColors:true,side:m.side,toneMapped:m.toneMapped}):new THREE.MeshStandardMaterial({vertexColors:true,roughness:m.roughness,metalness:m.metalness,side:m.side,flatShading:m.flatShading}));
+   const n=g.attributes.position.count,c=new Float32Array(n*3);for(let i=0;i<n;i++){c[i*3]=m.color.r;c[i*3+1]=m.color.g;c[i*3+2]=m.color.b;}g.setAttribute('color',new THREE.BufferAttribute(c,3));}
+  key=(key||m.uuid)+(cast?'c':'');let b=buckets.get(key);if(!b)buckets.set(key,b={m:mm,cast,list:[]});b.list.push(g);};
+ root.traverse(o=>{if(o===root||!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||skip.has(o)||!o.geometry?.attributes?.position||!visible(o))return;
+  const ms=Array.isArray(o.material)?o.material:[o.material];if(ms.some(m=>Object.prototype.hasOwnProperty.call(m,'onBeforeCompile')||m.isShaderMaterial))return;
+  m4.multiplyMatrices(inv,o.matrixWorld);if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();sph.copy(o.geometry.boundingSphere).applyMatrix4(o.matrixWorld);
+  const cast=o.castShadow&&sph.radius>=minCaster;const g=prep(o.geometry,m4);
+  if(Array.isArray(o.material)){const groups=g.groups.length?g.groups:[{start:0,count:g.attributes.position.count,materialIndex:0}];for(const gr of groups){const cnt=Math.min(gr.count,g.attributes.position.count-gr.start);if(cnt>0)push(o.material[gr.materialIndex],slice(g,gr.start,cnt),cast);}}
+  else push(o.material,g,cast);done.push(o);});
+ for(const o of done){for(const c of [...o.children])if(!done.includes(c))o.parent.attach(c);o.parent.remove(o);}
+ for(const {m,cast,list} of buckets.values()){list.forEach(g=>{g.groups=[];});const g=mergeGeometries(list,false);if(!g)continue;g.computeBoundingSphere();const mesh=new THREE.Mesh(g,m);mesh.castShadow=cast;mesh.receiveShadow=true;mesh.matrixAutoUpdate=false;mesh.userData.baked=true;root.add(mesh);}
+ return {merged:done.length,meshes:buckets.size};}
+// keep only the strongest point and spot lights (each extra light costs every pixel of every surface)
+export function lightBudget(scene,n){const ls=[];scene.traverse(o=>{if(o.isPointLight||o.isSpotLight)ls.push(o);});ls.sort((a,b)=>b.intensity*(b.distance||40)-a.intensity*(a.distance||40));ls.slice(n).forEach(l=>{l.parent.remove(l);});return ls.length;}

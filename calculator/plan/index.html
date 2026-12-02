@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Planning office"><meta name="theme-color" content="#F6F2F4"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../icon-180.png"><style>[hidden]{display:none!important}html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#c canvas{touch-action:none}</style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Planning office"><meta name="theme-color" content="#F6F2F4"><link rel="manifest" href="manifest.webmanifest?v=1202091507"><link rel="apple-touch-icon" href="../icon-180.png"><style>[hidden]{display:none!important}html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#c canvas{touch-action:none}</style>
 <title>Planning Office</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700;800&display=swap">
 <style>:root{color-scheme:light}html,body{margin:0;height:100%;overflow:hidden;background:#F6F2F4;font-family:'Hanken Grotesk',system-ui,sans-serif}#c{position:fixed;inset:0}:root{--ink:#262119;--ink2:#58513F;--mute:#8C8273;--yolk:#C98F2E;--sage:#8A9068;--dusk:#B6AFC4;--rose:#C77E82;--crew:#3E6B57;--now:#C0391B}
@@ -42,7 +42,10 @@ const apple=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform===
 const el=document.documentElement,req=el.requestFullscreen||el.webkitRequestFullscreen,ex=document.exitFullscreen||document.webkitExitFullscreen;const cur=()=>document.fullscreenElement||document.webkitFullscreenElement;
 const ICON_IN=b.innerHTML,ICON_OUT='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#262119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
 const sync=()=>{b.innerHTML=cur()?ICON_OUT:ICON_IN;b.setAttribute('aria-label',cur()?'Exit full screen':'Full screen');};document.addEventListener('fullscreenchange',sync);document.addEventListener('webkitfullscreenchange',sync);
-b.onclick=()=>{if(cur()){ex&&ex.call(document);return;}if(!req){g.style.display='flex';return;}try{const p=req.call(el);if(p&&p.catch)p.catch(()=>{g.style.display='flex';});}catch(_){g.style.display='flex';}};
+let want=true,tried=0;const enter=(guide)=>{if(!req){if(guide)g.style.display='flex';return;}try{const p=req.call(el);if(p&&p.catch)p.catch(()=>{if(guide)g.style.display='flex';});}catch(_){if(guide)g.style.display='flex';}};
+// full screen comes on with the first tap anywhere and comes back after Safari drops it; only the button turns it off
+document.addEventListener('pointerup',e=>{if(want&&!cur()&&!b.contains(e.target)&&!h.contains(e.target)&&g.style.display!=='flex')enter(false);},true);
+b.onclick=()=>{if(cur()){want=false;ex&&ex.call(document);return;}want=true;enter(true);};
 h.onclick=()=>{g.style.display='flex';};document.getElementById('fsclose').onclick=()=>g.style.display='none';})();</script>
 
 <div style="position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:8px 14px;border-radius:14px;background:rgba(252,250,246,.86);box-shadow:0 6px 18px -10px rgba(38,33,25,.5);font-size:13px;font-weight:700;color:#58513F;white-space:nowrap;pointer-events:none;z-index:2">Tap a room or anyone in it · drag to turn · pinch to zoom</div><div id="ui"></div><aside id="card" hidden></aside>
@@ -50,12 +53,12 @@ h.onclick=()=>{g.style.display='flex';};document.getElementById('fsclose').oncli
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {P,U,rnd,setup,canvas,grassTex,plasterTex,woodTex,mat,crystalMat,geo,rbox,add,box,blob,leafTree,crystalTree,meadow,glints} from './kit.js';
-import {CREW,makePerson,pose} from './people.js';
-import {buildPlanning,ROOMS,F,D,W,TOP} from './planning.js';
-import {YOU} from './live.js';
-import * as PL from './plants.js';
-import {MOCK,ensureCSS,startTimecode} from './mocks.js';
+import {P,U,rnd,setup,canvas,grassTex,plasterTex,woodTex,mat,crystalMat,geo,rbox,add,box,blob,leafTree,crystalTree,meadow,glints,bake,collectRefs,lightBudget} from './kit.js?v=1202091507';
+import {CREW,makePerson,pose} from './people.js?v=1202091507';
+import {buildPlanning,ROOMS,F,D,W,TOP} from './planning.js?v=1202091507';
+import {YOU} from './live.js?v=1202091507';
+import * as PL from './plants.js?v=1202091507';
+import {MOCK,ensureCSS,startTimecode} from './mocks.js?v=1202091507';
 ensureCSS();await document.fonts.ready;
 const {R,scene,cam,comp,sun}=setup(document.getElementById('c'));
 sun.shadow.camera.left=-38;sun.shadow.camera.right=38;sun.shadow.camera.top=38;sun.shadow.camera.bottom=-38;sun.shadow.camera.far=160;sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set((navigator.maxTouchPoints||0)>1?2048:4096,(navigator.maxTouchPoints||0)>1?2048:4096);sun.position.set(-34,48,30);
@@ -75,7 +78,7 @@ const IX=27,IZ=18;
  for(let i=0;i<120;i++){const a=rnd()*Math.PI*2,r=Math.sqrt(rnd());const x=Math.cos(a)*(IX-2)*r,z=Math.sin(a)*(IZ-2)*r;const len=(1-r*.7)*(6+rnd()*10)+1.5,rad=.6+rnd()*1.5;
   const g=new THREE.CylinderGeometry(rad,rad*.96,len,6,1);g.translate(0,-len/2,0);const tip=new THREE.ConeGeometry(rad*.96,rad*1.7,6);tip.rotateX(Math.PI);tip.translate(0,-len-rad*.85,0);
   const m=crystalMat(['#E9E4F2','#F4F1F8','#E6EEF4','#F1E9EE'][i%4]);const c1=add(isl,g,m,x,-3.2,z,false);c1.rotation.set((rnd()-.5)*.35,rnd()*3,(rnd()-.5)*.35);c1.add(new THREE.Mesh(tip,m));}}
-const shards=[];for(let i=0;i<14;i++){const m=crystalMat('#EEEAF4');const a=i/14*Math.PI*2+rnd()*.3;const s=add(scene,geo('osh',()=>new THREE.OctahedronGeometry(.6)),m,Math.cos(a)*34,-1+rnd()*9,Math.sin(a)*23,false);s.scale.set(.7+rnd()*.5,1.4+rnd()*.6,.7+rnd()*.5);s.userData.f=rnd()*6;shards.push(s);}
+const shards=[];for(let i=0;i<14;i++){const m=crystalMat('#EEEAF4');const a=i/14*Math.PI*2+rnd()*.3;const s=add(scene,geo('osh',()=>new THREE.OctahedronGeometry(.6)),m,Math.cos(a)*34,-1+rnd()*9,Math.sin(a)*23,false);s.castShadow=false;s.scale.set(.7+rnd()*.5,1.4+rnd()*.6,.7+rnd()*.5);s.userData.f=rnd()*6;shards.push(s);}
 
 /* ============ the planning house ============ */
 const B=new THREE.Group();B.position.set(0,.35,-3.4);isl.add(B);
@@ -121,6 +124,9 @@ for(const [x,z,c] of [[-6.8,5.0,'#F4B8C8'],[6.8,5.0,'#FFFFFF'],[-18,2,'#F2C14E']
 for(let i=0;i<14;i++)PL.tulip2(isl,-5.6+i*.85,.35,4.6+(i%2)*.25,['#F7F3EA','#F2C0C8','#F2C14E','#E9A0AE'][i%4],.38);
 const clear=['#ECE8F3','#F5F2F8','#E8EFF4'];[[-24,-4,4.2],[24,-5,4.6],[23,9,3.4]].forEach(([x,z,h],i)=>crystalTree(isl,x,z,h,[clear[i%3],clear[(i+1)%3],'#FFFFFF']));
 meadow(isl,380,()=>{const a=rnd()*Math.PI*2,r=Math.sqrt(rnd());return [Math.cos(a)*(IX-1.5)*r,Math.sin(a)*(IZ-1.5)*r];},(x,z)=>near(x,z+3.4));
+
+/* ============ performance: bake everything static into a few meshes, keep a light budget ============ */
+{const keepB=collectRefs(A);bake(B,{keep:keepB,freezeKept:true});const keepI=collectRefs(...[]);keepI.add(B);bake(isl,{keep:keepI});lightBudget(scene,(navigator.maxTouchPoints||0)>1?6:10);}
 
 /* ============ people ============ */
 const ROLE={noor:'Strategist. Draws the three days up.',rocco:'Numbers. Works out the offer and the price options.',remy:'Researcher. Reads every comment your buyers leave.',gus:'Producer. Has run live events for 30 years.',clem:'Planner. Keeps the wall up to date.',kofi:'Checkout. Plans how people pay.',wren:'Copywriter. Writes your emails in your voice.',lotte:'Designer. Turns the outline into slides.',suki:'Runs the kickoff with you.',pip:'Designer. Sketches the pages as you talk.',dash:'Web. Builds your sign-up page.',otis:'Producer\'s right hand. Books the dates.',bodhi:'Camera. Plans how the days get filmed.',you:'The creator. Agreeing the plan.',ines:'Email designer. Plans the sequence.'};
@@ -220,7 +226,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/
  if(fly){const k=Math.min(1,(now-fly.t0)/fly.ms),e=ease(k);ctl.target.lerpVectors(fly.ft,fly.tt,e);cam.position.lerpVectors(fly.fp,fly.tp,e);cam.fov=fly.f0+(FOV_T-fly.f0)*e;cam.updateProjectionMatrix();if(k>=1)fly=null;}
  else if(follow&&sel){const [tw,cw]=shotFor(sel);ctl.target.lerp(tw,.06);cam.position.lerp(cw,.06);}
  ctl.update();
- shards.forEach(s=>{s.position.y+=Math.sin(t+s.userData.f)*.004;s.rotation.y+=.004;});isl.position.y=Math.sin(t*.5)*.15;
+ shards.forEach(s=>{s.position.y+=Math.sin(t+s.userData.f)*.004;s.rotation.y+=.004;});
  const camD=cam.position.distanceTo(ctl.target);
  people.forEach((o,i)=>{const b=nowOf(o,t);let m=b[0];if(o.react&&t-o.react<1.4&&!['type','write'].includes(m))m='wave';
   const seat=o.sp.seat!=null,stand=!!o.sp.stand;

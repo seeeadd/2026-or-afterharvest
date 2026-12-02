@@ -4,6 +4,7 @@
 // longer legs. Faces switch between states (open, blink, talk, smile, laugh).
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {bake} from './kit.js?v=1202091507';
 
 export const CREW=[
  {id:'gus',name:'Gus',role:'Producer. Has run live events for 30 years.',skin:'#EFC6A2',age:1,build:1.08,
@@ -172,6 +173,10 @@ export function makePerson(s){
  const bt=ctex(64,64,c=>{const g=c.createRadialGradient(32,32,2,32,32,32);g.addColorStop(0,'rgba(40,28,48,.5)');g.addColorStop(1,'rgba(40,28,48,0)');c.fillStyle=g;c.fillRect(0,0,64,64);});
  const shd=new THREE.Mesh(G('pshadow',()=>new THREE.PlaneGeometry(.9,.75)),new THREE.MeshBasicMaterial({map:bt,transparent:true,depthWrite:false}));shd.rotation.x=-Math.PI/2;shd.position.y=.012;shd.renderOrder=1;root.add(shd);
  root.userData.shadow=shd;root.userData.rig={body,pelvis,torso,head,arms,legs};root.userData.faces=faces;root.userData.headMat=headMat;root.userData.t0=Math.random()*10;
+ // performance: each joint's pieces become a few meshes (one per material); people cast no real shadow (a soft blob, like AC)
+ {const joints=[body,pelvis,torso,head,...arms.flatMap(a=>[a.sh,a.el,a.wr]),...legs.flatMap(l=>[l.hip,l.knee,l.ankle])].filter(Boolean);
+  for(const j of joints){const others=new Set(joints.filter(x=>x!==j));others.add(shd);bake(j,{keep:others,minCaster:99});}
+  root.traverse(o=>{if(o.isMesh)o.castShadow=false;});}
  return root;}
 
 /* ---------- hair: solid volumes that sit on the head (a slightly bigger head shape, shifted up and back, so the
