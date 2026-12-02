@@ -4,7 +4,7 @@
 // longer legs. Faces switch between states (open, blink, talk, smile, laugh).
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {bake} from './kit.js?v=1202092207';
+import {bake} from './kit.js?v=1202095045';
 
 export const CREW=[
  {id:'gus',name:'Gus',role:'Producer. Has run live events for 30 years.',skin:'#EFC6A2',age:1,build:1.08,
