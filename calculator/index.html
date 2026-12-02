@@ -1281,6 +1281,15 @@ document.head.insertAdjacentHTML("beforeend",`<style>
 .v5you{flex-wrap:nowrap!important;max-width:none!important;align-items:center;gap:6px!important}.v5you small{width:auto!important;margin-right:4px;white-space:nowrap}.v5you span{white-space:nowrap}.v5big span b{font-weight:inherit;color:var(--ink2)}
 .v4scrim{background:rgba(247,241,230,.55)!important;backdrop-filter:blur(8px)!important}.v7lab{display:block;font-size:12.5px;color:var(--mute);margin-top:4px}.v4yg span{font-weight:500!important;font-size:26px!important}
 .v5sh{grid-template-columns:auto 1fr!important;row-gap:14px!important}.v5you{grid-column:1/-1;justify-content:flex-start!important}.v5big span{white-space:nowrap}.v4c .v4row{height:36px}.v4c .v4t{margin-bottom:16px!important}
+.isl-head{display:flex;align-items:baseline;gap:12px;margin:4px 2px 2px}.isl-head b{font-size:17px;font-weight:700}.isl-head span{font-size:13px;color:var(--mute)}.isl-head .isl-map{margin-left:auto;color:var(--ink);font-weight:650;cursor:pointer;white-space:nowrap}
+.isl-g{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:12px}
+.isl-t{position:relative;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(34,30,23,.06),0 16px 34px -24px rgba(34,30,23,.5);cursor:pointer;transition:transform .25s cubic-bezier(.3,0,.2,1)}.isl-t:active{transform:scale(.98)}
+.isl-im{position:relative;flex:1;min-height:0;background-size:cover;background-position:50% 46%;background-color:#EFE6D6}
+.isl-n{position:absolute;left:12px;top:12px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.88);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(34,30,23,.15)}
+.isl-ph{position:absolute;right:12px;top:12px;font-size:11.5px;font-weight:650;border-radius:999px;padding:3px 10px;background:rgba(255,255,255,.88);box-shadow:0 2px 6px rgba(34,30,23,.15)}
+.isl-tx{padding:10px 14px 12px;height:66px;flex:none}.isl-tx b{display:block;font-size:15px;font-weight:700}.isl-tx span{display:block;font-size:12.5px;color:var(--mute);line-height:17px;margin-top:2px}
+.isl-ov{position:fixed;inset:0;z-index:80;background:#F7F1E6}.isl-ov iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.isl-x{position:absolute;left:50%;top:18px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:22px;background:#221E17;color:#FFFCF5;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 12px 30px -10px rgba(20,16,10,.6)}
 </style>`);
 document.body.insertAdjacentHTML("afterbegin",ST_DEFS);
 icon=(n,z)=>sicon(n,Math.round(z*1.2));
@@ -1594,9 +1603,11 @@ function roadmapHTML(){const {D,ex}=rmD(),view=S.rmView||'month',st=D-49*DAY,en=
  const top=`<div class="rm-top"><div><div class="h3 two sec-h">${secIc('timeline')}<em>Your <span>roadmap</span></em></div>
   <div class="rm-sub">${ex?`Example dates. <span class="rm-pick" data-act="pick" data-v="event">Pick your live days ›</span>`:`Live ${fmtR(D)} · built 6 to 8 weeks ahead`}</div></div>
   <div class="rm-cnt"><div><span>Your part</span><b>${YOUD(D).length} steps</b><small>about 15–20 hours in all</small></div><div class="rm-bar"><i style="width:${YOUD(D).length/RM_US.length*100}%"></i></div><div class="us"><span>AfterHarvest</span><b>${RM_US.length} jobs</b><small>every weekday</small></div></div>
-  <div class="seg rm-seg"><span class="${view!=='week'?'on':''}" data-act="rmview" data-v="month">Roadmap</span><span class="${view==='week'?'on':''}" data-act="rmview" data-v="week">Week</span></div></div>`;
+  <div class="seg rm-seg"><span class="${view!=='week'?'on':''}" data-act="rmview" data-v="month">Roadmap</span><span class="${view==='week'?'on':''}" data-act="rmview" data-v="week">Week</span><span class="${view==='islands'?'on':''}" data-act="rmview" data-v="islands">Islands</span></div></div>`;
  let body='';
- if(view!=='week'){body=trackerHTML(D);}
+ if(view==='islands'){const ISL=[['plan','Planning office','b','Build','Where the plan, the numbers and the dates get set.'],['offer','Offer workshop','b','Build','Where your offer gets shaped for the event.'],['studio','Content studio','b','Build','Where the slides, pages and videos get made.'],['post','Post office','p','Promotion','Where every email and reminder goes out.'],['live','Live stage','l','Live','Where you teach the three live days.'],['shop','The shop','c','Cart open','Where every order gets rung up.']];
+  body=`<div class="isl-head"><b>Your launch, island by island</b><span>Each stage has its own island. Tap one to walk through it. Still being built.</span><span class="isl-map" data-act="island" data-v="map">See the whole map ›</span></div><div class="isl-g">${ISL.map((x,i)=>`<div class="isl-t" data-act="island" data-v="${x[0]}"><div class="isl-im" style="background-image:url('thumbs/${x[0]}.jpg')"><span class="isl-n">${i+1}</span><span class="isl-ph ph-${x[2]}">${x[3]}</span></div><div class="isl-tx"><b>${x[1]}</b><span>${x[4]}</span></div></div>`).join('')}</div>`;}
+ else if(view!=='week'){body=trackerHTML(D);}
  else{const w0=mondayOf(st),wn=Math.round((mondayOf(en)-w0)/(7*DAY))+1;let wk=S.rmWeek&&S.rmWeek>=w0&&S.rmWeek<=w0+(wn-1)*7*DAY?S.rmWeek:null;
   if(!wk){const tw=mondayOf(Date.now());wk=tw>=w0&&tw<=w0+(wn-1)*7*DAY?tw:w0;}S.rmWeek=wk;const wi=Math.round((wk-w0)/(7*DAY));
   const days=[0,1,2,3,4,5,6].map(k=>wk+k*DAY),o0=Math.round((wk-D)/DAY),ph=rmPhase(o0+3)||rmPhase(o0)||rmPhase(o0+6);
@@ -1607,7 +1618,7 @@ function roadmapHTML(){const {D,ex}=rmD(),view=S.rmView||'month',st=D-49*DAY,en=
   <div class="rw"><div class="rw-dh"><span></span>${days.map(d=>{const o=Math.round((d-D)/DAY),ms=RM_MS.find(x=>x[0]===o);return `<i class="ph-${rmPhase(o)||'n'}"><b>${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][new Date(d).getDay()===0?6:new Date(d).getDay()-1]}</b>${fmtD(d)}${ms?`<em>${ms[1]}</em>`:''}</i>`;}).join('')}</div>
    <div class="rw-lane you"><span class="rw-lab"><i></i>You</span><div class="rw-g">${ys.length?ys.map(y=>`<span class="rw-y${y.live?' lv':''}" style="${col(y.d,y.d+(y.len||1)-1)}" data-act="rmtask" data-v="${y.id}">${sicon(y.ic,20)}<span><b>${y.t}</b><small>${y.time}</small></span></span>`).join(''):'<span class="rw-none">Nothing for you this week. We are building.</span>'}</div></div>
    <div class="rw-lane us"><span class="rw-lab"><i></i>After&shy;Harvest</span><div class="rw-g rw-ug">${us.map(u=>`<span class="rw-u" style="${col(u.a,u.b)}" data-act="rmtask" data-v="${u.id}"><b>${u.t}</b><small>${u.what}</small></span>`).join('')}</div></div></div>`;}
- return `<div class="card rm" id="roadmap">${top}${body}<div class="rm-foot">A typical plan. Dates move with your schedule. Tap any day, step or job for the details.</div></div>`;}
+ return `<div class="card rm" id="roadmap">${top}${body}<div class="rm-foot">${view==='islands'?'A first look at each island. More rooms and details are on the way.':'A typical plan. Dates move with your schedule. Tap any day, step or job for the details.'}</div></div>${S.island?`<div class="isl-ov"><iframe src="${S.island}/index.html" title="Island" allow="fullscreen"></iframe><span class="isl-x" data-act="island" data-v=""><svg width="14" height="14" viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Back to your plan</span></div>`:''}`;}
 
 function heroLine(k){const {X,Y,pts}=chartData(),W=1000,H=200,px=L=>L/X*W,py=v=>H-v/Y*H*.9;
  const line=pts.map((p,i)=>(i?'L':'M')+px(p[0]).toFixed(1)+' '+py(p[k]).toFixed(1)).join(''),o=k===1?a:b;
@@ -2037,7 +2048,7 @@ function act(k,el){
  else if(k==='advfull'){S.advFull=el.dataset.v||null;S.edit=null;S.menu=null;}
  else if(k==='ev'){S.ev=+el.dataset.v;}
  else if(k==='latr'){S.laterReal=el.dataset.v==='1';}
- else if(k==='ladcase'){S.ladCase=+el.dataset.v;}else if(k==='mcase'){S.mCase=+el.dataset.v;}
+ else if(k==='island'){S.island=el.dataset.v||null;}else if(k==='ladcase'){S.ladCase=+el.dataset.v;}else if(k==='mcase'){S.mCase=+el.dataset.v;}
  else if(k==='adv'){S.adv=true;S.tab='estimate';S.menu=null;S.edit=null;}
  else if(k==='simple'){S.adv=false;S.menu=null;S.edit=null;}
  else if(k==='uselast'){const LL=S.lastList,LB=S.lastBuy,o=run(reach().r,S.price,0,S.ov[0]);if(LL&&LB)S.ov[0].buy=Math.round(LB/LL*1e8/o.rr);}
