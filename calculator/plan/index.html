@@ -123,13 +123,13 @@ const clear=['#ECE8F3','#F5F2F8','#E8EFF4'];[[-24,-4,4.2],[24,-5,4.6],[23,9,3.4]
 meadow(isl,380,()=>{const a=rnd()*Math.PI*2,r=Math.sqrt(rnd());return [Math.cos(a)*(IX-1.5)*r,Math.sin(a)*(IZ-1.5)*r];},(x,z)=>near(x,z+3.4));
 
 /* ============ people ============ */
-const ROLE={noor:'Strategist. Draws the three days up.',rocco:'Numbers. Works out the offer and the price options.',remy:'Researcher. Reads every comment your buyers leave.',gus:'Producer. Has run live events for 30 years.',clem:'Planner. Keeps the wall up to date.',kofi:'Checkout. Plans how people pay.',wren:'Copywriter. Writes your emails in your voice.',lotte:'Designer. Turns the outline into slides.',suki:'Runs the kickoff with you.',you:'The creator. Agreeing the plan.',ines:'Email designer. Plans the sequence.'};
-const ORDER=['you','noor','rocco','remy','gus','clem','kofi','wren','lotte','suki','ines'];
+const ROLE={noor:'Strategist. Draws the three days up.',rocco:'Numbers. Works out the offer and the price options.',remy:'Researcher. Reads every comment your buyers leave.',gus:'Producer. Has run live events for 30 years.',clem:'Planner. Keeps the wall up to date.',kofi:'Checkout. Plans how people pay.',wren:'Copywriter. Writes your emails in your voice.',lotte:'Designer. Turns the outline into slides.',suki:'Runs the kickoff with you.',pip:'Designer. Sketches the pages as you talk.',dash:'Web. Builds your sign-up page.',otis:'Producer\'s right hand. Books the dates.',bodhi:'Camera. Plans how the days get filmed.',you:'The creator. Agreeing the plan.',ines:'Email designer. Plans the sequence.'};
+const ORDER=['you','noor','rocco','remy','gus','clem','kofi','wren','lotte','suki','ines','pip','dash','otis','bodhi'];
 const specs=ORDER.map(id=>id==='you'?YOU:{...CREW.find(c=>c.id===id)}).map(s=>({...s,role:ROLE[s.id]}));
 const people=[];const byId={};
 for(const s of specs){const sp=A.spots[s.id];const p=makePerson(s);p.position.set(sp.x,sp.y,sp.z);p.rotation.y=sp.ry;p.scale.setScalar(.86);B.add(p);const o={id:s.id,p,sp,ry:sp.ry,spec:s};people.push(o);byId[s.id]=o;if(sp.seat)p.userData.shadow.visible=false;}
 const BEATS={
- you:[['talk','Says what the audience wants','They want their first clients','suki'],['listen','Listens to the plan',null,'suki'],['laugh','Likes the Day 3 idea',null,'ines']],
+ you:[['talk','Says what the audience wants','They want their first clients','pip'],['listen','Listens to the plan',null,'suki'],['laugh','Toasts the plan','To three good days!','ines']],
  suki:[['point','Walks you through the 3 days',null,'you'],['talk','Asks what you sell','What do you sell after Day 3?','you'],['clap','Agrees the plan',null,'you']],
  ines:[['type','Plans the email sequence'],['talk','Asks about reminders','Two reminders a day?','suki'],['laugh','Laughs with you',null,'you']],
  noor:[['write','Draws up Day 1 on the screen'],['think','Moves Day 2 earlier'],['talk','Shows Rocco the plan','Offer lands on Day 2','rocco']],
@@ -139,8 +139,12 @@ const BEATS={
  kofi:[['listen','Listens to Gus',null,'gus'],['talk','Plans the checkout','One page, no surprises','gus'],['wave','Cart date agreed','Done!','gus']],
  clem:[['write','Updates the week board'],['write','Moves a sticky to Day 2'],['talk','Reads the board out','Wren has Day -7','gus']],
  wren:[['type','Writes the invite email'],['think','Picks a subject line'],['type','Writes the reminder']],
+ pip:[['write','Sketches the sign-up page'],['laugh','Laughs at your story',null,'you'],['clap','Cheers the plan',null,'you']],
+ dash:[['listen','Listens to you',null,'you'],['talk','Asks about the form','Just name and email?','you'],['type','Notes the page plan']],
+ otis:[['write','Books the three dates'],['drink','Raises a glass',null,'you'],['clap','Cheers the plan',null,'you']],
+ bodhi:[['listen','Listens to the plan',null,'suki'],['talk','Plans the camera angles','Two cameras on Day 1','you'],['laugh','Laughs with Pip',null,'pip']],
  lotte:[['type','Starts the Day 1 slides'],['drink','Coffee, then back to it'],['type','Picks the colours']]};
-const WORK={you:'plan',suki:'board',ines:'list',noor:'plan',rocco:'sheet',remy:'board',gus:'cal',kofi:'checkout',clem:'cal',wren:'mail',lotte:'slide'};
+const WORK={pip:'slide',dash:'web',otis:'cal',bodhi:'video',you:'plan',suki:'board',ines:'list',noor:'plan',rocco:'sheet',remy:'board',gus:'cal',kofi:'checkout',clem:'cal',wren:'mail',lotte:'slide'};
 const BEAT=5.5,ROOM_OFF={drafting:0,war:1.8,library:3.1,kickoff:.7};
 const beatIx=(o,t)=>Math.floor((t+ROOM_OFF[o.sp.room])/BEAT)%3;
 function nowOf(o,t){return BEATS[o.id][beatIx(o,t)];}
@@ -183,6 +187,7 @@ function shotFor(o){const q=o.p.position,y=q.y,style=o.sp.shot;let t,c;
  else if(style==='tableL'){t=[q.x,y+1.1,q.z];c=[q.x-1.4,y+3.0,q.z+4.4];}
  else if(style==='remy'){t=[q.x-.3,y+1.15,q.z];c=[q.x-4.2,y+2.4,q.z+2.4];}
  else if(style==='wren'){t=[q.x,y+1.1,q.z-.4];c=[q.x+2.4,y+2.5,q.z+3.4];}
+ else if(style==='head'){t=[q.x+.3,y+1.15,q.z];c=[q.x+4.2,y+2.4,q.z+2.8];}
  else if(style==='drafter'){t=[q.x-.3,y+1.2,q.z-.5];c=[q.x+3.4,y+2.6,q.z-1.3];}
  else{t=[q.x,y+1.15,q.z];c=[q.x+1.4,y+2.2,q.z+4.8];}
  const tw=B.localToWorld(new THREE.Vector3(...t)),cw=B.localToWorld(new THREE.Vector3(...c));
