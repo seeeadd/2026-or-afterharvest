@@ -189,7 +189,7 @@ function shotFor(o){const q=o.p.position,y=q.y,style=o.sp.shot;let t,c;
  else{const hh=d*Math.tan(FOV_T*Math.PI/360);tw.y-=hh*.45;cw.y-=hh*.45;}
  return [tw,cw];}
 function selectPerson(o){sel=o;selRoom=null;lastKey='';FOV_T=38;const [t,p]=shotFor(o);flyTo(t,p,1000,38);follow=false;o.react=performance.now()/1000;renderCard();}
-function selectRoom(k){sel=null;selRoom=k;follow=false;lastKey='';const r=ROOMS[k],mx=(r.x0+r.x1)/2,y=r.floor*F;FOV_T=32;const tw=B.localToWorld(new THREE.Vector3(mx,y+1.5,-1.6)),cw=B.localToWorld(new THREE.Vector3(mx-1.0,y+4.0,11.5));
+function selectRoom(k){sel=null;selRoom=k;follow=false;lastKey='';const r=ROOMS[k],mx=(r.x0+r.x1)/2-(k==='drafting'?2.4:0),y=r.floor*F;FOV_T=32;const tw=B.localToWorld(new THREE.Vector3(mx,y+1.5,-1.6)),cw=B.localToWorld(new THREE.Vector3(mx-1.0,y+4.0,11.5));
  if(wide()){const dir=cw.clone().sub(tw).normalize(),right=new THREE.Vector3().crossVectors(new THREE.Vector3(0,1,0),dir).normalize(),half=cw.distanceTo(tw)*Math.tan(cam.fov*Math.PI/360)*cam.aspect,sh=half*(Math.min(420,innerWidth*.42)/innerWidth);tw.addScaledVector(right,sh);cw.addScaledVector(right,sh);}
  flyTo(tw,cw,1000,32);renderCard();}
 function back(){sel=null;selRoom=null;follow=false;bubble.hidden=true;flyTo(HOME.t.clone(),HOME.p.clone(),1000,24);renderCard();}
