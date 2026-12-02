@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Post office"><meta name="theme-color" content="#F6F2F4"><link rel="manifest" href="manifest.webmanifest?v=1202091943?v=1202091507"><link rel="apple-touch-icon" href="../icon-180.png"><style>[hidden]{display:none!important}html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#c canvas{touch-action:none}</style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Post office"><meta name="theme-color" content="#F6F2F4"><link rel="manifest" href="manifest.webmanifest?v=1202092207?v=1202091507"><link rel="apple-touch-icon" href="../icon-180.png"><style>[hidden]{display:none!important}html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#c canvas{touch-action:none}</style>
 <title>Post Office</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700;800&display=swap">
 <style>:root{color-scheme:light}html,body{margin:0;height:100%;overflow:hidden;background:#F6F2F4;font-family:'Hanken Grotesk',system-ui,sans-serif}#c{position:fixed;inset:0}:root{--ink:#262119;--ink2:#58513F;--mute:#8C8273;--yolk:#C98F2E;--sage:#8A9068;--dusk:#B6AFC4;--rose:#C77E82;--crew:#3E6B57;--now:#C0391B}
@@ -54,12 +54,12 @@ h.onclick=()=>{g.style.display='flex';};document.getElementById('fsclose').oncli
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {P,U,rnd,setup,canvas,grassTex,plasterTex,woodTex,mat,crystalMat,geo,rbox,add,box,blob,leafTree,crystalTree,meadow,glints,bake,collectRefs,lightBudget} from './kit.js?v=1202091943';
-import {CREW,makePerson,pose} from './people.js?v=1202091943';
-import {buildPost,stepPost,ROOMS,F,D,W,TOP} from './post.js?v=1202091943';
-import {YOU} from './live.js?v=1202091943';
-import * as PL from './plants.js?v=1202091943';
-import {MOCK,ensureCSS,startTimecode} from './mocks.js?v=1202091943';
+import {P,U,rnd,setup,canvas,grassTex,plasterTex,woodTex,mat,crystalMat,geo,rbox,add,box,blob,leafTree,crystalTree,meadow,glints,bake,collectRefs,lightBudget} from './kit.js?v=1202092207';
+import {CREW,makePerson,pose} from './people.js?v=1202092207';
+import {buildPost,stepPost,ROOMS,F,D,W,TOP} from './post.js?v=1202092207';
+import {YOU} from './live.js?v=1202092207';
+import * as PL from './plants.js?v=1202092207';
+import {MOCK,ensureCSS,startTimecode} from './mocks.js?v=1202092207';
 ensureCSS();{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap';document.head.appendChild(l);}await document.fonts.ready;await Promise.all(["700 60px Olivera","600 40px 'Fraunces'","700 40px 'Fraunces'","italic 600 40px 'Fraunces'","600 30px Caveat"].map(f=>document.fonts.load(f).catch(()=>0)));
 const {R,scene,cam,comp,sun}=setup(document.getElementById('c'));
 sun.shadow.camera.left=-38;sun.shadow.camera.right=38;sun.shadow.camera.top=38;sun.shadow.camera.bottom=-38;sun.shadow.camera.far=160;sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set((navigator.maxTouchPoints||0)>1?2048:4096,(navigator.maxTouchPoints||0)>1?2048:4096);sun.position.set(-34,48,30);
@@ -90,7 +90,7 @@ const A=buildPost(B);
 const near=(x,z)=>(x>-15&&x<15&&z>-9.8&&z<3.6)||(x>-8&&x<8&&z>3&&z<10.5)||(x>8.5&&x<17&&z>4&&z<11)||(x>-19&&x<-9&&z>4&&z<12);
 {const cb=canvas(256,256,(c,w,h)=>{c.fillStyle='#B8AE9E';c.fillRect(0,0,w,h);for(let y=0;y<h;y+=16)for(let x=((y/16)%2)*8;x<w;x+=16){c.fillStyle=['#D6CCBA','#C9BFAC','#E1D8C8','#CFC4B0'][((x+y)/16)%4];c.beginPath();c.roundRect(x+1,y+1,14,14,4);c.fill();}});cb.wrapS=cb.wrapT=THREE.RepeatWrapping;cb.repeat.set(5,3);
  add(isl,new THREE.BoxGeometry(15.4,.06,7.0),mat('#fff',{map:cb,rough:.95}),0,.4,3.6,false);for(const k of [-1,1])box(isl,15.6,.1,.2,'#8E8678',0,.36,3.6+k*3.5,.02);}
-for(const [x,z] of [[-7.2,6.6],[7.2,6.6],[-3,6.9],[3,6.9]]){const g=new THREE.Group();g.position.set(x,.43,z);isl.add(g);add(g,new THREE.CylinderGeometry(.08,.12,3.0,10),mat('#1F4A3A',{rough:.4}),0,1.5,0);box(g,.36,.46,.36,'#1F4A3A',0,3.0,0,.03);add(g,new THREE.BoxGeometry(.28,.36,.28),new THREE.MeshBasicMaterial({color:new THREE.Color(1.9,1.6,1.1)}),0,3.23,0,false);add(g,new THREE.ConeGeometry(.3,.24,4),mat('#1F4A3A'),0,3.58,0).rotation.y=Math.PI/4;}
+for(const [x,z] of [[-10.4,4.6],[10.4,4.6],[-10.4,8.2],[10.4,8.2]]){const g=new THREE.Group();g.position.set(x,.35,z);isl.add(g);add(g,new THREE.CylinderGeometry(.08,.12,3.0,10),mat('#1F4A3A',{rough:.4}),0,1.5,0);box(g,.36,.46,.36,'#1F4A3A',0,3.0,0,.03);add(g,new THREE.BoxGeometry(.28,.36,.28),new THREE.MeshBasicMaterial({color:new THREE.Color(1.9,1.6,1.1)}),0,3.23,0,false);add(g,new THREE.ConeGeometry(.3,.24,4),mat('#1F4A3A'),0,3.58,0).rotation.y=Math.PI/4;}
 // the mail corner on its own little paved square
 {const g=new THREE.Group();g.position.set(12.4,.35,7.4);g.rotation.y=-.35;isl.add(g);add(g,new THREE.BoxGeometry(4.4,.06,3.0),mat('#D9D3C7',{rough:.95}),0,.05,0,false);
  for(const [c,x] of [['#2E4A7A',-1.6],['#C9282E',-.9]]){const m=new THREE.Group();m.position.set(x,.08,-1.0);g.add(m);const mt=mat(c,{rough:.4});add(m,new RoundedBoxGeometry(.6,1.0,.55,4,.08),mt,0,.6,0);add(m,new THREE.CylinderGeometry(.3,.3,.6,20,1,false,0,Math.PI),mt,0,1.1,0).rotation.set(0,Math.PI/2,Math.PI/2);box(m,.44,.03,.04,'#1E1C1E',0,.9,.28,.005);for(const a of [-1,1])box(m,.07,.12,.07,'#1E1C1E',a*.22,0,0,.01);}

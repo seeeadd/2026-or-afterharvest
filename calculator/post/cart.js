@@ -2,7 +2,7 @@
 // an espresso machine and a barista inside, a cup sign on the roof, string lights, a menu, a chalk sign, bistro tables.
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {P,canvas,woodTex,mat,geo,add,box,blob} from './kit.js?v=1202091943';
+import {P,canvas,woodTex,mat,geo,add,box,blob} from './kit.js?v=1202092207';
 const FONT="'Hanken Grotesk',system-ui,sans-serif";
 export function buildCart(isl,x,z,ry){const g=new THREE.Group();g.position.set(x,.35,z);g.rotation.y=ry;isl.add(g);const C={g,lights:[]};
  const creamM=mat('#F4ECDD',{rough:.45}),roseM=mat('#D98F86',{rough:.5}),chrome=mat('#DCDFE3',{rough:.18,metalness:.85}),ink=mat('#262119',{rough:.5});
