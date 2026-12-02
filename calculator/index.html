@@ -1088,6 +1088,31 @@ function sicon(name,size,tone){const pad=size/16;
 </script>
 <script>
 document.head.insertAdjacentHTML("beforeend","<style>"+IC_CSS+"</style>");
+document.head.insertAdjacentHTML("beforeend",`<style>
+.adv{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:10px}
+.adv-top{grid-column:1/3;display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:10px}
+.adv-num{padding:12px 16px;border-radius:18px}.adv-num small{display:block;font-size:13px;font-weight:650;color:var(--mute)}.adv-num b{display:block;font-size:30px;line-height:36px;font-weight:300;letter-spacing:-.03em}
+.adv-num.lead{display:flex;flex-direction:column;justify-content:center}.adv-num.lead b{font-size:17px;line-height:22px;font-weight:650;letter-spacing:-.01em}.adv-num.lead span{font-size:13px;color:var(--mute);line-height:17px;margin-top:2px}
+.adv-num.low b{color:var(--ink2)}
+.adv-c{padding:14px 16px;border-radius:20px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.adv-c .h3{display:flex;align-items:center;gap:8px}.adv-c .sub{font-size:13px;color:var(--mute);line-height:17px;margin-top:2px}
+.lv-row{display:grid;grid-template-columns:150px 1fr 78px;align-items:center;gap:10px;height:34px;font-size:14px;font-weight:600}
+.lv-row .bar{height:14px;border-radius:7px;background:#EFE8DC;position:relative;overflow:hidden}.lv-row .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--c2l);transition:width .5s cubic-bezier(.3,0,.2,1)}
+.lv-row.top .bar i{background:var(--c1)}.lv-row b{text-align:right;font-size:15px}.lv-row small{display:block;font-size:12px;color:var(--mute);font-weight:500;line-height:14px}
+.lv-tag{display:inline-block;font-size:11px;font-weight:700;background:var(--ink);color:#FFFCF5;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.pp-row{display:grid;grid-template-columns:160px 1fr 84px;white-space:nowrap;align-items:center;gap:10px;height:30px;font-size:14px;font-weight:600}
+.pp-row .pb{height:20px;border-radius:6px;background:var(--c2l);transition:width .5s cubic-bezier(.3,0,.2,1)}.pp-row.guess .pb{background:none;box-shadow:inset 0 0 0 1.5px #CFC6B5;background-image:repeating-linear-gradient(135deg,transparent 0 5px,#EFE8DC 5px 7px)}
+.pp-row b{text-align:right}.pp-step{grid-column:2/4;font-size:12px;color:var(--mute);font-weight:600;height:16px;line-height:16px;padding-left:4px}
+.pp-step.narrow{color:var(--ink);font-weight:750}.pp-step.narrow i{display:inline-block;width:8px;height:8px;border-radius:4px;background:var(--now,#C0391B);margin-right:6px}
+.ll-f{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.ll-f>div{background:#F7F2EA;border-radius:14px;padding:8px 12px;min-height:58px;position:relative}
+.ll-f label{display:block;font-size:12px;font-weight:650;color:var(--mute)}.ll-f .v{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:30px}.ll-f .v.add{color:var(--mute);font-weight:500;font-size:16px}
+.ll-f .ed{position:absolute;right:8px;top:8px}.ll-f input{width:100%;box-sizing:border-box;font:inherit;font-size:20px;border:0;border-radius:10px;padding:4px 8px;background:#fff}
+.ll-res{margin-top:10px;font-size:15px;line-height:21px;color:var(--ink2)}.ll-res b{color:var(--ink)}.ll-use{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:8px;height:36px;padding:0 14px;border-radius:12px;background:var(--ink);color:#FFFCF5;font-weight:650;font-size:14px;cursor:pointer}
+.ll-use.off{background:#EFE8DC;color:var(--ink)}
+.wn-l{margin:8px 0 0;padding:0;list-style:none}.wn-l li{display:flex;gap:9px;font-size:14px;line-height:19px;color:var(--ink2);padding:5px 0}.wn-l li i{flex:none;width:7px;height:7px;border-radius:4px;background:#CFC6B5;margin-top:6px}
+.wn-close{margin-top:auto;padding-top:10px;font-size:15px;font-weight:650;color:var(--ink);line-height:20px}
+.wn-c .gm-btn{margin-top:10px}
+</style>`);
 document.body.insertAdjacentHTML("afterbegin",ST_DEFS);
 icon=(n,z)=>sicon(n,Math.round(z*1.2));
 document.head.insertAdjacentHTML("beforeend","<style>.ic-tile{background:none!important;box-shadow:none!important;overflow:visible}</style>");
@@ -1507,7 +1532,7 @@ const header=`<div class="topbar" style="display:flex;align-items:center;gap:10p
   
   <span class="btn card hbtn" data-act="history" style="height:36px;border-radius:11px">${icon('clock',18)}History</span>
   <span class="btn card" data-act="save" style="height:36px;border-radius:11px">${icon('bookmark',20)}Save<span style="color:var(--mute);font-weight:500;margin-left:2px">${S.saved||""}</span></span>
-  <span class="seg sw card" style="background:#fff;border-radius:14px"><span class="on" style="background:var(--ink);color:#FFFCF5;line-height:30px">Simple</span><span data-act="toast" data-v="The Advanced view is built as a storyboard; it comes next in the app." style="line-height:30px">Advanced</span></span></div>`;
+  <span class="seg sw card" style="background:#fff;border-radius:14px"><span data-act="simple" class="${S.adv?'':'on'}" style="${S.adv?'':'background:var(--ink);color:#FFFCF5;'}line-height:30px">Simple</span><span data-act="adv" class="${S.adv?'on':''}" style="${S.adv?'background:var(--ink);color:#FFFCF5;':''}line-height:30px">Advanced</span></span></div>`;
 // ---------- estimate ----------
 const ROWS_E=[['reg','Registered','of your list',o=>fmt(o.reg),o=>pct(o.rr)],['live','Showed up live','of registered',o=>fmt(o.show),o=>pct(o.sh)],
  ['buy','Bought the course','at '+money(T.price),o=>fmt(o.buy),o=>pct1(o.br),'dots',o=>o.buyCash],['vip','VIP tickets','at $47',o=>fmt(o.vip),o=>pct(o.vt),'',o=>o.vipCash]];
@@ -1590,6 +1615,37 @@ const cmp=`<div class="cmp"><div class="cmp-side"><div class="h3 two sec-h">${se
 const estimate=`${est2}
  ${work.replace('<div class="mini">',cmp+'<div class="mini">')}
 `;
+// ---------- advanced (Estimate tab): built from ADVANCED_MODE_PROPOSAL.md v2, features 1 to 4 ----------
+const advanced=(()=>{const L=lR,P=S.price,o0=S.ov[0],xa=xAds,base=a.total,low=run(L,P,2,{},xa);
+ // 1: what one realistic step is worth, on the Realistic case. Steps use our own planning rates; nothing borrowed.
+ const lv=[];
+ if(a.rr<REG[1])lv.push(['More sign-ups',`${pct(a.rr)} to ${pct(REG[1])} of your list`,run(L,P,0,Object.assign({},o0,{reg:REG[1]}),xa).total-base]);
+ {const ob=BUY[band(P)]*4/3;if(a.br<ob)lv.push(['More buyers',`${pct1(a.br)} to ${pct1(ob)} buy`,run(L,P,0,Object.assign({},o0,{buy:ob}),xa).total-base]);}
+ lv.push(['A bigger list','20% more people to invite',run(Math.round(L*1.2),P,0,o0,xa).total-base]);
+ {const np=Math.round(P*1.1);lv.push(['A higher price',`${money(P)} to ${money(np)}`,run(L,np,0,o0,xa).total-base]);}
+ lv.sort((x,y)=>y[2]-x[2]);const mx=Math.max(1,...lv.map(x=>Math.abs(x[2])));
+ const levers=`<div class="card adv-c"><div class="h3">${secIc('cash')}What each step is worth</div><div class="sub">One change at a time, on your Realistic estimate of ${money(fl5(base))}.</div><div style="margin-top:8px">${lv.map((x,i)=>`<div class="lv-row${i===0&&x[2]>0?' top':''}"><div>${x[0]}${i===0&&x[2]>0?'<span class="lv-tag">biggest</span>':''}<small>${x[1]}</small></div><div class="bar"><i style="width:${Math.max(2,Math.abs(x[2])/mx*100).toFixed(1)}%"></i></div><b>${x[2]>=0?'+':'−'}${short(Math.abs(Math.round(x[2])))}</b></div>`).join('')}</div><div class="sub" style="margin-top:auto">Sign-up and buyer steps use our own optimistic rates. A higher price can change who buys.</div></div>`;
+ // 2: where people drop off; the room at the offer is the creator's own guess, so it is never counted
+ const st=[['Your list',a.list],['Signed up',a.reg],['Showed up live',a.show],['In the room at the offer',null],['Bought',a.buy]];
+ const steps=[['signing up',a.reg/Math.max(1,a.list)],['showing up',a.show/Math.max(1,a.reg)],['buying',a.buy/Math.max(1,a.show)]];
+ const nar=steps.reduce((m,x,i)=>x[1]<steps[m][1]?i:m,0),wd=v=>Math.max(3,Math.log10(Math.max(1,v))/Math.log10(Math.max(10,a.list))*100);
+ const pctS=r=>(r*100>=10?Math.round(r*100):(r*100).toFixed(1))+'%';
+ const pipe=`<div class="card adv-c"><div class="h3">${secIc('timeline')}Where people drop off</div><div class="sub">Your Realistic estimate, step by step. The red dot marks the narrowest step.</div><div style="margin-top:8px">${st.map((x,i)=>{const row=x[1]==null?`<div class="pp-row guess"><div>${x[0]}</div><div class="pb" style="width:${wd(a.show)*.8}%"></div><b style="color:var(--mute);font-weight:550;font-size:13px">your guess</b></div>`:`<div class="pp-row"><div>${x[0]}</div><div class="pb" style="width:${wd(x[1])}%"></div><b>${fmt(x[1])}</b></div>`;
+   const si=i===0?0:i===1?1:i===2?2:-1;return row+(si>=0&&i<4?`<div class="pp-row" style="height:16px"><div></div><div class="pp-step${si===nar?' narrow':''}">${si===nar?'<i></i>':''}${pctS(steps[si][1])} ${['sign up','show up live','of those live buy'][si]}${si===nar?' · the narrowest step':''}</div></div>`:'');}).join('')}</div></div>`;
+ // 3: check it against your last launch (no verdict on the list)
+ const fld=(key,lab,val)=>{const ed=S.edit===key;return `<div><label>${lab}</label>${ed?`<input class="vin${useKP()?' kpin':''}" id="in-${key}" type="text" inputmode="${useKP()?'none':'numeric'}" ${useKP()?'readonly tabindex="-1"':''} autocomplete="off" value="${val||''}">`:`<div class="v${val?'':' add'}">${val?fmt(val):'add'}</div><span class="ed" data-act="edit" data-v="${key}">${val?'Edit':'Add'}</span>`}</div>`;};
+ const LL=S.lastList||0,LB=S.lastBuy||0,their=LL&&LB?LB/LL:0,ours=a.buy/Math.max(1,a.list),fmtP=r=>(r*100>=1?(r*100).toFixed(1):(r*100).toFixed(2))+'%';
+ const brUse=their?Math.round(their*1e8/a.rr):0,using=their&&S.ov[0].buy!=null&&Math.abs(S.ov[0].buy-brUse)<1;
+ const last=`<div class="card adv-c"><div class="h3">${secIc('rsvp')}Check it against your last launch</div><div class="sub">Your own numbers beat any planning rate. Any launch counts: a course, a cohort, a membership.</div>
+  <div class="ll-f">${fld('lastList','People on your list then',LL)}${fld('lastBuy','People who bought',LB)}</div>
+  ${S.edit==='lastList'||S.edit==='lastBuy'?(useKP()?'':`<span class="ll-use" data-act="commit" data-v="${S.edit}" style="align-self:flex-start">Done</span>`):(their?`<div class="ll-res">Last time, <b>${fmtP(their)}</b> of your list bought. This estimate assumes <b>${fmtP(ours)}</b>.${Math.abs(their-ours)/Math.max(ours,1e-9)>.15?' A different offer or price can sell differently, so use what fits.':' That is close.'}</div><span class="ll-use${using?' off':''}" data-act="${using?'unlast':'uselast'}">${using?'Back to our rate':'Use my '+fmtP(their)}</span>`:`<div class="ll-res">Add both and see how this estimate compares with what really happened.</div>`)}</div>`;
+ // 4: who this isn't for, then the close and the existing next step
+ const notFor=['You can’t be live for about 90 minutes on each of the three days.','There is no offer ready to sell at the end, and there won’t be by the live week.','Your list hasn’t heard from you in months. Warm it up first.','The dates fall on a holiday or your busiest week.'];
+ const close=`<div class="card adv-c wn-c"><div class="h3">${secIc('megaphone')}Who this isn’t for</div><ul class="wn-l">${notFor.map(t=>`<li><i></i>${t}</li>`).join('')}</ul>
+  <div class="wn-close">the rest you only find out by running it. start small.</div>
+  <span class="btn gm-btn" data-act="toast" data-v="The plan form is the next screen to build: the same form as on our website, and your own build plan comes back in 24 to 48 hours. Your numbers here will go with it."><span class="gm-ic">${sicon('plandoc',30)}${twinkles(2,'g')}</span><span class="gm-t"><b>Get this mapped for me</b><small>Your own plan in 24–48 hours</small></span></span></div>`;
+ const top=`<div class="adv-top"><div class="card adv-num lead"><b>Make the number yours</b><span>Change anything on the left, or use your last launch, and watch it move.</span></div>${[['Realistic',a.total,''],['Optimistic',b.total,''],['If it lands low',low.total,' low']].map(x=>`<div class="card adv-num${x[2]}"><small>${x[0]}</small><b class="${x[2]?'':'gt'}">${money(fl5(x[1]))}</b></div>`).join('')}</div>`;
+ return `<div class="adv">${top}${levers}${pipe}${last}${close}</div>`;})();
 // ---------- goal ----------
 const gHero=(label,o,core,edge)=>heroD(label,fmt(o.list),'people on your list',core,edge,7,0);
 const heroesG=gHero('Realistic',ga,deepen(C2,3.0),`linear-gradient(165deg,color-mix(in oklab,#${C2} 45%,#fff),color-mix(in oklab,#${C2} 75%,#fff))`)+gHero('Optimistic',gb,deepen(C1,3.0),`linear-gradient(195deg,color-mix(in oklab,#${C1} 45%,#fff),color-mix(in oklab,#${C1} 80%,#fff))`);
@@ -1619,7 +1675,7 @@ const drawer=S.drawer?`<div class="scrim" data-act="close"></div><div class="dra
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px">${Object.entries(DREAM).map(([k,v])=>`<div class="face${v[2]?' off':''}" ${v[2]?'':`data-act="face" data-v="${k}"`}><img src="${fp}${k}.jpg" alt="" decoding="sync" draggable="false"><div style="font-size:16px;font-weight:700;margin-top:6px">${v[1]}${v[2]?'*':''}</div><div style="font-size:13px;color:var(--ink2);line-height:17px">${v[0]}</div></div>`).join('')}</div>
   <div style="margin-top:14px;font-size:13px;line-height:18px;color:var(--mute)">Public counts, 21 Nov 2026. *TikTok followers, 20 Nov 2026; no list estimate for TikTok yet.</div></div>`:'';
 document.getElementById('root').innerHTML=`<div class="app${S.intro?' intro':''}" id="app">${left}
-<div class="abs${S.full?' full':''}${TAB==='estimate'?' est':''}${S.rates?' rts':''}" id="mainc" data-focus="${TAB==='plan'?'':(S.focus||'')}" style="top:20px;right:20px;bottom:34px;display:flex;flex-direction:column;gap:10px">${header}${{estimate,plan,goal}[TAB]}</div>
+<div class="abs${S.full?' full':''}${TAB==='estimate'?' est':''}${S.rates?' rts':''}" id="mainc" data-focus="${TAB==='plan'?'':(S.focus||'')}" style="top:20px;right:20px;bottom:34px;display:flex;flex-direction:column;gap:10px">${header}${TAB==='estimate'&&S.adv?advanced:{estimate,plan,goal}[TAB]}</div>
 ${menu}${drawer}${S.a2hs?`<div class="cb-scrim"></div><div class="a2hs"><div class="a2-head"><b>Make it an app on your iPad</b><span>One time, about 10 seconds. It then opens full screen every time: no Safari bars, nothing pops it out, no typing warning.</span></div><div class="a2-steps"><div class="a2-st"><div class="a2-pic"><div class="m-bar"><span class="m-dots"><i></i><i></i><i></i></span><span class="m-url">afterharvest.vercel.app</span><span class="m-share tap t1"><svg width="18" height="22" viewBox="0 0 22 26"><path d="M11 2v14M6.5 6.5L11 2l4.5 4.5" fill="none" stroke="#2A7BF4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 10H4.5A1.5 1.5 0 003 11.5v11A1.5 1.5 0 004.5 24h13a1.5 1.5 0 001.5-1.5v-11a1.5 1.5 0 00-1.5-1.5H15" fill="none" stroke="#2A7BF4" stroke-width="2.2" stroke-linecap="round"/></svg></span></div><div class="m-page"><i></i><i></i><i></i></div></div><div class="a2-tx"><em>1</em><div><b>Tap Share</b><span>top right in Safari, or under the ··· button</span></div></div></div><div class="a2-st"><div class="a2-pic"><div class="m-sheet"><div class="m-row"><i></i>Copy</div><div class="m-row"><i></i>Add to Reading List</div><div class="m-row hi tap t2"><svg width="16" height="16" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="#221E17" stroke-width="2"/><path d="M12 7v10M7 12h10" stroke="#221E17" stroke-width="2" stroke-linecap="round"/></svg>Add to Home Screen</div><div class="m-row"><i></i>Add Bookmark</div></div></div><div class="a2-tx"><em>2</em><div><b>Tap Add to Home Screen</b><span>then tap Add</span></div></div></div><div class="a2-st"><div class="a2-pic m-home"><div class="m-grid">${'<i></i>'.repeat(7)}<span class="m-app tap t3"><img src="icon-180.png" alt="" onerror="this.style.visibility='hidden'"><small>Calculator</small></span></div></div><div class="a2-tx"><em>3</em><div><b>Open it from your Home Screen</b><span>it opens full screen, every time</span></div></div></div></div><div class="a2-btns"><span class="a2-skip" data-act="fsanyway">Not now, use Safari full screen</span><span class="kp-ok a2-ok" data-act="a2hs">I've added it</span></div></div>`:''}${S.allTasks?`<div class="cb-scrim" data-act="alltasks"></div><div class="at-sheet"><div class="at-h"><b>What do you need to do?</b><span class="au-done" data-act="alltasks">Close</span></div><div class="at-body"><div class="at-you"><div class="at-t">Your to-do list</div>${YOU_ALL.map((t,i)=>`<div class="at-y"><em>${i+1}</em>${t}</div>`).join('')}<div class="at-n">only about 15–20 hours of your time, across 6 to 8 weeks</div></div><div class="at-us"><div class="at-t">AfterHarvest <span>${AH_ALL.length} jobs</span></div><div class="at-g">${AH_ALL.map(t=>`<div><i>✓</i>${t}</div>`).join('')}</div></div></div><div class="at-f"><span data-act="tab" data-v="plan">See it week by week ›</span></div></div>`:''}${S.chartBig&&TAB==='estimate'?`<div class="cb-scrim" data-act="chartbig"></div><div class="cb-sheet"><div class="cb-head"><div class="h3 two sec-h">${secIc('cash')}<em>Cash by <span>audience size</span></em></div><span class="low-tg${S.lowOn?' on':''}" data-act="lowcase"><svg width="13" height="13" viewBox="0 0 14 14"><path d="M2 3.5l4 4 2.5-2.5L12 9.5M12 9.5H8.5M12 9.5V6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>${S.lowOn?'Hide low case':'If it lands low'}</span><span class="cb-note">Drag along the lines to compare audience sizes.</span><span class="ed cb-x" data-act="chartbig">Close</span></div><div class="cb-plot">${S.lowOn?lowCard():''}${chartHTML(true)}</div></div>`:''}${((S.edit&&S.edit!=='event')||S.menu)&&useKP()?kpHTML():''}${S.edit==='event'?calHTML():''}${S.hist?histHTML():''}${TAB==='plan'?rmDetail(rmD().D):''}${S.audOpen&&TAB!=='plan'?audHTML():''}</div>`;
 fit();wireChart();wireTL(PH,YL,UL);flashChanged();histWatch();
 const f=document.querySelector('.vin');if(f&&!f.classList.contains('kpin')){f.focus();if(f.type==='date'){try{f.showPicker()}catch(e){}}}
@@ -1741,6 +1797,10 @@ function act(k,el){
   if(v==='ok'){if(S.edit)return commit(S.edit);return act('own');}
   if(v==='cancel'){S.edit=null;S.menu=null;render();return;}
   let x=String(t.value);if(v==='del')x=x.slice(0,-1);else if(v==='.'){if(!x.includes('.'))x=(x||'0')+'.';}else{if(x==='0')x='';x=(x+v).slice(0,9);}t.value=x;return;}
+ else if(k==='adv'){S.adv=true;S.tab='estimate';S.menu=null;S.edit=null;}
+ else if(k==='simple'){S.adv=false;S.menu=null;S.edit=null;}
+ else if(k==='uselast'){const LL=S.lastList,LB=S.lastBuy,o=run(reach().r,S.price,0,S.ov[0]);if(LL&&LB)S.ov[0].buy=Math.round(LB/LL*1e8/o.rr);}
+ else if(k==='unlast'){delete S.ov[0].buy;}
  else if(k==='toast'){toast(el.dataset.v);return;}
  else if(k==='unfull'){S.full=false;const m=document.getElementById('mainc');m.classList.remove('full');return;}
  else if(k==='full'){const v=el.dataset.v;if(S.full&&S.focus===v){S.full=false;}else{S.full=true;S.focus=v;}const m=document.getElementById('mainc');m.classList.toggle('full',S.full);m.dataset.focus=S.focus||'';return;}
