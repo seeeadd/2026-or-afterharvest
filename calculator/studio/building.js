@@ -59,7 +59,8 @@ const SCR={
  notes:(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);c.fillStyle='#37352F';c.font=`800 16px ${FONT}`;c.fillText('Buyer research',16,30);c.fillStyle='#E9E9E7';for(let i=0;i<8;i++)c.fillRect(16,46+i*16,w-40-(i%3)*40,6);c.fillStyle='#FCE9E7';c.fillRect(16,h-46,w-32,32);},
  sheet:(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);c.strokeStyle='#E2E2E2';for(let x=0;x<w;x+=40){c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke();}for(let y=0;y<h;y+=14){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke();}c.fillStyle='#E7F1EA';c.fillRect(0,0,w,14);c.fillStyle='#8A9068';c.fillRect(120,40,40,100);c.fillStyle=P.yolk;c.fillRect(170,70,40,70);}};
 export {SCR};
-function chair(p,x,y,z,ry,col,{type='office'}={}){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;p.add(g);
+function chair(p,x,y,z,ry,col,{type='office'}={}){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry+Math.PI;// ry = the way the sitter faces, like a person's ry
+ p.add(g);
  if(type==='office'){for(let i=0;i<5;i++){const a=i/5*Math.PI*2;const l=box(g,.05,.035,.36,'#BFC3C7',Math.sin(a)*.17,.05,Math.cos(a)*.17,.015);l.rotation.y=a;add(g,geo('wheel',()=>new THREE.SphereGeometry(.035,8,6)),mat(BLACK),Math.sin(a)*.34,.04,Math.cos(a)*.34,false);}
   add(g,geo('gasl',()=>new THREE.CylinderGeometry(.035,.035,.38,8)),mat('#BFC3C7',{rough:.3}),0,.27,0);box(g,.56,.1,.52,BLACK,0,.44,0,.05);box(g,.54,.66,.06,mat(col,{map:printTex('weave',col,'#000',8),bump:.3}),0,.56,.26,.05);}
  else if(type==='velvet'){[-1,1].forEach(a=>[-1,1].forEach(b=>{box(g,.04,.42,.04,BLACK,a*.2,0,b*.2,.01);add(g,geo('gtip',()=>new THREE.CylinderGeometry(.022,.022,.06,8)),mat('#C9A86A',{rough:.3,metalness:.6}),a*.2,.03,b*.2,false);}));
