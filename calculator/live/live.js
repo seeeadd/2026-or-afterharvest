@@ -132,13 +132,13 @@ export function buildLive(B){const X=tx();const A={screens:[],beams:[],seats:[]}
  for(let i=0;i<6;i++){const h=new THREE.Group();h.position.set(-5.5+i*2.2,-.15,1.8);truss.add(h);box(h,.36,.18,.3,'#1D1B1F',0,-.1,0,.04);const yk=add(h,geo('yoke',()=>new THREE.TorusGeometry(.2,.03,6,16,Math.PI)),mat('#1D1B1F'),0,-.2,0);yk.rotation.z=Math.PI;
   const head=new THREE.Group();head.position.y=-.36;h.add(head);add(head,geo('mhead',()=>new THREE.CylinderGeometry(.16,.13,.36,16)),mat('#1D1B1F',{rough:.4}),0,-.1,0);add(head,geo('mlens',()=>new THREE.CircleGeometry(.12,16)),new THREE.MeshBasicMaterial({color:new THREE.Color(2.2,1.9,1.4)}),0,-.29,0,false).rotation.x=Math.PI/2;
   const beam=new THREE.Mesh(geo('beam',()=>{const g=new THREE.ConeGeometry(1.3,TT-1.9,24,1,true);g.translate(0,-(TT-1.9)/2,0);return g;}),new THREE.MeshBasicMaterial({color:['#FFD9A0','#F4B6C2','#FFE7C4'][i%3],transparent:true,opacity:.045,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));beam.position.y=-.28;head.add(beam);
-  A.beams.push({head,ph:i*1.1});}
+  A.beams.push({head,beam,ph:i*1.1});}
  // two big softboxes either side, and a hazer glow
  const key=new THREE.SpotLight('#FFF1DA',14,22,.6,.5,1.2);key.position.set(-7,TT-1.8,3.5);key.target.position.set(-5.4,1.8,-1.6);st.add(key);st.add(key.target);
  // cameras: a studio camera in the room, a jib with a long arm, a handheld on a shoulder rig
  A.camMain=camera(st,-7,.08,3.0,Math.PI,{h:1.6});
- {const g=new THREE.Group();g.position.set(-1.6,.08,-.2);st.add(g);[0,2.1,4.2].forEach(a=>{const l=add(g,geo('jleg',()=>new THREE.CylinderGeometry(.04,.03,1.3,6)),mat(BLACK),Math.sin(a)*.4,.6,Math.cos(a)*.4);l.rotation.set(Math.cos(a)*.35,0,-Math.sin(a)*.35);});
-  add(g,geo('jpost',()=>new THREE.CylinderGeometry(.07,.07,.5,10)),mat(BLACK),0,1.4,0);const arm=new THREE.Group();arm.position.y=1.65;g.add(arm);const ab=add(arm,geo('jarm',()=>new THREE.CylinderGeometry(.05,.05,5.2,8)),mat('#BFC3C7',{rough:.35,metalness:.5}),0,0,0);ab.rotation.z=Math.PI/2;ab.position.x=-1.6;
+ {const g=new THREE.Group();g.position.set(1.3,.09,2.3);st.add(g);[0,2.1,4.2].forEach(a=>{const l=add(g,geo('jleg',()=>new THREE.CylinderGeometry(.04,.03,1.3,6)),mat(BLACK),Math.sin(a)*.4,.6,Math.cos(a)*.4);l.rotation.set(Math.cos(a)*.35,0,-Math.sin(a)*.35);});
+  add(g,geo('jpost2',()=>new THREE.CylinderGeometry(.07,.07,1.9,10)),mat(BLACK),0,2.1,0);const arm=new THREE.Group();arm.position.y=3.05;g.add(arm);const ab=add(arm,geo('jarm',()=>new THREE.CylinderGeometry(.05,.05,5.2,8)),mat('#BFC3C7',{rough:.35,metalness:.5}),0,0,0);ab.rotation.z=Math.PI/2;ab.position.x=-1.6;
   box(arm,.4,.3,.4,'#262119',1.1,-.15,0,.04);const ch=new THREE.Group();ch.position.set(-4.2,0,0);arm.add(ch);box(ch,.34,.28,.44,'#25221F',0,-.32,0,.06);const ln=add(ch,geo('jlens',()=>new THREE.CylinderGeometry(.1,.12,.26,16)),mat('#25221F'),0,-.18,-.3);ln.rotation.x=Math.PI/2;A.jib={g,arm,ch};}
  // the seats: three tiers rising toward the front
  const velvet=mat('#B44D5C',{rough:.95});
@@ -336,9 +336,9 @@ export function buildLive(B){const X=tx();const A={screens:[],beams:[],seats:[]}
  A.spots={
   you:{x:-5.4,y:.8,z:-1.6,ry:-.1,room:'stage',shot:'stage'},
   suki:{x:1.6,y:.09,z:-2.2,ry:-Math.PI/2-.3,room:'stage',shot:'front'},
-  bodhi:{x:-1.0,y:.08,z:.7,ry:-Math.PI/2-.3,room:'stage',shot:'jib'},
+  bodhi:{x:2.75,y:.09,z:2.7,ry:-Math.PI/2,room:'stage',shot:'jib'},
   gus:{x:9,y:.086,z:-1.15,ry:Math.PI,room:'control',seat:.6,shot:'console',side:0},
-  noor:{x:8.0,y:.446,z:3.3,ry:Math.PI,room:'control',shot:'behind'},
+  noor:{x:8.0,y:.446,z:3.3,ry:Math.PI,room:'control',shot:'producer'},
   otis:{x:10.2,y:.086,z:-.85,ry:Math.atan2(Math.cos(-1.08),Math.sin(-1.08)),room:'control',seat:.6,shot:'console',side:1},
   kofi:{x:7.8,y:.086,z:-.85,ry:Math.atan2(Math.cos(-2.06),Math.sin(-2.06)),room:'control',seat:.6,shot:'console',side:-1},
   clem:{x:4.6,y:F,z:-2.65,ry:Math.PI,room:'chat',seat:.6,shot:'desk'},
