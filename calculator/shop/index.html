@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="The Shop"><meta name="theme-color" content="#F6F2F4"><link rel="manifest" href="manifest.webmanifest?v=1202110846?v=1202091507"><link rel="apple-touch-icon" href="../icon-180.png"><style>[hidden]{display:none!important}html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#c canvas{touch-action:none}</style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="The Shop"><meta name="theme-color" content="#F6F2F4"><link rel="manifest" href="manifest.webmanifest?v=1202112900?v=1202091507"><link rel="apple-touch-icon" href="../icon-180.png"><style>[hidden]{display:none!important}html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#c canvas{touch-action:none}</style>
 <title>The Shop</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700;800&display=swap">
 <style>:root{color-scheme:light}html,body{margin:0;height:100%;overflow:hidden;background:#F6F2F4;font-family:'Hanken Grotesk',system-ui,sans-serif}#c{position:fixed;inset:0}:root{--ink:#262119;--ink2:#58513F;--mute:#8C8273;--yolk:#C98F2E;--sage:#8A9068;--dusk:#B6AFC4;--rose:#C77E82;--crew:#3E6B57;--now:#C0391B}
@@ -54,12 +54,12 @@ h.onclick=()=>{g.style.display='flex';};document.getElementById('fsclose').oncli
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {P,U,rnd,setup,canvas,grassTex,plasterTex,woodTex,mat,crystalMat,geo,rbox,add,box,blob,leafTree,crystalTree,meadow,glints,bake,collectRefs,lightBudget} from './kit.js?v=1202110846';
-import {CREW,makePerson,pose} from './people.js?v=1202110846';
-import {buildShop,stepShop,ROOMS,F,D,W,TOP} from './shop.js?v=1202110846';
-import {YOU} from './live.js?v=1202110846';
-import * as PL from './plants.js?v=1202110846';
-import {MOCK,ensureCSS,startTimecode} from './mocks.js?v=1202110846';
+import {P,U,rnd,setup,canvas,grassTex,plasterTex,woodTex,mat,crystalMat,geo,rbox,add,box,blob,leafTree,crystalTree,meadow,glints,bake,collectRefs,lightBudget} from './kit.js?v=1202112900';
+import {CREW,makePerson,pose} from './people.js?v=1202112900';
+import {buildShop,stepShop,detailPlants,ROOMS,F,D,W,TOP} from './shop.js?v=1202112900';
+import {YOU} from './live.js?v=1202112900';
+import * as PL from './plants.js?v=1202112900';
+import {MOCK,ensureCSS,startTimecode} from './mocks.js?v=1202112900';
 ensureCSS();{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap';document.head.appendChild(l);}await document.fonts.ready;await Promise.all(["700 60px Olivera","600 40px 'Fraunces'","700 40px 'Fraunces'","italic 600 40px 'Fraunces'","600 30px Caveat"].map(f=>document.fonts.load(f).catch(()=>0)));
 const {R,scene,cam,comp,sun}=setup(document.getElementById('c'));
 sun.shadow.camera.left=-38;sun.shadow.camera.right=38;sun.shadow.camera.top=38;sun.shadow.camera.bottom=-38;sun.shadow.camera.far=160;sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set((navigator.maxTouchPoints||0)>1?2048:4096,(navigator.maxTouchPoints||0)>1?2048:4096);sun.position.set(-34,48,30);
@@ -98,7 +98,7 @@ const A=buildShop(B);
 
 /* ============ grounds: a cobbled square with a cafe terrace (white cloths, rattan chairs) under string lights,
    Paris lamp posts, bollards, wicker planters, a flower cart, trees ============ */
-const near=(x,z)=>(x>-19&&x<19&&z>-10.4&&z<4.6)||(x>-10&&x<10&&z>3&&z<11);
+const near=(x,z)=>(x>-23&&x<23&&z>-11.2&&z<4.6)||(x>-10&&x<10&&z>3&&z<11);
 {const cb=canvas(256,256,(c,w,h)=>{c.fillStyle='#B8AE9E';c.fillRect(0,0,w,h);for(let y=0;y<h;y+=16)for(let x=((y/16)%2)*8;x<w;x+=16){c.fillStyle=['#D9CCBC','#CFC0AE','#E4D8CA','#D4C6B4'][((x+y)/16)%4];c.beginPath();c.roundRect(x+1,y+1,14,14,4);c.fill();}});cb.repeat.set(5,3);
  add(isl,new THREE.BoxGeometry(19,.06,8.0),mat('#fff',{map:cb,rough:.95}),0,.4,6.0,false);for(const k of [-1,1])box(isl,19.2,.1,.2,'#8E8678',0,.36,6.0+k*4.0,.02);}
 const lampP=(x,z)=>{const g=new THREE.Group();g.position.set(x,.43,z);isl.add(g);const bk=mat('#1E1C1E',{rough:.4,metalness:.4});add(g,new THREE.CylinderGeometry(.07,.14,3.2,10),bk,0,1.6,0);add(g,new THREE.CylinderGeometry(.2,.24,.3,10),bk,0,.15,0);box(g,.32,.42,.32,bk,0,3.2,0,.03);add(g,new THREE.BoxGeometry(.24,.32,.24),new THREE.MeshBasicMaterial({color:new THREE.Color(2.0,1.6,1.1)}),0,3.41,0,false);add(g,new THREE.ConeGeometry(.28,.26,4),bk,0,3.75,0).rotation.y=Math.PI/4;};
@@ -129,11 +129,35 @@ PL.lavenderRow(isl,-17,12.4,-10,12.4,.35);PL.lavenderRow(isl,10,12.4,17,12.4,.35
 const clear=['#F6E4EA','#F9EEF2','#F1E4F0'];[[-24,-4,4.2],[24,-5,4.6],[23.5,12,3.2]].forEach(([x,z,h],i)=>crystalTree(isl,x,z,h,[clear[i%3],clear[(i+1)%3],'#FFFFFF']));
 meadow(isl,420,()=>{const a=rnd()*Math.PI*2,r=Math.sqrt(rnd());return [Math.cos(a)*(IX-1.5)*r,Math.sin(a)*(IZ-1.5)*r];},(x,z)=>near(x,z+3.4));
 
+
+// the left side: a herringbone-brick courtyard (ref 5) with flower beds, stone urns, carriage lamps, a bench and a curved iron stair to a side door
+{const g=new THREE.Group();g.position.set(-19.4,.35,-3.4);isl.add(g);const hb=canvas(256,256,(c,w,h)=>{c.fillStyle='#9E5A44';c.fillRect(0,0,w,h);for(let y=-32;y<h+32;y+=16)for(let x=-32;x<w+32;x+=32){c.save();c.translate(x+((y/16)%2)*16,y);c.rotate(Math.PI/4);c.fillStyle=['#B8654A','#A85A42','#C27050','#B06048'][((x+y)/16|0)&3];c.fillRect(1,1,22,10);c.restore();}});hb.repeat.set(3,4);
+ add(g,new THREE.BoxGeometry(6.0,.06,10.4),mat('#fff',{map:hb,rough:.9}),0,.08,0,false);box(g,6.2,.14,.2,'#C9B79C',0,.0,5.2,.02);box(g,6.2,.14,.2,'#C9B79C',0,.0,-5.2,.02);
+ const bed=(x,z,w,d)=>{box(g,w,.3,d,mat('#E8DFCF',{rough:.8}),x,.05,z,.03);const fc=['#E86A9A','#F4A6B8','#F7F3EA','#9B6BDE','#E84A5A','#F2C14E'];for(let i=0;i<Math.round(w*d*7);i++){const px=x+(rnd()-.5)*(w-.2),pz=z+(rnd()-.5)*(d-.2);add(g,geo('imp',()=>new THREE.SphereGeometry(.12,8,6)),mat(i%3?fc[i%fc.length]:'#4E7A3A',{rough:.85}),px,.42+rnd()*.12,pz,false);}};
+ bed(-2.3,-3.0,1.2,3.6);bed(2.3,-3.0,1.2,3.6);bed(-2.3,3.2,1.2,3.0);
+ for(const [x,z] of [[-1.2,-.6],[1.2,-.6],[-1.2,1.8],[1.2,1.8]]){const u=new THREE.Group();u.position.set(x,.1,z);g.add(u);box(u,.4,.5,.4,mat('#E8DFCF',{rough:.7}),0,0,0,.03);add(u,new THREE.CylinderGeometry(.26,.16,.32,14),mat('#E8DFCF',{rough:.7}),0,.66,0);for(let i=0;i<10;i++)add(u,geo('imp',()=>null),mat(['#E86A9A','#F7F3EA','#4E7A3A'][i%3]),(rnd()-.5)*.36,.9+rnd()*.2,(rnd()-.5)*.36,false);}
+ for(const z of [-4.6,4.6]){const l=new THREE.Group();l.position.set(2.6,.1,z);g.add(l);const bk=mat('#1E1C1E',{rough:.4,metalness:.4});add(l,new THREE.CylinderGeometry(.05,.09,2.4,8),bk,0,1.2,0);box(l,.26,.34,.26,bk,0,2.4,0,.02);add(l,new THREE.BoxGeometry(.2,.26,.2),new THREE.MeshBasicMaterial({color:new THREE.Color(2.0,1.6,1.1)}),0,2.57,0,false);}
+ {const b=new THREE.Group();b.position.set(-2.4,.1,.6);b.rotation.y=Math.PI/2;g.add(b);const wm=mat('#fff',{map:woodTex('#B98A5E',4,'cbench'),rough:.7});for(let i=0;i<3;i++)box(b,1.6,.06,.15,wm,0,.42,i*.17-.17,.02);box(b,1.6,.3,.06,wm,0,.62,-.3,.02);for(const k of [-1,1])box(b,.06,.85,.5,'#1E1C1E',k*.75,0,-.05,.01);}
+ // a curved iron stair up to a little side door with lanterns
+ const sd=new THREE.Group();sd.position.set(3.0,.1,3.0);g.add(sd);for(let i=0;i<8;i++){const a=i*.16;const st=new THREE.Group();st.position.set(-Math.cos(a)*1.6+1.6-.2,i*.24,Math.sin(a)*1.6);sd.add(st);box(st,.9,.06,.5,mat('#8A6A5A'),0,0,0,.01);for(let k=0;k<3;k++)add(st,geo('ipot',()=>new THREE.SphereGeometry(.08,8,6)),mat(['#E86A9A','#F7F3EA','#5E8A4A'][k]),-.3+k*.3,.1,-.18,false);}
+ const rl=new THREE.CatmullRomCurve3(Array.from({length:9},(_,i)=>{const a=i*.16;return new THREE.Vector3(-Math.cos(a)*1.6+1.6-.2-.42,i*.24+.9,Math.sin(a)*1.6);}));add(sd,new THREE.TubeGeometry(rl,30,.03,6),mat('#1E1C1E',{metalness:.5,rough:.4}),0,0,0,false);
+ box(g,1.1,2.0,.1,mat('#7A3A2A',{rough:.4}),3.15,1.9,3.0,.03);}
+// the right side: a striped flower-market stall (refs 4, 7) with buckets of flowers and a bicycle
+{const g=new THREE.Group();g.position.set(19.6,.35,-2.0);g.rotation.y=-Math.PI/2;isl.add(g);const aw=canvas(256,64,(c,w,h)=>{for(let x=0;x<w;x+=32){c.fillStyle=(x/32)%2?'#F7F3EA':'#E9A0AE';c.fillRect(x,0,32,h);}});
+ box(g,3.6,.9,1.2,mat('#fff',{map:woodTex('#8A5A34',3,'stall'),rough:.6}),0,0,0,.03);for(const k of [-1,1])box(g,.08,2.4,.08,mat('#3A2A20'),k*1.75,.9,.5,.01);const a2=add(g,new THREE.PlaneGeometry(3.9,1.2),mat('#fff',{map:aw,side:THREE.DoubleSide,rough:.8}),0,3.0,.95,false);a2.rotation.x=-.6;
+ const sc=canvas(512,64,(c,w,h)=>{c.clearRect(0,0,w,h);for(let x=0;x<w;x+=32){c.fillStyle=(x/32)%2?'#F7F3EA':'#E9A0AE';c.beginPath();c.moveTo(x,0);c.lineTo(x+32,0);c.lineTo(x+32,20);c.arc(x+16,20,16,0,Math.PI);c.fill();}});add(g,new THREE.PlaneGeometry(3.9,.3),new THREE.MeshStandardMaterial({map:sc,transparent:true,alphaTest:.4,side:THREE.DoubleSide}),0,2.62,1.5,false);
+ const lab=canvas(512,96,(c,w,h)=>{c.fillStyle='#1C1B1F';c.fillRect(0,0,w,h);c.fillStyle='#D9B45A';c.font=`italic 600 54px 'Fraunces',Georgia,serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('fresh flowers',w/2,h/2+2);});add(g,new THREE.PlaneGeometry(2.2,.4),mat('#fff',{map:lab}),0,.55,.61,false);
+ const fc=['#E86A9A','#F4A6B8','#F7F3EA','#F2C14E','#C79BD8','#E07A4E'];for(let i=0;i<7;i++){const bx=-1.5+i*.5;add(g,new THREE.CylinderGeometry(.17,.14,.34,12),mat('#9AA4AC',{metalness:.6,rough:.35}),bx,1.07,.1);for(let k=0;k<7;k++)add(g,geo('bkf',()=>new THREE.SphereGeometry(.09,8,6)),mat(k%3?fc[(i+k)%fc.length]:'#5E8A4A'),bx+(rnd()-.5)*.25,1.35+rnd()*.3,.1+(rnd()-.5)*.25,false);}
+ for(let i=0;i<5;i++){const bx=-1.6+i*.8;add(g,new THREE.CylinderGeometry(.2,.16,.4,12),mat('#9AA4AC',{metalness:.6,rough:.35}),bx,.2,1.0);for(let k=0;k<8;k++)add(g,geo('bkf',()=>null),mat(k%3?fc[(i*2+k)%fc.length]:'#5E8A4A'),bx+(rnd()-.5)*.3,.55+rnd()*.35,1.0+(rnd()-.5)*.3,false);}
+ const bk=new THREE.Group();bk.position.set(2.9,0,.9);bk.rotation.y=.3;g.add(bk);const fr=mat('#6FA394',{rough:.4,metalness:.3});for(const x of [-.55,.55]){add(bk,new THREE.TorusGeometry(.32,.035,8,20),mat('#1E1C1E'),x,.34,0,false);}box(bk,1.1,.04,.04,fr,0,.55,0,.005);const st=box(bk,.04,.5,.04,fr,-.2,.35,0,.005);st.rotation.z=.3;box(bk,.04,.45,.04,fr,.45,.4,0,.005);box(bk,.4,.3,.3,mat('#C9A27A',{rough:.9}),.62,.72,0,.02);for(let k=0;k<6;k++)add(bk,geo('bkf',()=>null),mat(fc[k]),.55+(rnd()-.5)*.3,.98+rnd()*.1,(rnd()-.5)*.2,false);}
+// behind the building: a clipped hedge with topiary cones
+for(let i=0;i<13;i++){const x=-16+i*2.67;box(isl,2.5,1.0,.9,mat('#4E7A3A',{rough:.9}),x,.35,-10.4,.25);if(i%3===0){add(isl,new THREE.ConeGeometry(.5,1.6,10),mat('#5E8A4A',{rough:.85}),x,1.15+.8,-10.4);}}
+detailPlants(isl);
 /* ============ performance: bake everything static into a few meshes, keep a light budget ============ */
 {const keepB=collectRefs(A);bake(B,{keep:keepB,freezeKept:true});const keepI=collectRefs(...[]);keepI.add(B);bake(isl,{keep:keepI});lightBudget(scene,(navigator.maxTouchPoints||0)>1?6:10);}
 
 /* ============ people ============ */
-const ROLE={ines:'Gift desk. Wraps every order like a present.',gus:'Concierge. Greets every buyer in the foyer.',pip:'Stylist. Keeps the window and the rails looking right.',clem:'Stock. Keeps the offer on the shelves.',wren:'Cashier. Rings up every order.',remy:'Help desk. Answers questions before people buy.',dash:'Checkout. Watches the checkout page.',you:'The creator. Welcoming your VIPs.',suki:'VIP host. Pours the welcome for VIP buyers.',bodhi:'VIP concierge. Looks after every upgrade.',noor:'Orders. Watches every sale land.',otis:'Orders. Keeps the live board running.'};
+const ROLE={ines:'Gift desk. Wraps every order like a present.',gus:'Concierge. Greets every buyer in the foyer.',pip:'Stylist. Keeps the window and the rails looking right.',clem:'Stock. Keeps the offer in stock up in the loft.',wren:'Cashier. Rings up every order.',remy:'Help desk. Answers questions before people buy.',dash:'Checkout. Watches the checkout page.',you:'The creator. Welcoming your VIPs.',suki:'VIP host. Pours the welcome for VIP buyers.',bodhi:'VIP concierge. Looks after every upgrade.',noor:'Orders. Watches every sale land.',otis:'Stylist. Gets the next window ready in the loft.'};
 const ORDER=['you','ines','gus','pip','clem','wren','remy','dash','suki','bodhi','noor','otis'];
 const specs=ORDER.map(id=>id==='you'?YOU:{...CREW.find(c=>c.id===id)}).map(s=>({...s,role:ROLE[s.id]}));
 const people=[];const byId={};
@@ -143,16 +167,16 @@ const BEATS={
  ines:[['write','Wraps an order'],['talk','Shows the gift box','Your colours on the ribbon','gus'],['laugh','Laughs with Gus',null,'gus']],
  gus:[['wave','Greets a buyer at the door'],['talk','Points the way','Checkout is just through there','ines'],['clap','Another buyer in',null,'ines']],
  pip:[['point','Styles the window'],['think','Moves the display'],['talk','Asks Clem for stock','One more of the big box','clem']],
- clem:[['point','Restocks the shelves'],['listen','Listens to Pip',null,'pip'],['write','Counts what is left']],
+ clem:[['point','Restocks the loft shelves'],['talk','Calls down for more boxes','Two more of the big kit','otis'],['write','Counts what is left']],
  wren:[['type','Rings up an order'],['talk','Reads the next order','Pay in full, thank you','remy'],['type','Prints the receipt']],
  remy:[['talk','Answers a question','Yes, the replays are included','wren'],['think','Checks the answer'],['listen','Listens to Dash',null,'dash']],
  dash:[['type','Watches the checkout page'],['wave','A new order','Another one!','remy'],['type','Checks the payment plan button']],
  suki:[['point','Pours the welcome'],['talk','Shows the VIP gifts','These are yours to keep','you'],['laugh','Laughs with you',null,'you']],
  bodhi:[['talk','Looks after the upgrades','Your VIP call is on Friday','you'],['listen','Listens to the creator',null,'you'],['clap','Another upgrade',null,'suki']],
  noor:[['type','Watches every sale land'],['think','Checks the orders'],['wave','A new order','There goes another','otis']],
- otis:[['point','Keeps the live board running'],['talk','Calls out a VIP upgrade','VIP upgrade, just now','noor'],['clap','Likes the board',null,'noor']]};
+ otis:[['write','Styles the next window'],['talk','Shows Clem the colours','Pink for the VIP week','clem'],['point','Pins a dress on the form']]};
 const WORK={you:'run',ines:'web',gus:'plan',pip:'slide',clem:'list',wren:'sheet',remy:'mail',dash:'web',suki:'plan',bodhi:'list',noor:'sheet',otis:'run'};
-const BEAT=5.5,ROOM_OFF={foyer:2.4,boutique:0,cashier:1.8,vip:3.1,orders:.7};
+const BEAT=5.5,ROOM_OFF={loft:1.1,foyer:2.4,boutique:0,cashier:1.8,vip:3.1,orders:.7};
 const beatIx=(o,t)=>Math.floor((t+ROOM_OFF[o.sp.room])/BEAT)%3;
 function nowOf(o,t){return BEATS[o.id][beatIx(o,t)];}
 const lookPoint=id=>byId[id].p.position;
@@ -204,7 +228,7 @@ function shotFor(o){const q=o.p.position,y=q.y,style=o.sp.shot;let t,c;
  else{const hh=d*Math.tan(FOV_T*Math.PI/360);tw.y-=hh*.45;cw.y-=hh*.45;}
  return [tw,cw];}
 function selectPerson(o){sel=o;selRoom=null;lastKey='';FOV_T=38;const [t,p]=shotFor(o);flyTo(t,p,1000,38);follow=false;o.react=performance.now()/1000;renderCard();}
-function selectRoom(k){sel=null;selRoom=k;follow=false;lastKey='';const r=ROOMS[k],mx=(r.x0+r.x1)/2-(k==='drafting'?2.4:0),y=r.floor*F;FOV_T=32;const tw=B.localToWorld(new THREE.Vector3(mx,y+1.5,-1.6)),cw=B.localToWorld(new THREE.Vector3(mx-1.0,y+4.0,11.5));
+function selectRoom(k){sel=null;selRoom=k;follow=false;lastKey='';const r=ROOMS[k],mx=(r.x0+r.x1)/2-(k==='drafting'?2.4:0),y=r.floor===2?TOP+.5:r.floor*F;FOV_T=32;const lo=r.floor===2;const tw=B.localToWorld(new THREE.Vector3(mx,y+(lo?1.0:1.5),-1.6)),cw=B.localToWorld(new THREE.Vector3(mx-1.0,y+(lo?1.7:4.0),lo?16:11.5));
  if(wide()){const dir=cw.clone().sub(tw).normalize(),right=new THREE.Vector3().crossVectors(new THREE.Vector3(0,1,0),dir).normalize(),half=cw.distanceTo(tw)*Math.tan(cam.fov*Math.PI/360)*cam.aspect,sh=half*(Math.min(420,innerWidth*.42)/innerWidth);tw.addScaledVector(right,sh);cw.addScaledVector(right,sh);}
  flyTo(tw,cw,1000,32);renderCard();}
 function back(){sel=null;selRoom=null;follow=false;bubble.hidden=true;flyTo(HOME.t.clone(),HOME.p.clone(),1000,24);renderCard();}
@@ -216,7 +240,7 @@ R.domElement.addEventListener('pointerup',e=>{if(!down)return;const mv=Math.hypo
  ndc.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ndc,cam);
  const hp=ray.intersectObjects(people.map(o=>o.p),true)[0];
  if(hp){let x=hp.object;while(x&&!people.some(o=>o.p===x))x=x.parent;const o=people.find(o=>o.p===x);if(o){selectPerson(o);return;}}
- const hb=ray.intersectObject(B,true)[0];if(hb){const l=B.worldToLocal(hb.point.clone());const fl=l.y>F-.2?1:0;const k=Object.keys(ROOMS).find(k=>ROOMS[k].floor===fl&&l.x>=ROOMS[k].x0&&l.x<ROOMS[k].x1);if(k){selectRoom(k);return;}}
+ const hb=ray.intersectObject(B,true)[0];if(hb){const l=B.worldToLocal(hb.point.clone());const fl=l.y>TOP+.3?2:(l.y>F-.2?1:0);const k=Object.keys(ROOMS).find(k=>ROOMS[k].floor===fl&&l.x>=ROOMS[k].x0&&l.x<ROOMS[k].x1);if(k){selectRoom(k);return;}}
  if(sel||selRoom)back();});
 
 /* ============ loop ============ */
