@@ -1,0 +1,233 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Planning office"><meta name="theme-color" content="#F6F2F4"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../icon-180.png"><style>[hidden]{display:none!important}html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#c canvas{touch-action:none}</style>
+<title>Planning Office</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700;800&display=swap">
+<style>:root{color-scheme:light}html,body{margin:0;height:100%;overflow:hidden;background:#F6F2F4;font-family:'Hanken Grotesk',system-ui,sans-serif}#c{position:fixed;inset:0}:root{--ink:#262119;--ink2:#58513F;--mute:#8C8273;--yolk:#C98F2E;--sage:#8A9068;--dusk:#B6AFC4;--rose:#C77E82;--crew:#3E6B57;--now:#C0391B}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+#ui{position:fixed;inset:0;pointer-events:none;z-index:3}
+.tag{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:5px;padding:4px 9px 4px 5px;border-radius:12px;background:rgba(255,253,249,.92);box-shadow:0 4px 12px -6px rgba(38,33,25,.6);font-size:12px;font-weight:800;color:var(--ink);white-space:nowrap;min-height:28px}
+.tag i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 2px #fff}
+.tag::after{content:"";position:absolute;left:-10px;right:-10px;top:-8px;bottom:-8px}
+.tag.on{background:var(--ink);color:#fff}
+.bubble{position:absolute;left:0;top:0;max-width:240px;padding:8px 12px;border-radius:14px;background:#fff;font-size:13.5px;line-height:18px;font-weight:700;color:var(--ink);box-shadow:0 8px 20px -10px rgba(0,0,0,.5);margin-top:-30px}
+.bubble.say{background:var(--crew);color:#fff}
+#card{position:fixed;z-index:4;right:max(16px,env(safe-area-inset-right,0px));top:calc(16px + env(safe-area-inset-top,0px));width:380px;max-height:calc(100% - 32px);overflow:auto;border-radius:24px;padding:18px;box-sizing:border-box;background:rgba(252,250,246,.9);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 18px 40px -20px rgba(38,33,25,.55)}
+#card[hidden]{display:none}
+.ch{display:flex;gap:10px;align-items:flex-start}.ch>div{flex:1;min-width:0}
+.ch h2{margin:4px 0 2px;font-size:26px;letter-spacing:-.025em;line-height:30px}.ch p{margin:0;font-size:14.5px;line-height:20px;color:var(--ink2);font-weight:600}
+.x{width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:0 0 0 1px #EDE5D8;flex:none;color:var(--ink2)}
+.kick{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.chip{color:#fff;background:var(--now);padding:3px 7px;border-radius:7px;font-size:11px}.chip.live{background:var(--crew)}
+.k{margin:16px 0 8px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.crew{display:grid;grid-template-columns:1fr 1fr;gap:6px}.crew button{display:flex;align-items:center;gap:8px;text-align:left;padding:8px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px #EDE5D8;min-height:48px}
+.crew i{width:22px;height:22px;border-radius:50%;flex:none}.crew b{font-size:13.5px;display:block}.crew small{display:block;font-size:11.5px;color:var(--ink2);font-weight:600;line-height:14px}
+.crew button>b,.crew button>small{grid-column:2}.crew button{display:grid;grid-template-columns:22px 1fr;column-gap:8px;align-items:center}.crew button>i{grid-row:span 2}
+.mock{margin-top:14px;--u:9.4px}
+.loop{display:flex;flex-wrap:wrap;gap:6px}.loop span{font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:10px;background:#F3EDE2;color:var(--ink2)}.loop span.on{background:var(--ink);color:#fff}
+.foot{display:flex;gap:8px;margin-top:16px}.foot button{flex:1;height:46px;border-radius:15px;font-weight:800;font-size:14px;background:#fff;box-shadow:0 0 0 1px #EDE5D8}.foot button.dark{background:var(--ink);color:#fff;box-shadow:none}
+@media (max-width:720px){#card{left:12px;right:12px;width:auto;top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-height:58%}}
+.ch p.role{font-size:13px;color:#8C8273;margin:0 0 4px}.ch p.now{color:#262119;font-weight:700}
+.rooms{display:flex;flex-wrap:wrap;gap:6px}.rooms button{font-size:12.5px;font-weight:700;padding:8px 10px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px #EDE5D8;min-height:40px}
+.empty{font-size:13px;color:#8C8273;margin:0}
+</style>
+<div id="c"></div>
+<button id="fsbtn" aria-label="Full screen" style="position:fixed;left:max(16px,env(safe-area-inset-left,0px));top:calc(16px + env(safe-area-inset-top,0px));z-index:5;width:48px;height:48px;border-radius:24px;border:0;background:rgba(252,250,246,.9);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 10px 24px -12px rgba(38,33,25,.55);display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#262119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="hsbtn" aria-label="Add to Home Screen" hidden style="position:fixed;left:calc(72px + env(safe-area-inset-left,0px));top:calc(16px + env(safe-area-inset-top,0px));z-index:5;width:48px;height:48px;border-radius:24px;border:0;background:rgba(252,250,246,.9);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 10px 24px -12px rgba(38,33,25,.55);display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#262119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8.5v7M8.5 12h7"/></svg></button>
+<div id="fsguide" style="position:fixed;inset:0;z-index:20;background:rgba(38,33,25,.35);display:none;align-items:center;justify-content:center;padding:16px"><div style="max-width:420px;border-radius:24px;background:#FBF9F5;padding:22px 22px 18px;box-shadow:0 24px 60px -20px rgba(0,0,0,.5);font-family:'Hanken Grotesk',system-ui,sans-serif;color:#262119">
+<div style="font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px">Add it to your Home Screen</div><div style="font-size:15px;line-height:21px;color:#58513F;margin-bottom:14px">Then it opens like an app, full screen, with no Safari bars at all.</div>
+<div style="display:grid;gap:8px;font-size:15px;font-weight:700"><div style="display:flex;gap:10px;align-items:center"><span style="width:30px;height:30px;border-radius:10px;background:#EFEAF5;display:flex;align-items:center;justify-content:center"><svg width="16" height="18" viewBox="0 0 22 26"><path d="M11 2v14M6.5 6.5L11 2l4.5 4.5" fill="none" stroke="#2A7BF4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10H4v14h14V10h-2" fill="none" stroke="#2A7BF4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Tap Share in Safari's toolbar</div>
+<div style="display:flex;gap:10px;align-items:center"><span style="width:30px;height:30px;border-radius:10px;background:#EFEAF5;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#262119" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>Choose "Add to Home Screen"</div>
+<div style="display:flex;gap:10px;align-items:center"><span style="width:30px;height:30px;border-radius:10px;background:#EFEAF5;display:flex;align-items:center;justify-content:center;font-size:13px">3</span>Open it from your Home Screen</div></div>
+<button id="fsclose" style="margin-top:16px;width:100%;height:48px;border:0;border-radius:15px;background:#262119;color:#FFFCF5;font:inherit;font-weight:800;font-size:15px;cursor:pointer">Got it</button></div></div>
+<script>(function(){const b=document.getElementById('fsbtn'),h=document.getElementById('hsbtn'),g=document.getElementById('fsguide');const standalone=navigator.standalone||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches;if(standalone){b.hidden=true;return;}
+const apple=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(apple)h.hidden=false;
+const el=document.documentElement,req=el.requestFullscreen||el.webkitRequestFullscreen,ex=document.exitFullscreen||document.webkitExitFullscreen;const cur=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const ICON_IN=b.innerHTML,ICON_OUT='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#262119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+const sync=()=>{b.innerHTML=cur()?ICON_OUT:ICON_IN;b.setAttribute('aria-label',cur()?'Exit full screen':'Full screen');};document.addEventListener('fullscreenchange',sync);document.addEventListener('webkitfullscreenchange',sync);
+b.onclick=()=>{if(cur()){ex&&ex.call(document);return;}if(!req){g.style.display='flex';return;}try{const p=req.call(el);if(p&&p.catch)p.catch(()=>{g.style.display='flex';});}catch(_){g.style.display='flex';}};
+h.onclick=()=>{g.style.display='flex';};document.getElementById('fsclose').onclick=()=>g.style.display='none';})();</script>
+
+<div style="position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:8px 14px;border-radius:14px;background:rgba(252,250,246,.86);box-shadow:0 6px 18px -10px rgba(38,33,25,.5);font-size:13px;font-weight:700;color:#58513F;white-space:nowrap;pointer-events:none;z-index:2">Tap a room or anyone in it · drag to turn · pinch to zoom</div><div id="ui"></div><aside id="card" hidden></aside>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {P,U,rnd,setup,canvas,grassTex,plasterTex,woodTex,mat,crystalMat,geo,rbox,add,box,blob,leafTree,crystalTree,meadow,glints} from './kit.js';
+import {CREW,makePerson,pose} from './people.js';
+import {buildPlanning,ROOMS,F,D,W,TOP} from './planning.js';
+import {YOU} from './live.js';
+import * as PL from './plants.js';
+import {MOCK,ensureCSS,startTimecode} from './mocks.js';
+ensureCSS();await document.fonts.ready;
+const {R,scene,cam,comp,sun}=setup(document.getElementById('c'));
+sun.shadow.camera.left=-38;sun.shadow.camera.right=38;sun.shadow.camera.top=38;sun.shadow.camera.bottom=-38;sun.shadow.camera.far=160;sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set((navigator.maxTouchPoints||0)>1?2048:4096,(navigator.maxTouchPoints||0)>1?2048:4096);sun.position.set(-34,48,30);
+const HOME={p:new THREE.Vector3(-24,24,56),t:new THREE.Vector3(0,4.2,-1)};
+cam.position.copy(HOME.p);
+const ctl=new OrbitControls(cam,R.domElement);ctl.target.copy(HOME.t);ctl.enableDamping=true;ctl.minPolarAngle=.55;ctl.maxPolarAngle=1.45;ctl.minDistance=2.2;ctl.maxDistance=140;ctl.zoomToCursor=true;
+
+/* ============ the floating island: grass top, soil band, clear quartz underneath ============ */
+const isl=new THREE.Group();scene.add(isl);
+function blobShape(rx,rz,n=72,wob=.06,seed=1.3){const s=new THREE.Shape();for(let i=0;i<=n;i++){const a=i/n*Math.PI*2,k=1+Math.sin(a*3+seed)*wob+Math.sin(a*5+seed*2)*wob*.6;i?s.lineTo(Math.cos(a)*rx*k,Math.sin(a)*rz*k):s.moveTo(Math.cos(a)*rx*k,Math.sin(a)*rz*k);}return s;}
+const IX=27,IZ=18;
+{const gt=canvas(512,512,(c,w,h)=>{c.fillStyle='#A9C47C';c.fillRect(0,0,w,h);for(let i=0;i<60;i++){c.fillStyle=`rgba(${rnd()<.5?'130,170,90':'190,215,140'},.35)`;c.beginPath();c.arc(rnd()*w,rnd()*h,20+rnd()*50,0,7);c.fill();}for(let i=0;i<500;i++){c.fillStyle='rgba(255,255,245,.9)';const x=rnd()*w,y=rnd()*h;for(let k=0;k<3;k++){c.beginPath();c.arc(x+Math.cos(k*2.1)*2.5,y+Math.sin(k*2.1)*2.5,2.2,0,7);c.fill();}}for(let i=0;i<4000;i++){c.fillStyle=`rgba(${rnd()<.5?'90,130,60':'220,235,180'},.25)`;c.fillRect(rnd()*w,rnd()*h,2,3);}});gt.wrapS=gt.wrapT=THREE.RepeatWrapping;gt.repeat.set(.06,.06);
+ const top=new THREE.ExtrudeGeometry(blobShape(IX,IZ),{depth:.6,bevelEnabled:true,bevelThickness:.3,bevelSize:.5,bevelSegments:5,curveSegments:40});top.rotateX(Math.PI/2);
+ add(isl,top,[mat('#ffffff',{map:gt,bump:.6}),mat('#93A36A')],0,0,0,false);
+ const soil=canvas(512,128,(c,W2,H)=>{c.fillStyle='#D8C6A1';c.fillRect(0,0,W2,H);for(let i=0;i<14;i++){c.fillStyle=`rgba(${rnd()<.5?'170,140,100':'235,220,190'},.5)`;c.fillRect(0,rnd()*H,W2,2+rnd()*5);}for(let i=0;i<600;i++){c.fillStyle='rgba(120,95,70,.25)';c.beginPath();c.arc(rnd()*W2,rnd()*H,1+rnd()*3,0,7);c.fill();}},{rep:[9,1]});
+ const cliff=new THREE.ExtrudeGeometry(blobShape(IX-.3,IZ-.3),{depth:2.8,bevelEnabled:true,bevelThickness:.3,bevelSize:.3,bevelSegments:3,curveSegments:40});cliff.rotateX(Math.PI/2);add(isl,cliff,mat('#ffffff',{map:soil,bump:.4}),0,-.85,0,false);
+ for(let i=0;i<120;i++){const a=rnd()*Math.PI*2,r=Math.sqrt(rnd());const x=Math.cos(a)*(IX-2)*r,z=Math.sin(a)*(IZ-2)*r;const len=(1-r*.7)*(6+rnd()*10)+1.5,rad=.6+rnd()*1.5;
+  const g=new THREE.CylinderGeometry(rad,rad*.96,len,6,1);g.translate(0,-len/2,0);const tip=new THREE.ConeGeometry(rad*.96,rad*1.7,6);tip.rotateX(Math.PI);tip.translate(0,-len-rad*.85,0);
+  const m=crystalMat(['#E9E4F2','#F4F1F8','#E6EEF4','#F1E9EE'][i%4]);const c1=add(isl,g,m,x,-3.2,z,false);c1.rotation.set((rnd()-.5)*.35,rnd()*3,(rnd()-.5)*.35);c1.add(new THREE.Mesh(tip,m));}}
+const shards=[];for(let i=0;i<14;i++){const m=crystalMat('#EEEAF4');const a=i/14*Math.PI*2+rnd()*.3;const s=add(scene,geo('osh',()=>new THREE.OctahedronGeometry(.6)),m,Math.cos(a)*34,-1+rnd()*9,Math.sin(a)*23,false);s.scale.set(.7+rnd()*.5,1.4+rnd()*.6,.7+rnd()*.5);s.userData.f=rnd()*6;shards.push(s);}
+
+/* ============ the planning house ============ */
+const B=new THREE.Group();B.position.set(0,.35,-3.4);isl.add(B);
+const A=buildPlanning(B);
+
+/* ============ grounds, after AC gardens: a gravel courtyard, a vine pergola over stepping stones, a mini greenhouse,
+   a plant stand, an iron bistro set with cacti, a white picket fence, stone lanterns, lavender, olives and cypress ============ */
+const near=(x,z)=>(x>-15&&x<15&&z>-9.8&&z<3.6)||(x>-6&&x<6&&z>3&&z<12)||(x>8&&x<20&&z>5&&z<14)||(x>-21&&x<-9&&z>4&&z<13);
+{const gv=canvas(256,256,(c,w,h)=>{c.fillStyle='#E9DEC8';c.fillRect(0,0,w,h);for(let i=0;i<3000;i++){c.fillStyle=['#D8CBB0','#F4EBDA','#CBBC9F','#FFFFFF'][i%4];c.fillRect(rnd()*w,rnd()*h,2,2);}},{rep:[1,1]});gv.repeat.set(.18,.18);
+ const s=new THREE.Shape();s.moveTo(-5.5,3.6);s.lineTo(5.5,3.6);s.quadraticCurveTo(6.2,3.6,6.2,4.4);s.lineTo(6.2,8.2);s.quadraticCurveTo(6.2,9,5.4,9);s.lineTo(-5.4,9);s.quadraticCurveTo(-6.2,9,-6.2,8.2);s.lineTo(-6.2,4.4);s.quadraticCurveTo(-6.2,3.6,-5.5,3.6);
+ const g=new THREE.ExtrudeGeometry(s,{depth:.06,bevelEnabled:true,bevelSize:.06,bevelThickness:.03,bevelSegments:2});g.rotateX(Math.PI/2);add(isl,g,[mat('#fff',{map:gv,rough:1}),mat('#E0D3BA')],0,.42,-3.4,false);}
+// stepping stones from the courtyard out through a pergola covered in vines
+{const st=[[0,9.8],[.4,10.9],[-.2,12.0],[.3,13.1],[0,14.2]];st.forEach(([x,z],i)=>{const s=add(isl,geo('step',()=>{const q=new THREE.CylinderGeometry(.55,.6,.1,9);return q;}),mat(i%2?'#EFE7DA':'#C9A27E',{rough:.9}),x,.4,z-3.4);s.scale.set(1.2,1,.8);s.rotation.y=i;});
+ const pg=new THREE.Group();pg.position.set(0,.35,8.6);isl.add(pg);const wd=mat('#fff',{map:woodTex('#A0603E',2,'perg'),rough:.7});for(const x of [-1.2,1.2])for(const z of [-.8,.8])box(pg,.22,2.6,.22,wd,x,0,z,.03);
+ for(const z of [-.8,.8])box(pg,3.0,.2,.2,wd,0,2.6,z,.02);for(let i=0;i<6;i++)box(pg,.14,.14,2.2,wd,-1.25+i*.5,2.8,0,.02);
+ for(let i=0;i<40;i++){const x=(rnd()-.5)*3,z=(rnd()-.5)*2;add(pg,geo('vine',()=>{const q=new THREE.IcosahedronGeometry(.28,0);return q;}),mat(['#6F9C42','#5E8A3A','#86B84E'][i%3],{rough:1,flat:true}),x,2.85+rnd()*.25,z);}
+ for(let i=0;i<14;i++){const x=i%2?-1.2:1.2,z=(i%4<2?-.8:.8),y=.4+(i/14)*2.2;add(pg,geo('vine',()=>null),mat('#6F9C42',{rough:1,flat:true}),x+(rnd()-.5)*.25,y,z+(rnd()-.5)*.25).scale.setScalar(.6);}
+ for(let i=0;i<8;i++)PL.bigBloom(pg,(rnd()-.5)*2.8,2.7,(rnd()-.5)*1.8,'#F7F3EA',.9,new THREE.Vector3(0,-1,0));}
+// a mini greenhouse with shelves of potted plants
+{const g=new THREE.Group();g.position.set(-14.5,.35,6.0);g.rotation.y=.4;isl.add(g);const fr=mat('#3E8A4E',{rough:.4});
+ for(const x of [-.9,.9])for(const z of [-.6,.6])box(g,.05,1.9,.05,fr,x,0,z,.01);for(const z of [-.6,.6]){const r=add(g,new THREE.BoxGeometry(1.3,.05,.05),fr,-.45,2.2,z,false);r.rotation.z=.6;const r2=add(g,new THREE.BoxGeometry(1.3,.05,.05),fr,.45,2.2,z,false);r2.rotation.z=-.6;}
+ const sh=new THREE.MeshPhysicalMaterial({color:'#F4F8F6',transparent:true,opacity:.45,roughness:.3,side:THREE.DoubleSide,depthWrite:false});add(g,new THREE.BoxGeometry(1.8,1.9,1.2),sh,0,.95,0,false);
+ for(let k=0;k<2;k++){box(g,1.7,.04,1.0,'#BFC3C7',0,.5+k*.65,0,.01);for(let i=0;i<3;i++){PL.pot(g,-.55+i*.55,.54+k*.65,0,.13,.18,['terracotta','cream','ink'][(i+k)%3]);if((i+k)%2)PL.bigBloom(g,-.55+i*.55,.85+k*.65,0,['#E86A9A','#F2C14E','#C79BD8'][i],1.4);else PL.fern(g,-.55+i*.55,.72+k*.65,0,.35);}}}
+// a tiered plant stand with buckets of flowers and a trailing ivy
+{const g=new THREE.Group();g.position.set(-11.5,.35,8.2);g.rotation.y=.2;isl.add(g);const wd=mat('#fff',{map:woodTex('#C9A16B',2,'stand'),rough:.6});for(let k=0;k<3;k++)box(g,1.6-k*.4,.06,.5,wd,(k-1)*.3,.4+k*.45,0,.01);for(const x of [-.8,.8])box(g,.06,1.5,.06,'#2E2A2C',x,0,.2,.01);
+ PL.pot(g,-.55,.46,0,.22,.25,'basket');for(let i=0;i<5;i++)PL.bigBloom(g,-.55+(i%3-1)*.12,.82,(i>2?.08:-.06),['#F7F3EA','#E9A0AE','#F2C14E'][i%3],1.1);PL.pot(g,.05,.91,0,.18,.22,'cream');PL.bigBloom(g,.05,1.25,0,'#C79BD8',1.3);PL.pot(g,.35,1.36,0,.16,.2,'terracotta');PL.fern(g,.35,1.56,0,.45);}
+// an iron bistro set with a trio of cacti
+{const g=new THREE.Group();g.position.set(8.4,.35,6.6);isl.add(g);const ir=mat('#2E2A2C',{rough:.4,metalness:.4});add(g,new THREE.CylinderGeometry(.42,.42,.04,24),ir,0,.78,0);add(g,new THREE.CylinderGeometry(.03,.03,.78,8),ir,0,.39,0);add(g,new THREE.CylinderGeometry(.22,.24,.03,16),ir,0,.02,0);
+ for(const [x,ry] of [[-.75,Math.PI/2],[.75,-Math.PI/2]]){const c=new THREE.Group();c.position.set(x,0,0);c.rotation.y=ry;g.add(c);add(c,new THREE.CylinderGeometry(.2,.2,.03,16),ir,0,.48,0);for(const a of [-1,1])for(const b of [-1,1])box(c,.025,.48,.025,ir,a*.13,0,b*.13,.005);add(c,new THREE.TorusGeometry(.18,.02,6,16,Math.PI),ir,0,.85,-.16,false);}
+ for(let i=0;i<3;i++){PL.pot(g,-.15+i*.15,.8,(i%2)*.1-.05,.06,.1,'terracotta');add(g,geo('cact',()=>{const q=new THREE.CapsuleGeometry(.045,.12,4,8);return q;}),mat('#5E8A3A',{rough:.7}),-.15+i*.15,.98+(i%2)*.03,(i%2)*.1-.05);}}
+// a white picket fence along the front of the courtyard, stone lanterns, a poster column, a bicycle with a basket
+{const pk=mat('#F6F1E7',{rough:.6});for(const sx of [-1,1]){for(let i=0;i<12;i++){const x=sx*(1.6+i*.38);const g=new THREE.Group();g.position.set(x,.35,5.9);isl.add(g);box(g,.09,.62,.06,pk,0,0,0,.015);add(g,geo('pkt2',()=>new THREE.ConeGeometry(.065,.12,4)),pk,0,.68,0).rotation.y=Math.PI/4;}box(isl,4.6,.05,.04,pk,sx*3.7,.62,5.9,.01);box(isl,4.6,.05,.04,pk,sx*3.7,.85,5.9,.01);}
+ for(const x of [-1.2,1.2]){const g=new THREE.Group();g.position.set(x,.35,6.4);isl.add(g);const sm=mat('#D9D3C7',{rough:.9});box(g,.3,.25,.3,sm,0,0,0,.03);box(g,.16,.4,.16,sm,0,.25,0,.02);box(g,.42,.08,.42,sm,0,.65,0,.02);add(g,new THREE.BoxGeometry(.26,.24,.26),new THREE.MeshBasicMaterial({color:new THREE.Color(1.8,1.5,1.0)}),0,.85,0,false);add(g,geo('lroof',()=>new THREE.ConeGeometry(.36,.3,4)),sm,0,1.12,0).rotation.y=Math.PI/4;}
+ const mc=new THREE.Group();mc.position.set(-8.6,.35,4.4);isl.add(mc);const post=canvas(256,256,(c,w,h)=>{c.fillStyle='#F2E8D4';c.fillRect(0,0,w,h);[['#C77E82','PLAN'],['#8A9068','3 DAYS'],['#C98F2E','LIVE'],['#6E6079','FREE']].forEach(([col,t],i)=>{c.fillStyle=col;c.fillRect(i*64+4,20,56,170);c.fillStyle='#FBF8F1';c.font=`800 16px 'Hanken Grotesk',sans-serif`;c.save();c.translate(i*64+38,180);c.rotate(-Math.PI/2);c.fillText(t,0,0);c.restore();});},{rep:[1,1]});
+ add(mc,new THREE.CylinderGeometry(.55,.55,2.2,24),mat('#fff',{map:post,rough:.8}),0,1.2,0);add(mc,new THREE.CylinderGeometry(.62,.62,.2,24),mat('#3E6B4E'),0,.1,0);add(mc,new THREE.CylinderGeometry(.62,.58,.14,24),mat('#3E6B4E'),0,2.35,0);add(mc,geo('mcd',()=>new THREE.SphereGeometry(.55,24,12,0,Math.PI*2,0,Math.PI/2)),mat('#3E6B4E',{rough:.4}),0,2.42,0);add(mc,new THREE.SphereGeometry(.08,10,8),mat('#C98F2E',{metalness:.6,rough:.3}),0,3.0,0);
+ const bk=new THREE.Group();bk.position.set(-3.4,.35,7.0);bk.rotation.y=.3;isl.add(bk);const fr=mat('#6FA9A6',{rough:.4});[-1,1].forEach(k=>{add(bk,new THREE.TorusGeometry(.34,.04,8,24),mat('#262119'),k*.55,.38,0,false);add(bk,new THREE.CircleGeometry(.05,10),mat('#BFC3C7'),k*.55,.38,.01,false);});const t=add(bk,new THREE.BoxGeometry(1.0,.05,.05),fr,0,.62,0,false);t.rotation.z=-.15;const s1=add(bk,new THREE.BoxGeometry(.05,.6,.05),fr,-.1,.6,0,false);s1.rotation.z=.4;box(bk,.26,.05,.12,'#5A3A22',-.2,.86,0,.02);box(bk,.05,.5,.05,fr,.48,.45,0,.01);box(bk,.4,.04,.05,'#262119',.5,.95,0,.01);
+ const bs=new THREE.Group();bs.position.set(.7,.78,0);bk.add(bs);PL.pot(bs,0,0,0,.16,.2,'basket');for(let i=0;i<4;i++)PL.bigBloom(bs,(i%2-.5)*.1,.22,(i>1?.05:-.05),['#F7F3EA','#F2C14E'][i%2],.9);}
+// lavender rows, olives, cypress pairs, AC trees in brand colours
+PL.lavenderRow(isl,9,9.0,17,9.0,.35);PL.lavenderRow(isl,9,10.0,17,10.0,.35);PL.lavenderRow(isl,9.5,11.0,16.5,11.0,.35);
+PL.olive(isl,19,.35,7.4,3.2);PL.olive(isl,12.6,.35,12.6,2.8);PL.cypress2(isl,-16.2,.35,-1.6,4.2);PL.cypress2(isl,-17.4,.35,-.4,3.6);PL.cypress2(isl,16.4,.35,-1.6,4.2);PL.cypress2(isl,17.6,.35,-.4,3.6);
+[[20,-10,4.2,'#8DBF4E'],[-20,-9,4,'#E0A84A'],[8,-13.5,4.2,'#86B84E'],[-2,-14,3.6,'#C77E82'],[-12,-13,4,'#9CC95A'],[-21,10,3.4,'#D9824A'],[22,3,3.2,'#9CC95A']].forEach(([x,z,h,c])=>PL.acTree2(isl,x,.35,z,h,c));
+for(const [x,z,c] of [[-6.8,5.0,'#F4B8C8'],[6.8,5.0,'#FFFFFF'],[-18,2,'#F2C14E'],[19.5,2.6,'#F4B8C8']])PL.acBush2(isl,x,.35,z,.9,'#7DB047',c);
+for(let i=0;i<14;i++)PL.tulip2(isl,-5.6+i*.85,.35,4.6+(i%2)*.25,['#F7F3EA','#F2C0C8','#F2C14E','#E9A0AE'][i%4],.38);
+const clear=['#ECE8F3','#F5F2F8','#E8EFF4'];[[-24,-4,4.2],[24,-5,4.6],[23,9,3.4]].forEach(([x,z,h],i)=>crystalTree(isl,x,z,h,[clear[i%3],clear[(i+1)%3],'#FFFFFF']));
+meadow(isl,380,()=>{const a=rnd()*Math.PI*2,r=Math.sqrt(rnd());return [Math.cos(a)*(IX-1.5)*r,Math.sin(a)*(IZ-1.5)*r];},(x,z)=>near(x,z+3.4));
+
+/* ============ people ============ */
+const ROLE={noor:'Strategist. Draws the three days up.',rocco:'Numbers. Works out the offer and the price options.',remy:'Researcher. Reads every comment your buyers leave.',gus:'Producer. Has run live events for 30 years.',clem:'Planner. Keeps the wall up to date.',kofi:'Checkout. Plans how people pay.',wren:'Copywriter. Writes your emails in your voice.',lotte:'Designer. Turns the outline into slides.',suki:'Runs the kickoff with you.',you:'The creator. Agreeing the plan.',ines:'Email designer. Plans the sequence.'};
+const ORDER=['you','noor','rocco','remy','gus','clem','kofi','wren','lotte','suki','ines'];
+const specs=ORDER.map(id=>id==='you'?YOU:{...CREW.find(c=>c.id===id)}).map(s=>({...s,role:ROLE[s.id]}));
+const people=[];const byId={};
+for(const s of specs){const sp=A.spots[s.id];const p=makePerson(s);p.position.set(sp.x,sp.y,sp.z);p.rotation.y=sp.ry;p.scale.setScalar(.86);B.add(p);const o={id:s.id,p,sp,ry:sp.ry,spec:s};people.push(o);byId[s.id]=o;if(sp.seat)p.userData.shadow.visible=false;}
+const BEATS={
+ you:[['talk','Says what the audience wants','They want their first clients','suki'],['listen','Listens to the plan',null,'suki'],['laugh','Likes the Day 3 idea',null,'ines']],
+ suki:[['point','Walks you through the 3 days',null,'you'],['talk','Asks what you sell','What do you sell after Day 3?','you'],['clap','Agrees the plan',null,'you']],
+ ines:[['type','Plans the email sequence'],['talk','Asks about reminders','Two reminders a day?','suki'],['laugh','Laughs with you',null,'you']],
+ noor:[['write','Draws up Day 1 on the screen'],['think','Moves Day 2 earlier'],['talk','Shows Rocco the plan','Offer lands on Day 2','rocco']],
+ rocco:[['type','Works out the price options'],['listen','Listens to Noor',null,'noor'],['talk','Suggests a payment plan','Pay in full, or in three','noor']],
+ remy:[['think','Reads buyer comments on the light table'],['write','Marks the best quotes'],['talk','Shares a quote','They said: I just need the first one','noor']],
+ gus:[['point','Points at the Live island on the map'],['talk','Calls the dates','Day 1 is a Wednesday','kofi'],['laugh','Laughs with Kofi',null,'kofi']],
+ kofi:[['listen','Listens to Gus',null,'gus'],['talk','Plans the checkout','One page, no surprises','gus'],['wave','Cart date agreed','Done!','gus']],
+ clem:[['write','Updates the week board'],['write','Moves a sticky to Day 2'],['talk','Reads the board out','Wren has Day -7','gus']],
+ wren:[['type','Writes the invite email'],['think','Picks a subject line'],['type','Writes the reminder']],
+ lotte:[['type','Starts the Day 1 slides'],['drink','Coffee, then back to it'],['type','Picks the colours']]};
+const WORK={you:'plan',suki:'board',ines:'list',noor:'plan',rocco:'sheet',remy:'board',gus:'cal',kofi:'checkout',clem:'cal',wren:'mail',lotte:'slide'};
+const BEAT=5.5,ROOM_OFF={drafting:0,war:1.8,library:3.1,kickoff:.7};
+const beatIx=(o,t)=>Math.floor((t+ROOM_OFF[o.sp.room])/BEAT)%3;
+function nowOf(o,t){return BEATS[o.id][beatIx(o,t)];}
+const lookPoint=id=>byId[id].p.position;
+function lerpAng(a,b,k){let d=((b-a+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;return a+d*Math.min(1,k);}
+/* ============ tags, bubble, card ============ */
+const ui=document.getElementById('ui');
+const dot=s=>s.jacket?s.jacket.color:(s.layer?s.layer.color:s.top.color);
+const tags=people.map(o=>{const e=document.createElement('button');e.className='tag';e.innerHTML=`<i style="background:${dot(o.spec)}"></i>${o.spec.name}`;e.onclick=ev=>{ev.stopPropagation();selectPerson(o);};ui.appendChild(e);return e;});
+const bubble=document.createElement('div');bubble.className='bubble';bubble.hidden=true;ui.appendChild(bubble);
+const card=document.getElementById('card');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const X='<svg width="14" height="14" viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+let sel=null,selRoom=null,follow=false,lastKey='';
+function renderCard(){if(!sel&&!selRoom){card.hidden=true;return;}card.hidden=false;const t=performance.now()/1000;
+ if(selRoom){const r=ROOMS[selRoom];const ps=people.filter(o=>o.sp.room===selRoom);
+  card.innerHTML=`<div class="ch"><div><div class="kick"><span class="chip">Now</span>${r.floor?'Upstairs':'Ground floor'}</div><h2>${esc(r.name)}</h2><p>${esc(r.blurb)}</p></div><button class="x" data-x aria-label="Close">${X}</button></div>
+  <div class="k">In this room · tap anyone</div><div class="crew">${ps.map(o=>`<button data-p="${o.id}"><i style="background:${dot(o.spec)}"></i><b>${esc(o.spec.name)}</b><small>${esc(nowOf(o,t)[1])}</small></button>`).join('')||'<p class="empty">Nobody here right now.</p>'}</div>
+  <div class="k">Other rooms</div><div class="rooms">${Object.entries(ROOMS).filter(([k])=>k!==selRoom).map(([k,v])=>`<button data-r="${k}">${esc(v.name)}</button>`).join('')}</div>`;}
+ else{const o=sel,s=o.spec,b=nowOf(o,t);const S=BEATS[o.id];const ix=beatIx(o,t);
+  card.innerHTML=`<div class="ch"><div><div class="kick"><span class="chip live">${o.id==='you'?'You':'Working now'}</span>${esc(ROOMS[o.sp.room].name)}</div><h2>${esc(s.name)}</h2><p class="role">${esc(s.role)}</p><p class="now">${esc(b[1])}</p></div><button class="x" data-x aria-label="Close">${X}</button></div>
+  <div class="mock">${MOCK[WORK[o.id]]()}</div>
+  <div class="k">On a loop</div><div class="loop">${S.map((sc,i)=>`<span class="${i===ix?'on':''}">${esc(sc[1])}</span>`).join('')}</div>
+  <div class="foot"><button data-room="${o.sp.room}">${esc(ROOMS[o.sp.room].name)}</button><button class="dark" data-next>Next: ${esc(people[(people.indexOf(o)+1)%people.length].spec.name)} ›</button></div>`;}
+ card.querySelector('[data-x]').onclick=back;startTimecode(card);
+ card.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>selectPerson(byId[b.dataset.p]));
+ card.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>selectRoom(b.dataset.r));
+ const n=card.querySelector('[data-next]');if(n)n.onclick=()=>selectPerson(people[(people.indexOf(sel)+1)%people.length]);
+ const rm=card.querySelector('[data-room]');if(rm)rm.onclick=()=>selectRoom(rm.dataset.room);}
+
+/* ============ camera: a hand-made shot for every kind of spot, so you see the face AND the work ============ */
+let fly=null,FOV_T=24;function flyTo(t,p,ms=1000,fov=24){FOV_T=fov;fly={t0:performance.now(),ms,ft:ctl.target.clone(),fp:cam.position.clone(),tt:t,tp:p,f0:cam.fov};}
+const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;const wide=()=>innerWidth>720;
+function shotFor(o){const q=o.p.position,y=q.y,style=o.sp.shot;let t,c;
+ if(style==='table'){t=[q.x,y+1.1,q.z];c=[q.x+1.6,y+2.8,q.z+4.6];}
+ else if(style==='side'){t=[q.x,y+1.15,q.z];c=[q.x+(q.x<0?3.6:-3.6),y+2.4,q.z+3.2];}
+ else if(style==='desk'){t=[q.x,y+1.1,q.z-.5];c=[q.x+2.6,y+2.6,q.z+3.6];}
+ else if(style==='board'){t=[q.x+.6,y+1.5,q.z-.4];c=[q.x+2.4,y+2.4,q.z+4.4];}
+ else{t=[q.x,y+1.15,q.z];c=[q.x+1.4,y+2.2,q.z+4.8];}
+ const tw=B.localToWorld(new THREE.Vector3(...t)),cw=B.localToWorld(new THREE.Vector3(...c));
+ const d=cw.distanceTo(tw),dir=cw.clone().sub(tw).normalize(),right=new THREE.Vector3().crossVectors(new THREE.Vector3(0,1,0),dir).normalize();
+ if(wide()){const half=d*Math.tan(FOV_T*Math.PI/360)*cam.aspect,sh=half*(Math.min(420,innerWidth*.42)/innerWidth);tw.addScaledVector(right,sh);cw.addScaledVector(right,sh);}
+ else{const hh=d*Math.tan(FOV_T*Math.PI/360);tw.y-=hh*.45;cw.y-=hh*.45;}
+ return [tw,cw];}
+function selectPerson(o){sel=o;selRoom=null;lastKey='';FOV_T=38;const [t,p]=shotFor(o);flyTo(t,p,1000,38);follow=false;o.react=performance.now()/1000;renderCard();}
+function selectRoom(k){sel=null;selRoom=k;follow=false;lastKey='';const r=ROOMS[k],mx=(r.x0+r.x1)/2,y=r.floor*F;FOV_T=30;const tw=B.localToWorld(new THREE.Vector3(mx,y+1.6,-1.4)),cw=B.localToWorld(new THREE.Vector3(mx-1.2,y+3.4,9.5));
+ if(wide()){const dir=cw.clone().sub(tw).normalize(),right=new THREE.Vector3().crossVectors(new THREE.Vector3(0,1,0),dir).normalize(),half=cw.distanceTo(tw)*Math.tan(cam.fov*Math.PI/360)*cam.aspect,sh=half*(Math.min(420,innerWidth*.42)/innerWidth);tw.addScaledVector(right,sh);cw.addScaledVector(right,sh);}
+ flyTo(tw,cw,1000,30);renderCard();}
+function back(){sel=null;selRoom=null;follow=false;bubble.hidden=true;flyTo(HOME.t.clone(),HOME.p.clone(),1000,24);renderCard();}
+
+/* ============ taps ============ */
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let down=null;
+R.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,t:performance.now()};fly=null;follow=false;});
+R.domElement.addEventListener('pointerup',e=>{if(!down)return;const mv=Math.hypot(e.clientX-down.x,e.clientY-down.y),dt=performance.now()-down.t;down=null;if(mv>10||dt>500)return;
+ ndc.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ndc,cam);
+ const hp=ray.intersectObjects(people.map(o=>o.p),true)[0];
+ if(hp){let x=hp.object;while(x&&!people.some(o=>o.p===x))x=x.parent;const o=people.find(o=>o.p===x);if(o){selectPerson(o);return;}}
+ const hb=ray.intersectObject(B,true)[0];if(hb){const l=B.worldToLocal(hb.point.clone());const fl=l.y>F-.2?1:0;const k=Object.keys(ROOMS).find(k=>ROOMS[k].floor===fl&&l.x>=ROOMS[k].x0&&l.x<ROOMS[k].x1);if(k){selectRoom(k);return;}}
+ if(sel||selRoom)back();});
+
+/* ============ loop ============ */
+const glint=glints(scene,shards.slice(0,8).map(s=>()=>s.position),5);
+scene.traverse(o=>{if(o.isPointLight||o.isSpotLight)o.intensity*=.6;});
+const v=new THREE.Vector3(),wv=new THREE.Vector3();let last=performance.now();
+function place(el,w){v.copy(w).project(cam);const vis=v.z<1&&v.x>-1.05&&v.x<1.05&&v.y>-1.05&&v.y<1.05;el.style.display=vis?'':'none';el.style.transform=`translate(${((v.x*.5+.5)*innerWidth).toFixed(1)}px,${((-v.y*.5+.5)*innerHeight).toFixed(1)}px) translate(-50%,-100%)`;return vis;}
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;U.time.value=t;
+ if(fly){const k=Math.min(1,(now-fly.t0)/fly.ms),e=ease(k);ctl.target.lerpVectors(fly.ft,fly.tt,e);cam.position.lerpVectors(fly.fp,fly.tp,e);cam.fov=fly.f0+(FOV_T-fly.f0)*e;cam.updateProjectionMatrix();if(k>=1)fly=null;}
+ else if(follow&&sel){const [tw,cw]=shotFor(sel);ctl.target.lerp(tw,.06);cam.position.lerp(cw,.06);}
+ ctl.update();
+ shards.forEach(s=>{s.position.y+=Math.sin(t+s.userData.f)*.004;s.rotation.y+=.004;});isl.position.y=Math.sin(t*.5)*.15;
+ const camD=cam.position.distanceTo(ctl.target);
+ people.forEach((o,i)=>{const b=nowOf(o,t);let m=b[0];if(o.react&&t-o.react<1.4&&!['type','write'].includes(m))m='wave';
+  const seat=o.sp.seat!=null,stand=!!o.sp.stand;
+  // turn toward whoever they talk to (desk people turn their chair a little; standing people turn fully)
+  {let want=o.sp.ry;const lid=b[3];if(lid){const lp=lookPoint(lid);want=Math.atan2(lp.x-o.p.position.x,lp.z-o.p.position.z);if(seat){let d=((want-o.sp.ry+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;want=o.sp.ry+Math.max(-1,Math.min(1,d));}}o.p.rotation.y=lerpAng(o.p.rotation.y,want,dt*3);}
+  if(seat&&!['type','sit'].includes(m)&&m!=='talk'&&m!=='listen'&&m!=='laugh'&&m!=='clap'&&m!=='think'&&m!=='drink'&&m!=='wave'&&m!=='point')m='sit';
+  pose(o.p,t,m,{seat,seatH:o.sp.seat,stand});
+  wv.copy(o.p.position);wv.y+=seat?1.75:2.2;B.localToWorld(wv);const pd=cam.position.distanceTo(wv);
+  const show=o!==sel&&(pd<26||selRoom===o.sp.room);if(show)place(tags[i],wv);else tags[i].style.display='none';tags[i].classList.toggle('on',o===sel);});
+ if(sel){const b=nowOf(sel,t);const key=b[1];if(key!==lastKey){lastKey=key;const p=card.querySelector('.ch .now');if(p)p.textContent=b[1];const ix=beatIx(sel,t);card.querySelectorAll('.loop span').forEach((e,k)=>e.classList.toggle('on',k===ix));}
+  bubble.hidden=false;bubble.className='bubble'+(b[2]?' say':'');bubble.textContent=b[2]?'“'+b[2]+'”':b[1];wv.copy(sel.p.position);wv.y+=sel.sp.seat!=null?2.05:2.5;B.localToWorld(wv);place(bubble,wv);}
+ else if(selRoom){const key=people.map(o=>nowOf(o,t)[1]).join();if(key!==lastKey){lastKey=key;card.querySelectorAll('.crew button').forEach(btn=>{const o=byId[btn.dataset.p];if(o)btn.querySelector('small').textContent=nowOf(o,t)[1];});}}
+ A.holo.forEach((r,i)=>{r.rotation.z=t*(.4+i*.13)*(i%2?1:-1);r.material.opacity=.55+Math.sin(t*2+i)*.25;});if(A.stylus)A.stylus.position.x=.2+Math.sin(t*1.3)*.15;glint(t);
+ comp.render();requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+addEventListener('resize',()=>{if(sel)selectPerson(sel);});
+window.__cam=cam;window.__ctl=ctl;window.__sel=o=>selectPerson(typeof o==='string'?byId[o]:o);window.__room=selectRoom;window.__people=people;window.ready=1;
+
+</script>
+</body></html>
