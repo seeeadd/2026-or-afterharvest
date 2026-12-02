@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Post office"><meta name="theme-color" content="#F6F2F4"><link rel="manifest" href="manifest.webmanifest?v=1202095045?v=1202091507"><link rel="apple-touch-icon" href="../icon-180.png"><style>[hidden]{display:none!important}html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#c canvas{touch-action:none}</style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Post office"><meta name="theme-color" content="#F6F2F4"><link rel="manifest" href="manifest.webmanifest?v=1202095324?v=1202091507"><link rel="apple-touch-icon" href="../icon-180.png"><style>[hidden]{display:none!important}html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#c canvas{touch-action:none}</style>
 <title>Post Office</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700;800&display=swap">
 <style>:root{color-scheme:light}html,body{margin:0;height:100%;overflow:hidden;background:#F6F2F4;font-family:'Hanken Grotesk',system-ui,sans-serif}#c{position:fixed;inset:0}:root{--ink:#262119;--ink2:#58513F;--mute:#8C8273;--yolk:#C98F2E;--sage:#8A9068;--dusk:#B6AFC4;--rose:#C77E82;--crew:#3E6B57;--now:#C0391B}
@@ -54,12 +54,12 @@ h.onclick=()=>{g.style.display='flex';};document.getElementById('fsclose').oncli
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {P,U,rnd,setup,canvas,grassTex,plasterTex,woodTex,mat,crystalMat,geo,rbox,add,box,blob,leafTree,crystalTree,meadow,glints,bake,collectRefs,lightBudget} from './kit.js?v=1202095045';
-import {CREW,makePerson,pose} from './people.js?v=1202095045';
-import {buildPost,stepPost,ROOMS,F,D,W,TOP} from './post.js?v=1202095045';
-import {YOU} from './live.js?v=1202095045';
-import * as PL from './plants.js?v=1202095045';
-import {MOCK,ensureCSS,startTimecode} from './mocks.js?v=1202095045';
+import {P,U,rnd,setup,canvas,grassTex,plasterTex,woodTex,mat,crystalMat,geo,rbox,add,box,blob,leafTree,crystalTree,meadow,glints,bake,collectRefs,lightBudget} from './kit.js?v=1202095324';
+import {CREW,makePerson,pose} from './people.js?v=1202095324';
+import {buildPost,stepPost,ROOMS,F,D,W,TOP} from './post.js?v=1202095324';
+import {YOU} from './live.js?v=1202095324';
+import * as PL from './plants.js?v=1202095324';
+import {MOCK,ensureCSS,startTimecode} from './mocks.js?v=1202095324';
 ensureCSS();{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap';document.head.appendChild(l);}await document.fonts.ready;await Promise.all(["700 60px Olivera","600 40px 'Fraunces'","700 40px 'Fraunces'","italic 600 40px 'Fraunces'","600 30px Caveat"].map(f=>document.fonts.load(f).catch(()=>0)));
 const {R,scene,cam,comp,sun}=setup(document.getElementById('c'));
 sun.shadow.camera.left=-38;sun.shadow.camera.right=38;sun.shadow.camera.top=38;sun.shadow.camera.bottom=-38;sun.shadow.camera.far=160;sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set((navigator.maxTouchPoints||0)>1?2048:4096,(navigator.maxTouchPoints||0)>1?2048:4096);sun.position.set(-34,48,30);
@@ -72,15 +72,14 @@ const isl=new THREE.Group();scene.add(isl);
 /* ============ the Post office's own air: an airmail-blue morning sky with a peach horizon, a soft haze,
    cloud banks drifting under the island, and paper planes gliding round it ============ */
 const AIR={planes:[],clouds:null};
-{const c=document.createElement('canvas');c.width=8;c.height=512;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,512);g.addColorStop(0,'#9FC2E4');g.addColorStop(.36,'#D3E4F2');g.addColorStop(.6,'#FCEFE2');g.addColorStop(.8,'#F8DDD2');g.addColorStop(1,'#E9D3DE');x.fillStyle=g;x.fillRect(0,0,8,512);
+{const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,512);g.addColorStop(0,'#9FC2E4');g.addColorStop(.36,'#D3E4F2');g.addColorStop(.6,'#FCEFE2');g.addColorStop(.8,'#F8DDD2');g.addColorStop(1,'#E9D3DE');x.fillStyle=g;x.fillRect(0,0,1024,512);
+ let sd=11;const r=()=>((sd=(sd*9301+49297)%233280)/233280);const bank=(cx,cy,n,sp,rad,al)=>{for(let i=0;i<n;i++){const px=cx+(r()-.5)*sp,py=cy+(r()-.5)*sp*.18,rr=rad*(.6+r()*.7);const gr=x.createRadialGradient(px,py,0,px,py,rr);gr.addColorStop(0,`rgba(255,255,255,${al})`);gr.addColorStop(.6,`rgba(255,250,246,${al*.6})`);gr.addColorStop(1,'rgba(255,250,246,0)');x.fillStyle=gr;x.beginPath();x.arc(px,py,rr,0,7);x.fill();}};
+ bank(160,120,14,260,46,.7);bank(820,90,12,220,40,.6);bank(520,180,10,200,34,.45);bank(120,420,22,420,60,.85);bank(900,440,22,420,60,.85);bank(520,470,18,500,56,.8);
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;scene.background=t;scene.fog=new THREE.Fog('#E9EEF3',95,230);
  scene.traverse(o=>{if(o.isHemisphereLight){o.color.set('#EEF4FF');o.groundColor.set('#A99AB0');}});sun.color.set('#FFE0BE');
- const puff=canvas(256,160,(c,w,h)=>{c.clearRect(0,0,w,h);for(let i=0;i<14;i++){const x2=40+Math.random()*176,y2=70+Math.random()*50,r=26+Math.random()*34;const gr=c.createRadialGradient(x2,y2,0,x2,y2,r);gr.addColorStop(0,'rgba(255,255,255,.95)');gr.addColorStop(.6,'rgba(255,250,246,.7)');gr.addColorStop(1,'rgba(255,250,246,0)');c.fillStyle=gr;c.beginPath();c.arc(x2,y2,r,0,7);c.fill();}},{rep:[1,1]});
- const CL=new THREE.Group();scene.add(CL);AIR.clouds=CL;
- for(let i=0;i<22;i++){const a=i/22*Math.PI*2+Math.random()*.2,low=i%3!==0,r=low?34+Math.random()*16:70+Math.random()*30;const m=new THREE.SpriteMaterial({map:puff,transparent:true,depthWrite:false,opacity:low?.85:.6,color:new THREE.Color(low?'#FFF6F0':'#FFFFFF')});const s=new THREE.Sprite(m);const sc=low?16+Math.random()*12:22+Math.random()*16;s.scale.set(sc,sc*.62,1);s.position.set(Math.cos(a)*r,low?-9-Math.random()*7:10+Math.random()*16,Math.sin(a)*r);CL.add(s);}
  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute([0,0,.6, -.45,0,-.3, 0,.02,-.2,  0,0,.6, 0,.02,-.2, .45,0,-.3,  0,0,.6, 0,.02,-.2, 0,-.16,-.25],3));pg.computeVertexNormals();
- for(let i=0;i<12;i++){const m=new THREE.Mesh(pg,new THREE.MeshStandardMaterial({color:['#FFFFFF','#FBE3E6','#DDEBF7','#FFF4DC'][i%4],side:THREE.DoubleSide,roughness:.7}));m.scale.setScalar(1.3+Math.random()*.6);m.userData={a:Math.random()*6.28,r:30+Math.random()*16,y:5+Math.random()*13,s:(.05+Math.random()*.05)*(i%2?1:-1)};scene.add(m);AIR.planes.push(m);}}
-function stepAir(t){if(AIR.clouds)AIR.clouds.rotation.y=t*.004;for(const m of AIR.planes){const u=m.userData,a=u.a+t*u.s;m.position.set(Math.cos(a)*u.r,u.y+Math.sin(t*.6+u.a)*1.2,Math.sin(a)*u.r);const d=u.s>0?1:-1;m.rotation.set(Math.sin(t*.6+u.a)*.15,-a+(d>0?0:Math.PI),Math.sin(t*.9+u.a)*.25*d);}}
+ for(let i=0;i<12;i++){const m=new THREE.Mesh(pg,new THREE.MeshStandardMaterial({color:['#FFFFFF','#FBE3E6','#DDEBF7','#FFF4DC'][i%4],side:THREE.DoubleSide,roughness:.7}));m.scale.setScalar(.8+Math.random()*.4);m.userData={a:Math.random()*6.28,r:24+Math.random()*10,y:13+Math.random()*8,s:(.05+Math.random()*.05)*(i%2?1:-1)};scene.add(m);AIR.planes.push(m);}}
+function stepAir(t){for(const m of AIR.planes){const u=m.userData,a=u.a+t*u.s;m.position.set(Math.cos(a)*u.r,u.y+Math.sin(t*.6+u.a)*1.2,Math.sin(a)*u.r);const d=u.s>0?1:-1;m.rotation.set(Math.sin(t*.6+u.a)*.15,-a+(d>0?0:Math.PI),Math.sin(t*.9+u.a)*.25*d);}}
 
 function blobShape(rx,rz,n=72,wob=.06,seed=1.3){const s=new THREE.Shape();for(let i=0;i<=n;i++){const a=i/n*Math.PI*2,k=1+Math.sin(a*3+seed)*wob+Math.sin(a*5+seed*2)*wob*.6;i?s.lineTo(Math.cos(a)*rx*k,Math.sin(a)*rz*k):s.moveTo(Math.cos(a)*rx*k,Math.sin(a)*rz*k);}return s;}
 const IX=27,IZ=18;
@@ -123,7 +122,7 @@ for(const [x,z] of [[-10.4,4.6],[10.4,4.6],[-10.4,8.2],[10.4,8.2]]){const g=new 
 for(const [x,z,ry] of [[-5,8.4,0],[5,8.4,0]]){const g=new THREE.Group();g.position.set(x,.43,z);g.rotation.y=ry;isl.add(g);const wm=mat('#fff',{map:woodTex('#B98A5E',4,'bench'),rough:.7});for(let i=0;i<3;i++)box(g,1.6,.06,.15,wm,0,.42,i*.17-.17,.02);box(g,1.6,.3,.06,wm,0,.62,-.3,.02);for(const k of [-1,1])box(g,.06,.85,.5,'#1F4A3A',k*.75,0,-.05,.01);}
 for(const [x,z,c] of [[-6.8,4.4,'#7FB3D5'],[6.8,4.4,'#E9A0AE'],[-8,9.6,'#C79BD8'],[8,9.6,'#7FB3D5'],[-17.6,2,'#E9A0AE'],[18,2.4,'#C79BD8']])PL.acBush2(isl,x,.35,z,1.0,'#6F9A48',c);
 for(const x of [-1.6,1.6]){const g=new THREE.Group();g.position.set(x,.43,4.6);isl.add(g);box(g,.9,.6,.6,'#F7F3EA',0,0,0,.04);for(let i=0;i<14;i++)add(g,geo('limeL',()=>{const q=new THREE.SphereGeometry(.14,10,8);q.scale(1.2,.5,1);return q;}),mat(['#B5D33A','#9CC22E','#C8E05A'][i%3],{rough:.8}),(rnd()-.5)*.8,.65+rnd()*.35,(rnd()-.5)*.5);}
-PL.palm2(isl,-16.4,.35,-1.6,4.4);PL.palm2(isl,16.4,.35,-1.6,4.0);[[20,-10,4.2,'#86B84E'],[-20,-9,4,'#E0A84A'],[8,-13.5,4.2,'#9CC95A'],[-2,-14,3.6,'#D9824A'],[-12,-13,4,'#8DBF4E'],[21,9,3.2,'#C77E82']].forEach(([x,z,h,c])=>PL.acTree2(isl,x,.35,z,h,c));
+PL.palm2(isl,-21.5,.35,7.8,4.4);PL.palm2(isl,21.5,.35,7.4,4.0);[[20,-10,4.2,'#86B84E'],[-20,-9,4,'#E0A84A'],[8,-13.5,4.2,'#9CC95A'],[-2,-14,3.6,'#D9824A'],[-12,-13,4,'#8DBF4E'],[21,9,3.2,'#C77E82']].forEach(([x,z,h,c])=>PL.acTree2(isl,x,.35,z,h,c));
 PL.lavenderRow(isl,-17,11.4,-10,11.4,.35);
 const clear=['#ECE8F3','#F5F2F8','#E8EFF4'];[[-24,-4,4.2],[24,-5,4.6],[23.5,12,3.2]].forEach(([x,z,h],i)=>crystalTree(isl,x,z,h,[clear[i%3],clear[(i+1)%3],'#FFFFFF']));
 meadow(isl,420,()=>{const a=rnd()*Math.PI*2,r=Math.sqrt(rnd());return [Math.cos(a)*(IX-1.5)*r,Math.sin(a)*(IZ-1.5)*r];},(x,z)=>near(x,z+3.4));
