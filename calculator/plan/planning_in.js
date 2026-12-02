@@ -26,10 +26,10 @@ export function skyline(seed=1,{dusk=false}={}){const k=seed+(dusk?'d':'');if(VI
 const beamTex=()=>{if(beamTex.t)return beamTex.t;return beamTex.t=canvas(64,256,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(255,240,210,.55)');g.addColorStop(1,'rgba(255,240,210,0)');c.fillStyle=g;c.fillRect(0,0,w,h);const g2=c.createLinearGradient(0,0,w,0);g2.addColorStop(0,'rgba(0,0,0,1)');g2.addColorStop(.2,'rgba(0,0,0,0)');g2.addColorStop(.8,'rgba(0,0,0,0)');g2.addColorStop(1,'rgba(0,0,0,1)');c.globalCompositeOperation='destination-out';c.fillStyle=g2;c.fillRect(0,0,w,h);});};
 const patchTex=()=>{if(patchTex.t)return patchTex.t;return patchTex.t=canvas(128,128,(c,w,h)=>{c.fillStyle='rgba(255,236,200,.55)';for(let i=0;i<3;i++)for(let k=0;k<2;k++)c.fillRect(6+i*41,6+k*60,36,54);c.filter='blur(3px)';});};
 // a window in an inside wall: the city view, a black steel grid (arched or square), a deep sill, a sun shaft and a floor patch
-export function cityWindow(p,x,y,z,w,h,ry,{arch=false,cols=3,rows=4,seed=1,floorY=0,shaft=true,sill=true,frame='#1E1C1E',dusk=false}={}){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;p.add(g);const r=w/2;
+export function cityWindow(p,x,y,z,w,h,ry,{arch=false,cols=3,rows=4,seed=1,floorY=0,shaft=true,sill=true,frame='#1E1C1E',dusk=false,view=null}={}){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;p.add(g);const r=w/2;
  const shape=new THREE.Shape();shape.moveTo(-r,0);shape.lineTo(r,0);if(arch){shape.lineTo(r,h-r);shape.absarc(0,h-r,r,0,Math.PI,false);}else{shape.lineTo(r,h);shape.lineTo(-r,h);}shape.closePath();
  const sg=new THREE.ShapeGeometry(shape,24);const ps=sg.attributes.position,uv=sg.attributes.uv;for(let i=0;i<ps.count;i++)uv.setXY(i,(ps.getX(i)+r)/w,ps.getY(i)/h);
- const vt=skyline(seed,{dusk});add(g,sg,new THREE.MeshBasicMaterial({map:vt,color:new THREE.Color(1.18,1.18,1.18),toneMapped:true}),0,0,.005,false);
+ const vt=view||skyline(seed,{dusk});add(g,sg,new THREE.MeshBasicMaterial({map:vt,color:new THREE.Color(1.18,1.18,1.18),toneMapped:true}),0,0,.005,false);
  const fm=mat(frame,{rough:.35,metalness:.35});const t=.07;
  const outer=new THREE.Shape();outer.moveTo(-r-t,0);outer.lineTo(r+t,0);if(arch){outer.lineTo(r+t,h-r);outer.absarc(0,h-r,r+t,0,Math.PI,false);}else{outer.lineTo(r+t,h+t);outer.lineTo(-r-t,h+t);}outer.closePath();outer.holes.push(shape);
  add(g,new THREE.ExtrudeGeometry(outer,{depth:.1,bevelEnabled:false,curveSegments:24}),fm,0,0,0,false);
@@ -418,3 +418,5 @@ for(const [x,z] of [[-.9,.5],[1.0,-.5],[2.9,.5]]){const nb=box(g,.3,.03,.4,['#C7
   bodhi:{x:9.0,y:F+.09,z:.7,ry:Math.PI,room:'kickoff',seat:.6,shot:'table'},
   ines:{x:7.8,y:F+.09,z:.7,ry:Math.PI,room:'kickoff',seat:.6,shot:'table'}};
  return A;}
+
+export {bookStack,penPot,planSheet,sheet,cup,laptop,lamp,bust,framed,drawing,photo,shelfBay,hangingPlant,driedGarland,wallPlanter,officeChair,chiavari,meetChair,macbook,ipad,wallPlane,moulding,panelling,tiles,BOOKC};
