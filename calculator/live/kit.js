@@ -90,8 +90,8 @@ export function mat(col,o={}){const k=col+JSON.stringify(o,(k2,v)=>v&&v.isTextur
  const m=new THREE.MeshStandardMaterial({color:col,roughness:o.rough??.86,metalness:0,map:o.map||null,bumpMap:o.bump?(o.map||null):null,bumpScale:o.bump||0,transparent:!!o.opacity,opacity:o.opacity??1,side:o.side||THREE.FrontSide,emissive:o.glow||'#000',emissiveIntensity:o.glow?1:0});return MC[k]=m;}
 export function crystalMat(col){const k='cr'+col;if(MC[k])return MC[k];const c=new THREE.Color(col);
  // clear quartz: nearly colourless, bright facet edges, a faint tint from the brand colour and a soft rainbow sheen
- const tint=new THREE.Color('#F7F5FB').lerp(c,.12);
- const m=new THREE.MeshPhysicalMaterial({color:tint,roughness:.04,metalness:.12,clearcoat:1,clearcoatRoughness:.02,flatShading:true,transparent:true,opacity:.82,emissive:tint,emissiveIntensity:.16,iridescence:.45,iridescenceIOR:1.5,iridescenceThicknessRange:[300,700],specularIntensity:1,envMap:ENV.tex,envMapIntensity:2.2,depthWrite:true});
+ const tint=new THREE.Color('#FBF2F2').lerp(c,.08).lerp(new THREE.Color('#EDA9A6'),.16);// a soft rose blush, never green
+ const m=new THREE.MeshPhysicalMaterial({color:tint,roughness:.04,metalness:0,clearcoat:1,clearcoatRoughness:.02,flatShading:true,transparent:true,opacity:.84,emissive:tint,emissiveIntensity:.3,iridescence:.5,iridescenceIOR:1.4,iridescenceThicknessRange:[180,300],sheen:.6,sheenColor:new THREE.Color('#F4A6A0'),sheenRoughness:.3,specularIntensity:1,envMap:ENV.tex,envMapIntensity:2.2,depthWrite:true});
  return MC[k]=m;}
 
 /* ---------- shapes ---------- */
