@@ -321,7 +321,7 @@ export function buildOffer(B){const X=tx();const A={screens:[],holo:[]};const in
  cove(bn,-6.6,H0-.08,BACK+.4,12.4);rug(bn,-7.2,.09,-1.0,4.2,3.0,X.persian);
  {const tc=new THREE.Group();tc.position.set(-1.4,.09,-2.8);tc.rotation.y=-.8;bn.add(tc);box(tc,.9,1.0,.5,'#C9282E',0,.1,0,.04);for(let i=0;i<5;i++){box(tc,.84,.15,.02,'#B02424',0,.18+i*.18,.26,.004);box(tc,.3,.025,.03,'#D9DCE0',0,.24+i*.18,.28,.004);}for(const a of [-1,1])for(const b of [-1,1])add(tc,new THREE.CylinderGeometry(.04,.04,.04,10),mat(BLACK),a*.38,.05,b*.2,false).rotation.x=Math.PI/2;
   box(tc,.92,.04,.52,'#B02424',0,1.1,0,.01);for(let i=0;i<4;i++){const t=add(tc,geo('hdl2',()=>new THREE.CylinderGeometry(.015,.015,.25,6)),mat(handle(i)),-.3+i*.2,1.15,0,false);t.rotation.z=Math.PI/2;}}
- basket(bn,-4.6,.09,3.6,(i)=>paper(i+1));PL.pot(bn,-5.4,.09,4.6,.3,.45,'basket');PL.olive(bn,-5.4,.5,4.6,1.8);
+ basket(bn,-4.6,.09,3.6,(i)=>paper(i+1));PL.pot(bn,-.9,.09,3.4,.3,.45,'basket');PL.olive(bn,-.9,.5,3.4,1.8);
  {const sl=new THREE.PointLight('#FFE3BE',1.2,9,1.4);sl.position.set(-4,2.6,2);bn.add(sl);}
  // ---------- bonus studio ----------
  cityWindow(wr,W/2-.32,.85,-2.4,2.2,2.6,-Math.PI/2,{cols:3,rows:3,view:gardenView(8)});box(wr,.35,.05,2.4,'#F6EFE3',W/2-.45,.82,-2.4,.01);
