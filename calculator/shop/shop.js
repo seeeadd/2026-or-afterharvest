@@ -11,11 +11,11 @@
 // (a chinoiserie blossom mural, lit bookcases, a marble-topped oak desk where every order lands).
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {rnd,canvas,woodTex,plasterTex,mat,geo,rbox,add,box} from './kit.js?v=1202120255';
-import * as PL from './plants.js?v=1202120255';
-import {tx,screenMat,chair,rug,pendant,BLACK,SCR} from './building.js?v=1202120255';
-import {cityWindow,bookStack,cup,framed,hangingPlant,macbook,ipad,officeChair,BOOKC} from './planning_in.js?v=1202120255';
-import {gardenView} from './offer.js?v=1202120255';
+import {rnd,canvas,woodTex,plasterTex,mat,geo,rbox,add,box} from './kit.js?v=1202121133';
+import * as PL from './plants.js?v=1202121133';
+import {tx,screenMat,chair,rug,pendant,BLACK,SCR} from './building.js?v=1202121133';
+import {cityWindow,bookStack,cup,framed,hangingPlant,macbook,ipad,officeChair,BOOKC} from './planning_in.js?v=1202121133';
+import {gardenView} from './offer.js?v=1202121133';
 
 export const W=30,W0=24,D=11,F=4.4,BACK=-D/2,TOP=2*F;
 const SERIF="'Fraunces',Georgia,serif";const V=(x,y,z)=>new THREE.Vector3(x,y,z);const DS=THREE.DoubleSide;
@@ -376,11 +376,30 @@ cityWindow(vp,-W0/2+.32,.6,-3.7,1.5,3.2,Math.PI/2,{arch:true,cols:3,rows:5,frame
    for(const k of [-1,1]){const lg=new THREE.Group();lg.position.set(2.95+k*1.05,2.2,.28);dg.add(lg);box(lg,.06,.4,.06,ink,0,0,-.18,.005);box(lg,.22,.32,.22,ink,0,-.1,0,.02);add(lg,new THREE.BoxGeometry(.16,.24,.16),new THREE.MeshBasicMaterial({color:new THREE.Color(2.1,1.7,1.1)}),0,.06,0,false);add(lg,new THREE.ConeGeometry(.17,.16,4),ink,0,.3,0).rotation.y=Math.PI/4;}
    // ivy trailing down from the balcony
    for(let i=0;i<10;i++){const z=-5+i*1.1,len=.6+rnd()*1.2;for(let k=0;k<7;k++)add(B,geo('ivy',()=>{const q=new THREE.SphereGeometry(.07,6,5);q.scale(1,1,.4);return q;}),mat(['#4E7A3A','#6F9A48','#5E8A4A'][k%3]),s*(W/2+.36),F-.05-k*len/7,z+(rnd()-.5)*.15,false);}}
-  // the roof sign: a black cartouche with a gold frame and bulbs, "The Cart" in gold script
-  {const y0=TOP+.5+2.6;const g=new THREE.Group();g.position.set(0,y0+.15,D/2-.25);B.add(g);const st=canvas(1024,256,(c,w,h)=>{c.fillStyle='#1C1B1F';c.beginPath();c.moveTo(60,h);c.lineTo(60,90);c.quadraticCurveTo(w/2,-30,w-60,90);c.lineTo(w-60,h);c.closePath();c.fill();c.strokeStyle=GOLD;c.lineWidth=10;c.stroke();
-    c.fillStyle=GOLD;c.font=`italic 700 140px ${SERIF}`;c.textAlign='center';c.textBaseline='middle';c.fillText('The Cart',w/2,160);c.font=`600 26px ${SERIF}`;c.letterSpacing='12px';c.fillText('BOUTIQUE · CASHIER · VIP',w/2,232);});
-   add(g,new THREE.PlaneGeometry(6.4,1.6),new THREE.MeshStandardMaterial({map:st,transparent:true,alphaTest:.4,side:DS,roughness:.3,metalness:.3}),0,.8,0,false);for(const k of [-1,1])box(g,.08,.6,.08,ink,k*2.6,-.3,-.05,.005);
-   const bm=new THREE.MeshBasicMaterial({color:new THREE.Color(2.4,2.0,1.3)});for(let i=0;i<=26;i++){const t=i/26;const x=-2.9+t*5.8,yy=t<.08||t>.92?.1+Math.min(t,1-t)/.08*.6:.7+Math.sin((t-.08)/.84*Math.PI)*.62;add(g,geo('rbulb',()=>new THREE.SphereGeometry(.05,8,6)),bm,x,yy,.03,false);}}
+  // the roof sign: a maison plaque in black lacquer and gold leaf, a fine-line flower cart over a wide-set wordmark, washed by two brass lamps
+  {const y0=TOP+.5+2.6;const g=new THREE.Group();g.position.set(0,y0+.15,D/2-.25);B.add(g);const BOD="'Bodoni Moda','Fraunces',serif";
+   const st=canvas(1200,640,(c,w,h)=>{const cx=w/2;c.clearRect(0,0,w,h);
+    const plaque=(i)=>{c.beginPath();c.moveTo(i,h-i);c.lineTo(i,120+i*.4);c.quadraticCurveTo(cx,-40+i*1.6,w-i,120+i*.4);c.lineTo(w-i,h-i);c.closePath();};
+    const lg=c.createLinearGradient(0,0,0,h);lg.addColorStop(0,'#211E22');lg.addColorStop(.55,'#141316');lg.addColorStop(1,'#0E0D10');c.fillStyle=lg;plaque(0);c.fill();
+    c.strokeStyle=GOLD;c.lineWidth=6;plaque(16);c.stroke();c.lineWidth=2;plaque(30);c.stroke();
+    for(const [x,y] of [[30,h-30],[w-30,h-30]]){c.save();c.translate(x,y);c.rotate(Math.PI/4);c.fillStyle=GOLD;c.fillRect(-9,-9,18,18);c.restore();}
+    // the emblem: a flower cart in profile, drawn in one fine gold line
+    c.save();c.translate(cx+40,-28);c.scale(1.2,1.2);c.strokeStyle=GOLD;c.fillStyle=GOLD;c.lineWidth=4;c.lineCap='round';c.lineJoin='round';
+    const wx=62,wy=262;c.beginPath();c.arc(wx,wy,60,0,7);c.stroke();c.lineWidth=2;c.beginPath();c.arc(wx,wy,52,0,7);c.stroke();for(let i=0;i<14;i++){const a=i/14*Math.PI*2;c.beginPath();c.moveTo(wx+Math.cos(a)*9,wy+Math.sin(a)*9);c.lineTo(wx+Math.cos(a)*52,wy+Math.sin(a)*52);c.stroke();}c.beginPath();c.arc(wx,wy,8,0,7);c.fill();
+    c.lineWidth=4;c.strokeRect(-118,168,236,52);c.lineWidth=2;for(const x of [-104,-30,44])c.strokeRect(x,178,60,32);
+    c.lineWidth=3;for(const x of [-108,108]){c.beginPath();c.moveTo(x,168);c.lineTo(x,96);c.stroke();}
+    c.lineWidth=4;c.beginPath();c.moveTo(-138,96);c.quadraticCurveTo(0,58,138,96);c.stroke();c.lineWidth=2;c.beginPath();for(let i=0;i<=8;i++){const x=-138+i*34.5;c.moveTo(x,96-Math.sin(i/8*Math.PI)*0);}c.stroke();
+    for(let i=0;i<8;i++){const x0=-138+i*34.5;c.beginPath();c.arc(x0+17.25,96,17.25,0,Math.PI);c.stroke();c.beginPath();c.moveTo(x0+17.25,74+Math.abs(i-3.5)*1.5);c.lineTo(x0+17.25,113);c.stroke();}
+    for(let i=0;i<7;i++){const x=-84+i*28,y=152-(i%2)*10;c.beginPath();for(let a=0;a<12;a+=.3){const r=a*.8;c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r*.85);}c.stroke();c.beginPath();c.ellipse(x+12,y+10,7,3,.6,0,7);c.stroke();}
+    c.lineWidth=4;c.beginPath();c.moveTo(-118,196);c.lineTo(-206,226);c.stroke();c.beginPath();c.moveTo(-206,226);c.lineTo(-222,220);c.stroke();c.beginPath();c.moveTo(-96,220);c.lineTo(-104,316);c.stroke();
+    c.lineWidth=2;c.beginPath();c.moveTo(-230,324);c.lineTo(150,324);c.stroke();c.restore();
+    // the wordmark
+    c.fillStyle=GOLD;c.textAlign='center';c.textBaseline='alphabetic';c.font=`500 112px ${BOD}`;c.letterSpacing='34px';c.fillText('THE CART',cx+17,462);
+    c.letterSpacing='0px';c.fillRect(cx-260,492,200,2);c.fillRect(cx+60,492,200,2);c.save();c.translate(cx,493);c.rotate(Math.PI/4);c.fillRect(-6,-6,12,12);c.restore();
+    c.font=`italic 400 30px ${BOD}`;c.letterSpacing='8px';c.fillText('boutique  ·  cashier  ·  vip',cx+4,556);c.letterSpacing='0px';});
+   add(g,new THREE.PlaneGeometry(6.2,3.3),new THREE.MeshStandardMaterial({map:st,emissive:'#FFD98A',emissiveMap:st,emissiveIntensity:.32,transparent:true,alphaTest:.4,side:DS,roughness:.28,metalness:.35}),0,1.65,0,false);
+   for(const k of [-1,1])box(g,.08,.6,.08,ink,k*2.6,-.3,-.05,.005);box(g,6.0,.06,.14,gold,0,-.04,.02,.005);
+   for(const k of [-1,1]){const l=new THREE.Group();l.position.set(k*2.0,-.02,.55);g.add(l);box(l,.05,.05,.5,brass,0,0,-.25,.005);const sh=add(l,new THREE.CylinderGeometry(.06,.12,.22,14,1,true),new THREE.MeshStandardMaterial({color:'#C9A24B',metalness:.8,roughness:.3,side:DS}),0,.12,.02,false);sh.rotation.x=-.5;add(l,new THREE.CircleGeometry(.1,14),new THREE.MeshBasicMaterial({color:new THREE.Color(2.4,2.1,1.6)}),0,.21,-.04,false).rotation.x=-Math.PI/2-.5;}}
  }
  // the boutique: glass vitrines of glowing gift boxes, a round table of hat boxes, a tall vase of blossom, a hanging brass sign
  {const glass=new THREE.MeshPhysicalMaterial({color:'#F2F8F8',transparent:true,opacity:.18,roughness:.03,side:DS,depthWrite:false});
@@ -550,14 +569,6 @@ cityWindow(vp,-W0/2+.32,.6,-3.7,1.5,3.2,Math.PI/2,{arch:true,cols:3,rows:5,frame
     c.strokeStyle=col;c.lineWidth=4;c.beginPath();for(let j=0;j<=12;j++){const xx=x+190+j*10,yy=120-j*4-6*Math.sin(j*1.3+i);j?c.lineTo(xx,yy):c.moveTo(xx,yy);}c.stroke();});kt.needsUpdate=true;};A.drawKpi(0);A.kpi=kt;
   add(g,new THREE.PlaneGeometry(1040*PX,170*PX),new THREE.MeshBasicMaterial({map:kt,toneMapped:false,color:new THREE.Color(.94,.94,.94)}),(560-800)*PX,1.3+(450-195)*PX,.045,false);
   add(g,new THREE.PlaneGeometry(4.6,.9),new THREE.MeshBasicMaterial({color:new THREE.Color(1,1,1),transparent:true,opacity:.06}),0,-.6,.3,false).rotation.x=-Math.PI/2;}
- /* ===== a boutique crest over The Cart: a gold shopping bag in a black and gold medallion, with laurels ===== */
- {const g=new THREE.Group();g.position.set(0,TOP+.5+2.6+.15+2.05,D/2-.24);B.add(g);const cr=canvas(512,512,(c,w,h)=>{c.clearRect(0,0,w,h);const cx=w/2,cy=h/2;
-   c.strokeStyle=GOLD;c.fillStyle=GOLD;for(const s of [-1,1])for(let i=0;i<8;i++){const a=Math.PI/2+s*(.5+i*.2),r=226;c.save();c.translate(cx+Math.cos(a)*r*s*-1*-1,cy+Math.sin(a)*r);c.rotate(a+s*.9);c.beginPath();c.ellipse(0,0,10,24,0,0,7);c.fill();c.restore();}
-   c.fillStyle=BLACKG;c.beginPath();c.arc(cx,cy,200,0,7);c.fill();c.lineWidth=12;c.beginPath();c.arc(cx,cy,186,0,7);c.stroke();c.lineWidth=4;c.beginPath();c.arc(cx,cy,166,0,7);c.stroke();
-   c.fillStyle=GOLD;c.beginPath();c.moveTo(cx-78,cy-34);c.lineTo(cx+78,cy-34);c.lineTo(cx+92,cy+98);c.lineTo(cx-92,cy+98);c.closePath();c.fill();c.lineWidth=14;c.beginPath();c.arc(cx,cy-34,44,Math.PI,0);c.stroke();
-   c.fillStyle=BLACKG;c.font=`italic 700 78px ${SERIF}`;c.textAlign='center';c.textBaseline='middle';c.fillText('C',cx,cy+36);c.fillStyle=GOLD;c.font=`600 26px ${SERIF}`;c.fillText('B O U T I Q U E',cx,cy-118);});
-  add(g,new THREE.PlaneGeometry(1.5,1.5),new THREE.MeshStandardMaterial({map:cr,transparent:true,alphaTest:.4,side:DS,metalness:.35,roughness:.35}),0,0,0,false);box(g,.08,.5,.06,ink,0,-.95,-.04,.005);
-  const bm=new THREE.MeshBasicMaterial({color:new THREE.Color(2.4,2.0,1.3)});for(let i=0;i<16;i++){const a=i/16*Math.PI*2;add(g,geo('rbulb',()=>null),bm,Math.cos(a)*.66,Math.sin(a)*.66,.03,false);}}
  detailPlants(B);
  A.spots={
   ines:{x:-9.0,y:.09,z:-1.55,ry:0,room:'boutique',shot:'table'},
