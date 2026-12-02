@@ -209,16 +209,16 @@ export function buildPlanning(B){const X=tx();const A={screens:[],spinners:[],ho
  for(let i=0;i<27;i++){const x=-12.5+i*.96;if(x>12.6)continue;box(B,.045,.95,.045,BLACK,x,F,D/2-.18,.015);}box(B,25.2,.05,.06,BLACK,0,F+.95,D/2-.18,.02);
  /* ===== people anchors (B-local) ===== */
  A.spots={
-  noor:{x:-10.55,y:.08,z:-1.85,ry:Math.PI+.35,room:'drafting',shot:'front'},
+  noor:{x:-10.55,y:.08,z:-1.85,ry:Math.PI+.35,room:'drafting',shot:'drafter'},
   rocco:{x:-8.6,y:.08,z:-2.55,ry:0,room:'drafting',seat:.6,shot:'table'},
   remy:{x:-11.45,y:.08,z:1.6,ry:-Math.PI/2,room:'drafting',shot:'side'},
   gus:{x:5.6,y:.08,z:1.6,ry:Math.PI,room:'war',seat:.86,stool:1,shot:'table'},
   clem:{x:4.2,y:.08,z:-4.4,ry:Math.PI,room:'war',shot:'board'},
   kofi:{x:8.3,y:.08,z:1.3,ry:Math.PI,room:'war',seat:.86,stool:1,shot:'table'},
   wren:{x:-4.2,y:F+.08,z:-3.5,ry:Math.PI,room:'library',seat:.6,shot:'desk'},
-  lotte:{x:-1.15,y:F+.08,z:-1.0,ry:-Math.PI/2,room:'library',seat:.6,shot:'side'},
+  lotte:{x:-1.15,y:F+.08,z:-1.0,ry:-Math.PI/2,room:'library',seat:.6,shot:'facing'},
   suki:{x:2.5,y:F+.08,z:-3.0,ry:.45+Math.PI*0,room:'kickoff',shot:'front'},
-  you:{x:4.4,y:F+.08,z:-1.75,ry:0,room:'kickoff',seat:.6,shot:'table'},
-  ines:{x:6.4,y:F+.08,z:.55,ry:Math.PI,room:'kickoff',seat:.6,shot:'table'},
+  you:{x:4.6,y:F+.08,z:-1.75,ry:0,room:'kickoff',seat:.6,shot:'tableL'},
+  ines:{x:7.0,y:F+.08,z:.55,ry:Math.PI,room:'kickoff',seat:.6,shot:'table'},
   lotte2:null};delete A.spots.lotte2;
  return A;}

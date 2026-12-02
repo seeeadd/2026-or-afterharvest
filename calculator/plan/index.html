@@ -179,6 +179,9 @@ function shotFor(o){const q=o.p.position,y=q.y,style=o.sp.shot;let t,c;
  else if(style==='side'){t=[q.x,y+1.15,q.z];c=[q.x+(q.x<0?3.6:-3.6),y+2.4,q.z+3.2];}
  else if(style==='desk'){t=[q.x,y+1.1,q.z-.5];c=[q.x+2.6,y+2.6,q.z+3.6];}
  else if(style==='board'){t=[q.x+.6,y+1.5,q.z-.4];c=[q.x+2.4,y+2.4,q.z+4.4];}
+ else if(style==='facing'){const r=o.sp.ry;t=[q.x,y+1.1,q.z];c=[q.x+Math.sin(r)*4.2+Math.cos(r)*1.3,y+2.3,q.z+Math.cos(r)*4.2-Math.sin(r)*1.3];}
+ else if(style==='tableL'){t=[q.x,y+1.1,q.z];c=[q.x-1.4,y+3.0,q.z+4.4];}
+ else if(style==='drafter'){t=[q.x-.3,y+1.2,q.z-.5];c=[q.x+3.4,y+2.6,q.z-1.3];}
  else{t=[q.x,y+1.15,q.z];c=[q.x+1.4,y+2.2,q.z+4.8];}
  const tw=B.localToWorld(new THREE.Vector3(...t)),cw=B.localToWorld(new THREE.Vector3(...c));
  const d=cw.distanceTo(tw),dir=cw.clone().sub(tw).normalize(),right=new THREE.Vector3().crossVectors(new THREE.Vector3(0,1,0),dir).normalize();
@@ -186,9 +189,9 @@ function shotFor(o){const q=o.p.position,y=q.y,style=o.sp.shot;let t,c;
  else{const hh=d*Math.tan(FOV_T*Math.PI/360);tw.y-=hh*.45;cw.y-=hh*.45;}
  return [tw,cw];}
 function selectPerson(o){sel=o;selRoom=null;lastKey='';FOV_T=38;const [t,p]=shotFor(o);flyTo(t,p,1000,38);follow=false;o.react=performance.now()/1000;renderCard();}
-function selectRoom(k){sel=null;selRoom=k;follow=false;lastKey='';const r=ROOMS[k],mx=(r.x0+r.x1)/2,y=r.floor*F;FOV_T=30;const tw=B.localToWorld(new THREE.Vector3(mx,y+1.6,-1.4)),cw=B.localToWorld(new THREE.Vector3(mx-1.2,y+3.4,9.5));
+function selectRoom(k){sel=null;selRoom=k;follow=false;lastKey='';const r=ROOMS[k],mx=(r.x0+r.x1)/2,y=r.floor*F;FOV_T=32;const tw=B.localToWorld(new THREE.Vector3(mx,y+1.5,-1.6)),cw=B.localToWorld(new THREE.Vector3(mx-1.0,y+4.0,11.5));
  if(wide()){const dir=cw.clone().sub(tw).normalize(),right=new THREE.Vector3().crossVectors(new THREE.Vector3(0,1,0),dir).normalize(),half=cw.distanceTo(tw)*Math.tan(cam.fov*Math.PI/360)*cam.aspect,sh=half*(Math.min(420,innerWidth*.42)/innerWidth);tw.addScaledVector(right,sh);cw.addScaledVector(right,sh);}
- flyTo(tw,cw,1000,30);renderCard();}
+ flyTo(tw,cw,1000,32);renderCard();}
 function back(){sel=null;selRoom=null;follow=false;bubble.hidden=true;flyTo(HOME.t.clone(),HOME.p.clone(),1000,24);renderCard();}
 
 /* ============ taps ============ */
