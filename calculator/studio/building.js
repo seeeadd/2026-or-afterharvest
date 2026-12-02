@@ -296,3 +296,4 @@ export function buildStudio(B){const X=tx();const A={};const screens=[];
   gus:{x:-1.4,y:0,z:-.3,ry:Math.PI,room:'lounge',walker:1,shot:'front'}};
  return A;}
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+export {tx,screenMat,chair,plantPot,smallPlant,books,rug,pendant,track,softbox,camera,curtain,glassPane,windowWall,BLACK,WHITE};

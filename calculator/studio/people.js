@@ -207,7 +207,7 @@ export function pose(p,t,mode='idle',o={}){const r=p.userData.rig,T=t+p.userData
  arms.forEach((a,i)=>{a.sh.rotation.set(0,0,i?-.1:.1);a.el.rotation.set(0,0,0);a.wr.rotation.set(0,0,0);});
  body.position.y=0;torso.rotation.set(0,0,0);head.rotation.set(0,0,0);pelvis.position.y=.86;
  let face='open';
- const seated=o.seat||['type','sit'].includes(mode);
+ const seated=o.seat||(['type','sit'].includes(mode)&&!o.stand);
  if(seated){pelvis.position.y=o.seatH??.6;legs.forEach(l=>{l.hip.rotation.x=-1.5;l.knee.rotation.x=1.45;});}
  if(mode==='walk'){const w=T*7,s=Math.sin(w);legs[0].hip.rotation.x=s*.5;legs[1].hip.rotation.x=-s*.5;legs[0].knee.rotation.x=Math.max(0,-Math.cos(w))*.8;legs[1].knee.rotation.x=Math.max(0,Math.cos(w))*.8;
   arms[0].sh.rotation.x=-s*.5;arms[1].sh.rotation.x=s*.5;arms.forEach(a=>a.el.rotation.x=-.35);body.position.y=Math.abs(Math.cos(w))*.045;torso.rotation.y=s*.06;head.rotation.y=-s*.05;torso.rotation.x=.04;
