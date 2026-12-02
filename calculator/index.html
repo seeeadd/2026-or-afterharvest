@@ -1112,6 +1112,31 @@ document.head.insertAdjacentHTML("beforeend",`<style>
 .wn-l{margin:8px 0 0;padding:0;list-style:none}.wn-l li{display:flex;gap:9px;font-size:14px;line-height:19px;color:var(--ink2);padding:5px 0}.wn-l li i{flex:none;width:7px;height:7px;border-radius:4px;background:#CFC6B5;margin-top:6px}
 .wn-close{margin-top:auto;padding-top:10px;font-size:15px;font-weight:650;color:var(--ink);line-height:20px}
 .wn-c .gm-btn{margin-top:10px}
+
+.adv2{flex:1;min-height:0;display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:auto 1fr;gap:10px}
+.adv-hero{grid-column:1/3;display:grid;grid-template-columns:330px 1fr;gap:18px;padding:16px 18px;border-radius:22px}
+.ah-k{font-size:14px;font-weight:700;color:var(--ink2)}.ah-k span{font-size:12px;font-weight:700;color:var(--mute);background:color-mix(in oklab,var(--c2) 30%,#fff);border-radius:8px;padding:2px 8px;margin-left:6px}
+.ah-n{font-size:58px;line-height:66px;font-weight:300;letter-spacing:-.045em;margin-top:2px}
+.ah-s{font-size:14.5px;line-height:20px;color:var(--ink2)}.ah-s b{color:var(--ink);font-weight:750}
+.ah-pp{display:flex;align-items:center;gap:6px;margin-top:12px}.ah-pl{font-size:12.5px;font-weight:650;color:var(--mute);margin-right:4px;white-space:nowrap}
+.ah-chip{white-space:nowrap;height:30px;line-height:30px;padding:0 11px;border-radius:10px;background:#F4EEE3;font-size:13px;font-weight:650;cursor:pointer}.ah-chip.on{background:var(--ink);color:#FFFCF5}
+.ah-cash{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.ah-cash>div{background:#F7F2EA;border-radius:14px;padding:8px 12px}.ah-cash small{display:block;font-size:12px;font-weight:650;color:var(--mute);line-height:16px}.ah-cash b{font-size:21px;font-weight:650;letter-spacing:-.02em}
+.ah-case{display:flex;gap:14px;margin-top:10px;font-size:13px;color:var(--mute);font-weight:600}.ah-case b{color:var(--ink2);margin-left:4px}
+.ah-rh b{font-size:17px;font-weight:700;letter-spacing:-.01em;display:block}.ah-rh span{font-size:13px;color:var(--mute)}
+.lg-grid{margin-top:8px}.lg-h,.lg-row{display:grid;grid-template-columns:1.6fr .8fr 1.1fr .55fr 1.1fr;align-items:center;column-gap:10px}
+.lg-h{font-size:11.5px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;height:24px;border-bottom:1px solid #EFE8DC}
+.lg-row{min-height:50px;border-bottom:1px solid #F3EDE3}.lg-row.off .lg-n b{color:var(--ink2)}.lg-row.off{opacity:.92}
+.lg-n b{display:block;font-size:14.5px;font-weight:700}.lg-n small{display:block;font-size:11.5px;color:var(--mute);line-height:14px}
+.lg-v{display:inline-block;min-width:56px;height:30px;line-height:30px;padding:0 9px;border-radius:9px;background:#F4EEE3;font-weight:650;font-size:14px;cursor:pointer;text-align:center}.lg-v.add{color:var(--mute);font-weight:600;background:#fff;box-shadow:inset 0 0 0 1.5px #E4DACA}
+.lg-v.sm{height:20px;line-height:20px;font-size:11.5px;min-width:0;padding:0 6px;margin-left:2px}
+.lg-r{font-weight:700;font-size:14px}.lg-w small{display:block;font-size:11.5px;color:var(--mute);line-height:14px;margin-top:2px}
+.lg-in{width:76px;height:30px;border:0;border-radius:9px;box-shadow:inset 0 0 0 2px var(--c1);font:inherit;font-size:14px;padding:0 8px}
+.lg-p{font-size:14.5px;font-weight:650;color:var(--ink2)}.lg-c{position:relative}.lg-c b{font-size:15.5px;font-weight:750}.lg-c i{display:block;height:5px;border-radius:3px;background:var(--c1);margin-top:4px;transition:width .5s cubic-bezier(.3,0,.2,1)}
+.adv-sheet .as-grid{margin-top:8px}.as-h,.as-row{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 1fr;align-items:center;column-gap:8px}
+.as-h{font-size:11.5px;font-weight:700;color:var(--mute);height:24px;border-bottom:1px solid #EFE8DC}.as-row{min-height:33px;border-bottom:1px solid #F3EDE3}
+.as-row.top{background:color-mix(in oklab,var(--c1) 12%,#fff);border-radius:10px}.as-n b{display:block;font-size:14px;font-weight:700}.as-n small{font-size:11px;color:var(--mute);line-height:13px;display:block}
+.as-c{font-size:14.5px;font-weight:650}.as-c.ro{color:var(--mute)}.as-w{font-size:14px;font-weight:750}.as-w em{display:block;font-style:normal;font-size:10.5px;font-weight:750;color:var(--ink);text-transform:uppercase;letter-spacing:.04em}
+.as-row.tot{border-bottom:0;margin-top:4px}.as-row.tot .as-c b{font-size:16px;letter-spacing:-.01em}
 </style>`);
 document.body.insertAdjacentHTML("afterbegin",ST_DEFS);
 icon=(n,z)=>sicon(n,Math.round(z*1.2));
@@ -1123,7 +1148,11 @@ const fmt=n=>Math.floor(n).toLocaleString('en-US'),money=n=>'$'+fmt(n);
 const pct=bp=>(bp%100===0?bp/100:(bp/100).toFixed(1))+'%',pct1=bp=>(bp/100).toFixed(1)+'%';
 const fl5=x=>Math.floor(x/5000)*5000;
 // s=2: the cautious case, the engine's documented LOW set (registration 8%, buyer rate x 0.7, VIP 7%), never a floor
-function run(list,price,s,o,xr){o=o||{};const rr=o.reg??(s===2?800:REG[s]),br=o.buy??(s===2?BUY[band(price)]*0.7:buyRate(price,s)),sh=o.show??SHOW,vt=o.vip??(s===2?700:VIPT);const reg=Math.floor(list*rr/10000)+(xr||0),show=Math.floor(reg*sh/10000),buy=Math.floor(reg*br/10000),vip=Math.floor(reg*vt/10000);return {list,rr,br,sh,vt,reg,show,buy,vip,buyCash:buy*price,vipCash:vip*VIPP,total:buy*price+vip*VIPP};}
+function run(list,price,s,o,xr){o=o||{};let Z={};try{Z=S}catch(e){}const VP=Z.vipP||VIPP;const rr=o.reg??(s===2?800:REG[s]),br=o.buy??(s===2?BUY[band(price)]*0.7:buyRate(price,s)),sh=o.show??SHOW,vt=o.vip??(s===2?700:VIPT);const reg=Math.floor(list*rr/10000)+(xr||0),show=Math.floor(reg*sh/10000),buy=Math.floor(reg*br/10000),vip=Math.floor(reg*vt/10000);
+ // the offer ladder (Advanced): an upgrade to a higher-price version, a downsell version of the main offer for people who were live but didn't buy, a smaller downsell for people who skipped the VIP. No defaults: each counts only once the creator enters a price and a share.
+ const upN=Z.upP>price&&Z.upR?Math.floor(buy*Z.upR/100):0,dnN=Z.dnP&&Z.dnR?Math.floor(Math.max(0,show-buy)*Z.dnR/100):0,vdN=Z.vdP&&Z.vdR?Math.floor(Math.max(0,reg-vip)*Z.vdR/100):0;
+ const upCash=upN*Math.max(0,(Z.upP||0)-price),dnCash=dnN*(Z.dnP||0),vdCash=vdN*(Z.vdP||0);
+ return {list,rr,br,sh,vt,reg,show,buy,vip,upN,dnN,vdN,upCash,dnCash,vdCash,buyCash:buy*price,vipCash:vip*VP,total:buy*price+vip*VP+upCash+dnCash+vdCash};}
 let T,a,b,LOWO={};
 // ===== WHO YOU CAN REACH. Only the email list is required. Every other source is turned into list-equivalent
 // people with the follower-to-list rates on file (sops/02_lead_sourcing.md:221: YouTube 15-20%, Instagram 5-8%,
@@ -1621,36 +1650,40 @@ const estimate=`${est2}
  ${work.replace('<div class="mini">',cmp+'<div class="mini">')}
 `;
 // ---------- advanced (Estimate tab): built from ADVANCED_MODE_PROPOSAL.md v2, features 1 to 4 ----------
-const advanced=(()=>{const L=lR,P=S.price,o0=S.ov[0],xa=xAds,base=a.total,low=run(L,P,2,LOWO,xa);
- // 1: what one realistic step is worth, on the Realistic case. Steps use our own planning rates; nothing borrowed.
- const lv=[];
- if(a.rr<REG[1])lv.push(['More sign-ups',`${pct(a.rr)} to ${pct(REG[1])} of your list`,run(L,P,0,Object.assign({},o0,{reg:REG[1]}),xa).total-base]);
- {const ob=BUY[band(P)]*4/3;if(a.br<ob)lv.push(['More buyers',`${pct1(a.br)} to ${pct1(ob)} buy`,run(L,P,0,Object.assign({},o0,{buy:ob}),xa).total-base]);}
- lv.push(['A bigger list','20% more people to invite',run(Math.round(L*1.2),P,0,o0,xa).total-base]);
- {const np=Math.round(P*1.1);lv.push(['A higher price',`${money(P)} to ${money(np)}`,run(L,np,0,o0,xa).total-base]);}
- lv.sort((x,y)=>y[2]-x[2]);const mx=Math.max(1,...lv.map(x=>Math.abs(x[2])));
- const levers=`<div class="card adv-c"><div class="h3">${secIc('cash')}What each step is worth</div><div class="sub">One change at a time, on your Realistic estimate of ${money(fl5(base))}.</div><div style="margin-top:8px">${lv.map((x,i)=>`<div class="lv-row${i===0&&x[2]>0?' top':''}"><div>${x[0]}${i===0&&x[2]>0?'<span class="lv-tag">biggest</span>':''}<small>${x[1]}</small></div><div class="bar"><i style="width:${Math.max(2,Math.abs(x[2])/mx*100).toFixed(1)}%"></i></div><b>${x[2]>=0?'+':'−'}${short(Math.abs(Math.round(x[2])))}</b></div>`).join('')}</div><div class="sub" style="margin-top:auto">Sign-up and buyer steps use our own optimistic rates. A higher price can change who buys.</div></div>`;
- // 2: where people drop off; the room at the offer is the creator's own guess, so it is never counted
- const st=[['Your list',a.list],['Signed up',a.reg],['Showed up live',a.show],['In the room at the offer',null],['Bought',a.buy]];
- const steps=[['signing up',a.reg/Math.max(1,a.list)],['showing up',a.show/Math.max(1,a.reg)],['buying',a.buy/Math.max(1,a.show)]];
- const nar=steps.reduce((m,x,i)=>x[1]<steps[m][1]?i:m,0),wd=v=>Math.max(3,Math.log10(Math.max(1,v))/Math.log10(Math.max(10,a.list))*100);
- const pctS=r=>(r*100>=10?Math.round(r*100):(r*100).toFixed(1))+'%';
- const pipe=`<div class="card adv-c"><div class="h3">${secIc('timeline')}Where people drop off</div><div class="sub">Your Realistic estimate, step by step. The red dot marks the narrowest step.</div><div style="margin-top:8px">${st.map((x,i)=>{const row=x[1]==null?`<div class="pp-row guess"><div>${x[0]}</div><div class="pb" style="width:${wd(a.show)*.8}%"></div><b style="color:var(--mute);font-weight:550;font-size:13px">your guess</b></div>`:`<div class="pp-row"><div>${x[0]}</div><div class="pb" style="width:${wd(x[1])}%"></div><b>${fmt(x[1])}</b></div>`;
-   const si=i===0?0:i===1?1:i===2?2:-1;return row+(si>=0&&i<4?`<div class="pp-row" style="height:16px"><div></div><div class="pp-step${si===nar?' narrow':''}">${si===nar?'<i></i>':''}${pctS(steps[si][1])} ${['sign up','show up live','of those live buy'][si]}${si===nar?' · the narrowest step':''}</div></div>`:'');}).join('')}</div></div>`;
- // 3: check it against your last launch (no verdict on the list)
- const fld=(key,lab,val)=>{const ed=S.edit===key;return `<div><label>${lab}</label>${ed?`<input class="vin${useKP()?' kpin':''}" id="in-${key}" type="text" inputmode="${useKP()?'none':'numeric'}" ${useKP()?'readonly tabindex="-1"':''} autocomplete="off" value="${val||''}">`:`<div class="v${val?'':' add'}">${val?fmt(val):'add'}</div><span class="ed" data-act="edit" data-v="${key}">${val?'Edit':'Add'}</span>`}</div>`;};
- const LL=S.lastList||0,LB=S.lastBuy||0,their=LL&&LB?LB/LL:0,ours=a.buy/Math.max(1,a.list),fmtP=r=>(r*100>=1?(r*100).toFixed(1):(r*100).toFixed(2))+'%';
- const brUse=their?Math.round(their*1e8/a.rr):0,using=their&&S.ov[0].buy!=null&&Math.abs(S.ov[0].buy-brUse)<1;
- const last=`<div class="card adv-c"><div class="h3">${secIc('rsvp')}Check it against your last launch</div><div class="sub">Your own numbers beat any planning rate. Any launch counts: a course, a cohort, a membership.</div>
-  <div class="ll-f">${fld('lastList','People on your list then',LL)}${fld('lastBuy','People who bought',LB)}</div>
-  ${S.edit==='lastList'||S.edit==='lastBuy'?(useKP()?'':`<span class="ll-use" data-act="commit" data-v="${S.edit}" style="align-self:flex-start">Done</span>`):(their?`<div class="ll-res">Last time, <b>${fmtP(their)}</b> of your list bought. This estimate assumes <b>${fmtP(ours)}</b>.${Math.abs(their-ours)/Math.max(ours,1e-9)>.15?' A different offer or price can sell differently, so use what fits.':' That is close.'}</div><span class="ll-use${using?' off':''}" data-act="${using?'unlast':'uselast'}">${using?'Back to our rate':'Use my '+fmtP(their)}</span>`:`<div class="ll-res">Add both and see how this estimate compares with what really happened.</div>`)}</div>`;
- // 4: who this isn't for, then the close and the existing next step
- const notFor=['You can’t be live for about 90 minutes on each of the three days.','There is no offer ready to sell at the end, and there won’t be by the live week.','Your list hasn’t heard from you in months. Warm it up first.','The dates fall on a holiday or your busiest week.'];
- const close=`<div class="card adv-c wn-c"><div class="h3">${secIc('megaphone')}Who this isn’t for</div><ul class="wn-l">${notFor.map(t=>`<li><i></i>${t}</li>`).join('')}</ul>
+const advanced=(()=>{const L=lR,P=S.price,o0=S.ov[0],xa=xAds,low=run(L,P,2,LOWO,xa),VP=S.vipP||VIPP;
+ const one=a.buyCash+a.vipCash,full=a.total,extra=full-one,n=S.pp||1,planPart=a.buyCash+a.upCash,miss=Math.min(90,S.miss||0)/100;
+ const first30=Math.round(planPart/n+a.vipCash+a.dnCash+a.vdCash),totalNet=Math.round(planPart*(1-miss*(n-1)/n)+a.vipCash+a.dnCash+a.vdCash);
+ const fld=(key,val,unit,ph)=>{const ed=S.edit===key;return ed?`<input class="vin lg-in${useKP()?' kpin':''}" id="in-${key}" type="text" inputmode="${useKP()?'none':'decimal'}" ${useKP()?'readonly tabindex="-1"':''} autocomplete="off" value="${val||''}" placeholder="${ph||''}">`:`<span class="lg-v${val?'':' add'}" data-act="edit" data-v="${key}">${val?(unit==='$'?money(val):val+'%'):(ph||'add')}</span>`;};
+ const R=[[`Main offer`,'what the event sells',`<span class="lg-v" data-act="edit" data-v="price">${money(P)}</span>`,`<span class="lg-r">${pct1(a.br)}</span><small>of sign-ups buy</small>`,a.buy,a.buyCash,1],
+  ['VIP ticket','sold during the 3 days',fld('vipP',S.vipP||VIPP,'$'),`<span class="lg-r">${pct(a.vt)}</span><small>of sign-ups</small>`,a.vip,a.vipCash,1],
+  ['Upgrade','a higher-price version of the offer',fld('upP',S.upP,'$','price'),`${fld('upR',S.upR,'%','share')}<small>of buyers upgrade</small>`,a.upN,a.upCash,S.upP>P&&S.upR],
+  ['Downsell','a lighter version, for people who were live but didn’t buy',fld('dnP',S.dnP,'$','price'),`${fld('dnR',S.dnR,'%','share')}<small>of them take it</small>`,a.dnN,a.dnCash,S.dnP&&S.dnR],
+  ['After-VIP downsell','a smaller offer for people who skipped the VIP',fld('vdP',S.vdP,'$','price'),`${fld('vdR',S.vdR,'%','share')}<small>of them take it</small>`,a.vdN,a.vdCash,S.vdP&&S.vdR]];
+ const mx=Math.max(1,...R.map(r=>r[5]));
+ const ladder=`<div class="lg-grid"><div class="lg-h"><span>Step</span><span>Price</span><span>Who takes it</span><span>People</span><span>Cash</span></div>${R.map(r=>`<div class="lg-row${r[6]?'':' off'}"><div class="lg-n"><b>${r[0]}</b><small>${r[1]}</small></div><div>${r[2]}</div><div class="lg-w">${r[3]}</div><div class="lg-p">${r[6]?fmt(r[4]):'–'}</div><div class="lg-c"><b>${r[6]?money(r[5]):'–'}</b><i style="width:${r[6]?Math.max(3,r[5]/mx*100).toFixed(1):0}%"></i></div></div>`).join('')}</div>`;
+ const hero=`<div class="card adv-hero"><div class="ah-l"><div class="ah-k">Your full launch <span>Realistic</span></div><div class="ah-n gt">${money(fl5(full))}</div>
+  <div class="ah-s">${extra>0?`<b>+${money(fl5(extra))}</b> from the same people, on top of the ${money(fl5(one))} the main offer and VIP make alone.`:`Add an upgrade or a downsell on the right and watch this grow, from the same people.`}</div>
+  <div class="ah-pp"><span class="ah-pl">How buyers pay</span>${[[1,'In full'],[2,'2 parts'],[3,'3 parts']].map(([k,l])=>`<span class="ah-chip${n===k?' on':''}" data-act="pp" data-v="${k}">${l}</span>`).join('')}</div>
+  <div class="ah-cash"><div><small>Cash in the first 30 days</small><b>${money(fl5(first30))}</b></div><div><small>Total${n>1?(S.miss?', after '+S.miss+'% miss a payment':''):''}</small><b>${money(fl5(totalNet))}</b>${n>1?`<span class="lg-v sm" data-act="edit" data-v="miss">${S.miss?'edit':'add missed payments'}</span>`:''}</div></div>
+  <div class="ah-case"><span>If it lands low <b>${money(fl5(low.total))}</b></span><span>Optimistic <b>${money(fl5(b.total))}</b></span></div></div>
+  <div class="ah-r"><div class="ah-rh"><b>Sell it more than one way</b><span>Tap any price or share to fill it in. Blank steps add nothing.</span></div>${ladder}</div></div>`;
+ // the assumptions sheet: every rate, three cases side by side, the step worth most marked
+ const cases=[['If it lands low',low,0],['Realistic',a,1],['Optimistic',b,1]],LL=S.lastList||0,LB=S.lastBuy||0,their=LL&&LB?LB/LL:0;
+ const rows=[['Sign up','of your list','reg','rr',REG[1]],['Show up live','of sign-ups','show','sh',null],['Buy the offer','of sign-ups','buy','br',BUY[band(P)]*4/3],['Buy the VIP','of sign-ups','vip','vt',null]];
+ const worth=rows.map(r=>r[4]&&a[r[3]]<r[4]?run(L,P,0,Object.assign({},o0,{[r[2]]:r[4]}),xa).total-a.total:0),top=worth.indexOf(Math.max(...worth));
+ const sheet=`<div class="card adv-c adv-sheet"><div class="h3">${secIc('cash')}The assumptions</div><div class="sub">Every rate behind the number. Tap a Realistic or Optimistic cell to change it; the other cases follow.</div>
+  <div class="as-grid"><div class="as-h"><span></span>${cases.map(c=>`<span>${c[0]}</span>`).join('')}<span>Worth</span></div>
+  ${rows.map((r,i)=>`<div class="as-row${i===top&&worth[i]>0?' top':''}"><div class="as-n"><b>${r[0]}</b><small>${r[1]}</small></div>${cases.map(([nm,o,ed],si)=>`<div class="as-c${ed?'':' ro'}">${ed?`<span class="dd${S.ov[si-1]&&S.ov[si-1][r[2]]!=null?' mine':''}" data-act="rate" data-s="${si-1}" data-k="${r[2]}">${r[2]==='buy'?pct1(o[r[3]]):pct(o[r[3]])}</span>`:`<span>${r[2]==='buy'?pct1(o[r[3]]):pct(o[r[3]])}</span>`}</div>`).join('')}<div class="as-w">${worth[i]>0?`+${short(Math.round(worth[i]))}${i===top?'<em>biggest lever</em>':''}`:'<span style="color:var(--dim)">–</span>'}</div></div>`).join('')}
+  <div class="as-row tot"><div class="as-n"><b>Cash</b><small>with your offer ladder</small></div>${cases.map(([nm,o])=>`<div class="as-c"><b>${money(fl5(o.total))}</b></div>`).join('')}<div></div></div></div>
+  <div class="sub" style="margin-top:6px">Worth: what moving that rate up to our Optimistic rate adds. Our own planning rates; change any of them.</div></div>`;
+ // make it theirs: the last launch, and the next step
+ const lf=(key,lab,val)=>{const ed=S.edit===key;return `<div><label>${lab}</label>${ed?`<input class="vin${useKP()?' kpin':''}" id="in-${key}" type="text" inputmode="${useKP()?'none':'numeric'}" ${useKP()?'readonly tabindex="-1"':''} autocomplete="off" value="${val||''}">`:`<div class="v${val?'':' add'}" data-act="edit" data-v="${key}">${val?fmt(val):'add'}</div>`}</div>`;};
+ const brUse=their?Math.round(their*1e8/a.rr):0,using=their&&S.ov[0].buy!=null&&Math.abs(S.ov[0].buy-brUse)<1,ours=a.buy/Math.max(1,a.list),fP=r=>(r*100>=1?(r*100).toFixed(1):(r*100).toFixed(2))+'%';
+ const mine=`<div class="card adv-c"><div class="h3">${secIc('rsvp')}Your last launch</div><div class="sub">Your own numbers beat any planning rate.</div><div class="ll-f">${lf('lastList','On your list then',LL)}${lf('lastBuy','People who bought',LB)}</div>
+  ${S.edit==='lastList'||S.edit==='lastBuy'?(useKP()?'':`<span class="ll-use" data-act="commit" data-v="${S.edit}">Done</span>`):(their?`<div class="ll-res"><b>${fP(their)}</b> of your list bought last time. This plan assumes <b>${fP(ours)}</b>.</div><span class="ll-use${using?' off':''}" data-act="${using?'unlast':'uselast'}">${using?'Back to our rate':'Use my '+fP(their)}</span>`:'')}
   <div class="wn-close">the rest you only find out by running it. start small.</div>
   <span class="btn gm-btn" data-act="toast" data-v="The plan form is the next screen to build: the same form as on our website, and your own build plan comes back in 24 to 48 hours. Your numbers here will go with it."><span class="gm-ic">${sicon('plandoc',30)}${twinkles(2,'g')}</span><span class="gm-t"><b>Get this mapped for me</b><small>Your own plan in 24–48 hours</small></span></span></div>`;
- const top=`<div class="adv-top"><div class="card adv-num lead"><b>Make the number yours</b><span>Change anything on the left, or use your last launch, and watch it move.</span></div>${[['Realistic',a.total,''],['Optimistic',b.total,''],['If it lands low',low.total,' low']].map(x=>`<div class="card adv-num${x[2]}"><small>${x[0]}</small><b class="${x[2]?'':'gt'}">${money(fl5(x[1]))}</b></div>`).join('')}</div>`;
- return `<div class="adv">${top}${levers}${pipe}${last}${close}</div>`;})();
+ return `<div class="adv2">${hero}${sheet}${mine}</div>`;})();
 // ---------- goal ----------
 const gHero=(label,o,core,edge)=>heroD(label,fmt(o.list),'people on your list',core,edge,7,0);
 const heroesG=gHero('Realistic',ga,deepen(C2,3.0),`linear-gradient(165deg,color-mix(in oklab,#${C2} 45%,#fff),color-mix(in oklab,#${C2} 75%,#fff))`)+gHero('Optimistic',gb,deepen(C1,3.0),`linear-gradient(195deg,color-mix(in oklab,#${C1} 45%,#fff),color-mix(in oklab,#${C1} 80%,#fff))`);
@@ -1802,6 +1835,7 @@ function act(k,el){
   if(v==='ok'){if(S.edit)return commit(S.edit);return act('own');}
   if(v==='cancel'){S.edit=null;S.menu=null;render();return;}
   let x=String(t.value);if(v==='del')x=x.slice(0,-1);else if(v==='.'){if(!x.includes('.'))x=(x||'0')+'.';}else{if(x==='0')x='';x=(x+v).slice(0,9);}t.value=x;return;}
+ else if(k==='pp'){S.pp=+el.dataset.v;}
  else if(k==='adv'){S.adv=true;S.tab='estimate';S.menu=null;S.edit=null;}
  else if(k==='simple'){S.adv=false;S.menu=null;S.edit=null;}
  else if(k==='uselast'){const LL=S.lastList,LB=S.lastBuy,o=run(reach().r,S.price,0,S.ov[0]);if(LL&&LB)S.ov[0].buy=Math.round(LB/LL*1e8/o.rr);}
