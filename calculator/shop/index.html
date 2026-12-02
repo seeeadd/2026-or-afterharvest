@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="The Shop"><meta name="theme-color" content="#F6F2F4"><link rel="manifest" href="manifest.webmanifest?v=1202112900?v=1202091507"><link rel="apple-touch-icon" href="../icon-180.png"><style>[hidden]{display:none!important}html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#c canvas{touch-action:none}</style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="The Shop"><meta name="theme-color" content="#F6F2F4"><link rel="manifest" href="manifest.webmanifest?v=1202120255?v=1202091507"><link rel="apple-touch-icon" href="../icon-180.png"><style>[hidden]{display:none!important}html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#c canvas{touch-action:none}</style>
 <title>The Shop</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700;800&display=swap">
 <style>:root{color-scheme:light}html,body{margin:0;height:100%;overflow:hidden;background:#F6F2F4;font-family:'Hanken Grotesk',system-ui,sans-serif}#c{position:fixed;inset:0}:root{--ink:#262119;--ink2:#58513F;--mute:#8C8273;--yolk:#C98F2E;--sage:#8A9068;--dusk:#B6AFC4;--rose:#C77E82;--crew:#3E6B57;--now:#C0391B}
@@ -54,12 +54,12 @@ h.onclick=()=>{g.style.display='flex';};document.getElementById('fsclose').oncli
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {P,U,rnd,setup,canvas,grassTex,plasterTex,woodTex,mat,crystalMat,geo,rbox,add,box,blob,leafTree,crystalTree,meadow,glints,bake,collectRefs,lightBudget} from './kit.js?v=1202112900';
-import {CREW,makePerson,pose} from './people.js?v=1202112900';
-import {buildShop,stepShop,detailPlants,ROOMS,F,D,W,TOP} from './shop.js?v=1202112900';
-import {YOU} from './live.js?v=1202112900';
-import * as PL from './plants.js?v=1202112900';
-import {MOCK,ensureCSS,startTimecode} from './mocks.js?v=1202112900';
+import {P,U,rnd,setup,canvas,grassTex,plasterTex,woodTex,mat,crystalMat,geo,rbox,add,box,blob,leafTree,crystalTree,meadow,glints,bake,collectRefs,lightBudget} from './kit.js?v=1202120255';
+import {CREW,makePerson,pose} from './people.js?v=1202120255';
+import {buildShop,stepShop,detailPlants,ROOMS,F,D,W,TOP} from './shop.js?v=1202120255';
+import {YOU} from './live.js?v=1202120255';
+import * as PL from './plants.js?v=1202120255';
+import {MOCK,ensureCSS,startTimecode} from './mocks.js?v=1202120255';
 ensureCSS();{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap';document.head.appendChild(l);}await document.fonts.ready;await Promise.all(["700 60px Olivera","600 40px 'Fraunces'","700 40px 'Fraunces'","italic 600 40px 'Fraunces'","600 30px Caveat"].map(f=>document.fonts.load(f).catch(()=>0)));
 const {R,scene,cam,comp,sun}=setup(document.getElementById('c'));
 sun.shadow.camera.left=-38;sun.shadow.camera.right=38;sun.shadow.camera.top=38;sun.shadow.camera.bottom=-38;sun.shadow.camera.far=160;sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set((navigator.maxTouchPoints||0)>1?2048:4096,(navigator.maxTouchPoints||0)>1?2048:4096);sun.position.set(-34,48,30);
@@ -89,8 +89,8 @@ const IX=27,IZ=18;
  const cliff=new THREE.ExtrudeGeometry(blobShape(IX-.3,IZ-.3),{depth:2.8,bevelEnabled:true,bevelThickness:.3,bevelSize:.3,bevelSegments:3,curveSegments:40});cliff.rotateX(Math.PI/2);add(isl,cliff,mat('#ffffff',{map:soil,bump:.4}),0,-.85,0,false);
  for(let i=0;i<120;i++){const a=rnd()*Math.PI*2,r=Math.sqrt(rnd());const x=Math.cos(a)*(IX-2)*r,z=Math.sin(a)*(IZ-2)*r;const len=(1-r*.7)*(6+rnd()*10)+1.5,rad=.6+rnd()*1.5;
   const g=new THREE.CylinderGeometry(rad,rad*.96,len,6,1);g.translate(0,-len/2,0);const tip=new THREE.ConeGeometry(rad*.96,rad*1.7,6);tip.rotateX(Math.PI);tip.translate(0,-len-rad*.85,0);
-  const m=crystalMat(['#E9E4F2','#F4F1F8','#E6EEF4','#F1E9EE'][i%4]);const c1=add(isl,g,m,x,-3.2,z,false);c1.rotation.set((rnd()-.5)*.35,rnd()*3,(rnd()-.5)*.35);c1.add(new THREE.Mesh(tip,m));}}
-const shards=[];for(let i=0;i<14;i++){const m=crystalMat('#EEEAF4');const a=i/14*Math.PI*2+rnd()*.3;const s=add(scene,geo('osh',()=>new THREE.OctahedronGeometry(.6)),m,Math.cos(a)*34,-1+rnd()*9,Math.sin(a)*23,false);s.castShadow=false;s.scale.set(.7+rnd()*.5,1.4+rnd()*.6,.7+rnd()*.5);s.userData.f=rnd()*6;shards.push(s);}
+  const m=crystalMat(['#F4C3CC','#F9DCE1','#EDB2BF','#F7D0D7'][i%4]);const c1=add(isl,g,m,x,-3.2,z,false);c1.rotation.set((rnd()-.5)*.35,rnd()*3,(rnd()-.5)*.35);c1.add(new THREE.Mesh(tip,m));}}
+const shards=[];for(let i=0;i<14;i++){const m=crystalMat('#F3C4CE');const a=i/14*Math.PI*2+rnd()*.3;const s=add(scene,geo('osh',()=>new THREE.OctahedronGeometry(.6)),m,Math.cos(a)*34,-1+rnd()*9,Math.sin(a)*23,false);s.castShadow=false;s.scale.set(.7+rnd()*.5,1.4+rnd()*.6,.7+rnd()*.5);s.userData.f=rnd()*6;shards.push(s);}
 
 /* ============ the shop ============ */
 const B=new THREE.Group();B.position.set(0,.35,-3.4);isl.add(B);
@@ -157,7 +157,7 @@ detailPlants(isl);
 {const keepB=collectRefs(A);bake(B,{keep:keepB,freezeKept:true});const keepI=collectRefs(...[]);keepI.add(B);bake(isl,{keep:keepI});lightBudget(scene,(navigator.maxTouchPoints||0)>1?6:10);}
 
 /* ============ people ============ */
-const ROLE={ines:'Gift desk. Wraps every order like a present.',gus:'Concierge. Greets every buyer in the foyer.',pip:'Stylist. Keeps the window and the rails looking right.',clem:'Stock. Keeps the offer in stock up in the loft.',wren:'Cashier. Rings up every order.',remy:'Help desk. Answers questions before people buy.',dash:'Checkout. Watches the checkout page.',you:'The creator. Welcoming your VIPs.',suki:'VIP host. Pours the welcome for VIP buyers.',bodhi:'VIP concierge. Looks after every upgrade.',noor:'Orders. Watches every sale land.',otis:'Stylist. Gets the next window ready in the loft.'};
+const ROLE={ines:'Gift desk. Wraps every order like a present.',gus:'Concierge. Greets every buyer in the foyer.',pip:'Stylist. Keeps the window and the rails looking right.',clem:'Stock. Keeps the offer in stock up in the loft.',wren:'Cashier. Rings up every order.',remy:'Help desk. Answers questions before people buy.',dash:'Checkout. Watches the checkout page.',you:'The creator. Welcoming your VIPs.',suki:'Stylist upstairs. Helps buyers pick from the rails.',bodhi:'VIP concierge. Looks after every upgrade.',noor:'Orders. Watches every sale land.',otis:'Stylist. Gets the next window ready in the loft.'};
 const ORDER=['you','ines','gus','pip','clem','wren','remy','dash','suki','bodhi','noor','otis'];
 const specs=ORDER.map(id=>id==='you'?YOU:{...CREW.find(c=>c.id===id)}).map(s=>({...s,role:ROLE[s.id]}));
 const people=[];const byId={};
@@ -171,12 +171,12 @@ const BEATS={
  wren:[['type','Rings up an order'],['talk','Reads the next order','Pay in full, thank you','remy'],['type','Prints the receipt']],
  remy:[['talk','Answers a question','Yes, the replays are included','wren'],['think','Checks the answer'],['listen','Listens to Dash',null,'dash']],
  dash:[['type','Watches the checkout page'],['wave','A new order','Another one!','remy'],['type','Checks the payment plan button']],
- suki:[['point','Pours the welcome'],['talk','Shows the VIP gifts','These are yours to keep','you'],['laugh','Laughs with you',null,'you']],
+ suki:[['point','Shows the new arrivals'],['talk','Helps a buyer choose','This one comes in three colours','you'],['laugh','Laughs with you',null,'you']],
  bodhi:[['talk','Looks after the upgrades','Your VIP call is on Friday','you'],['listen','Listens to the creator',null,'you'],['clap','Another upgrade',null,'suki']],
  noor:[['type','Watches every sale land'],['think','Checks the orders'],['wave','A new order','There goes another','otis']],
  otis:[['write','Styles the next window'],['talk','Shows Clem the colours','Pink for the VIP week','clem'],['point','Pins a dress on the form']]};
 const WORK={you:'run',ines:'web',gus:'plan',pip:'slide',clem:'list',wren:'sheet',remy:'mail',dash:'web',suki:'plan',bodhi:'list',noor:'sheet',otis:'run'};
-const BEAT=5.5,ROOM_OFF={loft:1.1,foyer:2.4,boutique:0,cashier:1.8,vip:3.1,orders:.7};
+const BEAT=5.5,ROOM_OFF={loft:1.1,foyer:2.4,boutique:0,cashier:1.8,vip:3.1,orders:.7,salon:4.0};
 const beatIx=(o,t)=>Math.floor((t+ROOM_OFF[o.sp.room])/BEAT)%3;
 function nowOf(o,t){return BEATS[o.id][beatIx(o,t)];}
 const lookPoint=id=>byId[id].p.position;
@@ -240,7 +240,7 @@ R.domElement.addEventListener('pointerup',e=>{if(!down)return;const mv=Math.hypo
  ndc.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ndc,cam);
  const hp=ray.intersectObjects(people.map(o=>o.p),true)[0];
  if(hp){let x=hp.object;while(x&&!people.some(o=>o.p===x))x=x.parent;const o=people.find(o=>o.p===x);if(o){selectPerson(o);return;}}
- const hb=ray.intersectObject(B,true)[0];if(hb){const l=B.worldToLocal(hb.point.clone());const fl=l.y>TOP+.3?2:(l.y>F-.2?1:0);const k=Object.keys(ROOMS).find(k=>ROOMS[k].floor===fl&&l.x>=ROOMS[k].x0&&l.x<ROOMS[k].x1);if(k){selectRoom(k);return;}}
+ const hb=ray.intersectObject(B,true)[0];if(hb){const l=B.worldToLocal(hb.point.clone());const fl=l.y>TOP+.3&&l.x>-3.2?2:(l.y>F-.2?1:0);const k=Object.keys(ROOMS).find(k=>ROOMS[k].floor===fl&&l.x>=ROOMS[k].x0&&l.x<ROOMS[k].x1);if(k){selectRoom(k);return;}}
  if(sel||selRoom)back();});
 
 /* ============ loop ============ */
