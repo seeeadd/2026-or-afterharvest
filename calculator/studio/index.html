@@ -1,0 +1,202 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#F6F2F4"><link rel="apple-touch-icon" href="../icon-180.png"><style>[hidden]{display:none!important}html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#c canvas{touch-action:none}</style>
+<title>Content Studio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700;800&display=swap">
+<style>:root{color-scheme:light}html,body{margin:0;height:100%;overflow:hidden;background:#F6F2F4;font-family:'Hanken Grotesk',system-ui,sans-serif}#c{position:fixed;inset:0}:root{--ink:#262119;--ink2:#58513F;--mute:#8C8273;--yolk:#C98F2E;--sage:#8A9068;--dusk:#B6AFC4;--rose:#C77E82;--crew:#3E6B57;--now:#C0391B}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+#ui{position:fixed;inset:0;pointer-events:none;z-index:3}
+.tag{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:5px;padding:4px 9px 4px 5px;border-radius:12px;background:rgba(255,253,249,.92);box-shadow:0 4px 12px -6px rgba(38,33,25,.6);font-size:12px;font-weight:800;color:var(--ink);white-space:nowrap;min-height:28px}
+.tag i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 2px #fff}
+.tag::after{content:"";position:absolute;left:-10px;right:-10px;top:-8px;bottom:-8px}
+.tag.on{background:var(--ink);color:#fff}
+.bubble{position:absolute;left:0;top:0;max-width:240px;padding:8px 12px;border-radius:14px;background:#fff;font-size:13.5px;line-height:18px;font-weight:700;color:var(--ink);box-shadow:0 8px 20px -10px rgba(0,0,0,.5);margin-top:-30px}
+.bubble.say{background:var(--crew);color:#fff}
+#card{position:fixed;z-index:4;right:max(16px,env(safe-area-inset-right,0px));top:calc(16px + env(safe-area-inset-top,0px));width:380px;max-height:calc(100% - 32px);overflow:auto;border-radius:24px;padding:18px;box-sizing:border-box;background:rgba(252,250,246,.9);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 18px 40px -20px rgba(38,33,25,.55)}
+#card[hidden]{display:none}
+.ch{display:flex;gap:10px;align-items:flex-start}.ch>div{flex:1;min-width:0}
+.ch h2{margin:4px 0 2px;font-size:26px;letter-spacing:-.025em;line-height:30px}.ch p{margin:0;font-size:14.5px;line-height:20px;color:var(--ink2);font-weight:600}
+.x{width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:0 0 0 1px #EDE5D8;flex:none;color:var(--ink2)}
+.kick{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.chip{color:#fff;background:var(--now);padding:3px 7px;border-radius:7px;font-size:11px}.chip.live{background:var(--crew)}
+.k{margin:16px 0 8px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.crew{display:grid;grid-template-columns:1fr 1fr;gap:6px}.crew button{display:flex;align-items:center;gap:8px;text-align:left;padding:8px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px #EDE5D8;min-height:48px}
+.crew i{width:22px;height:22px;border-radius:50%;flex:none}.crew b{font-size:13.5px;display:block}.crew small{display:block;font-size:11.5px;color:var(--ink2);font-weight:600;line-height:14px}
+.crew button>b,.crew button>small{grid-column:2}.crew button{display:grid;grid-template-columns:22px 1fr;column-gap:8px;align-items:center}.crew button>i{grid-row:span 2}
+.mock{margin-top:14px;--u:9.4px}
+.loop{display:flex;flex-wrap:wrap;gap:6px}.loop span{font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:10px;background:#F3EDE2;color:var(--ink2)}.loop span.on{background:var(--ink);color:#fff}
+.foot{display:flex;gap:8px;margin-top:16px}.foot button{flex:1;height:46px;border-radius:15px;font-weight:800;font-size:14px;background:#fff;box-shadow:0 0 0 1px #EDE5D8}.foot button.dark{background:var(--ink);color:#fff;box-shadow:none}
+@media (max-width:720px){#card{left:12px;right:12px;width:auto;top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-height:58%}}
+.ch p.role{font-size:13px;color:#8C8273;margin:0 0 4px}.ch p.now{color:#262119;font-weight:700}
+.rooms{display:flex;flex-wrap:wrap;gap:6px}.rooms button{font-size:12.5px;font-weight:700;padding:8px 10px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px #EDE5D8;min-height:40px}
+.empty{font-size:13px;color:#8C8273;margin:0}
+</style>
+<div id="c"></div>
+<div style="position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:8px 14px;border-radius:14px;background:rgba(252,250,246,.86);box-shadow:0 6px 18px -10px rgba(38,33,25,.5);font-size:13px;font-weight:700;color:#58513F;white-space:nowrap;pointer-events:none;z-index:2">Tap a room or anyone in it · drag to turn · pinch to zoom</div><div id="ui"></div><aside id="card" hidden></aside>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {P,U,rnd,setup,canvas,grassTex,plasterTex,woodTex,mat,crystalMat,geo,rbox,add,box,blob,leafTree,crystalTree,meadow,glints} from './kit.js';
+import {CREW,makePerson,pose} from './people.js';
+import {buildStudio,ROOMS,F,D,W} from './building.js';
+import {MOCK,ensureCSS,startTimecode} from './mocks.js';
+ensureCSS();await document.fonts.ready;
+const {R,scene,cam,comp,sun}=setup(document.getElementById('c'));
+sun.shadow.camera.left=-38;sun.shadow.camera.right=38;sun.shadow.camera.top=38;sun.shadow.camera.bottom=-38;sun.shadow.camera.far=160;sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set((navigator.maxTouchPoints||0)>1?2048:4096,(navigator.maxTouchPoints||0)>1?2048:4096);sun.position.set(-34,48,30);
+const HOME={p:new THREE.Vector3(-22,22,60),t:new THREE.Vector3(0,3.2,-1)};
+cam.position.copy(HOME.p);
+const ctl=new OrbitControls(cam,R.domElement);ctl.target.copy(HOME.t);ctl.enableDamping=true;ctl.minPolarAngle=.55;ctl.maxPolarAngle=1.45;ctl.minDistance=2.2;ctl.maxDistance=140;ctl.zoomToCursor=true;
+
+/* ============ the floating island: grass top, soil band, clear quartz underneath ============ */
+const isl=new THREE.Group();scene.add(isl);
+function blobShape(rx,rz,n=72,wob=.06,seed=1.3){const s=new THREE.Shape();for(let i=0;i<=n;i++){const a=i/n*Math.PI*2,k=1+Math.sin(a*3+seed)*wob+Math.sin(a*5+seed*2)*wob*.6;i?s.lineTo(Math.cos(a)*rx*k,Math.sin(a)*rz*k):s.moveTo(Math.cos(a)*rx*k,Math.sin(a)*rz*k);}return s;}
+const IX=27,IZ=18;
+{const gt=grassTex();gt.repeat.set(.03,.03);
+ const top=new THREE.ExtrudeGeometry(blobShape(IX,IZ),{depth:.6,bevelEnabled:true,bevelThickness:.3,bevelSize:.5,bevelSegments:5,curveSegments:40});top.rotateX(Math.PI/2);
+ add(isl,top,[mat('#ffffff',{map:gt,bump:.6}),mat('#93A36A')],0,0,0,false);
+ const soil=canvas(512,128,(c,W2,H)=>{c.fillStyle='#D8C6A1';c.fillRect(0,0,W2,H);for(let i=0;i<14;i++){c.fillStyle=`rgba(${rnd()<.5?'170,140,100':'235,220,190'},.5)`;c.fillRect(0,rnd()*H,W2,2+rnd()*5);}for(let i=0;i<600;i++){c.fillStyle='rgba(120,95,70,.25)';c.beginPath();c.arc(rnd()*W2,rnd()*H,1+rnd()*3,0,7);c.fill();}},{rep:[9,1]});
+ const cliff=new THREE.ExtrudeGeometry(blobShape(IX-.3,IZ-.3),{depth:2.8,bevelEnabled:true,bevelThickness:.3,bevelSize:.3,bevelSegments:3,curveSegments:40});cliff.rotateX(Math.PI/2);add(isl,cliff,mat('#ffffff',{map:soil,bump:.4}),0,-.85,0,false);
+ for(let i=0;i<120;i++){const a=rnd()*Math.PI*2,r=Math.sqrt(rnd());const x=Math.cos(a)*(IX-2)*r,z=Math.sin(a)*(IZ-2)*r;const len=(1-r*.7)*(6+rnd()*10)+1.5,rad=.6+rnd()*1.5;
+  const g=new THREE.CylinderGeometry(rad,rad*.96,len,6,1);g.translate(0,-len/2,0);const tip=new THREE.ConeGeometry(rad*.96,rad*1.7,6);tip.rotateX(Math.PI);tip.translate(0,-len-rad*.85,0);
+  const m=crystalMat(['#E9E4F2','#F4F1F8','#E6EEF4','#F1E9EE'][i%4]);const c1=add(isl,g,m,x,-3.2,z,false);c1.rotation.set((rnd()-.5)*.35,rnd()*3,(rnd()-.5)*.35);c1.add(new THREE.Mesh(tip,m));}}
+const shards=[];for(let i=0;i<14;i++){const m=crystalMat('#EEEAF4');const a=i/14*Math.PI*2+rnd()*.3;const s=add(scene,geo('osh',()=>new THREE.OctahedronGeometry(.6)),m,Math.cos(a)*34,-1+rnd()*9,Math.sin(a)*23,false);s.scale.set(.7+rnd()*.5,1.4+rnd()*.6,.7+rnd()*.5);s.userData.f=rnd()*6;shards.push(s);}
+
+/* ============ the studio ============ */
+const B=new THREE.Group();B.position.set(0,.35,-3.4);isl.add(B);
+const A=buildStudio(B);
+
+/* ============ garden ============ */
+const near=(x,z)=>x>-16.5&&x<16.5&&z>-9.6&&z<3.4;
+const path=[];for(let i=0;i<14;i++){const t=i/13;path.push([16.4+t*4.5,-1.8+t*14]);}
+path.forEach(([x,z],i)=>{const s=add(isl,geo('stone',()=>new THREE.CylinderGeometry(.75,.8,.12,9)),mat('#EEE6D8',{map:plasterTex('#EEE6D8'),bump:.1,rough:.9}),x,.4,z);s.rotation.y=i;});
+const clear=['#ECE8F3','#F5F2F8','#E8EFF4'];
+[[-21,-6,5],[-23,2,4],[22,-8,5],[25,-1,3.6],[-18,8,3.4]].forEach(([x,z,h],i)=>crystalTree(isl,x,z,h,[clear[i%3],clear[(i+1)%3],'#FFFFFF']));
+[[-24,-10,4.6],[19,-12,4.2],[-14,-13,4],[8,-13.5,4.4],[0,-14,3.6],[-8,-14,4]].forEach(([x,z,h],i)=>leafTree(isl,x,z,h,i%2?['#9FAE7A','#B3BF8C','#8C9C6A','#C2CC9C']:['#8FA36A','#9FB277','#7E9660','#AEBF86']));
+// a bistro table by the entrance, a bike rack, two lamps, a bench, flower beds
+{const g=new THREE.Group();g.position.set(19.4,.35,4.6);isl.add(g);add(g,new THREE.CylinderGeometry(.5,.5,.05,24),mat('#F7F3EA'),0,.92,0);add(g,new THREE.CylinderGeometry(.04,.04,.9,8),mat('#262119'),0,.45,0);[-1,1].forEach(k=>{const c=new THREE.Group();c.position.set(k*.9,0,0);c.rotation.y=k*-Math.PI/2;g.add(c);box(c,.5,.06,.5,'#F7F3EA',0,.5,0,.03);box(c,.5,.5,.06,'#F7F3EA',0,.55,-.22,.03);[-1,1].forEach(a=>[-1,1].forEach(b=>box(c,.04,.5,.04,'#262119',a*.2,0,b*.2,.01)));});
+ const um=canvas(256,64,(c,w,h)=>{for(let i=0;i<8;i++){c.fillStyle=i%2?'#F9F9F7':P.sage;c.fillRect(i*w/8,0,w/8+1,h);}});add(g,new THREE.ConeGeometry(1.6,.5,16,1,true),new THREE.MeshStandardMaterial({map:um,side:THREE.DoubleSide,roughness:.8}),0,2.5,0);add(g,new THREE.CylinderGeometry(.03,.03,2.4,8),mat('#F7F3EA'),0,1.4,0);blob(isl,2.6,2.6,19.6,.37,4.8);}
+{const g=new THREE.Group();g.position.set(18.6,.35,-6.8);g.rotation.y=Math.PI/2;isl.add(g);for(let i=0;i<4;i++){const r=add(g,new THREE.TorusGeometry(.42,.035,8,24,Math.PI),mat('#262119'),-1.2+i*.8,0,0);}
+ const bk=new THREE.Group();bk.position.set(-.4,.42,.2);g.add(bk);[-1,1].forEach(k=>{const w=add(bk,new THREE.TorusGeometry(.38,.05,8,24),mat('#262119'),k*.55,0,0);w.rotation.y=0;});box(bk,1.1,.06,.06,P.rose,0,.2,0,.02).rotation.z=-.3;box(bk,.06,.5,.06,P.rose,.2,0,0,.02);box(bk,.3,.06,.14,'#262119',-.2,.5,0,.02);}
+[[17.6,4.2],[-17.6,4.2],[23,9]].forEach(([x,z])=>{const g=new THREE.Group();g.position.set(x,.35,z);isl.add(g);add(g,new THREE.CylinderGeometry(.07,.1,3.4,10),mat('#262119',{rough:.4}),0,1.7,0);add(g,new THREE.SphereGeometry(.3,16,12),new THREE.MeshBasicMaterial({color:new THREE.Color(1.6,1.45,1.15)}),0,3.55,0,false);add(g,new THREE.ConeGeometry(.42,.32,16),mat('#262119'),0,3.9,0);});
+{const g=new THREE.Group();g.position.set(-8,.35,7.8);g.rotation.y=.2;isl.add(g);const wm=mat('#fff',{map:woodTex('#B98A5E',4,'bench'),rough:.7});for(let i=0;i<3;i++)box(g,2.4,.1,.26,wm,0,.48,i*.3-.3,.03);for(let i=0;i<2;i++)box(g,2.4,.1,.22,wm,0,.82+i*.26,-.52,.03);[-1,1].forEach(k=>box(g,.08,.5,.8,'#F2F0EC',k*1.05,0,-.15,.03));blob(isl,2.8,1.4,-8,.37,7.8);}
+for(const [x0,x1,z] of [[-15,-3,4.4],[5,13,4.4]]){box(isl,x1-x0,.35,.9,mat('#fff',{map:woodTex('#B98A5E',2,'bed'),rough:.7}),(x0+x1)/2,.35,z,.06);for(let i=0;i<(x1-x0)*2.2;i++)add(isl,geo('bf',()=>new THREE.SphereGeometry(.13,10,8)),mat(['#F4EFE6',P.rose,'#F0CF78','#CFC2E6','#7F9A62','#93AE74'][i%6]),x0+.3+i*.45,.78+(i%2)*.05,z+((i%3)-1)*.22);}
+meadow(isl,1400,()=>{const a=rnd()*Math.PI*2,r=Math.sqrt(rnd());return [Math.cos(a)*(IX-1.5)*r,Math.sin(a)*(IZ-1.5)*r];},(x,z)=>near(x,z)||path.some(([px,pz])=>(px-x)**2+(pz-z)**2<1.2));
+
+/* ============ the crew ============ */
+const people=[];const byId={};
+for(const s of CREW){const sp=A.spots[s.id];const p=makePerson(s);p.position.set(sp.x,sp.y,sp.z);p.rotation.y=sp.ry;p.scale.setScalar(.86);B.add(p);const o={id:s.id,p,sp,ry:sp.ry,spec:s};people.push(o);byId[s.id]=o;if(sp.seat)p.userData.shadow.visible=false;}
+// what everyone does: three beats per room, on a loop, so people work, turn to each other, talk and laugh (draft copy for Sean)
+const CALL=new THREE.Vector3(-14.6,F+1.9,-1.6);
+const BEATS={
+ bodhi:[['film','Filming a test take'],['laugh','Cracks up behind the camera','Cut!','suki'],['talk','Asks for one more take','One more, a bit slower','suki']],
+ otis:[['idle','Adjusting the key light'],['clap','Claps the take','Marker!','suki'],['point','Points the softbox down a little',null,'suki']],
+ suki:[['talk','Standing in for the light check','Is this my good side?','bodhi'],['laugh','Laughs at the blooper',null,'bodhi'],['sit','Holds still for the light']],
+ kofi:[['type','Testing your checkout'],['listen','Listens to Dash',null,'dash'],['wave','The test passes','Yes!','dash']],
+ dash:[['type','Building your sign-up page'],['point','Shows Kofi the new form','One field less now','kofi'],['laugh','Celebrates the clean test',null,'kofi']],
+ pip:[['type','Building your Day 1 slides'],['talk','Shows the guest expert the outline','Does this order work?','call'],['laugh','Laughs with the call',null,'call']],
+ lotte:[['type','Turning your outline into slides'],['listen','Listens to the guest expert',null,'call'],['laugh','Laughs with the call',null,'call']],
+ wren:[['type','Writing your invite email'],['talk','Reads the subject line out loud','Come and learn how to find your first clients','ines'],['laugh','Laughs at Ines',null,'ines']],
+ ines:[['type','Designing the email in your colours'],['listen','Listens to Wren',null,'wren'],['talk','Jokes about the length','Shorter, or phones cut it','wren']],
+ clem:[['type','Planning the reminder emails'],['listen','Listens to Wren',null,'wren'],['drink','Coffee, then back to it']],
+ noor:[['write','Mapping the launch on the wall'],['talk','Walks the team through Day 2','Day 2 is where the offer lands','remy'],['point','Points at the cart week']],
+ remy:[['type','Reading what your buyers say'],['listen','Listens to Noor',null,'noor'],['clap','Likes the plan',null,'noor']],
+ rocco:[['think','Checking the price options'],['listen','Listens to Noor',null,'noor'],['talk','Suggests a payment plan','Pay in full, or in three','noor']]};
+const WORK={pip:'slide',lotte:'slide',wren:'mail',ines:'mail',clem:'list',kofi:'checkout',dash:'web',noor:'plan',remy:'plan',rocco:'sheet',bodhi:'video',otis:'video',suki:'run',gus:'run'};
+const BEAT=5.5,ROOM_OFF={film:0,tech:1.8,slides:3.1,email:.7,strategy:2.4,lounge:0};
+const beatIx=(o,t)=>Math.floor((t+ROOM_OFF[o.sp.room])/BEAT)%3;
+// Gus walks between rooms and stops to check in
+const GPATH=[{x:.4,z:-3.5,stop:4.5,ry:Math.PI,mode:'drink',cap:'Coffee before the next check-in'},{x:.4,z:3.2},{x:-5.6,z:3.2,stop:4.5,ry:-Math.PI/2,mode:'talk',cap:'Checks in on the filming',say:'How is the intro going?'},{x:.4,z:3.2},{x:5.4,z:3.2,stop:4.5,ry:Math.PI/2,mode:'talk',cap:'Checks in on the tech lab',say:'Is checkout ready?'},{x:.4,z:3.2},{x:-1.4,z:-.4,stop:4,ry:0,mode:'wave',cap:'Says hi to the team',say:'Morning, team!'},{x:.4,z:.6}];
+const gusState={i:0,t:0,dwell:0};const gus=byId.gus;gus.p.position.set(GPATH[0].x,0,GPATH[0].z);
+function stepGus(dt){const g=gus.p,cur=GPATH[gusState.i];if(gusState.dwell>0){gusState.dwell-=dt;g.rotation.y=lerpAng(g.rotation.y,cur.ry,dt*4);gus.now=cur;return;}
+ const nx=GPATH[(gusState.i+1)%GPATH.length],dx=nx.x-g.position.x,dz=nx.z-g.position.z,d=Math.hypot(dx,dz);gus.now={mode:'walk',cap:'Walking to the next room'};
+ if(d<.05){gusState.i=(gusState.i+1)%GPATH.length;if(GPATH[gusState.i].stop)gusState.dwell=GPATH[gusState.i].stop;return;}
+ const st=Math.min(d,1.5*dt);g.position.x+=dx/d*st;g.position.z+=dz/d*st;g.rotation.y=lerpAng(g.rotation.y,Math.atan2(dx,dz),dt*8);}
+function lerpAng(a,b,k){let d=((b-a+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;return a+d*Math.min(1,k);}
+function nowOf(o,t){if(o.id==='gus'){const n=gus.now||GPATH[0];return [n.mode,n.cap,n.say];}const b=BEATS[o.id][beatIx(o,t)];return b;}
+const lookPoint=(id)=>id==='call'?B.worldToLocal(B.localToWorld(new THREE.Vector3(-14.6,F+1.6,-1.6)).clone()):byId[id].p.position;
+
+/* ============ tags, bubble, card ============ */
+const ui=document.getElementById('ui');
+const dot=s=>s.jacket?s.jacket.color:(s.layer?s.layer.color:s.top.color);
+const tags=people.map(o=>{const e=document.createElement('button');e.className='tag';e.innerHTML=`<i style="background:${dot(o.spec)}"></i>${o.spec.name}`;e.onclick=ev=>{ev.stopPropagation();selectPerson(o);};ui.appendChild(e);return e;});
+const bubble=document.createElement('div');bubble.className='bubble';bubble.hidden=true;ui.appendChild(bubble);
+const card=document.getElementById('card');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const X='<svg width="14" height="14" viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+let sel=null,selRoom=null,follow=false,lastKey='';
+function renderCard(){if(!sel&&!selRoom){card.hidden=true;return;}card.hidden=false;const t=performance.now()/1000;
+ if(selRoom){const r=ROOMS[selRoom];const ps=people.filter(o=>o.sp.room===selRoom||(o.id==='gus'&&selRoom==='lounge'));
+  card.innerHTML=`<div class="ch"><div><div class="kick"><span class="chip">Now</span>${r.floor?'Upstairs':'Ground floor'}</div><h2>${esc(r.name)}</h2><p>${esc(r.blurb)}</p></div><button class="x" data-x aria-label="Close">${X}</button></div>
+  <div class="k">In this room · tap anyone</div><div class="crew">${ps.map(o=>`<button data-p="${o.id}"><i style="background:${dot(o.spec)}"></i><b>${esc(o.spec.name)}</b><small>${esc(nowOf(o,t)[1])}</small></button>`).join('')||'<p class="empty">Nobody here right now.</p>'}</div>
+  <div class="k">Other rooms</div><div class="rooms">${Object.entries(ROOMS).filter(([k])=>k!==selRoom).map(([k,v])=>`<button data-r="${k}">${esc(v.name)}</button>`).join('')}</div>`;}
+ else{const o=sel,s=o.spec,b=nowOf(o,t);const S=o.id==='gus'?[[ 'walk','Walks between the rooms'],['talk','Checks in on each team'],['drink','Coffee by the kitchen']]:BEATS[o.id];const ix=o.id==='gus'?-1:beatIx(o,t);
+  card.innerHTML=`<div class="ch"><div><div class="kick"><span class="chip live">Working now</span>${esc(ROOMS[o.sp.room].name)}</div><h2>${esc(s.name)}</h2><p class="role">${esc(s.role)}</p><p class="now">${esc(b[1])}</p></div><button class="x" data-x aria-label="Close">${X}</button></div>
+  <div class="mock">${MOCK[WORK[o.id]]()}</div>
+  <div class="k">On a loop</div><div class="loop">${S.map((sc,i)=>`<span class="${i===ix?'on':''}">${esc(sc[1])}</span>`).join('')}</div>
+  <div class="foot"><button data-room="${o.sp.room}">${esc(ROOMS[o.sp.room].name)}</button><button class="dark" data-next>Next: ${esc(people[(people.indexOf(o)+1)%people.length].spec.name)} ›</button></div>`;}
+ card.querySelector('[data-x]').onclick=back;startTimecode(card);
+ card.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>selectPerson(byId[b.dataset.p]));
+ card.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>selectRoom(b.dataset.r));
+ const n=card.querySelector('[data-next]');if(n)n.onclick=()=>selectPerson(people[(people.indexOf(sel)+1)%people.length]);
+ const rm=card.querySelector('[data-room]');if(rm)rm.onclick=()=>selectRoom(rm.dataset.room);}
+
+/* ============ camera: a hand-made shot for every kind of spot, so you see the face AND the work ============ */
+let fly=null;function flyTo(t,p,ms=1000){fly={t0:performance.now(),ms,ft:ctl.target.clone(),fp:cam.position.clone(),tt:t,tp:p};}
+const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;const wide=()=>innerWidth>720;
+function shotFor(o){const q=o.p.position,y=q.y,style=o.sp.shot;let t,c;
+ if(style==='desk'){t=[q.x-.2,y+1.1,q.z-.6];c=[q.x+3.0,y+3.0,q.z+4.8];}
+ else if(style==='back'){t=[q.x-.3,y+1.25,q.z-.5];c=[q.x+3.4,y+2.4,q.z-1.6];}
+ else if(style==='board'){t=[q.x+.2,y+1.45,q.z-.2];c=[q.x+5.4,y+2.6,q.z+3.4];}
+ else if(style==='table'){t=[q.x,y+1.05,q.z-.6];c=[q.x+2.6,y+3.1,q.z+4.8];}
+ else{t=[q.x,y+1.1,q.z];c=[q.x+(o.sp.room==='film'?-1.8:2.2),y+2.2,q.z+6.0];}
+ const tw=B.localToWorld(new THREE.Vector3(...t)),cw=B.localToWorld(new THREE.Vector3(...c));
+ const d=cw.distanceTo(tw),dir=cw.clone().sub(tw).normalize(),right=new THREE.Vector3().crossVectors(new THREE.Vector3(0,1,0),dir).normalize();
+ if(wide()){const half=d*Math.tan(cam.fov*Math.PI/360)*cam.aspect,sh=half*(Math.min(420,innerWidth*.42)/innerWidth);tw.addScaledVector(right,sh);cw.addScaledVector(right,sh);}
+ else{const hh=d*Math.tan(cam.fov*Math.PI/360);tw.y-=hh*.45;cw.y-=hh*.45;}
+ return [tw,cw];}
+function selectPerson(o){sel=o;selRoom=null;lastKey='';const [t,p]=shotFor(o);flyTo(t,p);follow=o.id==='gus';o.react=performance.now()/1000;renderCard();}
+function selectRoom(k){sel=null;selRoom=k;follow=false;lastKey='';const r=ROOMS[k],mx=(r.x0+r.x1)/2,y=r.floor*F;const tw=B.localToWorld(new THREE.Vector3(mx,y+1.7,-1.6)),cw=B.localToWorld(new THREE.Vector3(mx-1.5,y+4.2,13.5));
+ if(wide()){const dir=cw.clone().sub(tw).normalize(),right=new THREE.Vector3().crossVectors(new THREE.Vector3(0,1,0),dir).normalize(),half=cw.distanceTo(tw)*Math.tan(cam.fov*Math.PI/360)*cam.aspect,sh=half*(Math.min(420,innerWidth*.42)/innerWidth);tw.addScaledVector(right,sh);cw.addScaledVector(right,sh);}
+ flyTo(tw,cw);renderCard();}
+function back(){sel=null;selRoom=null;follow=false;bubble.hidden=true;flyTo(HOME.t.clone(),HOME.p.clone());renderCard();}
+
+/* ============ taps ============ */
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let down=null;
+R.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,t:performance.now()};fly=null;follow=false;});
+R.domElement.addEventListener('pointerup',e=>{if(!down)return;const mv=Math.hypot(e.clientX-down.x,e.clientY-down.y),dt=performance.now()-down.t;down=null;if(mv>10||dt>500)return;
+ ndc.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ndc,cam);
+ const hp=ray.intersectObjects(people.map(o=>o.p),true)[0];
+ if(hp){let x=hp.object;while(x&&!people.some(o=>o.p===x))x=x.parent;const o=people.find(o=>o.p===x);if(o){selectPerson(o);return;}}
+ const hb=ray.intersectObject(B,true)[0];if(hb){const l=B.worldToLocal(hb.point.clone());const fl=l.y>F-.2?1:0;const k=Object.keys(ROOMS).find(k=>ROOMS[k].floor===fl&&l.x>=ROOMS[k].x0&&l.x<ROOMS[k].x1);if(k){selectRoom(k);return;}}
+ if(sel||selRoom)back();});
+
+/* ============ loop ============ */
+const glint=glints(scene,A.crystals.map(c=>()=>c.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0,.8,0))),6);
+scene.traverse(o=>{if(o.isPointLight||o.isSpotLight)o.intensity*=.6;});
+const v=new THREE.Vector3(),wv=new THREE.Vector3();let last=performance.now();
+function place(el,w){v.copy(w).project(cam);const vis=v.z<1&&v.x>-1.05&&v.x<1.05&&v.y>-1.05&&v.y<1.05;el.style.display=vis?'':'none';el.style.transform=`translate(${((v.x*.5+.5)*innerWidth).toFixed(1)}px,${((-v.y*.5+.5)*innerHeight).toFixed(1)}px) translate(-50%,-100%)`;return vis;}
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;U.time.value=t;
+ if(fly){const k=Math.min(1,(now-fly.t0)/fly.ms),e=ease(k);ctl.target.lerpVectors(fly.ft,fly.tt,e);cam.position.lerpVectors(fly.fp,fly.tp,e);if(k>=1)fly=null;}
+ else if(follow&&sel){const [tw,cw]=shotFor(sel);ctl.target.lerp(tw,.06);cam.position.lerp(cw,.06);}
+ ctl.update();
+ shards.forEach(s=>{s.position.y+=Math.sin(t+s.userData.f)*.004;s.rotation.y+=.004;});isl.position.y=Math.sin(t*.5)*.15;
+ stepGus(dt);
+ const camD=cam.position.distanceTo(ctl.target);
+ people.forEach((o,i)=>{const b=nowOf(o,t);let m=b[0];if(o.react&&t-o.react<1.4&&m!=='type')m='wave';
+  const seat=o.sp.seat!=null,stand=!!o.sp.stand;
+  // turn toward whoever they talk to (desk people turn their chair a little; standing people turn fully)
+  if(o.id!=='gus'){let want=o.sp.ry;const lid=b[3];if(lid){const lp=lookPoint(lid);want=Math.atan2(lp.x-o.p.position.x,lp.z-o.p.position.z);if(seat){let d=((want-o.sp.ry+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;want=o.sp.ry+Math.max(-1,Math.min(1,d));}}o.p.rotation.y=lerpAng(o.p.rotation.y,want,dt*3);}
+  if(seat&&!['type','sit'].includes(m)&&m!=='talk'&&m!=='listen'&&m!=='laugh'&&m!=='clap'&&m!=='think'&&m!=='drink'&&m!=='wave'&&m!=='point')m='sit';
+  pose(o.p,t,m,{seat,seatH:o.sp.seat,stand});
+  wv.copy(o.p.position);wv.y+=seat?1.75:2.2;B.localToWorld(wv);const pd=cam.position.distanceTo(wv);
+  const show=o!==sel&&(pd<26||selRoom===o.sp.room);if(show)place(tags[i],wv);else tags[i].style.display='none';tags[i].classList.toggle('on',o===sel);});
+ if(sel){const b=nowOf(sel,t);const key=b[1];if(key!==lastKey){lastKey=key;const p=card.querySelector('.ch .now');if(p)p.textContent=b[1];const ix=sel.id==='gus'?-1:beatIx(sel,t);card.querySelectorAll('.loop span').forEach((e,k)=>e.classList.toggle('on',k===ix));}
+  bubble.hidden=false;bubble.className='bubble'+(b[2]?' say':'');bubble.textContent=b[2]?'“'+b[2]+'”':b[1];wv.copy(sel.p.position);wv.y+=sel.sp.seat!=null?2.05:2.5;B.localToWorld(wv);place(bubble,wv);}
+ else if(selRoom){const key=people.map(o=>nowOf(o,t)[1]).join();if(key!==lastKey){lastKey=key;card.querySelectorAll('.crew button').forEach(btn=>{const o=byId[btn.dataset.p];if(o)btn.querySelector('small').textContent=nowOf(o,t)[1];});}}
+ if(A.cam1&&A.cam1.userData.red)A.cam1.userData.red.visible=Math.sin(t*4)>0;if(A.leds)A.leds.forEach((l,i)=>l.visible=Math.sin(t*(3+i%5)+i)>-.2);glint(t);
+ comp.render();requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+addEventListener('resize',()=>{if(sel)selectPerson(sel);});
+window.__cam=cam;window.__ctl=ctl;window.__sel=o=>selectPerson(typeof o==='string'?byId[o]:o);window.__room=selectRoom;window.__people=people;window.ready=1;
+
+</script>
+</body></html>
