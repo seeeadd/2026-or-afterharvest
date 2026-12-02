@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="The Shop"><meta name="theme-color" content="#F6F2F4"><link rel="manifest" href="manifest.webmanifest?v=1202101724?v=1202091507"><link rel="apple-touch-icon" href="../icon-180.png"><style>[hidden]{display:none!important}html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#c canvas{touch-action:none}</style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="The Shop"><meta name="theme-color" content="#F6F2F4"><link rel="manifest" href="manifest.webmanifest?v=1202105810?v=1202091507"><link rel="apple-touch-icon" href="../icon-180.png"><style>[hidden]{display:none!important}html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#c canvas{touch-action:none}</style>
 <title>The Shop</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700;800&display=swap">
 <style>:root{color-scheme:light}html,body{margin:0;height:100%;overflow:hidden;background:#F6F2F4;font-family:'Hanken Grotesk',system-ui,sans-serif}#c{position:fixed;inset:0}:root{--ink:#262119;--ink2:#58513F;--mute:#8C8273;--yolk:#C98F2E;--sage:#8A9068;--dusk:#B6AFC4;--rose:#C77E82;--crew:#3E6B57;--now:#C0391B}
@@ -54,12 +54,12 @@ h.onclick=()=>{g.style.display='flex';};document.getElementById('fsclose').oncli
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {P,U,rnd,setup,canvas,grassTex,plasterTex,woodTex,mat,crystalMat,geo,rbox,add,box,blob,leafTree,crystalTree,meadow,glints,bake,collectRefs,lightBudget} from './kit.js?v=1202101724';
-import {CREW,makePerson,pose} from './people.js?v=1202101724';
-import {buildShop,stepShop,ROOMS,F,D,W,TOP} from './shop.js?v=1202101724';
-import {YOU} from './live.js?v=1202101724';
-import * as PL from './plants.js?v=1202101724';
-import {MOCK,ensureCSS,startTimecode} from './mocks.js?v=1202101724';
+import {P,U,rnd,setup,canvas,grassTex,plasterTex,woodTex,mat,crystalMat,geo,rbox,add,box,blob,leafTree,crystalTree,meadow,glints,bake,collectRefs,lightBudget} from './kit.js?v=1202105810';
+import {CREW,makePerson,pose} from './people.js?v=1202105810';
+import {buildShop,stepShop,ROOMS,F,D,W,TOP} from './shop.js?v=1202105810';
+import {YOU} from './live.js?v=1202105810';
+import * as PL from './plants.js?v=1202105810';
+import {MOCK,ensureCSS,startTimecode} from './mocks.js?v=1202105810';
 ensureCSS();{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap';document.head.appendChild(l);}await document.fonts.ready;await Promise.all(["700 60px Olivera","600 40px 'Fraunces'","700 40px 'Fraunces'","italic 600 40px 'Fraunces'","600 30px Caveat"].map(f=>document.fonts.load(f).catch(()=>0)));
 const {R,scene,cam,comp,sun}=setup(document.getElementById('c'));
 sun.shadow.camera.left=-38;sun.shadow.camera.right=38;sun.shadow.camera.top=38;sun.shadow.camera.bottom=-38;sun.shadow.camera.far=160;sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set((navigator.maxTouchPoints||0)>1?2048:4096,(navigator.maxTouchPoints||0)>1?2048:4096);sun.position.set(-34,48,30);
@@ -108,7 +108,18 @@ const bistro=(x,z)=>{const g=new THREE.Group();g.position.set(x,.43,z);isl.add(g
  add(g,new THREE.CylinderGeometry(.04,.04,.12,10),mat('#DDE6EA',{transparent:true,opacity:.7}),0,.86,0);add(g,new THREE.SphereGeometry(.06,8,6),mat('#F4A6B8'),0,.95,0);
  for(let i=0;i<2;i++){const a=i*Math.PI+.4;const c=new THREE.Group();c.position.set(Math.sin(a)*.75,0,Math.cos(a)*.75);c.rotation.y=a+Math.PI;g.add(c);const rt=mat('#C9A27A',{rough:.8});box(c,.42,.04,.42,rt,0,.45,0,.03);box(c,.42,.45,.04,rt,0,.47,-.2,.02);for(const a2 of [-1,1])for(const b2 of [-1,1])box(c,.03,.45,.03,mat('#3A2A20'),a2*.18,0,b2*.18,.005);}};
 [[-6.4,6.2],[-3.2,8.0],[3.2,8.0],[6.4,6.2]].forEach(([x,z])=>bistro(x,z));
-for(const x of [-2.2,-1.1,1.1,2.2])add(isl,new THREE.CylinderGeometry(.08,.1,.7,10),mat('#1E1C1E',{rough:.4}),x,.78,3.0);
+// velvet queue ropes on brass stanchions at the front (Guerlain)
+for(let i=0;i<6;i++){const x=-3.0+i*1.2;add(isl,new THREE.CylinderGeometry(.04,.05,.9,10),mat('#C9A24B',{metalness:.8,rough:.25}),x,.88,3.2);add(isl,new THREE.CylinderGeometry(.16,.16,.04,16),mat('#C9A24B',{metalness:.8,rough:.25}),x,.45,3.2);add(isl,new THREE.SphereGeometry(.06,10,8),mat('#C9A24B',{metalness:.8,rough:.25}),x,1.35,3.2);if(i<5){const r=add(isl,new THREE.TorusGeometry(.6,.035,6,16,Math.PI),mat('#8E1E3A',{rough:.9}),x+.6,1.28,3.2,false);r.rotation.z=Math.PI;r.scale.y=.45;}}
+// a giant vintage shopping cart overflowing with flowers (it is the Cart island)
+{const g=new THREE.Group();g.position.set(-12.4,.43,6.4);g.rotation.y=.55;isl.add(g);const ch=mat('#D9DCE0',{metalness:.8,rough:.25}),rd=mat('#C9282E',{rough:.4});
+ const bw=2.4,bh=1.3,bd=1.5,y0=1.0;for(let i=0;i<=8;i++){box(g,.035,bh,.035,ch,-bw/2+i*bw/8,y0,bd/2,.005);box(g,.035,bh,.035,ch,-bw/2+i*bw/8,y0,-bd/2,.005);}for(let i=0;i<=5;i++){box(g,.035,bh,.035,ch,-bw/2,y0,-bd/2+i*bd/5,.005);box(g,.035,bh,.035,ch,bw/2,y0,-bd/2+i*bd/5,.005);}
+ for(let k=0;k<=3;k++){const y=y0+k*bh/3;box(g,bw,.035,.035,ch,0,y,bd/2,.005);box(g,bw,.035,.035,ch,0,y,-bd/2,.005);box(g,.035,.035,bd,ch,-bw/2,y,0,.005);box(g,.035,.035,bd,ch,bw/2,y,0,.005);}box(g,bw,.04,bd,ch,0,y0,0,.005);
+ const hd=add(g,new THREE.CylinderGeometry(.06,.06,bd+.2,12),rd,bw/2+.45,y0+bh+.25,0);hd.rotation.x=Math.PI/2;for(const k of [-1,1])box(g,.5,.035,.035,ch,bw/2+.22,y0+bh+.1,k*bd/2,.005).rotation.z=.5;
+ for(const k of [-1,1]){box(g,.05,y0-.2,.05,ch,-bw/2+.2,.2,k*(bd/2-.1),.005);box(g,.05,y0-.2,.05,ch,bw/2-.2,.2,k*(bd/2-.1),.005);}for(const [x,z] of [[-bw/2+.2,-.6],[-bw/2+.2,.6],[bw/2-.2,-.6],[bw/2-.2,.6]]){const w=add(g,new THREE.TorusGeometry(.17,.07,8,16),mat('#1E1C1E'),x,.2,z,false);}
+ const fl=['#F4A6B8','#E86A9A','#F7F3EA','#F2C14E','#C79BD8','#E07A4E','#F9D3DA'];for(let i=0;i<70;i++)add(g,geo('cfl',()=>new THREE.SphereGeometry(.13,8,6)),mat(i%5===0?'#5E8A4A':fl[i%fl.length],{rough:.85}),(rnd()-.5)*(bw-.2),y0+bh-.1+rnd()*.5,(rnd()-.5)*(bd-.2),false);blob(isl,3.4,2.4,-12.4,.37,6.4);}
+// a big wrapped gift with a gold bow
+{const g=new THREE.Group();g.position.set(12.6,.43,9.9);g.rotation.y=-.4;isl.add(g);box(g,1.6,1.4,1.6,mat('#F4B6C2',{rough:.7}),0,0,0,.06);box(g,1.66,.14,1.66,mat('#F9D3DA',{rough:.7}),0,1.36,0,.04);box(g,.24,1.52,1.68,mat('#D9B45A',{metalness:.5,rough:.35}),0,0,0,.02);box(g,1.68,1.52,.24,mat('#D9B45A',{metalness:.5,rough:.35}),0,0,0,.02);
+ for(const k of [-1,1]){const l=add(g,new THREE.TorusGeometry(.3,.08,8,20),mat('#D9B45A',{metalness:.5,rough:.35}),k*.28,1.75,0,false);l.rotation.y=Math.PI/2;l.rotation.z=k*.5;l.scale.set(1,.8,1);}blob(isl,2.4,2.4,12.6,.37,9.9);}
 for(const [x,z] of [[-11.2,4.6],[11.2,4.6],[-12.4,8.6],[12.4,8.6]]){const g=new THREE.Group();g.position.set(x,.43,z);isl.add(g);add(g,new THREE.CylinderGeometry(.42,.3,.55,16),mat('#fff',{map:woodTex('#C9A27A',2,'wick2'),rough:1}),0,.28,0);for(let i=0;i<16;i++)add(g,geo('mum2',()=>new THREE.SphereGeometry(.14,8,6)),mat(['#F2C14E','#E07A4E','#F7F3EA','#E86A9A'][i%4]),(rnd()-.5)*.6,.65+rnd()*.25,(rnd()-.5)*.6,false);}
 {const g=new THREE.Group();g.position.set(13.4,.43,6.2);g.rotation.y=-.6;isl.add(g);const wd=mat('#fff',{map:woodTex('#8A5A34',3,'fcart'),rough:.6});box(g,2.0,.5,1.0,wd,0,.55,0,.03);for(const k of [-1,1]){add(g,new THREE.TorusGeometry(.38,.05,8,20),mat('#3A2A20'),k*.7,.38,.55,false);}box(g,.06,1.6,.06,mat('#3A2A20'),-.9,1.0,0,.01);box(g,.06,1.6,.06,mat('#3A2A20'),.9,1.0,0,.01);add(g,new THREE.CylinderGeometry(.01,1.4,.5,4,1,true),new THREE.MeshStandardMaterial({color:'#E9A0AE',side:THREE.DoubleSide}),0,2.75,0,false).rotation.y=Math.PI/4;
  for(let i=0;i<5;i++){add(g,new THREE.CylinderGeometry(.14,.12,.3,10),mat('#B8643E'),-.7+i*.35,1.2,0);for(let k=0;k<5;k++)add(g,geo('fcb',()=>new THREE.SphereGeometry(.09,8,6)),mat(['#F4A6B8','#C79BD8','#F2C14E','#F7F3EA','#E86A6A'][(i+k)%5]),-.7+i*.35+(rnd()-.5)*.2,1.45+rnd()*.2,(rnd()-.5)*.2,false);}}
