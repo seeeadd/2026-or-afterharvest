@@ -1124,7 +1124,7 @@ const pct=bp=>(bp%100===0?bp/100:(bp/100).toFixed(1))+'%',pct1=bp=>(bp/100).toFi
 const fl5=x=>Math.floor(x/5000)*5000;
 // s=2: the cautious case, the engine's documented LOW set (registration 8%, buyer rate x 0.7, VIP 7%), never a floor
 function run(list,price,s,o,xr){o=o||{};const rr=o.reg??(s===2?800:REG[s]),br=o.buy??(s===2?BUY[band(price)]*0.7:buyRate(price,s)),sh=o.show??SHOW,vt=o.vip??(s===2?700:VIPT);const reg=Math.floor(list*rr/10000)+(xr||0),show=Math.floor(reg*sh/10000),buy=Math.floor(reg*br/10000),vip=Math.floor(reg*vt/10000);return {list,rr,br,sh,vt,reg,show,buy,vip,buyCash:buy*price,vipCash:vip*VIPP,total:buy*price+vip*VIPP};}
-let T,a,b;
+let T,a,b,LOWO={};
 // ===== WHO YOU CAN REACH. Only the email list is required. Every other source is turned into list-equivalent
 // people with the follower-to-list rates on file (sops/02_lead_sourcing.md:221: YouTube 15-20%, Instagram 5-8%,
 // podcast 20-25%; low end for Realistic, high end for Optimistic). Views per video/post, when lower than the
@@ -1206,11 +1206,11 @@ const wk=n=>{if(!S.event)return 'W'+n;const d=new Date(S.event);d.setDate(d.getD
 const niceUp=v=>{const p=Math.pow(10,Math.floor(Math.log10(v)));for(const m of [1,1.5,2,2.5,3,4,5,6,8,10])if(m*p>=v)return m*p;return 10*p;};
 const short=v=>v>=1e6?'$'+(v/1e6).toFixed(v%1e6?1:0)+'M':v>=1000?'$'+Math.round(v/1000)+'K':'$'+v;
 const shortN=v=>v>=1e6?(v/1e6).toFixed(1)+'M':v>=1000?Math.round(v/1000)+'K':String(v);
-function chartData(){const L0=Math.max(a.list,b.list),X=4*niceUp(Math.max(L0*2,5000)/4),N=80,pts=[];for(let i=0;i<=N;i++){const L=Math.round(X*i/N);pts.push([L,run(L,S.price,0,S.ov[0]).total,run(L,S.price,1,S.ov[1]).total,run(L,S.price,2,{}).total]);}const Y=4*niceUp(Math.max(...pts.map(p=>p[2]),S.lowOn?costTotal()*1.15:0,1)/4);return {X,Y,pts};}
+function chartData(){const L0=Math.max(a.list,b.list),X=4*niceUp(Math.max(L0*2,5000)/4),N=80,pts=[];for(let i=0;i<=N;i++){const L=Math.round(X*i/N);pts.push([L,run(L,S.price,0,S.ov[0]).total,run(L,S.price,1,S.ov[1]).total,run(L,S.price,2,LOWO).total]);}const Y=4*niceUp(Math.max(...pts.map(p=>p[2]),S.lowOn?costTotal()*1.15:0,1)/4);return {X,Y,pts};}
 // the creator's own costs: their ad budget (from the audience panel) + any other costs they type. Our own terms are never shown here.
 const costTotal=()=>(S.aud.ads||0)+(S.aud.costs||0);
-function lowCase(){const c=run(T.list,S.price,2,{},S.est?0:reach().ads),cost=costTotal(),need=cost>0?Math.ceil(cost/S.price):0;
- let be=null;if(cost>0){const {X}=chartData();for(let L=0;L<=X*4;L+=100){if(run(L,S.price,2,{}).total>=cost){be=L;break;}}}
+function lowCase(){const c=run(T.list,S.price,2,LOWO,S.est?0:reach().ads),cost=costTotal(),need=cost>0?Math.ceil(cost/S.price):0;
+ let be=null;if(cost>0){const {X}=chartData();for(let L=0;L<=X*4;L+=100){if(run(L,S.price,2,LOWO).total>=cost){be=L;break;}}}
  return {c,cost,need,be,ok:cost>0&&c.total>=cost};}
 // ---------- calendar: Monday weeks, the event is the week you tap; each month carries its usual launch and a tip
 const DAY=864e5,mondayOf=d=>{const x=new Date(d);x.setHours(12,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x.getTime();};
@@ -1493,6 +1493,11 @@ function render(){
 const TAB=S.tab,MENU=S.menu;
 const est=S.est?DREAM[S.est]:null, RCH=reach(), lR=RCH.r, lO=RCH.o, xAds=RCH.ads;
 T={list:lR,price:S.price}; a=run(lR,S.price,0,S.ov[0],xAds); b=run(lO,S.price,1,S.ov[1],xAds);
+// keep the cases in order: when a realistic rate is raised above the optimistic one (a dropdown or the creator's last launch),
+// the optimistic rate rises with it by the planning ratio, and the cautious case always follows the realistic rates
+for(const [k,rk,f] of [['reg','rr',REG[1]/REG[0]],['buy','br',4/3],['show','sh',1],['vip','vt',1]]){if(a[rk]>b[rk]+.01)S.ov[1][k]=Math.round(a[rk]*f*100)/100;}
+b=run(lO,S.price,1,S.ov[1],xAds);
+LOWO={reg:Math.round(a.rr*800/REG[0]),buy:a.br*.7,show:a.sh,vip:Math.round(a.vt*.7)};
 const PER=(()=>{const m=Math.max(a.buy,b.buy);for(const u of [1,5,10,25,50,100,250,500,1000])if(m/u<=60)return u;return 1000;})();
 const DT=(n,c)=>`<span class="dts">${Array.from({length:Math.ceil(n/PER)},()=>`<i style="background:${c}"></i>`).join('')}</span>`;
 const SC=[[a,'color-mix(in oklab,var(--c2) 78%,#3A2A10)'],[b,'color-mix(in oklab,var(--c1) 88%,#3A2A10)']];
@@ -1616,7 +1621,7 @@ const estimate=`${est2}
  ${work.replace('<div class="mini">',cmp+'<div class="mini">')}
 `;
 // ---------- advanced (Estimate tab): built from ADVANCED_MODE_PROPOSAL.md v2, features 1 to 4 ----------
-const advanced=(()=>{const L=lR,P=S.price,o0=S.ov[0],xa=xAds,base=a.total,low=run(L,P,2,{},xa);
+const advanced=(()=>{const L=lR,P=S.price,o0=S.ov[0],xa=xAds,base=a.total,low=run(L,P,2,LOWO,xa);
  // 1: what one realistic step is worth, on the Realistic case. Steps use our own planning rates; nothing borrowed.
  const lv=[];
  if(a.rr<REG[1])lv.push(['More sign-ups',`${pct(a.rr)} to ${pct(REG[1])} of your list`,run(L,P,0,Object.assign({},o0,{reg:REG[1]}),xa).total-base]);
@@ -1800,7 +1805,7 @@ function act(k,el){
  else if(k==='adv'){S.adv=true;S.tab='estimate';S.menu=null;S.edit=null;}
  else if(k==='simple'){S.adv=false;S.menu=null;S.edit=null;}
  else if(k==='uselast'){const LL=S.lastList,LB=S.lastBuy,o=run(reach().r,S.price,0,S.ov[0]);if(LL&&LB)S.ov[0].buy=Math.round(LB/LL*1e8/o.rr);}
- else if(k==='unlast'){delete S.ov[0].buy;}
+ else if(k==='unlast'){delete S.ov[0].buy;delete S.ov[1].buy;}
  else if(k==='toast'){toast(el.dataset.v);return;}
  else if(k==='unfull'){S.full=false;const m=document.getElementById('mainc');m.classList.remove('full');return;}
  else if(k==='full'){const v=el.dataset.v;if(S.full&&S.focus===v){S.full=false;}else{S.full=true;S.focus=v;}const m=document.getElementById('mainc');m.classList.toggle('full',S.full);m.dataset.focus=S.focus||'';return;}
