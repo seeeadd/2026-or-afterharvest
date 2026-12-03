@@ -4,7 +4,7 @@
 // "Who's in" (tap a person) · floor plan (tap a room, the camera flies there) · Whole island / See it in your plan.
 
 import * as THREE from 'three';
-import {skin} from './skin.js?v=1203081900';
+import {skin} from './skin.js?v=1203093550';
 
 // clearShot: a person's camera shot that something solid blocks (a plant, a wall, a column) is scaled in toward the
 // person until the camera sits just in front of the blocker. Scaling about the person keeps the framing; glass, light
@@ -81,7 +81,7 @@ export function clearShot(scene,t,c,{from,who,skip=[],min=1.7,pad=.4}={}){
 
 export const ISLE={
  studio:{name:'Content studio',ac:'#D9765A'},live:{name:'Live stage',ac:'#C0533F'},plan:{name:'Planning office',ac:'#7C8FCF'},
- offer:{name:'Offer workshop',ac:'#D99A3E'},post:{name:'Post office',ac:'#4F84C4'},shop:{name:'The shop',ac:'#DE7F9A'},bank:{name:'Results bank',ac:'#BF9A3E'}};
+ offer:{name:'Offer workshop',ac:'#D99A3E'},post:{name:'Post office',ac:'#4F84C4'},shop:{name:'The shop',ac:'#DE7F9A'},bank:{name:'Results bank',ac:'#BF9A3E'},throne:{name:'The throne',ac:'#A8344E'}};
 
 // line: what happens in the room. get: what the creator walks away with ('' where the room is only atmosphere).
 // short: the floor plan label. where: overrides the floor name. tall: the tile spans two floors.
@@ -130,7 +130,13 @@ export const COPY={
   rotunda:{line:'Where every result comes in through the front door.',get:'Results gathered in one place.',short:'Rotunda'},
   vault:{line:'Where the money is kept safe.',get:'Every payment tracked and counted.',short:'Vault'},
   results:{line:'Where the whole launch is read, start to finish.',get:'A full read of how the launch went.',short:'Results'},
-  office:{line:'Where the next launch gets planned.',get:'A head start on what comes next.',short:'Office'}}};
+  office:{line:'Where the next launch gets planned.',get:'A head start on what comes next.',short:'Office'}},
+ throne:{
+  throne:{line:'Your seat for the whole launch. Every draft is brought to you here.',get:'Every draft, brought to you for a yes.',short:'Throne room',where:'Two floors high',tall:1},
+  stair:{line:'Where the team carries each new piece of work up to you.',get:'',short:'Grand stair'},
+  salon:{line:'Where your pages, emails and slides are laid out to look over.',get:'Everything ready to check in one place.',short:'Salon'},
+  gallery:{line:'Up on the balcony, where your invites get ready.',get:'Invite posts and a corner to film them.',short:'Gallery'},
+  office:{line:'Where AfterHarvest keeps every island moving.',get:'',short:'Crew office'}}};
 
 const FLOOR=['Ground floor','Upstairs','Up in the loft'];
 const SEEN={};const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

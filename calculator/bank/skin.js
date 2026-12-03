@@ -61,6 +61,12 @@ body.sk-post{--sk-btn:#2F5E9E;--sk-btn-d:#1F4275;--sk-btn-ink:#fff;--sk-r:12px;-
 .sk-post #card.paper .k{display:inline-block}
 body.sk-post ${B}{background:repeating-linear-gradient(135deg,#C8463C 0 8px,#fff 8px 12px,#2F5E9E 12px 20px,#fff 20px 24px) bottom/100% 5px no-repeat,#2F5E9E}
 
+/* ---- the throne: red velvet edge under a gilt rim, a gold plate with a dark ink, a gilded button ---- */
+body.sk-throne{--sk-btn:#B8862A;--sk-btn-d:#7A2234;--sk-btn-ink:#2A0E14;--sk-r:16px;--sk-tail:rgba(253,250,246,.92);--sk-pill:rgba(253,250,246,.8);--gl-t:rgba(253,250,246,.76)}
+.sk-throne ${P}{background:linear-gradient(#8E2338,#8E2338) top/100% 6px no-repeat,linear-gradient(#D9B45A,#D9B45A) 0 6px/100% 2px no-repeat,${GL};box-shadow:${RIM},0 0 0 1.5px #C9A24A,0 14px 34px rgba(80,20,30,.22)}
+.sk-throne #card.paper,.sk-throne #wtl{padding-top:22px}.sk-throne #wkb{padding-top:16px}
+.sk-throne ${K}{color:#7A2234;text-shadow:0 1px 0 rgba(255,255,255,.85)}
+body.sk-throne ${B}{background:linear-gradient(#EBD38A,#C9A24A 55%,#A9842F);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 0 0 1px #8C6A22,0 4px 0 #7A2234}
 /* ---- results bank: a brass plate with rivets, a double engraved border, a guilloche band and a brass button ---- */
 body.sk-bank{--sk-btn:#C9A24A;--sk-btn-d:#7A5C1E;--sk-btn-ink:#2E2206;--sk-r:10px;--sk-tail:rgba(253,251,246,.92);--sk-pill:rgba(253,251,246,.8);--gl-t:rgba(253,251,246,.74)}
 .sk-bank ${P}{background:${rivet('11px','11px')},${rivet('calc(100% - 11px)','11px')},${rivet('11px','calc(100% - 11px)')},${rivet('calc(100% - 11px)','calc(100% - 11px)')},${GUIL} top/120px 40px repeat-x,${GL};box-shadow:${RIM},0 0 0 1.5px #B08D3C,inset 0 0 0 5px rgba(255,255,255,.32),inset 0 0 0 6.5px rgba(176,141,60,.55),0 14px 34px rgba(60,45,10,.25)}

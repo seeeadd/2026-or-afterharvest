@@ -2,7 +2,7 @@
 // make it fun"). A line they SAY is a comic speech bubble with a tail, typed in after three bouncing dots; what they are
 // DOING is a thought cloud trailing two little puffs. Each new line pops in with a small bounce and a slight tilt, then
 // bobs gently. The ink and shadow take the island's colour. Called every frame; it only rebuilds when the line changes.
-import {ISLE} from './roomcard.js?v=1203081900';
+import {ISLE} from './roomcard.js?v=1203093550';
 
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));

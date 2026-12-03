@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Launch world"><meta name="theme-color" content="#F6F2F4"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,400&display=swap" onload="['700 60px Olivera','600 40px Fraunces','700 40px Fraunces','italic 600 40px Fraunces','600 30px Caveat','500 40px \'Bodoni Moda\'','italic 400 40px \'Bodoni Moda\''].forEach(function(f){document.fonts.load(f).catch(function(){})})"><link rel="manifest" href="manifest.webmanifest?v=1203081900"><link rel="apple-touch-icon" href="../icon-180.png"><style>[hidden]{display:none!important}html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#c canvas{touch-action:none}</style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Launch world"><meta name="theme-color" content="#F6F2F4"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,500;1,7..72,600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,400&display=swap" onload="['700 60px Olivera','600 40px Fraunces','700 40px Fraunces','italic 600 40px Fraunces','600 30px Caveat','500 40px \'Bodoni Moda\'','italic 400 40px \'Bodoni Moda\''].forEach(function(f){document.fonts.load(f).catch(function(){})})"><link rel="manifest" href="manifest.webmanifest?v=1203093550"><link rel="apple-touch-icon" href="../icon-180.png"><style>[hidden]{display:none!important}html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#c canvas{touch-action:none}</style>
 <title>Launch World</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700;800&display=swap">
 <style>:root{color-scheme:light}html,body{margin:0;height:100%;overflow:hidden;background:#F6F2F4;font-family:'Hanken Grotesk',system-ui,sans-serif}#c{position:fixed;inset:0}:root{--ink:#262119;--ink2:#58513F;--mute:#8C8273;--yolk:#C98F2E;--sage:#8A9068;--dusk:#B6AFC4;--rose:#C77E82;--crew:#3E6B57;--now:#C0391B}
@@ -35,7 +35,7 @@ html.embed #fsbtn,html.embed #hsbtn{display:none!important}html:not(.embed) #fsb
 /* island pins */
 .wtag{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:8px;padding:4px 13px 4px 4px;border-radius:18px;background:rgba(251,246,236,.96);box-shadow:0 10px 22px -12px rgba(38,33,25,.6),inset 0 0 0 1px rgba(255,255,255,.9);white-space:nowrap;text-align:left;font-family:'Hanken Grotesk',system-ui,sans-serif}
 .wtag i{width:30px;height:30px;border-radius:15px;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
-.wtag b{display:block;font:700 14px/16px 'Fraunces',Georgia,serif;color:var(--ink);letter-spacing:-.01em}.wtag small{display:block;font-size:11px;font-weight:800;color:var(--mute);line-height:13px;letter-spacing:.02em}
+.wtag b{display:block;font:700 14px/16px 'Literata',serif;color:var(--ink);letter-spacing:-.01em}.wtag small{display:block;font-size:11px;font-weight:800;color:var(--mute);line-height:13px;letter-spacing:.02em}
 .wtag.done i{background:var(--green)}.wtag.now{box-shadow:0 0 0 3px var(--gold),0 12px 26px -12px rgba(38,33,25,.7)}.wtag.now small{color:#8A6A20}
 .wtag.now::before{content:"";position:absolute;inset:-3px;border-radius:21px;box-shadow:0 0 0 3px var(--gold);animation:wpulse 1.8s ease-out infinite;pointer-events:none}
 @keyframes wpulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.18)}}
@@ -58,13 +58,13 @@ html.embed #fsbtn,html.embed #hsbtn{display:none!important}html:not(.embed) #fsb
 #wcard[hidden]{display:none}
 @keyframes wpass{0%{transform:translateX(30px) rotate(1.5deg);opacity:0}100%{transform:none;opacity:1}}
 .bp-img{position:relative;flex:none;height:118px;background:linear-gradient(135deg,var(--ac),#3A3024) center/cover;border-bottom:5px solid transparent;border-image:repeating-linear-gradient(90deg,var(--ac) 0 16px,var(--paper) 16px 24px) 5}
-.bp-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,10,0) 35%,rgba(20,16,10,.68))}
+.bp-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,16,12,.74),rgba(20,16,12,.52) 42%,rgba(20,16,12,0) 76%)}
 .bp-tag{position:absolute;z-index:1;left:14px;top:12px;display:flex;align-items:center;gap:6px;height:28px;padding:0 11px 0 8px;border-radius:14px;background:var(--ac);color:#fff;font-weight:800;font-size:12.5px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.14)}
 .bp-img .stamp{position:absolute;z-index:1;right:14px;top:10px;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font:800 10px/12px 'Hanken Grotesk',sans-serif;letter-spacing:.06em;text-transform:uppercase;transform:rotate(-14deg);background:rgba(251,246,236,.94);border:2.5px solid currentColor;box-shadow:inset 0 0 0 3px #FBF6EC,inset 0 0 0 4.5px currentColor}
 .stamp.now{color:#B8862A}.stamp.done{color:var(--green)}
-.bp-name{position:absolute;z-index:1;left:16px;right:16px;bottom:10px;color:#fff}.bp-name small{display:block;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;opacity:.85}.bp-name b{display:block;font:700 26px/30px 'Fraunces',Georgia,serif;letter-spacing:-.02em}
-.bp-body{padding:10px 18px 0;min-height:0}
-#wcard .whd{margin:0;font:italic 600 16px/21px 'Fraunces',Georgia,serif;color:var(--ink2)}
+.bp-name{position:absolute;z-index:1;left:16px;right:16px;bottom:10px;color:#fff}.bp-name small{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 2px rgba(20,16,12,.5)}.bp-name b{display:block;font:700 26px/30px 'Literata',serif;letter-spacing:-.02em}
+.bp-body{flex:1 1 auto;min-height:0;padding:10px 18px 2px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.bp-body.scrolls{padding-bottom:22px;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),transparent)}#wcard .wb{flex:none}.bp-det{flex:1 1 auto;min-height:0;overflow-y:auto}#wcard [hidden],#wstart [hidden],#wtop [hidden]{display:none!important}
+#wcard .whd{margin:0;font:italic 600 16px/21px 'Literata',serif;color:var(--ink2)}
 .bp-row{display:grid;grid-template-columns:1.2fr .85fr .95fr;gap:8px;margin-top:10px;padding:9px 0;border-top:2px dashed #E2D7C3;border-bottom:2px dashed #E2D7C3}
 .bp-row small{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.bp-row b{display:block;font-size:13.5px;font-weight:800;line-height:17px;margin-top:2px}
 #wcard .wsub{margin:9px 0 0;font-size:14px;line-height:19px;color:var(--ink2);font-weight:600}
@@ -78,13 +78,13 @@ html.embed #fsbtn,html.embed #hsbtn{display:none!important}html:not(.embed) #fsb
 #wcard .wb .dark{background:var(--ink);color:#fff;flex:.85}#wcard .wb .fly{background:var(--ac);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15);text-align:left}#wcard .wb .fly span{display:block;line-height:16px;overflow:hidden;text-overflow:ellipsis}#wcard .wb .fly small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
 #wcard.tight .bp-img{height:84px}#wcard.tight .bp-name b{font-size:22px;line-height:26px}#wcard.tight .bp-img .stamp{width:50px;height:50px;font-size:8.5px}#wcard.tight .bp-sec{min-height:46px;padding:7px 12px}#wcard.tight .wb button{height:46px}
 .bp-bar{display:flex;align-items:center;gap:10px;padding:14px 14px 4px;border-bottom:2px dashed #E2D7C3;margin-bottom:6px}
-.bp-bar button{display:flex;align-items:center;gap:4px;height:40px;padding:0 12px 0 8px;border-radius:20px;background:rgba(38,33,25,.06);font-weight:800;font-size:13.5px;color:var(--ink)}.bp-bar b{font:700 18px 'Fraunces',Georgia,serif;margin-left:auto;margin-right:6px}
+.bp-bar button{display:flex;align-items:center;gap:4px;height:40px;padding:0 12px 0 8px;border-radius:20px;background:rgba(38,33,25,.06);font-weight:800;font-size:13.5px;color:var(--ink)}.bp-bar b{font:700 18px 'Literata',serif;margin-left:auto;margin-right:6px}
 .bp-list{padding:0 12px;display:grid;gap:6px}
 .bp-it{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:52px;padding:7px 10px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px #EAE0CE;text-align:left}
 .bp-it em{width:26px;height:26px;border-radius:13px;background:var(--ac);color:#fff;font-style:normal;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center}.bp-it em.dot{width:10px;height:10px;margin-left:8px;background:var(--ac)}
 .bp-it b{display:block;font-size:14px;font-weight:800;line-height:18px}.bp-it small{display:block;font-size:12px;font-weight:700;color:var(--mute)}.bp-it i{font-style:normal;font-size:20px;font-weight:700;color:var(--ac)}
 .bp-pager{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px}.bp-pager[hidden]{display:none}.bp-pager button{width:40px;height:40px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px #EAE0CE;font-size:20px;font-weight:800}.bp-pager button:disabled{opacity:.35}.bp-pager span{font-size:13px;font-weight:800;color:var(--ink2)}
-.bp-det{padding:6px 18px 0;font-size:14px;line-height:20px;color:var(--ink2);font-weight:600}.bp-det h3{margin:4px 0 6px;font:700 22px/26px 'Fraunces',Georgia,serif;color:var(--ink)}.bp-det p{margin:0 0 8px}.bp-det ol{margin:0 0 8px;padding-left:20px}.bp-det .why{color:var(--green)}
+.bp-det{padding:6px 18px 0;font-size:14px;line-height:20px;color:var(--ink2);font-weight:600}.bp-det h3{margin:4px 0 6px;font:700 22px/26px 'Literata',serif;color:var(--ink)}.bp-det p{margin:0 0 8px}.bp-det ol{margin:0 0 8px;padding-left:20px}.bp-det .why{color:var(--green)}
 .none{color:var(--mute);font-weight:600;font-size:13.5px;padding:4px 6px}
 /* the itinerary: island stamps on a dotted route */
 #wstrip{position:fixed;z-index:6;left:max(14px,env(safe-area-inset-left,0px));right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:10px 30px 6px;border-radius:22px;background:var(--paper);box-shadow:0 0 0 1px rgba(38,33,25,.06),0 18px 36px -20px rgba(38,33,25,.6);font-family:'Hanken Grotesk',system-ui,sans-serif;color:var(--ink);box-sizing:border-box}
@@ -108,11 +108,11 @@ html.embed #fsbtn,html.embed #hsbtn{display:none!important}html:not(.embed) #fsb
 @keyframes wpc{from{transform:translateX(0)}to{transform:translateX(-260%)}}
 @keyframes wpi{from{transform:translateY(0)}to{transform:translateY(-6%)}}
 .wp-shade{position:absolute;left:min(3.4vmin,23px);right:min(3.4vmin,23px);top:min(3.4vmin,23px);height:16%;border-radius:46% 46% 6px 6%/60% 60% 6px 6px;background:linear-gradient(180deg,#F3ECE0,#E2D7C4);box-shadow:0 2px 4px rgba(80,60,30,.25)}
-.wp-t{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.wp-t b{font:700 min(5vmin,26px)/1.15 'Fraunces',Georgia,serif;letter-spacing:-.02em}.wp-t span{font-size:min(3.4vmin,14px);font-weight:700;color:#58513F}
+.wp-t{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.wp-t b{font:700 min(5vmin,26px)/1.15 'Literata',serif;letter-spacing:-.02em}.wp-t span{font-size:min(3.4vmin,14px);font-weight:700;color:#58513F}
 .wp-bar{width:min(46vmin,220px);height:6px;margin-top:6px;border-radius:3px;background:rgba(38,33,25,.1);overflow:hidden}.wp-fill{display:block;width:6%;height:100%;border-radius:3px;background:#E3B84E;transition:width .5s ease}
 @media (max-width:820px){.it-s{width:70px}.it-s small{display:none}.wchip em{display:none}}
 @media (max-width:600px){.wt-map span,.wt-dash span{display:none}.wt-map,.wt-dash{padding:0 13px}}
-@media (max-width:720px){#wcard{left:12px;right:12px;width:auto}}
+@media (max-width:720px){#wcard{left:12px;right:auto;width:min(340px,calc(100% - 24px))!important}}
 </style>
 <style>
 /* 3 Dec, Thea + Winnow R2: Go inside is the one thing to tap first; Fly to and the timeline link sit under it */
@@ -127,8 +127,8 @@ html.embed #fsbtn,html.embed #hsbtn{display:none!important}html:not(.embed) #fsb
 #wcard .wb .fly span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #wcard .wb .wtlk{height:auto;min-height:32px;padding:2px 2px;justify-content:flex-start;gap:7px;background:none;color:#4A4036;font:600 14px/18px 'Hanken Grotesk',sans-serif;text-decoration:underline;text-decoration-color:var(--ac);text-decoration-thickness:1.5px;text-underline-offset:4px}
 #wcard .wb .wtlk svg{flex:none;color:var(--ac)}
-#wcard.tight .wb .go{height:52px}#wcard.tight .wb .fly{height:42px}
-.bp-img{background-color:var(--ac)}
+#wcard.tight .wb .go{height:52px}#wcard.tight .wb .fly{height:42px}#wcard.tight2 .bp-img{height:64px}#wcard.tight2 .bp-name small{display:none}#wcard.tight2 .bp-name b{font-size:20px;line-height:24px}#wcard.tight2 .bp-img .stamp{display:none}#wcard.tight2 .bp-body{padding-top:6px}#wcard.tight2 .bp-row{margin-top:6px;padding:6px 0}#wcard.tight2 .bp-sec{margin-top:6px;min-height:44px}#wcard.tight2 .wb{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:8px;margin-top:8px}#wcard.tight2 .wb .go{grid-column:1/-1;height:48px}#wcard.tight2 .wb .fly{height:44px}#wcard.tight2 .wb .wtlk{height:44px;justify-content:center;border-radius:14px;box-shadow:inset 0 0 0 1.5px rgba(38,33,25,.14);text-decoration:none}#wcard .wb button .sm{display:none}#wcard.tight2 .wb button .lg{display:none}#wcard.tight2 .wb button .sm{display:block}#wcard.tight2 .wb .fly{font-size:14.5px;gap:7px;padding:0 10px}#wcard.tight2 .wb .fly .sm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bp-img{background-color:var(--ac);border-radius:22px 22px 0 0;overflow:hidden;isolation:isolate}
 /* the departures board is quieter, and steps aside while a pass is open */
 .wchip{height:38px;gap:8px;padding:0 12px 0 6px;border-radius:12px}.wchip .wci{width:26px;height:26px}.wchip .fl i{width:14px;height:21px;font-size:12.5px;line-height:21px}.wchip .fl i.sp{width:5px}.wchip em{font-size:12.5px}
 #wtop.pass .wchip{visibility:hidden}
@@ -183,14 +183,14 @@ h.onclick=()=>{g.style.display='flex';};document.getElementById('fsclose').oncli
 
 <div style="position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:8px 14px;border-radius:14px;background:rgba(252,250,246,.86);box-shadow:0 6px 18px -10px rgba(38,33,25,.5);font-size:13px;font-weight:700;color:#58513F;white-space:nowrap;pointer-events:none;z-index:2">Tap an island · drag to turn · pinch to zoom</div><div id="ui"></div><aside id="card" hidden></aside>
 <div id="wplane" role="status" aria-live="polite"><div class="wp-win"><div class="wp-sky"><i class="c1"></i><i class="c2"></i><i class="c3"></i><b></b></div><div class="wp-shade"></div></div><div class="wp-t"><b>Boarding your launch world</b><span data-n>Loading the islands</span><div class="wp-bar"><i class="wp-fill"></i></div></div></div>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/geometries/RoundedBoxGeometry.js":"./rbox.js?v=1203081900","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js" crossorigin><link rel="modulepreload" href="./kit.js?v=1203081900"><link rel="modulepreload" href="./islands.js?v=1203081900"><link rel="modulepreload" href="./rbox.js?v=1203081900"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/EffectComposer.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/RenderPass.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/UnrealBloomPass.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/ShaderPass.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/OutputPass.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/GTAOPass.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js" crossorigin><link rel="modulepreload" href="./building.js?v=1203081900"><link rel="modulepreload" href="./live.js?v=1203081900"><link rel="modulepreload" href="./planning.js?v=1203081900"><link rel="modulepreload" href="./offer.js?v=1203081900"><link rel="modulepreload" href="./post.js?v=1203081900"><link rel="modulepreload" href="./shop.js?v=1203081900"><link rel="modulepreload" href="./bank.js?v=1203081900"><link rel="modulepreload" href="./studio_wing.js?v=1203081900"><link rel="modulepreload" href="./studio_reno.js?v=1203081900"><link rel="modulepreload" href="./cart.js?v=1203081900"><link rel="modulepreload" href="./plants.js?v=1203081900"><link rel="modulepreload" href="./garden.js?v=1203081900"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/CopyShader.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/MaskPass.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/Pass.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/LuminosityHighPassShader.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/OutputShader.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/GTAOShader.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/PoissonDenoiseShader.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/math/SimplexNoise.js" crossorigin><link rel="modulepreload" href="./planning_in.js?v=1203081900"><link rel="modulepreload" href="./post_ext.js?v=1203081900">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/geometries/RoundedBoxGeometry.js":"./rbox.js?v=1203093550","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js" crossorigin><link rel="modulepreload" href="./kit.js?v=1203093550"><link rel="modulepreload" href="./islands.js?v=1203093550"><link rel="modulepreload" href="./olivera.js?v=1203093550"><link rel="modulepreload" href="./rbox.js?v=1203093550"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/EffectComposer.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/RenderPass.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/UnrealBloomPass.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/ShaderPass.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/OutputPass.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/GTAOPass.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js" crossorigin><link rel="modulepreload" href="./building.js?v=1203093550"><link rel="modulepreload" href="./live.js?v=1203093550"><link rel="modulepreload" href="./planning.js?v=1203093550"><link rel="modulepreload" href="./offer.js?v=1203093550"><link rel="modulepreload" href="./post.js?v=1203093550"><link rel="modulepreload" href="./shop.js?v=1203093550"><link rel="modulepreload" href="./bank.js?v=1203093550"><link rel="modulepreload" href="./throne.js?v=1203093550"><link rel="modulepreload" href="./studio_wing.js?v=1203093550"><link rel="modulepreload" href="./studio_reno.js?v=1203093550"><link rel="modulepreload" href="./cart.js?v=1203093550"><link rel="modulepreload" href="./plants.js?v=1203093550"><link rel="modulepreload" href="./garden.js?v=1203093550"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/CopyShader.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/MaskPass.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/Pass.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/LuminosityHighPassShader.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/OutputShader.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/GTAOShader.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/PoissonDenoiseShader.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/math/SimplexNoise.js" crossorigin><link rel="modulepreload" href="./planning_in.js?v=1203093550"><link rel="modulepreload" href="./post_ext.js?v=1203093550">
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {P,U,rnd,setup,canvas,mat,crystalMat,geo,geoSet,geoClear,add,box,leafTree,bake,TEX} from './kit.js?v=1203081900';
-import * as ISL from './islands.js?v=1203081900';
+import {P,U,rnd,setup,canvas,mat,crystalMat,geo,geoSet,geoClear,add,box,leafTree,bake,TEX} from './kit.js?v=1203093550';
+import * as ISL from './islands.js?v=1203093550';import './olivera.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,400&display=swap';document.head.appendChild(l);}await document.fonts.ready;await Promise.all(["700 60px Olivera","600 40px 'Fraunces'","700 40px 'Fraunces'","italic 600 40px 'Fraunces'","600 30px Caveat","500 40px 'Bodoni Moda'","italic 400 40px 'Bodoni Moda'"].map(f=>document.fonts.load(f).catch(()=>0)));
+{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,500;1,7..72,600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,400&display=swap';document.head.appendChild(l);}await document.fonts.ready;await Promise.all(["700 60px Olivera","600 40px 'Fraunces'","700 40px 'Fraunces'","italic 600 40px 'Fraunces'","600 30px Caveat","500 40px 'Bodoni Moda'","italic 400 40px 'Bodoni Moda'","600 26px 'Literata'","700 26px 'Literata'","italic 600 16px 'Literata'"].map(f=>document.fonts.load(f).catch(()=>0)));
 // The launch world. Every stage of the launch is an island, laid out as a spiral that ends in the middle, at the results.
 // The islands are the real ones (islands.js is cut from each island page), so the world looks like the places you walk into.
 // The plan itself (dates, your steps, our jobs) comes from the calculator by postMessage; the card and the flight strip show it.
@@ -220,7 +220,9 @@ const LIST=[
  {id:'post',st:'promo',name:'Post office',fn:'island_post',p:[106,13,46],s:1,air:'paper'},
  {id:'live',st:'live',name:'Live stage',fn:'island_live',p:[2,18,66],s:1.12,air:'confetti'},
  {id:'shop',st:'cart',name:'The shop',fn:'island_shop',p:[-104,11,48],s:1,air:'petal'},
- {id:'bank',st:'done',name:'Results bank',fn:'island_bank',p:[0,24,2],s:.8,air:'coin'}];
+ {id:'bank',st:'done',name:'Results bank',fn:'island_bank',p:[-44,13,22],s:.76,air:'coin'},
+ // the throne (Thea, 3 Dec): the creator's own seat, at the centre and higher than every stop; the results bank sits below it, the last stop. Not a stage and not on the route.
+ {id:'throne',st:'throne',name:'The throne',fn:'island_throne',p:[0,36,-2],s:.82,air:'petal',hub:1}];
 // the stages, as the calculator words them (a fallback until the calculator sends the live plan)
 let PLAN={D:null,ex:true,stages:[
  {k:'plan',a:-49,b:-43,t:'Kickoff',h:'Getting to know your audience',s:'Research, strategy and your numbers. We study your buyers, your space and how you talk.'},
@@ -230,7 +232,11 @@ let PLAN={D:null,ex:true,stages:[
  {k:'live',a:0,b:2,t:'Live',h:'You’re live',s:'Three days of teaching. We run the room, the chat and the checkout around you.'},
  {k:'cart',a:3,b:9,t:'Cart',h:'Welcoming your buyers',s:'The offer stays open for 7 days. Cart emails and follow-ups go out for you.'},
  {k:'done',a:10,b:13,t:'Results',h:'Wrapping up your results',s:'Your numbers, what worked, and what to do next.'}],you:[],us:[]};
-const stageOf=L=>PLAN.stages.find(s=>s.k===L.st);
+// the throne's pass spans the whole launch: its steps are your yes moments (confirm, approve, skim), its jobs none
+const SEAT=/^(confirm|approve|skim|review)/i;
+const THRONE_ST=()=>{const S=PLAN.stages;return {k:'throne',a:S[0].a,b:S[S.length-1].b,t:'Your seat',h:'Your seat for the whole launch',s:'Your pages, emails and slides are brought here for you to look over and say yes.'};};
+const stageOf=L=>L.st==='throne'?THRONE_ST():PLAN.stages.find(s=>s.k===L.st);
+const NSTAGE=LIST.filter(L=>!L.hub).length;
 LIST.forEach((L,i)=>{const g=new THREE.Group();g.position.set(...L.p);g.scale.setScalar(L.s);scene.add(g);L.g=g;L.i=i;L.y0=L.p[1];L.pad=new THREE.Vector3(0,.6,L.soon?9:15.5).multiplyScalar(L.s);L.ready=false;});
 
 // the results bank is still to be built: a smaller misty plot with a sign
@@ -299,7 +305,7 @@ function airFor(L){const g=new THREE.Group();g.position.copy(L.g.position);scene
 const route=[];
 const arc=(A,B)=>{const a=A.g.position.clone().add(A.pad),b=B.g.position.clone().add(B.pad);const m=a.clone().lerp(b,.5);m.y+=Math.max(26,a.distanceTo(b)*.28);return new THREE.QuadraticBezierCurve3(a,m,b);};
 {const dash=new THREE.MeshBasicMaterial({color:'#FFFFFF',transparent:true,opacity:.95,fog:true});
- const pts=[];for(let i=0;i<LIST.length-1;i++){const cv=arc(LIST[i],LIST[i+1]);route.push(cv);const n=Math.round(cv.getLength()/4.2);for(let k=2;k<n-1;k++)pts.push(cv.getPointAt(k/n));}
+ const pts=[];for(let i=0;i<LIST.length-1;i++){if(LIST[i+1].hub)break;const cv=arc(LIST[i],LIST[i+1]);route.push(cv);const n=Math.round(cv.getLength()/4.2);for(let k=2;k<n-1;k++)pts.push(cv.getPointAt(k/n));}
  const dm=new THREE.InstancedMesh(new THREE.SphereGeometry(.62,8,6),dash,pts.length);const D0=new THREE.Object3D();pts.forEach((p,k)=>{D0.position.copy(p);D0.updateMatrix();dm.setMatrixAt(k,D0.matrix);});dm.castShadow=false;scene.add(dm);}
 
 /* ---------- the plane: a little cream prop plane with a gold stripe ---------- */
@@ -388,7 +394,7 @@ function homeShot(){const asp=innerWidth/innerHeight,k=Math.max(1,1.4/asp),t=HOM
  return [t,p];}
 function home(){cur=-1;flyTo(...homeShot(),1300);renderCard();setLamps(-1);post({island:null});}
 // the next island: the plane takes off from this island's pad, the camera rides behind it, then settles on the next island
-function next(){if(flight)return;const i=cur<0?0:cur,j=i+1;if(j>=LIST.length){home();return;}const cv=route[i];cur=j;card.hidden=true;fly=null;flight={cv,t0:performance.now(),ms:Math.max(3200,cv.getLength()*26),j};}
+function next(){if(flight)return;const i=cur<0?0:cur,j=i+1;if(j>=LIST.length||LIST[j].hub||LIST[i].hub){home();return;}const cv=route[i];cur=j;card.hidden=true;fly=null;flight={cv,t0:performance.now(),ms:Math.max(3200,cv.getLength()*26),j};}
 function post(m){if(EMBED)try{parent.postMessage(Object.assign({world:1},m),'*');}catch(e){}}
 
 /* ---------- the plan: dates, steps and jobs per island ---------- */
@@ -396,12 +402,12 @@ const DAY=864e5,MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct'
 const fmtD=t=>{const d=new Date(t);return MON[d.getMonth()]+' '+d.getDate();};
 const dayNoon=t=>{const x=new Date(t);x.setHours(12,0,0,0);return x.getTime();};
 const todayOff=()=>PLAN.D?Math.round((dayNoon(Date.now())-PLAN.D)/DAY):null;
-const stateOf=st=>{const o=todayOff();if(o==null||PLAN.ex)return 'next';return o>st.b?'done':o>=st.a?'now':'next';};
+const stateOf=st=>{if(st.k==='throne')return 'seat';const o=todayOff();if(o==null||PLAN.ex)return 'next';return o>st.b?'done':o>=st.a?'now':'next';};
 const weekOf=o=>Math.floor((o+49)/7)+1;
-const whenOf=st=>{const wk=st.a<0?(weekOf(st.a)===weekOf(st.b)?`Week ${weekOf(st.a)}`:`Weeks ${weekOf(st.a)} to ${weekOf(st.b)}`):st.k==='live'?'The 3 live days':st.k==='cart'?'The 7-day cart':'After the cart';
+const whenOf=st=>{const wk=st.k==='throne'?'The whole launch':st.a<0?(weekOf(st.a)===weekOf(st.b)?`Week ${weekOf(st.a)}`:`Weeks ${weekOf(st.a)} to ${weekOf(st.b)}`):st.k==='live'?'The 3 live days':st.k==='cart'?'The 7-day cart':'After the cart';
  return PLAN.D?`${wk} · ${fmtD(PLAN.D+st.a*DAY)} to ${fmtD(PLAN.D+st.b*DAY)}`:wk;};
-const youIn=st=>PLAN.you.filter(y=>y.d>=st.a&&y.d<=st.b);
-const usIn=st=>PLAN.us.filter(u=>u.a<=st.b&&u.b>=st.a);
+const youIn=st=>PLAN.you.filter(y=>y.d>=st.a&&y.d<=st.b&&(st.k!=='throne'||SEAT.test(y.t)));
+const usIn=st=>st.k==='throne'?[]:PLAN.us.filter(u=>u.a<=st.b&&u.b>=st.a);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- the travel kit, v2: a top bar (map button, the departures board, back to the dashboard), a boarding pass that
@@ -410,9 +416,10 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const ICON={plan:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',offer:'<path d="M3.5 12.5V4.5h8l9 9-8 8-9-9z"/><circle cx="8" cy="9" r="1.6"/>',
  studio:'<rect x="3" y="7" width="13" height="11" rx="2.5"/><path d="M16 11l5-3v9l-5-3"/>',post:'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6.5L20.5 7"/>',
  live:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',shop:'<path d="M5 8h14l-1.2 12.5H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
- bank:'<path d="M3 9.5L12 4l9 5.5M5 10v8M9.7 10v8M14.3 10v8M19 10v8M3 20.5h18"/>'};
-const ACC={plan:'#7C8FCF',offer:'#D99A3E',studio:'#D9765A',post:'#4F84C4',live:'#C0533F',shop:'#DE7F9A',bank:'#BF9A3E'};
-const THUMB=id=>id==='bank'?'':`../thumbs/${id}.jpg`;
+ bank:'<path d="M3 9.5L12 4l9 5.5M5 10v8M9.7 10v8M14.3 10v8M19 10v8M3 20.5h18"/>',
+ throne:'<path d="M4 17.5L3 7.5l5 4 4-6.5 4 6.5 5-4-1 10z"/><path d="M4.5 20.5h15"/>'};
+const ACC={plan:'#7C8FCF',offer:'#D99A3E',studio:'#D9765A',post:'#4F84C4',live:'#C0533F',shop:'#DE7F9A',bank:'#BF9A3E',throne:'#A8344E'};
+const THUMB=id=>id==='bank'||id==='throne'?'':`../thumbs/${id}.jpg`;
 const ico=(id,s=18,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${ICON[id]||''}</svg>`;
 const SVG={map:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>',
  back:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -432,7 +439,7 @@ const wtop=document.createElement('div');wtop.id='wtop';wtop.innerHTML=`<button 
 const chip=wtop.querySelector('[data-chip]');chip.onclick=()=>{if(PLAN.ex)post({pickDate:1});};wtop.querySelector('[data-home]').onclick=()=>{closeStart();home();};wtop.querySelector('[data-dash]').onclick=()=>post({exitFull:1});
 const tags=LIST.map((L,i)=>{const b=document.createElement('button');b.className='wtag';b.style.setProperty('--ac',ACC[L.id]);b.onclick=e=>{e.stopPropagation();closeStart();focus(i);};ui.appendChild(b);return b;});
 function renderTags(){LIST.forEach((L,i)=>{const st=stageOf(L),s=stateOf(st);tags[i].className='wtag '+s+(i===cur?' on':'')+(startOpen()?(L.id==='plan'?' start':' dim'):'');tags[i]._w=0;
- tags[i].innerHTML=`<i>${s==='done'?'<svg width="14" height="14" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':ico(L.id,15)}</i><span><b>${L.name}</b><small>${i+1} · ${s==='now'?'you are here':st.t}</small></span>${startOpen()&&L.id==='plan'?'<span class="r2"></span>':''}`;});
+ tags[i].innerHTML=`<i>${s==='done'?'<svg width="14" height="14" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':ico(L.id,15)}</i><span><b>${L.name}</b><small>${L.hub?st.t:`${i+1} · ${s==='now'?'you are here':st.t}`}</small></span>${startOpen()&&L.id==='plan'?'<span class="r2"></span>':''}`;});
  wtop.classList.toggle('pass',cur>=0);
  wtop.querySelector('[data-home]').classList.toggle('on',cur<0);}
 let chipText='';
@@ -446,19 +453,19 @@ let page='main',pageArg=null,jobPage=0;
 const minsOf=t=>{const s=String(t).toLowerCase();const h=s.match(/(\d+(?:\.\d+)?)\s*(?:–|-|to)?\s*(\d+(?:\.\d+)?)?\s*hour/);if(h)return [+h[1]*60,+(h[2]||h[1])*60];const m=s.match(/(\d+)\s*(?:–|-|to)\s*(\d+)\s*min/);if(m)return [+m[1],+m[2]];const m2=s.match(/(\d+)\s*min/);if(m2)return [+m2[1],+m2[1]];return null;};
 function timeOf(Y){let lo=0,hi=0,daily=false;Y.forEach(y=>{const r=minsOf(y.time);if(r){lo+=r[0];hi+=r[1];}else daily=true;});if(!hi)return daily?'Minutes a day':'None';
  const f=v=>v<60?v+' min':(Math.round(v/30)/2).toString().replace('.5','½')+(v<=90?' hr':' hrs');return (lo===hi||f(lo)===f(hi)?'~'+f(hi):f(lo).replace(/ (min|hrs?)$/,'')+'–'+f(hi))+(daily?' +':'');}
-const head=(L,st,s)=>`<div class="bp-img" style="--ac:${ACC[L.id]};${THUMB(L.id)?`background-image:url('${THUMB(L.id)}')`:''}"><span class="bp-tag">${ico(L.id,14,2.2)}${esc(st.t)}</span>${s==='now'?'<span class="stamp now">You are<br>here</span>':s==='done'?'<span class="stamp done">Done</span>':''}<div class="bp-name"><small>Island ${L.i+1} of ${LIST.length}</small><b>${esc(L.name)}</b></div></div>`;
-function renderCard(){if(cur<0){card.hidden=true;renderTags();renderStrip();return;}const L=LIST[cur],N=LIST[cur+1],st=stageOf(L),s=stateOf(st),Y=youIn(st),U2=usIn(st);
+const head=(L,st,s)=>`<div class="bp-img" style="--ac:${ACC[L.id]};${THUMB(L.id)?`background-image:url('${THUMB(L.id)}')`:''}"><span class="bp-tag">${ico(L.id,14,2.2)}${esc(st.t)}</span>${s==='now'?'<span class="stamp now">You are<br>here</span>':s==='done'?'<span class="stamp done">Done</span>':''}<div class="bp-name"><small>${L.hub?'All launch long':`Island ${L.i+1} of ${NSTAGE}`}</small><b>${esc(L.name)}</b></div></div>`;
+function renderCard(){if(cur<0){card.hidden=true;renderTags();renderStrip();return;}const L=LIST[cur],N=L.hub||!LIST[cur+1]||LIST[cur+1].hub?null:LIST[cur+1],st=stageOf(L),s=stateOf(st),Y=youIn(st),U2=usIn(st);
  card.style.setProperty('--ac',ACC[L.id]);card.hidden=false;let h='';
- const wk=st.a<0?(weekOf(st.a)===weekOf(st.b)?`Week ${weekOf(st.a)}`:`Weeks ${weekOf(st.a)}–${weekOf(st.b)}`):st.k==='live'?'3 live days':st.k==='cart'?'7-day cart':'After the cart';
+ const wk=st.k==='throne'?'Whole launch':st.a<0?(weekOf(st.a)===weekOf(st.b)?`Week ${weekOf(st.a)}`:`Weeks ${weekOf(st.a)}–${weekOf(st.b)}`):st.k==='live'?'3 live days':st.k==='cart'?'7-day cart':'After the cart';
  const dates=PLAN.D?`${fmtD(PLAN.D+st.a*DAY)} – ${fmtD(PLAN.D+st.b*DAY)}`:'Pick your dates';
  if(page==='main'){const sees=[...new Set(U2.map(u=>u.see).filter(Boolean))];
-  h=`${head(L,st,s)}<div class="bp-body"><p class="whd">${esc(st.h)}</p>
+  h=`${head(L,st,s)}<div class="bp-body"><p class="whd" data-fit="4">${esc(st.h)}</p>
    <div class="bp-row"><div><small>${PLAN.ex?'Example dates':'Dates'}</small><b>${esc(dates)}</b></div><div><small>When</small><b>${esc(wk)}</b></div><div><small>Your time</small><b>${PLAN.you.length?esc(timeOf(Y)):'—'}</b></div></div>
    <p class="wsub" data-fit="1">${esc(st.s)}</p>
-   ${PLAN.you.length?`<button class="bp-sec" data-pg="you"><span class="bp-k">Your part</span><span class="bp-v">${Y.length?Y.map((y,k)=>`<em data-fit="${k>=2?3:9}">${k+1}. ${esc(y.t)}</em>`).join(''):'<em class="none">Nothing for you, we are building</em>'}</span><i>›</i></button>`:''}
-   ${PLAN.us.length?`<button class="bp-sec" data-pg="us"><span class="bp-k">Our part</span><span class="bp-v"><em>${U2.length} job${U2.length>1?'s':''}: ${esc(U2.slice(0,2).map(u=>u.t).join(', '))}${U2.length>2?' and more':''}</em></span><i>›</i></button>`:''}
+   ${PLAN.you.length?`<button class="bp-sec" data-pg="you"><span class="bp-k">Your part${Y.length>1?` · ${Y.length} steps`:''}</span><span class="bp-v">${Y.length?Y.map((y,k)=>`<em${k===1?' data-fit="5"':k>=2?' data-fit="3"':''}>${k+1}. ${esc(y.t)}</em>`).join(''):'<em class="none">Nothing for you, we are building</em>'}</span><i>›</i></button>`:''}
+   ${PLAN.us.length&&U2.length?`<button class="bp-sec" data-pg="us"><span class="bp-k">Our part</span><span class="bp-v"><em>${U2.length} job${U2.length>1?'s':''}: ${esc(U2.slice(0,2).map(u=>u.t).join(', '))}${U2.length>2?' and more':''}</em></span><i>›</i></button>`:''}
    ${sees.length?`<div class="wsee" data-fit="2"><span class="bp-k">You leave with</span>${sees.slice(0,3).map(x=>`<span>${esc(x.replace(/\.$/,''))}</span>`).join('')}</div>`:''}</div>
-   <div class="wb">${firstHere(L)?'<span class="wfirst">Do this first</span>':''}<button class="go${firstHere(L)?' first':''}" data-go>${SVG.door}<span>Go inside</span>${SVG.chev}</button>${N?`<button class="fly" data-next>${SVG.plane}<span>Fly to ${esc(N.name)}</span></button>`:`<button class="fly" data-home2>${SVG.map}<span>Back to all islands</span></button>`}<button class="wtlk" data-tlk>${SVG.tl}See this island on the timeline</button></div>`;}
+   <div class="wb">${firstHere(L)?'<span class="wfirst">Do this first</span>':''}<button class="go${firstHere(L)?' first':''}" data-go>${SVG.door}<span>Go inside</span>${SVG.chev}</button>${N?`<button class="fly" data-next aria-label="Fly to ${esc(N.name)}">${SVG.plane}<span class="lg">Fly to ${esc(N.name)}</span><span class="sm">${esc(N.name)}</span></button>`:`<button class="fly" data-home2 aria-label="Back to all islands">${SVG.map}<span class="lg">Back to all islands</span><span class="sm">All islands</span></button>`}<button class="wtlk" data-tlk>${SVG.tl}<span class="lg">See this island on the timeline</span><span class="sm">Timeline</span></button></div>`;}
  else if(page==='you'||page==='us'){const list=page==='you'?Y:U2;
   h=`<div class="bp-bar"><button data-pg="main">${SVG.back}${esc(L.name)}</button><b>${page==='you'?'Your part':'Our part'}</b></div><div class="bp-list" data-list>${list.map((x,k)=>`<button class="bp-it" data-it="${x.id}">${page==='you'?`<em>${k+1}</em>`:'<em class="dot"></em>'}<span><b>${esc(x.t)}</b>${page==='you'?`<small>${esc(x.time)}${PLAN.D?' · '+fmtD(PLAN.D+x.d*DAY):''}</small>`:''}</span><i>›</i></button>`).join('')||'<p class="none">Nothing here this stage.</p>'}</div><div class="bp-pager" hidden><button data-pp="-1">‹</button><span></span><button data-pp="1">›</button></div>`;}
  else if(page==='it'){const x=[...Y,...U2].find(v=>v.id===pageArg);const you=Y.includes(x);
@@ -471,8 +478,10 @@ function renderCard(){if(cur<0){card.hidden=true;renderTags();renderStrip();retu
  fit();renderTags();renderStrip();}
 // make the pass fit the space it has: drop the least important lines first, page long lists
 function room(){const t=wtop.getBoundingClientRect().bottom+10,b=innerHeight-(strip.offsetHeight+28);return Math.max(220,b-t);}
-function fit(){card.style.wtop=(wtop.getBoundingClientRect().bottom+10)+'px';card.style.maxHeight=(sheetMode()&&innerWidth>720?Math.min(room(),Math.round(innerHeight*.4)):room())+'px';card.querySelectorAll('[data-fit]').forEach(e=>e.hidden=false);card.classList.remove('tight');
- const over=()=>card.scrollHeight>card.clientHeight+1;if(page==='main'){for(const lv of [1,2,3]){if(!over())break;card.querySelectorAll(`[data-fit="${lv}"]`).forEach(e=>e.hidden=true);}if(over())card.classList.add('tight');}
+function fit(){card.style.wtop=(wtop.getBoundingClientRect().bottom+10)+'px';card.style.maxHeight=(sheetMode()&&innerWidth>720?Math.min(room(),Math.round(innerHeight*.4)):room())+'px';card.querySelectorAll('[data-fit]').forEach(e=>e.hidden=false);card.classList.remove('tight','tight2');
+ const body=card.querySelector('.bp-body');if(body)body.classList.remove('scrolls');
+ const over=()=>card.scrollHeight>card.clientHeight+1||(!!body&&body.scrollHeight>body.clientHeight+1);const drop=lv=>card.querySelectorAll(`[data-fit="${lv}"]`).forEach(e=>e.hidden=true);
+ if(page==='main'){for(const lv of [1,2,3]){if(!over())break;drop(lv);}if(over())card.classList.add('tight');for(const lv of [4,5]){if(!over())break;drop(lv);}if(over())card.classList.add('tight2');if(body&&over())body.classList.add('scrolls');}
  else if(page==='you'||page==='us'){jobPage=0;fitList();}}
 function fitList(){const box=card.querySelector('[data-list]'),pg=card.querySelector('.bp-pager');if(!box)return;const its=[...box.children];its.forEach(e=>e.hidden=false);pg.hidden=true;
  if(card.scrollHeight<=card.clientHeight+1)return;pg.hidden=false;const avail=card.clientHeight-(card.scrollHeight-box.offsetHeight)-4;const per=Math.max(1,Math.floor(avail/((its[0]&&its[0].offsetHeight+6)||48)));const pages=Math.ceil(its.length/per);
@@ -482,7 +491,7 @@ addEventListener('resize',()=>{if(!card.hidden)fit();});
 function enter(L,room,tl){if(L.id==='plan'&&startState()!=='done')setStart('went');
  // in the calculator the map is unloaded while an island is open (two 3D pages at once ran an iPad out of memory), so it
  // hands over a picture of itself to show while it loads again on the way back
- if(EMBED){let snap='';try{comp.render();snap=R.domElement.toDataURL('image/jpeg',.82);}catch(e){}post({enter:L.id,room:room||'',tl:tl||'',snap});return;}location.href=`../${L.id}/index.html?world=1${room?'#room='+room:tl?'#tl='+tl:''}`;}
+ if(EMBED){let snap='';try{comp.render();snap=R.domElement.toDataURL('image/jpeg',.82);}catch(e){}try{sessionStorage.setItem('ah:world:pose',JSON.stringify({t:ctl.target.toArray(),p:cam.position.toArray(),a:+(innerWidth/innerHeight).toFixed(3),isl:L.id,ts:Date.now()}));}catch(e){}post({enter:L.id,room:room||'',tl:tl||'',snap});return;}location.href=`../${L.id}/index.html?world=1${room?'#room='+room:tl?'#tl='+tl:''}`;}
 // start here (Thea, 3 Dec): on the first open, one card says what to do first: the kickoff call, in the planning office.
 // state in this browser: none (show the card) · closed (a small Start here button stays) · went / done (the kickoff room was
 // opened or visited). ?start=1 shows it again.
@@ -524,7 +533,7 @@ function renderStrip(){const o=todayOff(),N=PLAN.stages.length;let planeAt=null;
  strip.querySelectorAll('.it-s').forEach(b=>b.onclick=e=>{e.stopPropagation();closeStart();const i=+b.dataset.i;if(i===cur+1&&cur>=0)next();else focus(i);});}
 
 /* ---------- each island's own atmosphere, seen from the map: a glow of its own sky behind it, tinted cloud under it ---------- */
-const TINT={plan:'#D6CFF4',offer:'#F9DDA8',studio:'#F8D0BF',post:'#C4DAF4',live:'#C7AEEE',shop:'#F8C6D3',bank:'#F2DFA8'};
+const TINT={plan:'#D6CFF4',offer:'#F9DDA8',studio:'#F8D0BF',post:'#C4DAF4',live:'#C7AEEE',shop:'#F8C6D3',bank:'#F2DFA8',throne:'#F6CFD6'};
 const glowTex=canvas(256,256,(c,w,h)=>{const g=c.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.45,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,w,h);},{srgb:false});
 const halos=LIST.map(L=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:glowTex,color:TINT[L.id],transparent:true,depthWrite:false,fog:false,opacity:.85}));m.renderOrder=-5;scene.add(m);m.userData.L=L;
  for(let k=0;k<3;k++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:puff,color:TINT[L.id],transparent:true,depthWrite:false,opacity:.75}));sp.position.set(L.p[0]+(k-1)*22*L.s,L.p[1]-16-k*2,L.p[2]+(k%2?6:-4));sp.scale.set(46*L.s,20*L.s,1);scene.add(sp);}
@@ -634,11 +643,17 @@ function frame(now){requestAnimationFrame(frame);if(paused)return;
  stepSky(t);comp.render();}
 renderChip();renderTags();renderStrip();parkAt(0);requestAnimationFrame(frame);
 /* start: back from an island page, open on that island; otherwise the whole map */
-{const h=location.hash.slice(1),i=LIST.findIndex(L=>L.id===h),s0=i>=0?i:0;const order=[...LIST.keys()];order.splice(order.indexOf(s0),1);order.unshift(s0);
+// back from an island inside the calculator (#back): the map opens on the camera pose it had when you went inside, the
+// pose the picture covering the wait was taken from, then flies out to the whole map in 900 ms (Winnow R3 fix 2). A pose
+// from another screen shape, or none, opens on the whole map and the picture crossfades away
+function backPose(){try{const b=JSON.parse(sessionStorage.getItem('ah:world:pose')||'null');if(!b||!Array.isArray(b.p)||!Array.isArray(b.t))return null;
+ if(Math.abs(b.a-innerWidth/innerHeight)>.02||Date.now()-b.ts>864e5||LIST.findIndex(L=>L.id===b.isl)<0)return null;return b;}catch(e){return null;}}
+const after2=f=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(f,16)));
+{const h=location.hash.slice(1),BACK=h==='back'?backPose():null,i=LIST.findIndex(L=>L.id===h),s0=BACK?LIST.findIndex(L=>L.id===BACK.isl):i>=0?i:0;const order=[...LIST.keys()];order.splice(order.indexOf(s0),1);order.unshift(s0);
  window.ready=1;post({hello:1});loading(0,NB);
  // the map opens as soon as the island you start on is ready: a first visit starts at the planning office (the kickoff),
  // coming back from an island starts on that island. The others rise out of the clouds behind it
- onFirst=()=>{START=i<0;syncTop();if(h==='home'){cur=-1;flyTo(...homeShot(),10);renderCard();setLamps(-1);syncStartBtn();}else if(START&&startState()===''){cur=-1;flyTo(...homeShot(),10);renderCard();setLamps(-1);openStart();}else{focus(s0,10);syncStartBtn();}};buildAll(order,s0);}
+ onFirst=()=>{START=i<0;syncTop();if(BACK){cur=-1;fly=null;cam.position.fromArray(BACK.p);ctl.target.fromArray(BACK.t);ctl.update();renderCard();setLamps(-1);syncStartBtn();after2(()=>{flyTo(...homeShot(),900);post({flyout:900});});return;}if(h==='home'||h==='back'){cur=-1;flyTo(...homeShot(),10);renderCard();setLamps(-1);syncStartBtn();}else if(START&&startState()===''){cur=-1;flyTo(...homeShot(),10);renderCard();setLamps(-1);openStart();}else{focus(s0,10);syncStartBtn();}after2(()=>post({flyout:0}));};buildAll(order,s0);}
 window.__R=R;window.__scene=scene;window.__isl=()=>LIST.map(L=>({id:L.id,p:L.g.position.toArray(),ready:!!L.ready,soon:!!L.soon}));window.__cur=()=>cur;window.__cam=cam;window.__ctl=ctl;window.__focus=focus;window.__next=next;window.__home=home;window.__plan=d=>dispatchEvent(new MessageEvent('message',{data:{plan:d}}));
 </script>
 </body></html>

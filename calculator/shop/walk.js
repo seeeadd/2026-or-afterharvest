@@ -9,11 +9,11 @@
 //    islands are busy, and jump to that island. Task names and weeks come only from the calculator's plan rows.
 // An island calls walkInit() once and walkEv() from selectPerson / selectRoom / back; roomcard's wirePlaque() calls
 // window.__wkCard(card) after each card render, which adds the card's do-next button.
-import {ISLE,COPY,toWorld,restoreShot} from './roomcard.js?v=1203081900';
-import {skin} from './skin.js?v=1203081900';
+import {ISLE,COPY,toWorld,restoreShot} from './roomcard.js?v=1203093550';
+import {skin} from './skin.js?v=1203093550';
 
 const ORDER=['plan','offer','studio','post','live','shop','bank'];
-const TO={plan:'the planning office',offer:'the offer workshop',studio:'the content studio',post:'the post office',live:'the live stage',shop:'the shop',bank:'the results bank'};
+const TO={plan:'the planning office',offer:'the offer workshop',studio:'the content studio',post:'the post office',live:'the live stage',shop:'the shop',bank:'the results bank',throne:'the throne'};
 // the walk: work rooms in the order a visitor should see them, each with the one thing to tap (rooms nobody works in
 // are dropped at start, so a step never sends someone to an empty room)
 const STEPS={
@@ -23,7 +23,8 @@ const STEPS={
  post:[['campaign','Tap anyone to see the promotion calendar.'],['counter','Tap anyone stamping invites to send.'],['sorting','Tap anyone sorting emails for each list.'],['loft','Tap anyone packing the reminders.']],
  live:[['stage','Tap anyone on stage to see a session.'],['control','Tap anyone running the cameras and sound.'],['chat','Tap anyone answering questions in the chat.'],['green','Tap anyone in your quiet room.']],
  shop:[['foyer','Tap anyone welcoming buyers in.'],['boutique','Tap anyone showing your offer.'],['vip','Tap anyone pouring a VIP upgrade.'],['cashier','Tap anyone ringing up an order.'],['orders','Tap anyone watching the sales land.'],['loft','Tap anyone readying your offer to deliver.']],
- bank:[['rotunda','Tap anyone to see results come in.'],['hall','Tap anyone counting payments in.'],['vault','Tap anyone tracking the money.'],['results','Tap anyone reading the whole launch.'],['office','Tap anyone planning what comes next.']]};
+ bank:[['rotunda','Tap anyone to see results come in.'],['hall','Tap anyone counting payments in.'],['vault','Tap anyone tracking the money.'],['results','Tap anyone reading the whole launch.'],['office','Tap anyone planning what comes next.']],
+ throne:[['throne','Tap anyone to see a draft brought to you.'],['salon','Tap anyone laying out your pages and emails.'],['gallery','Tap anyone getting your invites ready.'],['stair','Tap anyone carrying the work up.'],['office','Tap anyone keeping the islands moving.']]};
 
 // the calculator's plan rows, word for word (calculator index.html, YL and UL): [task, first week, last week, who, icon]
 const ROWS=[['Bring your expertise + examples',1,2,'y','tag'],['Review what we build',2,5,'y','list'],['Invite your audience',6,7,'y','send'],['Teach live',8,8,'y','live'],
@@ -60,7 +61,8 @@ const MAP={
  post:{'Show-up system':'loft','Pre-launch hype campaign':'campaign','Invite your audience':'counter','Emails sent for you':'sorting'},
  live:{'Pitch script + rehearsal':'stage','Tech checks + dry runs':'control','Teach live':'stage','Live room':'chat'},
  shop:{'Offer + bonus stack':'boutique','Checkout, tracking + pre-flight':'cashier','Cart close':'orders'},
- bank:{'Checkout, tracking + pre-flight':'results','Cart close':'hall'}};
+ bank:{'Checkout, tracking + pre-flight':'results','Cart close':'hall'},
+ throne:{'Review what we build':'throne','Sign-up funnel + pages':'salon','Emails sent for you':'salon','Invite your audience':'gallery'}};
 const MILE_ON={post:['Sign-ups open'],live:['Cart opens'],shop:['Cart opens'],bank:['Cart opens']};
 const WHERE={};for(const is of ORDER)for(const [row,room] of Object.entries(MAP[is]))(WHERE[row]=WHERE[row]||[]).push([is,room]);
 
@@ -142,7 +144,7 @@ function goStep(i){W.cur=i;W.touched=1;save();closeTL();render();W.go(W.steps[i]
 function nextIx(){const n=W.steps.length;if(!W.done.has(W.steps[W.cur][0]))return W.cur;for(let k=1;k<n;k++){const j=(W.cur+k)%n;if(!W.done.has(W.steps[j][0]))return j;}return -1;}
 // the one thing to do next, as a button: label, the small line above it, and what it does
 function nextAct(){const n=W.steps.length,j=nextIx();
- if(j<0){const isl=ORDER[ORDER.indexOf(W.isle)+1];
+ if(j<0){const k=ORDER.indexOf(W.isle),isl=k<0?null:ORDER[k+1];
   return isl?{cap:`All ${n} rooms seen`,label:`On to ${TO[isl]}`,act:()=>goIsland(isl,'')}:{cap:'Every island seen',label:'See all the islands',act:()=>toWorld(W.isle,false)};}
  return {cap:`Next stop · ${j+1} of ${n}`,label:`Go to ${rname(W.steps[j][0])}`,act:()=>goStep(j),j};}
 function goIsland(is,room){try{sessionStorage.setItem('walk:from',JSON.stringify({isle:W.isle,room:W.at||'',to:is}));}catch(e){}
@@ -194,7 +196,9 @@ function layout(){const p=document.getElementById('wk'),b=document.getElementByI
  if(two){p.style.top='calc(72px + env(safe-area-inset-top,0px))';L=12;R=vw-12;}else p.style.top='calc(12px + env(safe-area-inset-top,0px))';
  const w=Math.min(p.scrollWidth,R-L),x=Math.round(L+(R-L-w)/2);p.style.left=x+'px';p.style.maxWidth=(R-L)+'px';
  const pr=p.getBoundingClientRect(),bw=Math.min(420,R-L);b.style.top=Math.round(pr.bottom+10)+'px';
- b.style.left=Math.round(Math.max(L,Math.min(R-bw,pr.left+(pr.width-bw)/2)))+'px';b.style.width=bw+'px';}
+ b.style.left=Math.round(Math.max(L,Math.min(R-bw,pr.left+(pr.width-bw)/2)))+'px';b.style.width=bw+'px';
+ // two buttons (a way back and the next stop) leave the sentence too little room: it goes on top, the buttons in a row under it
+ b.classList.remove('stack');const bt=b.querySelector('.wk-bt');if(bt&&bt.offsetWidth+42+210>bw)b.classList.add('stack');}
 
 // ---------- the do-next button on the room plaque and the person card ----------
 // the creator's own figure is labelled "You" on every island, so the button never reads "Meet You"
@@ -329,7 +333,7 @@ function css(){if(cssDone)return;cssDone=true;
 #wkb{position:fixed;z-index:7;display:flex;align-items:center;gap:12px;box-sizing:border-box;padding:12px 12px 12px 18px;border-radius:20px;background:rgba(255,248,234,.97);box-shadow:0 0 0 1px rgba(120,90,40,.12),0 10px 26px rgba(60,40,10,.18);font-family:var(--f-ui);transition:top .25s,left .25s}
 #wkb::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;transform:rotate(45deg);background:rgba(255,248,234,1);box-shadow:-1px -1px 0 rgba(120,90,40,.12)}
 #wkb .wk-say{flex:1;min-width:0}#wkb p{margin:0;font:600 17px/22px var(--f-head);color:#1E1B16;letter-spacing:-.005em}#wkb small{display:block;margin-top:3px;font:600 13px/16px var(--f-ui);color:#6E6454}
-#wkb .wk-bt{flex:none;display:flex;align-items:center;gap:6px}
+#wkb .wk-bt{flex:none;display:flex;align-items:center;gap:6px}#wkb.stack{flex-direction:column;align-items:stretch;gap:10px;padding:12px 12px 12px 16px}#wkb.stack .wk-say{flex:none}#wkb.stack .wk-bt{justify-content:space-between;gap:8px;min-width:0}#wkb.stack .wk-bt{flex-wrap:wrap;row-gap:8px}#wkb.stack .wk-go{margin-left:auto;white-space:nowrap}#wkb.stack .wk-back{white-space:nowrap}#wkb.strip.stack{padding:8px 8px 8px 14px;gap:6px}
 body.wk-card #wkb,body.wtl-on #wkb{display:none}
 .wk-go{flex:none;display:flex;align-items:center;gap:4px;min-height:48px;padding:0 14px 0 20px;border:0;border-radius:24px;background:var(--wk-ac);color:var(--wk-ink);font:800 16px var(--f-ui);cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 4px 0 var(--wk-d);transform:translateY(-2px);transition:transform .08s,box-shadow .08s}
 .wk-go:active,.wk-do:active,.wk-isl:active{transform:translateY(1px);box-shadow:0 1px 0 var(--wk-d)}
@@ -460,10 +464,19 @@ body.wtl-on #card{visibility:hidden}
 #wtl .tb{container-type:inline-size}
 @container (max-width:149px){#wtl .tb-live,#wtl .tl-g.all .tb-live,#wtl .tl-g.all .tb-nx~.tb-live{top:-12px;left:0;right:auto;height:18px;padding:0 7px 0 6px;font-size:10px;line-height:18px}}
 #wtl .tb.one .tb-live{top:-12px;left:0;right:auto}
+/* NEXT on a narrow bar (Winnow R3 fix 1): no chip, LIVE keeps the only chip; the bar gets a 3px dark inner outline and a
+   10px dot at its top left, and the island dots keep 6px from the right edge */
+@container (max-width:149px){#wtl .tb .tb-nx,#wtl .tb.one .tb-nx{top:0;right:0;bottom:0;left:0;height:auto;padding:0;border-radius:12px;background:none;color:transparent;font-size:0;box-shadow:inset 0 0 0 3px #1E1B16;pointer-events:none}
+ #wtl .tb .tb-nx::before{content:'';position:absolute;top:5px;left:5px;width:10px;height:10px;border-radius:5px;background:#1E1B16}
+ #wtl .tb.one .tb-nx~.tb-t,#wtl .tb:not(.one) .tb-nx~.tb-i{margin-left:8px}
+ #wtl .tl-g.all .tb-ds,#wtl .tl-g.all .tb-nx~.tb-ds{right:6px}}
 /* the sheet's height: this island 62%, the whole launch 74%; a small iPad a little more; portrait the island sheet runs
    under the pill and the whole launch takes 88% */
 #wtl{max-height:62vh}#wtl.all{max-height:74vh}
 @media (max-width:1100px) and (orientation:landscape){#wtl{max-height:66vh}#wtl.all{max-height:78vh}#wtl .tl-body{grid-template-columns:minmax(0,1fr) 260px}}
+/* Winnow R3 fix 4: from 900 to 1100px wide the whole launch fits its column (no sideways scroll): an 88px label column, eight
+   weeks that share the rest, bar text on up to 2 lines, and the last week ending 8px inside the grid */
+@media (min-width:900px) and (max-width:1100px){#wtl .tl-body{grid-template-columns:minmax(0,1fr) 260px}#wtl .tl-g.all{min-width:0;padding-right:8px;grid-template-columns:88px repeat(7,minmax(0,1fr)) minmax(0,1.25fr)!important;column-gap:5px}#wtl .tl-g.all .tb{padding:6px 7px}#wtl .tl-g.all .tl-wk,#wtl .tl-g.all .tl-lab{min-width:0}}
 @media (orientation:portrait) and (min-width:600px){#wtl{max-height:calc(100% - 96px)}#wtl.all{max-height:88vh}}
 @media (max-width:899px){#wtl .tl-g.all .tl-lab{position:sticky;left:0;z-index:4;align-self:stretch;align-items:center;margin-left:-6px;padding:0 6px;background:linear-gradient(90deg,rgba(253,250,244,.97) 82%,rgba(253,250,244,0))}}
 body.sk-bank #wtl{-webkit-backdrop-filter:blur(26px) saturate(1.4) brightness(1.05);backdrop-filter:blur(26px) saturate(1.4) brightness(1.05)}

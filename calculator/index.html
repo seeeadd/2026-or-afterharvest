@@ -1637,15 +1637,19 @@ function dropWorld(w){const fr=w.querySelector('iframe.wf');if(fr){try{fr.conten
 function openIsland(id,room,tl){const w=document.getElementById('wld');if(!w||w.querySelector('iframe.isl'))return;S.wldPrev=!!S.wldFull;S.wldFull=true;dropWorld(w);addIsl(w,id,room,tl);syncWorld();}
 function snapOn(w){if(!W_SNAP)return;const im=document.createElement('div');im.className='wld-snap';im.innerHTML=`<img alt="" src="${W_SNAP}"><span class="wld-wait"><i></i>Loading the map</span>`;w.appendChild(im);
  setTimeout(()=>{if(im.isConnected){im.classList.add('out');setTimeout(()=>im.remove(),500);}},12000);}
-function closeIsland(home){const w=document.getElementById('wld');const f=w&&w.querySelector('iframe.isl');if(!f)return;const id=f.dataset.id;f.remove();S.wldFull=S.wldPrev;W_AT=home?'home':id;snapOn(w);syncWorld();placeSave();}
+function snapOff(sn,ms){if(sn._off)return;sn._off=1;const pw=sn.querySelector('.wld-wait');if(pw){pw.style.transition='opacity .15s';pw.style.opacity='0';}sn.style.transition=`opacity ${ms}ms cubic-bezier(.65,0,.35,1)`;sn.classList.add('out');setTimeout(()=>sn.remove(),ms+80);}
+function closeIsland(home){const w=document.getElementById('wld');const f=w&&w.querySelector('iframe.isl');if(!f)return;const id=f.dataset.id;f.remove();S.wldFull=S.wldPrev;W_AT=home?'back':id;snapOn(w);syncWorld();placeSave();}
 // an island's timeline or its "On to the next island" button: swap straight to that island (opened on one room); leaving it
 // later lands the map on that island
-const ISL_IDS=['plan','offer','studio','post','live','shop','bank'];
+const ISL_IDS=['plan','offer','studio','post','live','shop','bank','throne'];
 function swapIsland(id,room){if(!ISL_IDS.includes(id))return;const w=document.getElementById('wld');if(!w)return;const f=w.querySelector('iframe.isl');const prev=f?S.wldPrev:!!S.wldFull;if(f)f.remove();
  dropWorld(w);S.wldFull=true;addIsl(w,id,/^[a-z0-9]+$/.test(room||'')?room:'','');S.wldPrev=prev;syncWorld();}
 addEventListener('message',e=>{const d=e.data||{};if(!document.getElementById('wld'))return;
  if(d.world&&d.hello){sendPlan();const w=document.getElementById('wld');w.classList.add('ready');delete w.dataset.full;syncWorld();}
- if(d.world&&d.shown){const sn=document.querySelector('#wld .wld-snap');if(sn)setTimeout(()=>{sn.classList.add('out');setTimeout(()=>sn.remove(),500);},350);}
+ // the map's picture leaves when the map says it is drawing: with a fly-out from the picture's own pose it fades over the
+  // same 900 ms (the pill first, in 150 ms); otherwise a 450 ms crossfade. A map that never says so is uncovered after 6 s
+  if(d.world&&d.shown){const sn=document.querySelector('#wld .wld-snap');if(sn&&!sn._t)sn._t=setTimeout(()=>snapOff(sn,450),6000);}
+  if(d.world&&'flyout' in d){const sn=document.querySelector('#wld .wld-snap');if(sn){clearTimeout(sn._t);snapOff(sn,d.flyout>0?900:450);}if(W_AT==='back'){W_AT='home';placeSave();}}
  if(d.world&&'island' in d){W_AT=d.island||'';placeSave();}
  if(d.world&&d.exitFull){S.wldFull=false;syncWorld();}
  if(d.world&&d.enter){W_SNAP=typeof d.snap==='string'&&d.snap.startsWith('data:image/jpeg')?d.snap:'';try{sessionStorage.setItem('ah:calc:snap',W_SNAP);}catch(e){}openIsland(d.enter,/^[a-z0-9]+$/.test(d.room||'')?d.room:'',d.tl==='all'?'all':'');}
