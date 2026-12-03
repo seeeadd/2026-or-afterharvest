@@ -11,11 +11,11 @@
 // (a chinoiserie blossom mural, lit bookcases, a marble-topped oak desk where every order lands).
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {rnd,canvas,woodTex,plasterTex,mat,geo,rbox,add,box} from './kit.js?v=1203005410';
-import * as PL from './plants.js?v=1203005410';
-import {tx,screenMat,chair,rug,pendant,BLACK,SCR} from './building.js?v=1203005410';
-import {cityWindow,bookStack,cup,framed,hangingPlant,macbook,ipad,officeChair,BOOKC} from './planning_in.js?v=1203005410';
-import {gardenView} from './offer.js?v=1203005410';
+import {rnd,canvas,woodTex,plasterTex,mat,geo,rbox,add,box} from './kit.js?v=1203011309';
+import * as PL from './plants.js?v=1203011309';
+import {tx,screenMat,chair,rug,pendant,BLACK,SCR} from './building.js?v=1203011309';
+import {cityWindow,bookStack,cup,framed,hangingPlant,macbook,ipad,officeChair,BOOKC} from './planning_in.js?v=1203011309';
+import {gardenView} from './offer.js?v=1203011309';
 
 export const W=30,W0=24,D=11,F=4.4,BACK=-D/2,TOP=2*F;
 const SERIF="'Fraunces',Georgia,serif";const V=(x,y,z)=>new THREE.Vector3(x,y,z);const DS=THREE.DoubleSide;
@@ -60,7 +60,7 @@ export function detailPlants(root){const out=[];root.updateMatrixWorld(true);roo
   if(green){for(let i=0;i<4;i++){const l=add(g,geo('lf4',()=>{const q=new THREE.SphereGeometry(.5,8,6);q.scale(.1,.018,.24);q.translate(0,0,.12);return q;}),o.material,0,0,0,false);l.rotation.set(-.35-rnd()*.4,i*1.57+rnd()*.5,0);}}
   else{for(let i=0;i<5;i++){const pt=add(g,geo('ptl5',()=>{const q=new THREE.SphereGeometry(.5,8,6);q.scale(.075,.02,.1);q.translate(0,0,.075);return q;}),o.material,0,.01,0,false);pt.rotation.set(-.35,i*1.2566,0);}
    add(g,geo('ctr5',()=>new THREE.SphereGeometry(.035,8,6)),mat(hsl.l>.8?'#F2C14E':'#7A4A1E',{rough:.7}),0,.025,0,false);
-   const lv=add(g,geo('lf4',()=>null),mat('#5E8A4A',{rough:.85}),0,-.03,0,false);lv.rotation.set(-.2,rnd()*6,0);}
+   const lv=add(g,geo('lf4',()=>{const q=new THREE.SphereGeometry(.5,8,6);q.scale(.1,.018,.24);q.translate(0,0,.12);return q;}),mat('#5E8A4A',{rough:.85}),0,-.03,0,false);lv.rotation.set(-.2,rnd()*6,0);}
   p.remove(o);}
  return out.length;}
 export function buildShop(B){const X=tx();const A={};
