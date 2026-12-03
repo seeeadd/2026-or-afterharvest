@@ -1296,7 +1296,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>
 #wld{position:fixed;z-index:5;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px rgba(34,30,23,.06)}#wld iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 #wld.full{inset:0;width:auto;height:auto;border-radius:0;z-index:90}
 .wld-back{display:none;position:absolute;right:18px;top:calc(18px + env(safe-area-inset-top,0px));align-items:center;gap:7px;height:44px;padding:0 16px;border-radius:22px;background:#221E17;color:#FFFCF5;font:650 14px "Hanken Grotesk",system-ui,sans-serif;cursor:pointer;box-shadow:0 12px 30px -10px rgba(20,16,10,.6)}#wld.full .wld-back{display:flex}
-#wld iframe.isl{z-index:2;background:#F7F1E6}#wld.inside .wld-back{display:none!important}
+#wld iframe.isl{z-index:2;background:#F7F1E6}#wld.inside .wld-back{display:none!important}#wld.ready .wld-back{display:none!important}
 </style>`);
 document.body.insertAdjacentHTML("afterbegin",ST_DEFS);
 icon=(n,z)=>sicon(n,Math.round(z*1.2));
@@ -1611,8 +1611,9 @@ function syncWorld(){let w=document.getElementById('wld');const slot=document.ge
  const over=S.menu||S.drawer||S.hist||S.calM||S.edit||S.a2hs;
  if(S.tab!=='plan'||!slot||(over&&!S.wldFull)){w.style.visibility='hidden';w.style.pointerEvents='none';say({pause:true});return;}
  w.style.visibility='visible';w.style.pointerEvents='auto';say({pause:!!w.querySelector('iframe.isl')});w.classList.toggle('inside',!!w.querySelector('iframe.isl'));
- if(S.wldFull){w.className='full';w.style.left=w.style.top='0px';w.style.width=w.style.height='';}
- else{const r=slot.getBoundingClientRect();w.className='';w.style.left=r.left+'px';w.style.top=r.top+'px';w.style.width=r.width+'px';w.style.height=r.height+'px';}}
+ if(w.dataset.full!==String(!!S.wldFull)){w.dataset.full=String(!!S.wldFull);say({full:!!S.wldFull});}
+ if(S.wldFull){w.classList.add('full');w.style.left=w.style.top='0px';w.style.width=w.style.height='';}
+ else{const r=slot.getBoundingClientRect();w.classList.remove('full');w.style.left=r.left+'px';w.style.top=r.top+'px';w.style.width=r.width+'px';w.style.height=r.height+'px';}}
 addEventListener('resize',()=>requestAnimationFrame(syncWorld));
 // the plan goes to the world: the stages, your steps and our jobs, on the creator's own dates
 let W_SENT='';
@@ -1621,11 +1622,12 @@ function sendPlan(){const fr=document.querySelector('#wld iframe.wf');if(!fr)ret
  try{fr.contentWindow.postMessage({plan},'*');}catch(e){}}
 // going inside an island opens it over the world, full screen; the island's "Back to the map" comes back here
 function openIsland(id){const w=document.getElementById('wld');if(!w||w.querySelector('iframe.isl'))return;S.wldPrev=!!S.wldFull;S.wldFull=true;const f=document.createElement('iframe');f.className='isl';f.dataset.id=id;f.src=id+'/index.html?world=1';f.setAttribute('allow','fullscreen');f.title='Island';w.appendChild(f);syncWorld();}
-function closeIsland(){const w=document.getElementById('wld');const f=w&&w.querySelector('iframe.isl');if(!f)return;const id=f.dataset.id;f.remove();S.wldFull=S.wldPrev;syncWorld();const fr=w.querySelector('iframe.wf');try{fr.contentWindow.postMessage({focus:id},'*');}catch(e){}}
+function closeIsland(home){const w=document.getElementById('wld');const f=w&&w.querySelector('iframe.isl');if(!f)return;const id=f.dataset.id;f.remove();S.wldFull=S.wldPrev;syncWorld();const fr=w.querySelector('iframe.wf');try{fr.contentWindow.postMessage(home?{home:1}:{focus:id},'*');}catch(e){}}
 addEventListener('message',e=>{const d=e.data||{};if(!document.getElementById('wld'))return;
- if(d.world&&d.hello)sendPlan();
+ if(d.world&&d.hello){sendPlan();const w=document.getElementById('wld');w.classList.add('ready');delete w.dataset.full;syncWorld();}
+ if(d.world&&d.exitFull){S.wldFull=false;syncWorld();}
  if(d.world&&d.enter)openIsland(d.enter);
- if(d.leaveIsland)closeIsland();
+ if(d.leaveIsland)closeIsland(!!d.home);
  if(d.world&&d.pickDate){S.wldFull=false;S.edit='event';S.calSel=S.event||null;S.calStart=S.eventStart||null;S.calPick='live';S.calM=null;render();}});
 function roadmapHTML(){const {D,ex}=rmD(),view=S.rmView||'month',st=D-49*DAY,en=D+13*DAY;
  const usOn=d=>{const o=Math.round((d-D)/DAY),wd=new Date(d).getDay();return RM_US.filter(u=>o>=u.a&&o<=u.b).length*(wd===0||wd===6?0:1);};

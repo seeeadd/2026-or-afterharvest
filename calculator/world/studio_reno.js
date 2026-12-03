@@ -7,10 +7,10 @@
 // (ref 11); the email room gets candles, pleated lamps and bird prints (ref 16); the strategy room gets a wall of pinned
 // concept prints and a table buried in papers (ref 17). Everything is in B-local units, like building.js.
 import * as THREE from 'three';
-import {rnd,canvas,woodTex,plasterTex,mat,geo,rbox,add,box} from './kit.js?v=1203020521';
-import * as PL from './plants.js?v=1203020521';
-import {tx,F,W,D,BLACK,chair,rug,pendant,plantPot,smallPlant,books,camera,softbox} from './building.js?v=1203020521';
-import {cityWindow,framed,hangingPlant,officeChair,bookStack} from './planning_in.js?v=1203020521';
+import {rnd,canvas,woodTex,plasterTex,mat,geo,rbox,add,box} from './kit.js?v=1203031339';
+import * as PL from './plants.js?v=1203031339';
+import {tx,F,W,D,BLACK,chair,rug,pendant,plantPot,smallPlant,books,camera,softbox} from './building.js?v=1203031339';
+import {cityWindow,framed,hangingPlant,officeChair,bookStack} from './planning_in.js?v=1203031339';
 
 const BACK=-D/2,SERIF="'Fraunces',Georgia,serif";const DS=THREE.DoubleSide;
 const glowM=(c,k=1.8)=>new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k)});
@@ -124,7 +124,7 @@ export function renovateMain(B,A){const X=tx();
  rug(B,-1.9,.09,2.4,3.6,2.6,canvas(64,64,(c,w,h)=>{c.fillStyle='#E0703E';c.fillRect(0,0,w,h);for(let i=0;i<400;i++){c.fillStyle=rnd()<.5?'#E8804E':'#D0602E';c.fillRect(rnd()*w,rnd()*h,2,2);}}));
  for(const [x,z] of [[-4.0,4.3]]){add(B,new THREE.CylinderGeometry(.4,.28,.7,16),mat('#C9A882',{rough:.95}),x,.43,z);PL.palm2(B,x,.78,z,2.4);}
  for(const z of [3.6,4.6]){add(B,new THREE.CylinderGeometry(.24,.2,.42,14),mat('#E0703E',{rough:.9}),.4,.29,z-1.2);}
- {const n=add(B,new THREE.PlaneGeometry(2.2,.55),neon('good coffee','#FFC46A',130),-1.6,3.35,BACK+.34,false);}
+ kitchen(B,X);
 
  /* ===== TECH LAB: colour hex acoustic panels, a ping-pong table, a vending fridge, a skateboard on the wall ===== */
  {const hx=new THREE.CylinderGeometry(.34,.34,.08,6);hx.rotateX(Math.PI/2);const cs=['#F4B6C2','#BFD8C2','#F2D27A','#7FB3D5','#E86A9A','#C7B8E0'];
@@ -162,3 +162,93 @@ export function renovateMain(B,A){const X=tx();
   add(g,new THREE.CylinderGeometry(.08,.07,.26,12),mat('#DDE6EA',{transparent:true,opacity:.6}),.3,.13,-.4);for(let i=0;i<5;i++)add(g,geo('rose',()=>new THREE.SphereGeometry(.07,10,8)),mat('#F2C6C8',{rough:.8}),.3+(rnd()-.5)*.16,.32+rnd()*.1,-.4+(rnd()-.5)*.16,false);
   box(g,.18,.22,.1,brass,1.2,0,-.45,.03);add(g,new THREE.CircleGeometry(.06,16),mat('#FBF8F0'),1.2,.14,-.39,false);}
  return A;}
+
+/* ===== THE KITCHEN (Thea 12-03: "kitchen still looks sad. add windows, light, curved walls") =====
+   Lounge x -4.5..4, back face at BACK+.31. A warm limewash room with rounded back corners, two arched steel windows over a
+   fluted counter, an arched peach coffee niche between them with lit shelves and the neon, a pill-shaped terracotta island
+   under three opal globes, a butter-yellow fridge, a curved cove of light along the top, a wavy mirror and the week board. */
+function kitchen(B,X){const ZW=BACK+.315,HT=F-.42,DS2=THREE.DoubleSide;
+ const lime=mat('#fff',{map:canvas(256,256,(c,w,h)=>{c.fillStyle='#F5E9DA';c.fillRect(0,0,w,h);for(let i=0;i<70;i++){const g=c.createRadialGradient(0,0,0,0,0,40);g.addColorStop(0,rnd()<.5?'rgba(255,250,240,.35)':'rgba(214,180,150,.16)');g.addColorStop(1,'rgba(0,0,0,0)');c.save();c.translate(rnd()*w,rnd()*h);c.fillStyle=g;c.fillRect(-40,-40,80,80);c.restore();}},{rep:[3,2]}),rough:.85,side:DS2});
+ const ink=mat(BLACK,{rough:.35,metalness:.5}),brass=mat('#C9A24B',{rough:.25,metalness:.8});
+ // limewash on the back wall and both partition faces
+ add(B,new THREE.PlaneGeometry(8.5,HT),lime,-.25,HT/2,ZW,false);
+ for(const [x,ry] of [[-4.5+.108,Math.PI/2],[4-.108,-Math.PI/2]]){const len=2.2-BACK;add(B,new THREE.PlaneGeometry(len,HT),lime,x,HT/2,BACK+len/2,false).rotation.y=ry;}
+ // rounded back corners: quarter cylinders, so the room reads soft rather than boxy
+ const RC=.75;[[-4.4+RC,Math.PI],[3.9-RC,Math.PI/2]].forEach(([cx,t0])=>{add(B,new THREE.CylinderGeometry(RC,RC,HT,20,1,true,t0,Math.PI/2),lime,cx,HT/2,ZW+RC,false);});
+ // a curved cove where wall meets ceiling, with a warm LED line under it
+ {const cv=new THREE.CylinderGeometry(.22,.22,6.9,16,1,true,Math.PI/2,Math.PI/2);cv.rotateZ(Math.PI/2);add(B,cv,lime,-.25,HT-.22,ZW+.22,false);
+  box(B,6.6,.025,.03,mat('#FFE2B0',{emissive:'#FFD08A',emissiveIntensity:2.2}),-.25,HT-.46,ZW+.05,.005);}
+ // arched shapes
+ const arch=(w,h)=>{const s=new THREE.Shape();s.moveTo(-w/2,0);s.lineTo(w/2,0);s.lineTo(w/2,h-w/2);s.absarc(0,h-w/2,w/2,0,Math.PI,false);s.lineTo(-w/2,0);return s;};
+ const archUV=(g,w,h)=>{const uv=g.attributes.uv,ps=g.attributes.position;for(let i=0;i<uv.count;i++)uv.setXY(i,(ps.getX(i)+w/2)/w,ps.getY(i)/h);return g;};
+ const ring=(w,h,t,dep,m,x,y,z)=>{const o=arch(w+t*2,h+t);o.holes.push(arch(w,h));const g=new THREE.ExtrudeGeometry(o,{depth:dep,bevelEnabled:true,bevelSize:.02,bevelThickness:.02,bevelSegments:2,curveSegments:24});const r=add(B,g,m,x,y,z,false);return r;};
+ // the view: morning sky, soft clouds, treetops and a far hill
+ const view=canvas(256,448,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#9FC8E8');g.addColorStop(.55,'#E4EEF0');g.addColorStop(.8,'#FBE6C6');g.addColorStop(1,'#F6D7A8');c.fillStyle=g;c.fillRect(0,0,w,h);
+  for(let i=0;i<5;i++){c.fillStyle='rgba(255,255,255,.75)';const x=rnd()*w,y=40+rnd()*150;for(let k=0;k<5;k++){c.beginPath();c.arc(x+k*16,y+Math.sin(k)*6,14+rnd()*8,0,7);c.fill();}}
+  c.fillStyle='#B7C9A2';c.beginPath();c.moveTo(0,h*.74);c.quadraticCurveTo(w*.5,h*.62,w,h*.72);c.lineTo(w,h);c.lineTo(0,h);c.fill();
+  for(let i=0;i<26;i++){c.fillStyle=['#6F9A57','#5E8A4A','#86AE68','#7AA55E'][i%4];c.beginPath();c.arc(rnd()*w,h*.8+rnd()*h*.2,18+rnd()*16,0,7);c.fill();}});
+ const glassM=new THREE.MeshStandardMaterial({map:view,emissive:'#ffffff',emissiveMap:view,emissiveIntensity:.95,roughness:.1});
+ const pool=canvas(128,128,(c,w,h)=>{const g=c.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);g.addColorStop(0,'rgba(255,222,170,.55)');g.addColorStop(1,'rgba(255,222,170,0)');c.fillStyle=g;c.fillRect(0,0,w,h);});
+ const poolM=new THREE.MeshBasicMaterial({map:pool,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
+ const beam=canvas(64,256,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(255,236,200,.42)');g.addColorStop(1,'rgba(255,236,200,0)');c.fillStyle=g;c.fillRect(0,0,w,h);const s=c.createLinearGradient(0,0,w,0);s.addColorStop(0,'rgba(0,0,0,1)');s.addColorStop(.2,'rgba(0,0,0,0)');s.addColorStop(.8,'rgba(0,0,0,0)');s.addColorStop(1,'rgba(0,0,0,1)');c.globalCompositeOperation='destination-out';c.fillStyle=s;c.fillRect(0,0,w,h);});
+ const beamM=new THREE.MeshBasicMaterial({map:beam,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:DS2});
+ const win=(x)=>{const w=1.3,h=2.3,y=1.16;add(B,archUV(new THREE.ShapeGeometry(arch(w,h),24),w,h),glassM,x,y,ZW+.01,false);
+  const mul=canvas(128,256,(c,W2,H2)=>{c.clearRect(0,0,W2,H2);c.strokeStyle='#1F1C1A';c.lineWidth=5;c.beginPath();c.moveTo(W2/2,0);c.lineTo(W2/2,H2);c.stroke();for(const k of [.28,.56])c.beginPath(),c.moveTo(0,H2*k),c.lineTo(W2,H2*k),c.stroke();});
+  add(B,archUV(new THREE.ShapeGeometry(arch(w,h),24),w,h),new THREE.MeshBasicMaterial({map:mul,transparent:true}),x,y,ZW+.02,false);
+  ring(w,h,.07,.06,ink,x,y,ZW+.01);ring(w+.14,h+.07,.16,.12,lime,x,y,ZW);
+  box(B,w+.5,.07,.3,mat('#fff',{map:X.marble,rough:.3}),x,y-.06,ZW+.14,.02);
+  const p=add(B,new THREE.PlaneGeometry(2.4,2.4),poolM,x+.2,.1,ZW+2.0,false);p.rotation.x=-Math.PI/2;
+  const bm=add(B,new THREE.PlaneGeometry(1.1,3.2),beamM,x+.1,1.7,ZW+1.0,false);bm.rotation.x=-.62;};
+ win(-2.95);win(.7);
+ // the coffee niche: an arched peach recess with two curved oak shelves, LED strips, cups, jars and the neon
+ {const x=-1.15,w=1.9,h=2.5,y=1.06;add(B,new THREE.ShapeGeometry(arch(w,h),24),mat('#EDA585',{rough:.9}),x,y,ZW+.012,false);ring(w,h,.12,.18,lime,x,y,ZW);
+  const half=new THREE.CylinderGeometry(.85,.85,.05,24,1,false,-Math.PI/2,Math.PI);const oak=mat('#fff',{map:woodTex('#C9A16B',3,'kshelf'),rough:.5});
+  for(const sy of [1.78,2.38]){const sh=add(B,half,oak,x,sy+y-1.06,ZW+.02,false);sh.scale.z=.42;box(B,1.4,.02,.02,mat('#FFE6B8',{emissive:'#FFD08A',emissiveIntensity:2.4}),x,sy-.04,ZW+.08,.005);}
+  for(let i=0;i<5;i++)add(B,geo('kcup',()=>new THREE.CylinderGeometry(.065,.055,.12,14)),mat(['#F9F9F7','#E58F7A','#F9F9F7','#9DBB7A','#F2C14E'][i],{rough:.35}),x-.6+i*.3,1.86,ZW+.18);
+  for(let i=0;i<4;i++)add(B,geo('kjar',()=>new THREE.CylinderGeometry(.08,.08,.24,14)),new THREE.MeshPhysicalMaterial({color:'#F7F1E8',roughness:.05,transparent:true,opacity:.55}),x-.45+i*.3,2.5,ZW+.17);
+  smallPlant(B,x+.55,2.42,ZW+.16,.8);
+  add(B,new THREE.PlaneGeometry(1.7,.42),neon('good coffee','#FFC46A',130),x,3.0,ZW+.03,false);
+  const pl=add(B,new THREE.PlaneGeometry(2.2,2.2),poolM,x,1.1,ZW+.5,false);pl.rotation.x=-Math.PI/2;}
+ // the counter: fluted cream fronts, brass knobs, a marble top, a sink with a brass gooseneck under the left window
+ {const flute=canvas(128,64,(c,w,h)=>{c.fillStyle='#F2E8D8';c.fillRect(0,0,w,h);for(let x=0;x<w;x+=10){const g=c.createLinearGradient(x,0,x+10,0);g.addColorStop(0,'rgba(150,120,90,.28)');g.addColorStop(.5,'rgba(255,255,255,.4)');g.addColorStop(1,'rgba(150,120,90,.28)');c.fillStyle=g;c.fillRect(x,0,10,h);}},{rep:[6,1]});
+  const L=5.6,cx=-1.0,cz=ZW+.33;box(B,L,.86,.62,mat('#fff',{map:flute,rough:.6,bump:.03}),cx,.08,cz,.03);box(B,L+.06,.08,.7,mat('#3A332C',{rough:.6}),cx,.0,cz+.02,.01);
+  box(B,L+.1,.07,.7,mat('#fff',{map:X.marble,rough:.22}),cx,.94,cz,.02);
+  for(let i=0;i<7;i++)add(B,geo('knob',()=>new THREE.SphereGeometry(.035,10,8)),brass,cx-L/2+.4+i*.8,.72,cz+.33);
+  box(B,.7,.02,.42,mat('#C9CCD0',{metalness:.7,rough:.25}),-2.95,1.0,cz,.01);
+  {const g=new THREE.Group();g.position.set(-2.95,1.01,cz-.2);B.add(g);add(g,new THREE.CylinderGeometry(.025,.025,.36,8),brass,0,.18,0);const t=add(g,new THREE.TorusGeometry(.13,.022,8,16,Math.PI),brass,0,.36,.13,false);t.rotation.y=Math.PI/2;}
+  // the coffee machine and a cake stand under the niche
+  {const g=new THREE.Group();g.position.set(-1.45,1.01,cz-.04);B.add(g);box(g,.56,.5,.44,mat('#D8DADC',{metalness:.6,rough:.25}),0,0,0,.06);box(g,.5,.1,.2,ink,0,.12,.2,.02);for(const s of [-.12,.12])add(g,geo('kcm',()=>new THREE.CylinderGeometry(.05,.045,.09,12)),mat('#F9F9F7'),s,.06,.18);add(g,new THREE.SphereGeometry(.05,10,8),mat('#C0392B'),.2,.42,.23);}
+  {const g=new THREE.Group();g.position.set(-.55,1.01,cz);B.add(g);add(g,new THREE.CylinderGeometry(.03,.05,.16,10),mat('#F7F3EA'),0,.08,0);add(g,new THREE.CylinderGeometry(.24,.24,.02,24),mat('#F7F3EA'),0,.17,0);add(g,new THREE.SphereGeometry(.22,18,10,0,Math.PI*2,0,Math.PI/2),new THREE.MeshPhysicalMaterial({color:'#fff',roughness:.02,transparent:true,opacity:.3}),0,.18,0,false);
+   for(let i=0;i<5;i++)add(g,geo('kcake',()=>new THREE.CylinderGeometry(.05,.05,.06,12)),mat(['#F4B6C2','#F2C14E','#E9A0AE','#C9E3B3','#F6D39A'][i]),Math.cos(i*1.25)*.11,.21,Math.sin(i*1.25)*.11);}
+  // a fruit bowl and a stack of plates by the right window
+  add(B,new THREE.CylinderGeometry(.22,.14,.1,20),mat('#E0703E',{rough:.6}),1.35,1.06,cz);for(let i=0;i<4;i++)add(B,geo('kfr',()=>new THREE.SphereGeometry(.065,12,8)),mat(['#F2A93A','#C0391B','#8FAE5A','#F2A93A'][i]),1.3+Math.cos(i*1.6)*.08,1.14,cz+Math.sin(i*1.6)*.08);}
+ // the butter-yellow fridge, rounded like a 50s one, with a chrome handle and a fern on top
+ {const g=new THREE.Group();g.position.set(2.75,.08,ZW+.42);B.add(g);box(g,.82,1.8,.72,mat('#F2D58A',{rough:.35}),0,0,0,.16);box(g,.84,.02,.74,mat('#E2C374'),0,1.2,0,.01);
+  for(const [y,h] of [[1.36,.34],[.5,.5]])box(g,.05,h,.06,mat('#D9DCDF',{metalness:.85,rough:.15}),.3,y,.38,.02);add(g,new THREE.CircleGeometry(.05,16),mat('#C9A24B',{metalness:.6}),0,1.62,.37,false);
+  plantPot(g,0,1.8,0,.9,['#5E7F4C','#6F8F58','#4F6E40','#7C9A62'],'#F7F3EA');}
+ // the pill island: a fluted terracotta body with round ends, a marble top, three stools
+ {const pill=(l,d)=>{const r=d/2,s=new THREE.Shape();s.moveTo(-l/2+r,-r);s.lineTo(l/2-r,-r);s.absarc(l/2-r,0,r,-Math.PI/2,Math.PI/2,false);s.lineTo(-l/2+r,r);s.absarc(-l/2+r,0,r,Math.PI/2,Math.PI*1.5,false);return s;};
+  const tc=canvas(256,64,(c,w,h)=>{c.fillStyle='#D98A6A';c.fillRect(0,0,w,h);for(let x=0;x<w;x+=12){const g=c.createLinearGradient(x,0,x+12,0);g.addColorStop(0,'rgba(120,50,30,.3)');g.addColorStop(.5,'rgba(255,220,200,.25)');g.addColorStop(1,'rgba(120,50,30,.3)');c.fillStyle=g;c.fillRect(x,0,12,h);}},{rep:[10,1]});
+  const cx=-1.4,cz=-1.7;const bg=new THREE.ExtrudeGeometry(pill(2.5,.95),{depth:.86,bevelEnabled:false,curveSegments:20});bg.rotateX(-Math.PI/2);
+  {const uv=bg.attributes.uv,ps=bg.attributes.position;for(let i=0;i<uv.count;i++)uv.setXY(i,(ps.getX(i)+ps.getZ(i))*.5,ps.getY(i));}
+  add(B,bg,mat('#fff',{map:tc,rough:.75}),cx,.08,cz);
+  const tg=new THREE.ExtrudeGeometry(pill(2.7,1.12),{depth:.06,bevelEnabled:true,bevelSize:.02,bevelThickness:.02,bevelSegments:2,curveSegments:20});tg.rotateX(-Math.PI/2);
+  {const uv=tg.attributes.uv,ps=tg.attributes.position;for(let i=0;i<uv.count;i++)uv.setXY(i,ps.getX(i)*.3,ps.getZ(i)*.3);}
+  add(B,tg,mat('#fff',{map:X.marble,rough:.2}),cx,.94,cz);
+  [-2.1,-1.4,-.7].forEach(x=>chair(B,x,.08,-.92,0,'#C9A16B',{type:'stool'}));
+  add(B,new THREE.CylinderGeometry(.08,.07,.3,14),new THREE.MeshPhysicalMaterial({color:'#EAF4F6',roughness:.05,transparent:true,opacity:.5}),cx+.6,1.15,cz);
+  for(let i=0;i<3;i++)add(B,geo('ktul',()=>new THREE.SphereGeometry(.07,10,8)),mat(['#F4A6B8','#F2C14E','#F4A6B8'][i]),cx+.6+(i-1)*.07,1.38+(i%2)*.06,cz);
+  // three opal globes on long cords, and the warm light they give
+  for(const k of [-1,0,1]){const x=cx+k*.8,y=2.55;add(B,geo('kcord',()=>new THREE.CylinderGeometry(.008,.008,1,4)),ink,x,(HT+y)/2,cz,false).scale.y=HT-y;
+   add(B,geo('kglobe',()=>new THREE.SphereGeometry(.2,20,14)),mat('#FFF4E0',{emissive:'#FFE7C0',emissiveIntensity:1.5,rough:.3}),x,y-.18,cz,false);add(B,geo('kcap',()=>new THREE.CylinderGeometry(.05,.07,.06,12)),brass,x,y+.02,cz,false);}
+  const pl=add(B,new THREE.PlaneGeometry(3.4,2.2),poolM,cx,.1,cz,false);pl.rotation.x=-Math.PI/2;
+  const L=new THREE.PointLight('#FFDDB0',2.4,10,1.6);L.position.set(cx,2.4,cz+.6);B.add(L);}
+ // a wavy Gen Z mirror and the week board on the left wall
+ {const g=new THREE.Group();g.position.set(-4.5+.13,1.25,-1.6);g.rotation.y=Math.PI/2;B.add(g);const s=new THREE.Shape();const N=80;
+  for(let i=0;i<=N;i++){const a=i/N*Math.PI*2,r=1+.05*Math.sin(a*9);const x=Math.cos(a)*.55*r,y=Math.sin(a)*.95*r;i?s.lineTo(x,y):s.moveTo(x,y);}
+  add(g,new THREE.ExtrudeGeometry(s,{depth:.04,bevelEnabled:false,curveSegments:8}),mat('#E7A79A',{rough:.6}),0,1,0,false);
+  const ms=new THREE.ShapeGeometry(s,8);ms.scale(.9,.92,1);add(g,ms,mat('#DDE8EE',{metalness:1,rough:.06}),0,1,.05,false);}
+ {const t=canvas(256,256,(c,w,h)=>{c.fillStyle='#FBF8F1';c.fillRect(0,0,w,h);c.fillStyle='#262119';c.font="800 34px 'Hanken Grotesk',sans-serif";c.fillText('This week',20,52);c.font="600 22px 'Hanken Grotesk',sans-serif";['Slides: Day 1','Emails: invites','Page: test run','Film: intro'].forEach((s,i)=>{c.fillStyle=['#C98F2E','#9A6A8C','#8A9068','#C77E82'][i];c.fillRect(20,80+i*40,14,14);c.fillStyle='#262119';c.fillText(s,44,94+i*40);});});
+  const b=add(B,new THREE.PlaneGeometry(1.0,1.0),mat('#fff',{map:t}),-4.5+.13,2.05,.55,false);b.rotation.y=Math.PI/2;box(B,.03,1.06,1.06,'#C9A16B',-4.5+.115,1.52,.55,.01);}
+ // a tall olive tree in the right corner by the fridge, catching the window light
+ plantPot(B,2.0,.08,ZW+1.6,2.6,['#7D8A6B','#8E9A78','#A2AB8C','#B3BA9B'],'#EFE6D8');}

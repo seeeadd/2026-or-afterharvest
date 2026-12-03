@@ -3,7 +3,7 @@
 // kitchen lounge, an industrial tech lab, a white slides room with arched lit shelves and marble desks, an email loft with
 // ducts, orange pendants and corkboards, and a glass strategy room. Everything is in B-local units (1 = about 0.6 m).
 import * as THREE from 'three';
-import {P,rnd,canvas,woodTex,printTex,wallpaperTex,rugTex,plasterTex,mat,crystalMat,geo,rbox,add,box,blob,leafTree} from './kit.js?v=1203020521';
+import {P,rnd,canvas,woodTex,printTex,wallpaperTex,rugTex,plasterTex,mat,crystalMat,geo,rbox,add,box,blob,leafTree} from './kit.js?v=1203031339';
 
 export const W=30,D=11,F=4.2,BACK=-D/2;
 const FONT="'Hanken Grotesk',system-ui,sans-serif";
@@ -115,7 +115,7 @@ export function buildStudio(B){const X=tx();const A={};const screens=[];
  part(-4.5,F,F-.42,mat('#F7F5F1'),mat('#F2EEE8',{map:X.brick,bump:.1}),1.6);
  // back wall finishes per room
  const backFace=(x0,x1,y,h,m)=>add(B,new THREE.PlaneGeometry(x1-x0,h),m,(x0+x1)/2,y+h/2,BACK+.31,false);
- backFace(-4.5,4,0,F-.42,wp(X.wallpaperSage));backFace(4,15,0,F-.42,mat('#D8CFC2',{map:X.pegboard,bump:.15}));
+ backFace(4,15,0,F-.42,mat('#D8CFC2',{map:X.pegboard,bump:.15}));
  backFace(-15,-4.5,F,F-.42,mat('#F7F5F1'));backFace(-4.5,5,F,F-.42,mat('#F2EEE8',{map:X.brick,bump:.1}));backFace(5,15,F,F-.42,mat('#F4F1EA'));
  // skirting everywhere
  for(const [x0,x1,y] of [[-15,15,0],[-15,15,F]])box(B,x1-x0-.4,.14,.05,'#FBF7F0',(x0+x1)/2,y+.08,BACK+.33,.02);
@@ -132,26 +132,9 @@ export function buildStudio(B){const X=tx();const A={};const screens=[];
 
  /* ===== LOUNGE AND KITCHEN (ground, middle) ===== */
  const lg=new THREE.Group();B.add(lg);
- // kitchen run along the back: base cabinets, a long oak top, tiled splash, open shelves, a fridge, a coffee machine
- add(lg,new THREE.PlaneGeometry(5.6,1.2),mat('#fff',{map:X.tiles,bump:.1,rough:.4}),-1.4,1.62,BACK+.33,false);
- for(let i=0;i<6;i++){box(lg,.9,.9,.62,P.sage,-3.9+i*.92,.08,BACK+.66,.03);box(lg,.03,.3,.02,'#C9A86A',-3.9+i*.92+.32,.62,BACK+.98,.01);}
- box(lg,5.6,.08,.68,mat('#fff',{map:woodTex('#C9A16B',3,'ktop'),rough:.5}),-1.6,.98,BACK+.66,.02);
- for(let s=0;s<2;s++){box(lg,2.6,.06,.32,mat('#fff',{map:woodTex('#C9A16B',2,'shelf')}),-2.6,2.4+s*.6,BACK+.48,.01);}
- for(let i=0;i<6;i++){add(lg,geo('jar',()=>new THREE.CylinderGeometry(.08,.08,.22,14)),new THREE.MeshPhysicalMaterial({color:'#F4F2EE',roughness:.05,transparent:true,opacity:.5}),-3.6+i*.36,2.57,BACK+.48);}
- for(let i=0;i<5;i++)add(lg,geo('cup',()=>new THREE.CylinderGeometry(.07,.06,.12,14)),mat([P.rose,'#F9F9F7',P.sage,P.yolk,'#F9F9F7'][i],{rough:.35}),-3.6+i*.4,3.1,BACK+.48);
- smallPlant(lg,-1.6,2.97,BACK+.48,.9);
- {const g=new THREE.Group();g.position.set(-.3,1.06,BACK+.6);lg.add(g);box(g,.56,.62,.46,'#D6D8DB',0,0,0,.05);box(g,.5,.12,.2,BLACK,0,.1,.22,.02);add(g,geo('cmcup',()=>new THREE.CylinderGeometry(.06,.05,.1,12)),mat('#F9F9F7'),0,.08,.18);box(g,.12,.04,.04,'#C9CCD0',-.15,.48,.24,.01);}
- box(lg,1.1,2.9,.8,'#E9E6E1',2.9,.08,BACK+.72,.04);box(lg,.04,.7,.04,'#C9CCD0',2.4,1.5,BACK+1.14,.01);box(lg,.04,.4,.04,'#C9CCD0',2.4,.6,BACK+1.14,.01);
- // island counter with three stools
- box(lg,2.6,.92,.9,'#F1EBE2',-1.4,.08,-1.8,.04);box(lg,2.8,.08,1.1,mat('#fff',{map:X.marble,rough:.25}),-1.4,1.0,-1.8,.02);
- [-2.3,-1.4,-.5].forEach(x=>chair(lg,x,.08,-.95,0,'#C9A16B',{type:'stool'}));
- add(lg,geo('fruit',()=>new THREE.CylinderGeometry(.22,.14,.1,20)),mat('#F9F9F7'),-.7,1.13,-1.9);for(let i=0;i<4;i++)add(lg,geo('fr',()=>new THREE.SphereGeometry(.06,12,8)),mat(['#E8A23A','#C0391B','#8FAE5A','#E8A23A'][i]),-.75+Math.cos(i*1.6)*.08,1.2,-1.9+Math.sin(i*1.6)*.08);
+ // the kitchen itself is built in studio_reno.js kitchen(): arched windows, a coffee niche, a pill island
  for(let i=0;i<12;i++){const y=i*(F/12);box(lg,1.2,.14,.5,mat('#fff',{map:woodTex('#C69A6E',2,'st'),rough:.6}),3.3,y,2.8-i*.42,.03);}
  add(lg,new THREE.CylinderGeometry(.02,.02,F*1.08,6),mat(BLACK),2.72,F*.5,.5,false).rotation.x=-Math.atan2(F,5.04);
- plantPot(lg,1.6,.08,BACK+1.0,2.4,['#5E7F4C','#6F8F58','#4F6E40','#7C9A62'],'#F1EEE8');
- pendant(lg,-1.9,F-.42,-1.8,.9,'#E9DCC6');pendant(lg,-.9,F-.42,-1.8,.9,'#E9DCC6');
- {const t=canvas(256,256,(c,w,h)=>{c.fillStyle='#F9F9F7';c.fillRect(0,0,w,h);c.fillStyle=P.ink;c.font=`800 34px ${FONT}`;c.fillText('This week',20,52);c.font=`600 22px ${FONT}`;['Slides: Day 1','Emails: invites','Page: test run','Film: intro'].forEach((s,i)=>{c.fillStyle=[P.yolk,P.plum,P.sage,P.rose][i];c.fillRect(20,80+i*40,14,14);c.fillStyle=P.ink2||'#58513F';c.fillText(s,44,94+i*40);});});
-  add(lg,new THREE.PlaneGeometry(1.1,1.1),mat('#fff',{map:t}),1.0,2.6,BACK+.34,false);box(lg,1.16,1.16,.03,'#C9A16B',1.0,2.03,BACK+.32,.01);}
 
  /* ===== PAGES AND TECH LAB (ground, right) ===== */
  const tl=new THREE.Group();B.add(tl);

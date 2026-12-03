@@ -358,7 +358,7 @@ const CSS3=`
 /* Stripe pricing table */
 .mk-spt{height:262px;background:#5E7A5A;color:#fff;padding:10px 10px 8px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Inter','Hanken Grotesk',sans-serif}
 .mk-spt .tg{display:flex;width:fit-content;margin:0 auto 8px;padding:2px;border-radius:8px;background:rgba(0,0,0,.12);font-size:11px}.mk-spt .tg b{background:#fff;color:#1A1F36;border-radius:6px;padding:3px 10px;font-weight:600}.mk-spt .tg span{padding:3px 10px;color:rgba(255,255,255,.75)}
-.mk-spt .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mk-spt .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .mk-spt .c{min-width:0}.mk-spt .c.lift{animation:mklift2 5s ease-in-out infinite}
 @keyframes mklift2{0%,60%{transform:none}66%,90%{transform:translateY(-3px)}96%,100%{transform:none}}
 .mk-spt .art{position:relative;width:42px;height:42px;border-radius:4px;background:#E8F2EA;overflow:hidden}.mk-spt .art i{position:absolute}
