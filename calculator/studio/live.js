@@ -4,9 +4,9 @@
 // a ticket booth and a red carpet with people queuing in. Units as building.js.
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {P,rnd,canvas,woodTex,plasterTex,mat,crystalMat,geo,rbox,add,box,blob} from './kit.js?v=1202131006';
-import * as PL from './plants.js?v=1202131006';
-import {tx,screenMat,chair,plantPot,smallPlant,books,rug,pendant,track,camera,curtain,glassPane,windowWall,BLACK,SCR} from './building.js?v=1202131006';
+import {P,rnd,canvas,woodTex,plasterTex,mat,crystalMat,geo,rbox,add,box,blob} from './kit.js?v=1203004301';
+import * as PL from './plants.js?v=1203004301';
+import {tx,screenMat,chair,plantPot,smallPlant,books,rug,pendant,track,camera,curtain,glassPane,windowWall,BLACK,SCR} from './building.js?v=1203004301';
 
 export const W=30,D=11,F=4.4,BACK=-D/2,TOP=9.2,TT=11.6;
 const FONT="'Hanken Grotesk',system-ui,sans-serif";

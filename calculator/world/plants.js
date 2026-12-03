@@ -2,7 +2,7 @@
 // agave, Boston fern, rose bush, lavender rows, spiral boxwood. Leaves are alpha-cut cards drawn per species, bent along
 // their length; trunks and pots are geometry. Units: metres, the plant sits at (x,y,z) on its parent.
 import * as THREE from 'three';
-import {canvas,mat,geo,add,box,rnd} from './kit.js?v=1202131415';
+import {canvas,mat,geo,add,box,rnd} from './kit.js?v=1203004301';
 const TX={};const DS=THREE.DoubleSide;
 function leafTex(kind){if(TX[kind])return TX[kind];const W=128,H=256;const t=canvas(W,H,(c,w,h)=>{c.clearRect(0,0,w,h);
  const g=c.createLinearGradient(0,h,0,0);

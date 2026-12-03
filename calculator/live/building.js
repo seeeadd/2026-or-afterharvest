@@ -3,7 +3,7 @@
 // kitchen lounge, an industrial tech lab, a white slides room with arched lit shelves and marble desks, an email loft with
 // ducts, orange pendants and corkboards, and a glass strategy room. Everything is in B-local units (1 = about 0.6 m).
 import * as THREE from 'three';
-import {P,rnd,canvas,woodTex,printTex,wallpaperTex,rugTex,plasterTex,mat,crystalMat,geo,rbox,add,box,blob,leafTree} from './kit.js?v=1202131006';
+import {P,rnd,canvas,woodTex,printTex,wallpaperTex,rugTex,plasterTex,mat,crystalMat,geo,rbox,add,box,blob,leafTree} from './kit.js?v=1203004301';
 
 export const W=30,D=11,F=4.2,BACK=-D/2;
 const FONT="'Hanken Grotesk',system-ui,sans-serif";
