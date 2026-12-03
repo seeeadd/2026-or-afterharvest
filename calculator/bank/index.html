@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Results bank"><meta name="theme-color" content="#F6F2F4"><link rel="manifest" href="manifest.webmanifest?v=1203031339?v=1203020521?v=1203014553?v=1203011309?v=1203004301?v=1203003252?v=1202131006?v=1202091507"><link rel="apple-touch-icon" href="../icon-180.png"><style>[hidden]{display:none!important}html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#c canvas{touch-action:none}</style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Results bank"><meta name="theme-color" content="#F6F2F4"><link rel="manifest" href="manifest.webmanifest?v=1203061636?v=1203032130?v=1203031339?v=1203020521?v=1203014553?v=1203011309?v=1203004301?v=1203003252?v=1202131006?v=1202091507"><link rel="apple-touch-icon" href="../icon-180.png"><style>[hidden]{display:none!important}html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#c canvas{touch-action:none}</style>
 <title>The Results Bank</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700;800&display=swap">
 <style>:root{color-scheme:light}html,body{margin:0;height:100%;overflow:hidden;background:#F6F2F4;font-family:'Hanken Grotesk',system-ui,sans-serif}#c{position:fixed;inset:0}:root{--ink:#262119;--ink2:#58513F;--mute:#8C8273;--yolk:#C98F2E;--sage:#8A9068;--dusk:#B6AFC4;--rose:#C77E82;--crew:#3E6B57;--now:#C0391B}
@@ -54,14 +54,17 @@ h.onclick=()=>{g.style.display='flex';};document.getElementById('fsclose').oncli
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {P,U,rnd,setup,canvas,grassTex,plasterTex,woodTex,mat,crystalMat,geo,rbox,add,box,blob,leafTree,crystalTree,meadow,glints,bake,collectRefs,lightBudget} from './kit.js?v=1203031339';
-import {CREW,makePerson,pose} from './people.js?v=1203031339';
-import {buildBank,stepBank,ROOMS,F,D,W,TOP} from './bank.js?v=1203031339';
-import {detailPlants} from './shop.js?v=1203031339';
-import {YOU} from './live.js?v=1203031339';
-import * as PL from './plants.js?v=1203031339';
-import {MOCK,ensureCSS,startTimecode} from './mocks.js?v=1203031339';
-import {plaque,wirePlaque,clearShot} from './roomcard.js?v=1203031339';
+import {P,U,rnd,setup,canvas,grassTex,plasterTex,woodTex,mat,crystalMat,geo,rbox,add,box,blob,leafTree,crystalTree,meadow,glints,bake,collectRefs,lightBudget} from './kit.js?v=1203061636';
+import {CREW,makePerson,pose} from './people.js?v=1203061636';
+import {buildBank,stepBank,ROOMS,F,D,W,TOP} from './bank.js?v=1203061636';
+import {detailPlants} from './shop.js?v=1203061636';
+import {YOU} from './live.js?v=1203061636';
+import * as PL from './plants.js?v=1203061636';
+import {MOCK,ensureCSS,startTimecode} from './mocks.js?v=1203061636';
+import {plaque,wirePlaque,clearShot} from './roomcard.js?v=1203061636';
+import {walkInit,walkEv} from './walk.js?v=1203061636';
+import {sayIt,placeBubble} from './talk.js?v=1203061636';
+import {turnShot} from './roomcard.js?v=1203061636';
 ensureCSS();{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,400&display=swap';document.head.appendChild(l);}await document.fonts.ready;await Promise.all(["700 60px Olivera","600 40px 'Fraunces'","700 40px 'Fraunces'","italic 600 40px 'Fraunces'","600 30px Caveat","500 40px 'Bodoni Moda'","italic 400 40px 'Bodoni Moda'"].map(f=>document.fonts.load(f).catch(()=>0)));
 const {R,scene,cam,comp,sun}=setup(document.getElementById('c'));
 sun.shadow.camera.left=-38;sun.shadow.camera.right=38;sun.shadow.camera.top=38;sun.shadow.camera.bottom=-38;sun.shadow.camera.far=160;sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set((navigator.maxTouchPoints||0)>1?2048:4096,(navigator.maxTouchPoints||0)>1?2048:4096);sun.position.set(-34,48,30);
@@ -179,18 +182,18 @@ const specs=ORDER.map(id=>id==='you'?YOU:{...CREW.find(c=>c.id===id)}).map(s=>({
 const people=[];const byId={};
 for(const s of specs){const sp=A.spots[s.id];const p=makePerson(s);p.position.set(sp.x,sp.y,sp.z);p.rotation.y=sp.ry;p.scale.setScalar(.86);B.add(p);const o={id:s.id,p,sp,ry:sp.ry,spec:s};people.push(o);byId[s.id]=o;if(sp.seat)p.userData.shadow.visible=false;}
 const BEATS={
- you:[['talk','Reads through the results','So that is how it went','suki'],['laugh','Laughs with Suki',null,'suki'],['think','Thinks about the next launch']],
- wren:[['type','Counts a payment in'],['talk','Passes the slip along','Paid in full','remy'],['write','Writes it in the ledger']],
- remy:[['write','Stamps a receipt'],['talk','Checks with Wren','Part two of three','wren'],['type','Files the receipt']],
- ines:[['write','Sets up a payment plan'],['talk','Explains the plan','Three easy parts','gus'],['think','Checks the dates']],
- gus:[['wave','Greets someone at the door'],['talk','Points the way','The vault is just through there','pip'],['clap','Another one in',null,'pip']],
- pip:[['point','Shows off the rotunda'],['talk','Tells the story','Every launch ends up here','gus'],['laugh','Laughs with Gus',null,'gus']],
- clem:[['point','Checks the vault door'],['talk','Calls Otis over','One more trolley','otis'],['write','Signs the vault book']],
- otis:[['type','Counts the deposits'],['write','Writes the totals down'],['talk','Calls back to Clem','All counted','clem']],
- noor:[['point','Reads the board'],['talk','Calls out a stage','Promotion: done','dash'],['write','Notes what worked']],
- dash:[['type','Watches the trading post'],['wave','Another stage in','Cart: closed','noor'],['think','Checks the next screen']],
- suki:[['write','Writes up the debrief'],['talk','Walks you through it','Here is what worked','you'],['type','Sends the report']],
- bodhi:[['think','Plans the next launch'],['talk','Shares an idea','Same offer, bigger list?','you'],['write','Sketches the next dates']]};
+ you:[['talk','Reads through the results','So that’s how it went!','suki'],['laugh','Laughs with Suki','What a launch!','suki'],['think','Thinks about the next launch']],
+ wren:[['type','Counts a payment in'],['talk','Passes the slip along','Paid in full!','remy'],['write','Writes it in the ledger']],
+ remy:[['write','Stamps a receipt'],['talk','Checks with Wren','This one’s a plan payment!','wren'],['type','Files the receipt']],
+ ines:[['write','Sets up a payment plan'],['talk','Explains the plan','Split into easy parts!','gus'],['think','Checks the plan dates']],
+ gus:[['wave','Greets someone at the door'],['talk','Points the way','The vault is just through there!','pip'],['clap','Welcomes another one in','Welcome to the bank!','pip']],
+ pip:[['point','Shows off the rotunda'],['talk','Tells the rotunda story','Every launch ends up here!','gus'],['laugh','Laughs with Gus','Best tour guide ever!','gus']],
+ clem:[['point','Checks the vault door'],['talk','Calls Otis over','Bring the trolley over!','otis'],['write','Signs the vault book']],
+ otis:[['type','Counts the deposits'],['write','Writes the totals down'],['talk','Calls back to Clem','All counted!','clem']],
+ noor:[['point','Reads the results board'],['talk','Calls out a stage','Promotion stage: done!','dash'],['write','Notes what worked']],
+ dash:[['type','Watches the trading post'],['wave','Spots another stage in','Cart stage: closed!','noor'],['think','Checks the next screen']],
+ suki:[['write','Writes up the debrief'],['talk','Walks you through the debrief','Here’s what worked!','you'],['type','Sends the report']],
+ bodhi:[['think','Plans the next launch'],['talk','Shares a launch idea','Same offer, bigger list?','you'],['write','Sketches the next launch']]};
 const WORK={you:'run',wren:'sheet',remy:'list',ines:'plan',gus:'plan',pip:'slide',clem:'list',otis:'sheet',noor:'run',dash:'web',suki:'mail',bodhi:'plan'};
 const BEAT=5.5,ROOM_OFF={hall:0,rotunda:2.4,vault:1.1,results:.7,office:3.1};
 const beatIx=(o,t)=>Math.floor((t+ROOM_OFF[o.sp.room])/BEAT)%3;
@@ -213,7 +216,7 @@ function renderCard(){if(!sel&&!selRoom){card.hidden=true;return;}card.hidden=fa
  else{const o=sel,s=o.spec,b=nowOf(o,t);const S=BEATS[o.id];const ix=beatIx(o,t);
   card.innerHTML=`<div class="ch"><div><div class="kick"><span class="chip live">${o.id==='you'?'You':'Working now'}</span>${esc(ROOMS[o.sp.room].name)}</div><h2>${esc(s.name)}</h2><p class="role">${esc(s.role)}</p><p class="now">${esc(b[1])}</p></div><button class="x" data-x aria-label="Close">${X}</button></div>
   <div class="mock">${MOCK[WORK[o.id]]()}</div>
-  <div class="k">On a loop</div><div class="loop">${S.map((sc,i)=>`<span class="${i===ix?'on':''}">${esc(sc[1])}</span>`).join('')}</div>
+  <div class="k">Their day</div><div class="loop">${S.map((sc,i)=>`<span class="${i===ix?'on':''}">${esc(sc[1])}</span>`).join('')}</div>
   <div class="foot"><button data-room="${o.sp.room}">‹ ${esc(ROOMS[o.sp.room].name)}</button><button class="dark" data-next>Next: ${esc(people[(people.indexOf(o)+1)%people.length].spec.name)} ›</button></div>`;}
  card.querySelector('[data-x]').onclick=back;wirePlaque(card,{isle:'bank',onClose:()=>{sel=null;selRoom=null;bubble.hidden=true;renderCard();}});startTimecode(card);
  card.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>selectPerson(byId[b.dataset.p]));
@@ -241,12 +244,12 @@ function shotFor(o){const q=o.p.position,y=q.y,style=o.sp.shot;let t,c;
  if(wide()){const half=d*Math.tan(FOV_T*Math.PI/360)*cam.aspect,sh=half*(Math.min(420,innerWidth*.42)/innerWidth);tw.addScaledVector(right,sh);cw.addScaledVector(right,sh);}
  else{const hh=d*Math.tan(FOV_T*Math.PI/360);tw.y-=hh*.45;cw.y-=hh*.45;}
  return [tw,cw];}
-function selectPerson(o){sel=o;selRoom=null;lastKey='';FOV_T=38;const [t,p]=clearShot(scene,...shotFor(o),{from:o.p.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0,1.35,0)),skip:people.map(q=>q.p)});flyTo(t,p,1000,38);follow=false;o.react=performance.now()/1000;renderCard();}
-function selectRoom(k){sel=null;selRoom=k;follow=false;lastKey='';const r=ROOMS[k],mx=(r.x0+r.x1)/2-(k==='drafting'?2.4:0),y=r.floor===2?TOP+.5:r.floor*F;FOV_T=32;const lo=r.floor===2;const tw=B.localToWorld(new THREE.Vector3(mx,y+(lo?1.0:1.5),-1.6)),cw=B.localToWorld(new THREE.Vector3(mx-1.0,y+(lo?1.7:4.0),lo?16:11.5));
+function selectPerson(o){sel=o;walkEv('person',o.sp&&o.sp.room);selRoom=null;lastKey='';FOV_T=38;const [t,p]=clearShot(scene,...shotFor(o),{from:o.p.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0,1.35,0)),who:o.p,skip:people.map(q=>q.p)});flyTo(t,p,1000,38);follow=false;o.react=performance.now()/1000;renderCard();}
+function selectRoom(k){sel=null;walkEv('room',k);selRoom=k;follow=false;lastKey='';const r=ROOMS[k],mx=(r.x0+r.x1)/2-(k==='drafting'?2.4:0),y=r.floor===2?TOP+.5:r.floor*F;FOV_T=32;const lo=r.floor===2;const tw=B.localToWorld(new THREE.Vector3(mx,y+(lo?1.0:1.5),-1.6)),cw=B.localToWorld(new THREE.Vector3(mx-1.0,y+(lo?1.7:4.0),lo?16:11.5));
  if(wide()&&innerWidth>innerHeight){const dir=cw.clone().sub(tw).normalize(),right=new THREE.Vector3().crossVectors(new THREE.Vector3(0,1,0),dir).normalize(),half=cw.distanceTo(tw)*Math.tan(cam.fov*Math.PI/360)*cam.aspect,sh=half*(Math.min(420,innerWidth*.42)/innerWidth);tw.addScaledVector(right,sh);cw.addScaledVector(right,sh);}
  else{const hh=cw.distanceTo(tw)*Math.tan(cam.fov*Math.PI/360);tw.y-=hh*.3;cw.y-=hh*.3;}
  flyTo(tw,cw,1000,32);renderCard();}
-function back(){sel=null;selRoom=null;follow=false;bubble.hidden=true;flyTo(HOME.t.clone(),HOME.p.clone(),1000,24);renderCard();}
+function back(){sel=null;walkEv('back');selRoom=null;follow=false;bubble.hidden=true;flyTo(HOME.t.clone(),HOME.p.clone(),1000,24);renderCard();}
 
 /* ============ taps ============ */
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let down=null;
@@ -265,25 +268,25 @@ const v=new THREE.Vector3(),wv=new THREE.Vector3();let last=performance.now();
 function place(el,w){v.copy(w).project(cam);const vis=v.z<1&&v.x>-1.05&&v.x<1.05&&v.y>-1.05&&v.y<1.05;el.style.display=vis?'':'none';el.style.transform=`translate(${((v.x*.5+.5)*innerWidth).toFixed(1)}px,${((-v.y*.5+.5)*innerHeight).toFixed(1)}px) translate(-50%,-100%)`;return vis;}
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;U.time.value=t;
  if(fly){const k=Math.min(1,(now-fly.t0)/fly.ms),e=ease(k);ctl.target.lerpVectors(fly.ft,fly.tt,e);cam.position.lerpVectors(fly.fp,fly.tp,e);cam.fov=fly.f0+(FOV_T-fly.f0)*e;cam.updateProjectionMatrix();if(k>=1)fly=null;}
- else if(follow&&sel){const [tw,cw]=shotFor(sel);ctl.target.lerp(tw,.06);cam.position.lerp(cw,.06);}
+ else if(follow&&sel){const [tw,cw]=turnShot(shotFor(sel),sel.p);ctl.target.lerp(tw,.06);cam.position.lerp(cw,.06);}
  ctl.update();
  shards.forEach(s=>{s.position.y+=Math.sin(t+s.userData.f)*.004;s.rotation.y+=.004;});
  const camD=cam.position.distanceTo(ctl.target);
  people.forEach((o,i)=>{const b=nowOf(o,t);let m=b[0];if(o.react&&t-o.react<1.4&&!['type','write'].includes(m))m='wave';
   const seat=o.sp.seat!=null,stand=!!o.sp.stand;
   // turn toward whoever they talk to (desk people turn their chair a little; standing people turn fully)
-  {let want=o.sp.ry;const lid=b[3];if(lid){const lp=lookPoint(lid);want=Math.atan2(lp.x-o.p.position.x,lp.z-o.p.position.z);if(seat){let d=((want-o.sp.ry+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;want=o.sp.ry+Math.max(-1,Math.min(1,d));}}o.p.rotation.y=lerpAng(o.p.rotation.y,want,dt*3);}
+  {let want=o.sp.ry;const lid=b[3];if(lid){const lp=lookPoint(lid);want=Math.atan2(lp.x-o.p.position.x,lp.z-o.p.position.z);if(seat){let d=((want-o.sp.ry+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;want=o.sp.ry+Math.max(-1,Math.min(1,d));}}if(o===sel&&!seat){const lc=B.worldToLocal(cam.position.clone()),ca=Math.atan2(lc.x-o.p.position.x,lc.z-o.p.position.z);let e=((want-ca+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;want=ca+Math.max(-.6,Math.min(.6,e));}o.p.rotation.y=lerpAng(o.p.rotation.y,want,dt*3);}
   if(seat&&!['type','sit'].includes(m)&&m!=='talk'&&m!=='listen'&&m!=='laugh'&&m!=='clap'&&m!=='think'&&m!=='drink'&&m!=='wave'&&m!=='point')m='sit';
   pose(o.p,t,m,{seat,seatH:o.sp.seat,stand});
   wv.copy(o.p.position);wv.y+=seat?1.75:2.2;B.localToWorld(wv);const pd=cam.position.distanceTo(wv);
   const show=o!==sel&&(pd<26||selRoom===o.sp.room);if(show)place(tags[i],wv);else tags[i].style.display='none';tags[i].classList.toggle('on',o===sel);});
  if(sel){const b=nowOf(sel,t);const key=b[1];if(key!==lastKey){lastKey=key;const p=card.querySelector('.ch .now');if(p)p.textContent=b[1];const ix=beatIx(sel,t);card.querySelectorAll('.loop span').forEach((e,k)=>e.classList.toggle('on',k===ix));}
-  bubble.hidden=false;bubble.className='bubble'+(b[2]?' say':'');bubble.textContent=b[2]?'“'+b[2]+'”':b[1];wv.copy(sel.p.position);wv.y+=sel.sp.seat!=null?2.05:2.5;B.localToWorld(wv);place(bubble,wv);}
+  bubble.hidden=false;sayIt(bubble,b,'bank');wv.copy(sel.p.position);wv.y+=sel.sp.seat!=null?2.05:2.5;B.localToWorld(wv);placeBubble(bubble,wv,cam);}
  else if(selRoom){const key=people.map(o=>nowOf(o,t)[1]).join();if(key!==lastKey){lastKey=key;card.querySelectorAll('.crew button').forEach(btn=>{const o=byId[btn.dataset.p];if(o)btn.querySelector('small').textContent=nowOf(o,t)[1];});}}
  stepBank(A,t);stepAir(t);(A.holo||[]).forEach((r,i)=>{r.rotation.z=t*(.4+i*.13)*(i%2?1:-1);r.material.opacity=.55+Math.sin(t*2+i)*.25;});if(A.stylus)A.stylus.position.x=.2+Math.sin(t*1.3)*.15;glint(t);
  comp.render();requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
 addEventListener('resize',()=>{if(sel)selectPerson(sel);});
-window.__cam=cam;window.__ctl=ctl;window.__sel=o=>selectPerson(typeof o==='string'?byId[o]:o);window.__room=selectRoom;window.__people=people;window.ready=1;
+window.__cam=cam;window.__ctl=ctl;window.__sel=o=>selectPerson(typeof o==='string'?byId[o]:o);window.__room=selectRoom;window.__people=people;walkInit({isle:'bank',ROOMS,go:selectRoom,people});window.ready=1;
 </script>
 <a id="wback" href="../world/index.html" onclick="if(window.parent!==window){parent.postMessage({leaveIsland:1,home:1},'*');return false;}" style="position:fixed;left:calc(16px + env(safe-area-inset-left,0px));top:calc(16px + env(safe-area-inset-top,0px));z-index:6;display:flex;align-items:center;gap:7px;height:48px;padding:0 18px 0 14px;border-radius:24px;background:#262119;color:#FFFCF5;font:800 14px 'Hanken Grotesk',system-ui,sans-serif;text-decoration:none;box-shadow:0 12px 30px -10px rgba(20,16,10,.6)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>All islands</a><script>(function(){var w=document.getElementById("wback"),x=16;["fsbtn","hsbtn"].forEach(function(id){var b=document.getElementById(id);if(b&&!b.hidden&&getComputedStyle(b).display!=="none")x+=56;});w.style.left="calc("+x+"px + env(safe-area-inset-left,0px))";})();</script></body></html>

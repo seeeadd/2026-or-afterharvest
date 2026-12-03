@@ -4,6 +4,7 @@
 // "Who's in" (tap a person) · floor plan (tap a room, the camera flies there) · Whole island / See it in your plan.
 
 import * as THREE from 'three';
+import {skin} from './skin.js?v=1203061636';
 
 // clearShot: a person's camera shot that something solid blocks (a plant, a wall, a column) is scaled in toward the
 // person until the camera sits just in front of the blocker. Scaling about the person keeps the framing; glass, light
@@ -20,30 +21,63 @@ function warm(){if(!window.ready||!window.__people||!window.__people.length){set
  let s=window.__people[0].p;while(s.parent)s=s.parent;const q=[];s.traverse(n=>{if(n.isMesh&&!n.isSkinnedMesh)q.push(n);});
  // small slices between frames (idle callbacks starve under a running render loop, and Safari has none)
  const step=()=>{const t0=performance.now();while(q.length&&performance.now()-t0<6)treeFor(q.pop());if(q.length)setTimeout(step,40);};setTimeout(step,400);}
-export function clearShot(scene,t,c,{from,skip=[],min=1.7,pad=.4}={}){
- const o=(from||t).clone(),sk=new Set(skip),list=[];
+// Small props between the camera and the person (a plant, a lamp, a post) are faded out while that person is open, the
+// way games do it, so the framed shot can stay; only a big blocker (a wall, a floor) makes the camera orbit or move in.
+let _hid=[],_blk=[],_turn=0,_k=1;
+export function restoreShot(){for(const m of _hid)m.visible=true;_hid=[];}
+const _sc=new THREE.Vector3();
+function smallProp(ob){if(ob.isInstancedMesh||ob.isSkinnedMesh)return false;
+ if(ob.userData._r===undefined){const g=ob.geometry;if(g&&!g.boundingSphere&&g.computeBoundingSphere)g.computeBoundingSphere();ob.getWorldScale(_sc);
+  ob.userData._r=g&&g.boundingSphere?g.boundingSphere.radius*Math.max(_sc.x,_sc.y,_sc.z):99;}
+ return ob.userData._r<1.4;}
+// the shot a walking person's camera keeps following: the island's own framing, turned and moved in the same way the
+// last clearShot chose, so following never swings back round behind them
+export function turnShot([t,c],who){if(!who||(!_turn&&_k===1))return [t,c];const Y=new THREE.Vector3(0,1,0),o=who.getWorldPosition(new THREE.Vector3());o.y+=1.35;
+ const f=p=>o.clone().add(p.clone().sub(o).applyAxisAngle(Y,_turn).multiplyScalar(_k));return [f(t),f(c)];}
+export function clearShot(scene,t,c,{from,who,skip=[],min=1.7,pad=.4}={}){
+ restoreShot();
+ // the person being framed is skipped; everyone else in the skip list still counts as a solid blocker (never faded: a
+ // vanishing person reads as a glitch), so the camera picks an angle that does not look past someone's head
+ const o=(from||t).clone(),sk=new Set(who?[who]:skip),list=[];
+ if(who)for(const q of skip)if(q!==who)q.traverse(n=>{if(n.isMesh)n.userData._person=1;});
  // only solid meshes are tested (sprites need a camera to raycast, and points, lines and the cast never block a shot)
  const walk=n=>{if(!n.visible||sk.has(n)||n.userData.noCol)return;if(n.isMesh)list.push(n);for(const ch of n.children)walk(ch);};walk(scene);
  if(BVH)for(const m of list)treeFor(m);
- // three lines to the camera: from the person, from the frame centre, and from between them; the nearest blocker wins
- const fit=p=>{const dir=c.clone().sub(p),d=dir.length();if(d<min)return 1;dir.multiplyScalar(1/d);_rc.set(p,dir);_rc.near=.3;_rc.far=d;
+ // one line from a point on the person to the camera: the small props it passes through, and how far along the camera
+ // could sit in front of the first big blocker (1 = nothing big in the way). A big blocker right next to the person
+ // is ignored lower down (a desk over the legs is fine) but on the face row it blocks the pose outright
+ const line=(p,cc,props,strict)=>{const dir=cc.clone().sub(p),d=dir.length();if(d<min)return 1;dir.multiplyScalar(1/d);_rc.set(p,dir);_rc.near=.3;_rc.far=d;
   for(const h of _rc.intersectObjects(list,false)){const ob=h.object,m=Array.isArray(ob.material)?ob.material[h.face?h.face.materialIndex||0:0]:ob.material;
    if(!m||!m.visible||m.blending===THREE.AdditiveBlending||m.depthWrite===false||(m.transparent&&m.opacity<.9))continue;
-   return h.distance-pad<min?1:(h.distance-pad)/d;}
+   if(props&&!ob.userData._person&&smallProp(ob)){props.add(ob);continue;}
+   if(window.__shotDbg)_blk.push((ob.name||ob.parent&&ob.parent.name||'?')+':r'+(ob.userData._r!==undefined?ob.userData._r.toFixed(2):'-')+(ob.isInstancedMesh?':inst':''));
+   return h.distance-pad<min?(strict?.05:1):(h.distance-pad)/d;}
   return 1;};
- // try the shot as framed, then orbit round the person (25, 50, 75 degrees either way) for a clear view; only
- // when no angle is clear does the camera move in, from the angle that lets it stay furthest back
+ // the person is sampled as a grid of lines 8 cm apart across the head and body (head height down 1 m, 72 cm wide),
+ // so a thin post cannot slip between them
+ const pose=(tt,cc,props)=>{const sd=cc.clone().sub(o).setY(0).normalize().cross(Y);let k=Math.min(line(tt,cc,props),line(o.clone().add(tt).multiplyScalar(.5),cc,props));
+  for(let dy=0;dy>-1.1;dy-=.35)for(let dx=-.36;dx<.37;dx+=.08)k=Math.min(k,line(o.clone().addScaledVector(sd,dx).setY(o.y+dy),cc,props,dy===0&&Math.abs(dx)<.21));return k;};
+ // try the shot as framed, then orbit round the person (25 or 50 degrees either way). When the framed shot sees the
+ // person from behind (someone on the near side of a table), the shot is turned round to their face side first. The
+ // first pose with no big blocker wins and its props fade; only when every pose has a wall in the way does the camera
+ // move in, from the angle that lets it stay furthest back
  const Y=new THREE.Vector3(0,1,0),T0=t.clone(),C0=c.clone();let best=null;
- for(const deg of [0,25,-25,50,-50,75,-75]){const q=deg*Math.PI/180;
+ const fwd=who?who.getWorldDirection(new THREE.Vector3()).setY(0).normalize():null;
+ const front=cc=>fwd?fwd.dot(cc.clone().sub(o).setY(0).normalize()):1;
+ const bases=front(C0)<-.15?[180,0]:[0];
+ for(const b of bases)for(const deg of [0,25,-25,50,-50]){const q=(b+deg)*Math.PI/180,props=new Set();
   t=o.clone().add(T0.clone().sub(o).applyAxisAngle(Y,q));c=o.clone().add(C0.clone().sub(o).applyAxisAngle(Y,q));
-  // a thin post (a window mullion, about 4 cm) slips between a few lines, so the person is sampled as a grid of
-  // lines 8 cm apart across the head and body (head height down 1 m, 72 cm wide); the first blocked line ends a pose
-  const sd=c.clone().sub(o).setY(0).normalize().cross(Y);let k=Math.min(fit(t),fit(o.clone().add(t).multiplyScalar(.5)));
-  for(let dy=0;dy>-1.1&&k>=.999;dy-=.35)for(let dx=-.36;dx<.37&&k>=.999;dx+=.08)k=Math.min(k,fit(o.clone().addScaledVector(sd,dx).setY(o.y+dy)));
-  if(k>=.999)return [t,c];
-  if(!best||k>best.k)best={k,t,c};}
- if(best.k<.55)return [T0,C0];
- return [o.clone().add(_v.copy(best.t).sub(o).multiplyScalar(best.k)),o.clone().add(_v.copy(best.c).sub(o).multiplyScalar(best.k))];}
+  const f=front(c);if(fwd&&f<-.15&&b!==0)continue;
+  _blk=[];const k=pose(t,c,props);
+  if(window.__shotDbg)window.__shotDbg.push({deg:b+deg,f:+f.toFixed(2),k:+k.toFixed(3),props:[...props].map(m=>(m.name||'?')+':r'+m.userData._r.toFixed(2)).slice(0,6),blk:[...new Set(_blk)].slice(0,6)});
+  if(k>=.999&&f>-.15){for(const m of props){m.visible=false;_hid.push(m);}_turn=q;_k=1;return [t,c];}
+  // a pose that sees the face beats one that sees the back, unless it has to move in much further
+  const sc=k+(f>-.15?.25:0);if(!best||sc>best.sc)best={sc,k,t,c,q};}
+ if(best.k<.3){_turn=0;_k=1;return [T0,C0];}
+ _turn=best.q;_k=best.k;
+ const tt=o.clone().add(_v.copy(best.t).sub(o).multiplyScalar(best.k)),cc=o.clone().add(_v.copy(best.c).sub(o).multiplyScalar(best.k)),props=new Set();
+ pose(tt,cc,props);for(const m of props){m.visible=false;_hid.push(m);}
+ return [tt,cc];}
 
 export const ISLE={
  studio:{name:'Content studio',ac:'#D9765A'},live:{name:'Live stage',ac:'#C0533F'},plan:{name:'Planning office',ac:'#7C8FCF'},
@@ -121,19 +155,21 @@ function plan(isle,ROOMS,key){const C=COPY[isle]||{},ks=Object.keys(ROOMS),nf=1+
   rows+='<div class="fp-r">'+a.map(k=>{const lab=(C[k]&&C[k].short)||ROOMS[k].name,need=lab.length*6+8,w=wt(k)/tot*free,here=k===key;
    const st=`flex:${wt(k).toFixed(2)} 1 0`+(here?`;min-width:${Math.ceil(need+16)}px`:'');
    return here?`<span class="here" data-here style="${st}" aria-current="true">${PIN}${esc(lab)}</span>`
-    :`<button data-r="${k}" style="${st}" aria-label="${esc(ROOMS[k].name)}">${w>=need?esc(lab):''}</button>`;}).join('')+'</div>';}
- return `<div class="fp" aria-label="Floor plan"><i class="fp-cap"></i>${rows}<i class="fp-base"></i></div>`;}
+    :`<button data-r="${k}" style="${st}${w>=need?'':`;font-size:${Math.max(9.5,Math.min(11,Math.floor(w/(lab.length*.56)*2)/2))}px`+(w<lab.length*5.3+6&&/ /.test(lab)?';white-space:normal;line-height:1.05;text-align:center':'')}" aria-label="${esc(ROOMS[k].name)}">${esc(lab)}</button>`;}).join('')+'</div>';}
+ // Winnow R1: every room shows its name (a nameless tile read as a missing room), shrinking or wrapping to fit; the
+ // roof bar above the rooms read as a stray line, so it is a small label instead
+ return `<div class="fp" aria-label="Floor plan"><span class="fp-l">Rooms here · tap one</span>${rows}<i class="fp-base"></i></div>`;}
 
 /* ---------- the plaque ---------- */
 // One surface, no inner boxes (Winnow round 2): kicker, title, the room line, what you get, who is in, the plan, one action.
 // The close button carries data-x, which every island wires to back(): closing the plaque returns to the whole island.
 // crew: [{id,name,dot,doing}]. Rows keep the hook each island's frame loop uses (.crew button[data-p] small).
-export function plaque({isle,ROOMS,key,crew=[],note=''}){const r=ROOMS[key],c=(COPY[isle]||{})[key]||{},I=ISLE[isle]||{name:''};
+export function plaque({isle,ROOMS,key,crew=[],note=''}){if(!note&&window.__walkNote)note=window.__walkNote(key);const r=ROOMS[key],c=(COPY[isle]||{})[key]||{},I=ISLE[isle]||{name:''};
  (SEEN[isle]=SEEN[isle]||new Set()).add(key);
  const where=c.where||FLOOR[r.floor]||FLOOR[0],CAP=2,more=crew.length>CAP?crew.length-CAP:0;
  const row=(o,i)=>`<button data-p="${o.id}" class="${i>=CAP?'xtra':''}"><i style="background:${o.dot}"></i><span><b>${esc(o.name)}</b> <small>${esc(o.doing)}</small></span></button>`;
  return `<div class="rp">
- <div class="rp-a"><div class="rp-k">${esc(I.name)} · ${esc(where)}${note?' · '+esc(note):''}</div>
+ <div class="rp-a"><div class="rp-k">${esc(I.name)} · ${esc(where)}</div>
  <h2>${esc(r.name)}</h2>
  <p class="rp-line">${esc(c.line||r.blurb||'')}</p>
  ${c.get?`<p class="rp-get">${esc(c.get)}</p>`:''}
@@ -148,21 +184,25 @@ export function toWorld(isle,focus){if(window.parent!==window){parent.postMessag
 
 // call after every render of the card: styles it (the paper finish for both cards, the plaque layout when it holds one)
 // and wires the plaque's own buttons. The island colours come in as variables.
-export function wirePlaque(card,{isle}={}){ensureCSS();const I=ISLE[isle]||{},ac=I.ac||'#C98F2E',st=card.style;
+export function wirePlaque(card,{isle}={}){ensureCSS();if(isle)skin(isle);const I=ISLE[isle]||{},ac=I.ac||'#C98F2E',st=card.style;
  st.setProperty('--ac',ac);st.setProperty('--ac-t',mix('#FFF8EA',ac,.22));st.setProperty('--ac-40',mix('#FFF8EA',ac,.5));
  st.setProperty('--ac-d',mix(ac,'#1E1B16',.32));st.setProperty('--ac-ink',con(ac,'#1E1B16')>=con(ac,'#FFFFFF')?'#1E1B16':'#FFFFFF');
- const isP=!!card.querySelector('.rp');card.classList.toggle('plq',isP);card.classList.add('paper');if(!isP)return;
+ const isP=!!card.querySelector('.rp');card.classList.toggle('plq',isP);card.classList.add('paper');
+ // the island's walk (walk.js) adds the card's do-next button
+ if(window.__wkCard)window.__wkCard(card);if(!isP)return;
  const pl=card.querySelector('[data-plan]');if(pl)pl.onclick=()=>toWorld(isle,true);
  const mo=card.querySelector('[data-more]');if(mo)mo.onclick=()=>{card.querySelector('.crew').classList.add('all');mo.remove();};
  const h=card.querySelector('[data-here]');if(h)h.onclick=()=>{h.classList.remove('bump');void h.offsetWidth;h.classList.add('bump');};}
 
 let done=false;
 export function ensureCSS(){if(done)return;done=true;
- if(!document.querySelector('link[href*="Fraunces"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,600&display=swap';document.head.appendChild(l);}
+ // Thea's fonts (3 Dec): Literata for headings, Olivera (the island sign face, embedded by mocks.js) for kicker plates,
+ // Hanken Grotesk for buttons. display=block, so no Georgia or system face ever shows while they load.
+ if(!document.querySelector('link[href*="Literata"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,500&family=Hanken+Grotesk:wght@500;600;700;800&display=block';document.head.appendChild(l);}
  const s=document.createElement('style');s.textContent=`
 #card.paper{background:rgba(255,248,234,.96);-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:24px;overscroll-behavior:contain;box-shadow:0 0 0 1px rgba(120,90,40,.12),0 14px 34px rgba(60,40,10,.22)}
 #card.paper .chip{background:var(--ac);color:var(--ac-ink)}#card.paper .chip.live{background:#3E6B57;color:#fff}
-#card.paper .ch h2{font:600 27px/31px 'Fraunces',Georgia,serif;letter-spacing:-.02em}
+#card.paper .ch h2{font:600 27px/31px 'Literata',serif;letter-spacing:-.02em}
 #card.paper .foot button:not(.dark){background:#fff}#card.paper .foot button.dark{background:#262119;color:#FFFCF5}#card.paper .mock{min-width:0;max-width:100%;overflow:hidden;border-radius:14px}
 #card.paper .loop span:not(.on){background:none;box-shadow:none}
 #card.plq{top:auto;left:auto;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:300px;padding:18px 18px 16px;max-height:calc(100% - 32px)}
@@ -171,8 +211,8 @@ body:has(#card.plq:not([hidden])) div[style*="white-space:nowrap;pointer-events:
 .rp button{font-family:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .rp-x{position:absolute;top:-12px;right:-12px;width:44px;height:44px;border-radius:22px;background:none;display:flex;align-items:center;justify-content:center;color:#5B5348}
 .rp-x::before{content:"";position:absolute;inset:7px;border-radius:50%;background:rgba(60,40,10,.07)}.rp-x svg{position:relative}
-.rp-k{padding-right:34px;font:700 11px/14px 'Hanken Grotesk',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6E6454}
-.rp h2{margin:5px 30px 0 0;font:600 30px/34px 'Fraunces',Georgia,serif;letter-spacing:-.02em;color:#1E1B16}
+.rp-k{padding-right:34px;font:600 13px/16px 'Olivera','Literata',serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ac-d)}
+.rp h2{margin:5px 30px 0 0;font:600 30px/34px 'Literata',serif;letter-spacing:-.02em;color:#1E1B16}
 .rp-line{margin:6px 0 0;font:400 15px/20px 'Hanken Grotesk',sans-serif;color:#5B5348}
 .rp-get{margin:10px 0 0;padding-left:11px;box-shadow:inset 3px 0 0 var(--ac);font:600 15px/20px 'Hanken Grotesk',sans-serif;color:#1E1B16}
 .rp .crew{margin-top:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:4px}
@@ -180,13 +220,14 @@ body:has(#card.plq:not([hidden])) div[style*="white-space:nowrap;pointer-events:
 .rp .crew button[data-p]:active{background:rgba(60,40,10,.06)}
 .rp .crew button[data-p]>i{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px #fff,0 1px 3px rgba(60,40,10,.3)}
 .rp .crew button[data-p]>span{min-width:0;font:400 15px/19px 'Hanken Grotesk',sans-serif;color:#5B5348}
-#card.plq .crew b{display:inline;font-weight:700;font-size:16px;color:#1E1B16}#card.plq .crew small{display:inline;font:inherit;color:inherit}
+/* name on its own line, what they are doing under it, so "You" never reads "You Loves the VIP idea" */
+#card.plq .crew b{display:block;font-weight:700;font-size:16px;line-height:20px;color:#1E1B16}#card.plq .crew small{display:block;font:400 14px/18px 'Hanken Grotesk',sans-serif;color:inherit}
 #card.plq .crew button[data-p].xtra{display:none}#card.plq .crew.all button[data-p].xtra{display:flex}
 #card.plq .rp-more{grid-column:2;grid-row:2;align-self:center;min-width:44px;min-height:44px;padding:0 6px;background:none;box-shadow:none;border-radius:12px;display:flex;align-items:center;justify-content:center;font:700 15px 'Hanken Grotesk',sans-serif;color:var(--ac-d)}
 .rp-empty{margin:10px 0 0;font:400 14px/19px 'Hanken Grotesk',sans-serif;color:#6E6454}
 .rp-b{margin-top:14px}
 .fp{display:flex;flex-direction:column;gap:3px}
-.fp-cap{display:block;height:7px;margin:0 14px -1px;border-radius:5px 5px 0 0;background:var(--ac-40)}
+.fp-l{display:block;margin:0 0 3px;font:700 11px/14px 'Hanken Grotesk',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#7A6E5C}
 .fp-r{display:flex;gap:3px}
 .fp-r>*{min-width:40px;height:44px;display:flex;align-items:center;justify-content:center;gap:3px;padding:0 3px;border-radius:8px;background:var(--ac-t);font:600 11px/13px 'Hanken Grotesk',sans-serif;color:#4A4236;white-space:nowrap;overflow:hidden}
 .fp-r button:active{filter:brightness(.94)}

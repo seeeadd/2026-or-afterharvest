@@ -7,10 +7,10 @@
 // (coffered ceiling, crystal chandelier, lit bookcases, a green velvet sofa, red velvet chairs, a floral carpet).
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {rnd,canvas,woodTex,plasterTex,mat,geo,rbox,add,box} from './kit.js?v=1203031339';
-import * as PL from './plants.js?v=1203031339';
-import {tx,screenMat,chair,rug,pendant,BLACK,SCR} from './building.js?v=1203031339';
-import {cityWindow,bookStack,framed,hangingPlant,officeChair,macbook} from './planning_in.js?v=1203031339';
+import {rnd,canvas,woodTex,plasterTex,mat,geo,rbox,add,box} from './kit.js?v=1203061636';
+import * as PL from './plants.js?v=1203061636';
+import {tx,screenMat,chair,rug,pendant,BLACK,SCR} from './building.js?v=1203061636';
+import {cityWindow,bookStack,framed,hangingPlant,officeChair,macbook} from './planning_in.js?v=1203061636';
 
 export const W=30,D=11,F=4.6,BACK=-D/2,TOP=2*F;
 const SERIF="'Fraunces',Georgia,serif",BOD="'Bodoni Moda','Fraunces',serif";const DS=THREE.DoubleSide;

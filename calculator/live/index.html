@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Live stage"><meta name="theme-color" content="#F6F2F4"><link rel="manifest" href="manifest.webmanifest?v=1203031339?v=1203020521?v=1203014553?v=1203011309?v=1203004301?v=1203003252?v=1202131006?v=1202091507"><link rel="apple-touch-icon" href="../icon-180.png"><style>[hidden]{display:none!important}html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#c canvas{touch-action:none}</style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Live stage"><meta name="theme-color" content="#F6F2F4"><link rel="manifest" href="manifest.webmanifest?v=1203061636?v=1203032130?v=1203031339?v=1203020521?v=1203014553?v=1203011309?v=1203004301?v=1203003252?v=1202131006?v=1202091507"><link rel="apple-touch-icon" href="../icon-180.png"><style>[hidden]{display:none!important}html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#c canvas{touch-action:none}</style>
 <title>Live Stage</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700;800&display=swap">
 <style>:root{color-scheme:light}html,body{margin:0;height:100%;overflow:hidden;background:#F6F2F4;font-family:'Hanken Grotesk',system-ui,sans-serif}#c{position:fixed;inset:0}:root{--ink:#262119;--ink2:#58513F;--mute:#8C8273;--yolk:#C98F2E;--sage:#8A9068;--dusk:#B6AFC4;--rose:#C77E82;--crew:#3E6B57;--now:#C0391B}
@@ -28,11 +28,11 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .ch p.role{font-size:13px;color:#8C8273;margin:0 0 4px}.ch p.now{color:#262119;font-weight:700}
 .rooms{display:flex;flex-wrap:wrap;gap:6px}.rooms button{font-size:12.5px;font-weight:700;padding:8px 10px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px #EDE5D8;min-height:40px}
 .empty{font-size:13px;color:#8C8273;margin:0}
-#days{position:fixed;z-index:3;left:50%;transform:translateX(-50%);top:calc(16px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:4px;padding:5px;border-radius:20px;background:rgba(252,250,246,.82);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 10px 24px -12px rgba(38,33,25,.55)}
+#days{position:fixed;z-index:3;left:16px;top:calc(96px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:5px;border-radius:20px;background:rgba(252,250,246,.82);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 10px 24px -12px rgba(38,33,25,.55)}
 #days .lv{display:flex;align-items:center;gap:6px;padding:0 10px 0 8px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#B23A3A}#days .lv i{width:8px;height:8px;border-radius:50%;background:#E5483A;animation:lvb 1.4s steps(1) infinite}@keyframes lvb{50%{opacity:.25}}
 #days button{min-height:44px;padding:4px 12px;border-radius:15px;text-align:left;color:var(--ink2)}#days b{display:block;font-size:14px;line-height:17px;color:var(--ink)}#days small{display:block;font-size:11.5px;font-weight:600;line-height:14px;white-space:nowrap}
 #days button.on{background:var(--ink);color:rgba(255,255,255,.75)}#days button.on b{color:#fff}#days button.pin{box-shadow:inset 0 0 0 2px var(--yolk,#C98F2E)}
-@media (max-width:720px){#days{top:calc(72px + env(safe-area-inset-top,0px))}#days small{display:none}}
+#days .lv{padding:6px 10px 4px}body.wk-card #days small{display:none}body.wk-card #days button{min-height:36px}@media (max-width:720px){#days{top:auto;bottom:calc(70px + env(safe-area-inset-bottom,0px));flex-direction:row;align-items:center}#days small{display:none}}
 </style>
 <div id="c"></div>
 <div id="days"></div>
@@ -59,14 +59,17 @@ h.onclick=()=>{g.style.display='flex';};document.getElementById('fsclose').oncli
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {P,U,rnd,setup,canvas,grassTex,plasterTex,woodTex,mat,crystalMat,geo,rbox,add,box,blob,leafTree,crystalTree,meadow,glints,bake,collectRefs,lightBudget} from './kit.js?v=1203031339';
-import {CREW,makePerson,pose} from './people.js?v=1203031339';
-import {buildLive,ROOMS,F,D,W,TOP,YOU,audienceSpecs} from './live.js?v=1203031339';
-import {MOCK,ensureCSS,startTimecode} from './mocks.js?v=1203031339';
-import {plaque,wirePlaque,clearShot} from './roomcard.js?v=1203031339';
-import {buildCart} from './cart.js?v=1203031339';
-import * as PL from './plants.js?v=1203031339';
-import {buildGarden,stepGarden} from './garden.js?v=1203031339';
+import {P,U,rnd,setup,canvas,grassTex,plasterTex,woodTex,mat,crystalMat,geo,rbox,add,box,blob,leafTree,crystalTree,meadow,glints,bake,collectRefs,lightBudget} from './kit.js?v=1203061636';
+import {CREW,makePerson,pose} from './people.js?v=1203061636';
+import {buildLive,ROOMS,F,D,W,TOP,YOU,audienceSpecs} from './live.js?v=1203061636';
+import {MOCK,ensureCSS,startTimecode} from './mocks.js?v=1203061636';
+import {plaque,wirePlaque,clearShot} from './roomcard.js?v=1203061636';
+import {walkInit,walkEv} from './walk.js?v=1203061636';
+import {sayIt,placeBubble} from './talk.js?v=1203061636';
+import {turnShot} from './roomcard.js?v=1203061636';
+import {buildCart} from './cart.js?v=1203061636';
+import * as PL from './plants.js?v=1203061636';
+import {buildGarden,stepGarden} from './garden.js?v=1203061636';
 ensureCSS();await document.fonts.ready;
 const {R,scene,cam,comp,sun}=setup(document.getElementById('c'));
 sun.shadow.camera.left=-38;sun.shadow.camera.right=38;sun.shadow.camera.top=38;sun.shadow.camera.bottom=-38;sun.shadow.camera.far=160;sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set((navigator.maxTouchPoints||0)>1?2048:4096,(navigator.maxTouchPoints||0)>1?2048:4096);sun.position.set(-34,48,30);
@@ -138,16 +141,16 @@ function onPath(d){d=((d%qlen)+qlen)%qlen;for(let i=1;i<QP.length;i++){const [x0
 /* ============ the three days: everyone's beat follows the day the show is on ============ */
 const DAYN=['Day 1','Day 2','Day 3'],DAYT=['Teaching','The offer','Q&A and last call'];
 const BEATS={
- you:[['talk','Teaching Day 1','Here is where your first clients already are',null],['point','Shows the next step on Day 2','This is how we go further, together',null],['laugh','Answers questions on Day 3','Great question, Jo',null]],
- gus:[['type','Cuts between cameras'],['talk','Calls the offer slide','Offer slide in 3, 2, 1','otis'],['clap','Claps the last answer',null,'noor']],
- otis:[['type','Rides the sound levels'],['listen','Waits for the cue',null,'gus'],['laugh','Laughs at the chat',null,'kofi']],
- kofi:[['type','Runs a last test payment'],['wave','Sees the first new buyer','New buyer!','noor'],['type','Watches the last-day payments']],
- noor:[['think','Times each part of Day 1'],['talk','Notes for tomorrow','Shorter intro tomorrow','gus'],['clap','Claps the finish',null,'gus']],
- suki:[['talk','Counts you in','Live in 5, 4, 3','you'],['point','Cues the offer slide',null,'you'],['clap','Cheers from the side',null,'you']],
- bodhi:[['film','Swings the jib over the room'],['film','Pushes in slowly on the slide'],['laugh','Laughs at a question',null,'you']],
- clem:[['type','Posts the Day 1 worksheet link'],['type','Posts the program page link'],['laugh','Laughs at a comment',null,'ines']],
+ you:[['talk','Teaches the first day','Here’s where your first clients hide!',null],['point','Shows the next step together','Let’s go further, together!',null],['laugh','Answers questions live','Great question, Jo!',null]],
+ gus:[['type','Cuts between cameras'],['talk','Calls the offer slide','Offer slide, standing by!','otis'],['clap','Claps the last answer','Nailed that answer!','noor']],
+ otis:[['type','Rides the sound levels'],['listen','Waits for the sound cue',null,'gus'],['laugh','Laughs at the chat','Chat is on fire!','kofi']],
+ kofi:[['type','Runs a last test payment'],['wave','Sees the first new buyer','New buyer! Hooray!','noor'],['type','Watches the payments roll in']],
+ noor:[['think','Times each part of the day'],['talk','Notes changes for tomorrow','Shorter intro tomorrow!','gus'],['clap','Claps the finish','What a show!','gus']],
+ suki:[['talk','Counts you in','Mic’s hot, you’re on!','you'],['point','Cues the offer slide',null,'you'],['clap','Cheers from the side','You nailed it!','you']],
+ bodhi:[['film','Swings the jib over the room'],['film','Pushes in on the slide'],['laugh','Laughs at a question','Ha! Good one!','you']],
+ clem:[['type','Posts the worksheet link'],['type','Posts the program page link'],['laugh','Laughs at a chat comment','That comment made my day!','ines']],
  ines:[['type','Answers questions in chat'],['talk','Reads a question out','Can I join later?','clem'],['type','Saves questions for the Q&A']],
- pip:[['drink','Tea before your next session'],['think','Notes on what landed today'],['laugh','Watches the Q&A on the monitor']]};
+ pip:[['drink','Sips tea before the next session'],['think','Notes what landed today'],['laugh','Watches the Q&A on the monitor']]};
 const WORK={you:'zoom',gus:'zoom',otis:'zoom',kofi:'pings',noor:'plan',suki:'run',bodhi:'video',clem:'chat',ines:'chat',pip:'slide'};
 const BEAT=7;let pinned=null;
 const dayAt=t=>pinned??Math.floor(t/BEAT)%3;
@@ -208,11 +211,11 @@ function shotFor(o){const q=o.p.position,y=q.y,style=o.sp.shot;let t,c;
  else if(style==='sofa'){t=[q.x-.3,y+1.0,q.z];c=[q.x-4.6,y+2.3,q.z+3.4];}
  else{t=[q.x,y+1.2,q.z];c=[q.x-1.6,y+2.0,q.z+5.4];}
  return side(B.localToWorld(new THREE.Vector3(...t)),B.localToWorld(new THREE.Vector3(...c)));}
-function selectPerson(o){sel=o;selRoom=null;lastKey='';FOV_T=38;const [t,p]=clearShot(scene,...shotFor(o),{from:o.p.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0,1.35,0)),skip:people.map(q=>q.p)});flyTo(t,p,1000,38);o.react=performance.now()/1000;renderCard();}
-function selectRoom(k){sel=null;selRoom=k;lastKey='';const r=ROOMS[k],mx=(r.x0+r.x1)/2,y=r.floor*F;const big=k==='stage';
+function selectPerson(o){sel=o;walkEv('person',o.sp&&o.sp.room);selRoom=null;lastKey='';FOV_T=38;const [t,p]=clearShot(scene,...shotFor(o),{from:o.p.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0,1.35,0)),who:o.p,skip:people.map(q=>q.p)});flyTo(t,p,1000,38);o.react=performance.now()/1000;renderCard();}
+function selectRoom(k){sel=null;walkEv('room',k);selRoom=k;lastKey='';const r=ROOMS[k],mx=(r.x0+r.x1)/2,y=r.floor*F;const big=k==='stage';
  const ground=!big&&r.floor===0;const tw=B.localToWorld(new THREE.Vector3(mx,y+(big?2.0:1.5),big?-1.8:-1.4)),cw=B.localToWorld(new THREE.Vector3(mx-(big?2.5:1.2),y+(big?8.4:ground?3.0:4.2),big?17:ground?7.6:12.5));
  FOV_T=30;const [a,b]=innerWidth>innerHeight?side(tw,cw):(()=>{const hh=cw.distanceTo(tw)*Math.tan(30*Math.PI/360);tw.y-=hh*.3;cw.y-=hh*.3;return [tw,cw];})();flyTo(a,b,1000,30);renderCard();}
-function back(){sel=null;selRoom=null;bubble.hidden=true;flyTo(HOME.t.clone(),HOME.p.clone());renderCard();}
+function back(){sel=null;walkEv('back');selRoom=null;bubble.hidden=true;flyTo(HOME.t.clone(),HOME.p.clone());renderCard();}
 
 /* ============ taps ============ */
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let down=null;
@@ -239,6 +242,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/
  people.forEach((o,i)=>{const b=nowOf(o,t);let m=b[0];if(o.react&&t-o.react<1.4&&!['type','film'].includes(m))m='wave';
   const seat=o.sp.seat!=null;let want=o.sp.ry;const lid=b[3];
   if(lid){const lp=lookPoint(lid);want=Math.atan2(lp.x-o.p.position.x,lp.z-o.p.position.z);if(seat){let dd=((want-o.sp.ry+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;want=o.sp.ry+Math.max(-1,Math.min(1,dd));}}
+  if(o===sel&&!seat){const lc=B.worldToLocal(cam.position.clone()),ca=Math.atan2(lc.x-o.p.position.x,lc.z-o.p.position.z);let ee=((want-ca+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;want=ca+Math.max(-.6,Math.min(.6,ee));}
   o.p.rotation.y=lerpAng(o.p.rotation.y,want,dt*3);
   if(seat&&!SEATED_OK.includes(m))m='sit';
   pose(o.p,t,m,{seat,seatH:o.sp.seat});
@@ -253,7 +257,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/
  stepGarden(GARDEN,t);
  walkers.forEach(w=>{const [x,z,ry]=onPath(w.d+t*.9);w.p.position.set(x,.08,z);w.p.rotation.y=lerpAng(w.p.rotation.y,ry,dt*6);const dd=((w.d+t*.9)%qlen+qlen)%qlen;w.p.visible=dd<qlen-.4&&dd>.3;pose(w.p,t,'walk');});
  if(sel){const b=nowOf(sel,t);const key=b[1];if(key!==lastKey){lastKey=key;const p=card.querySelector('.ch .now');if(p)p.textContent=b[1];}
-  bubble.hidden=false;bubble.className='bubble'+(b[2]?' say':'');bubble.textContent=b[2]?'“'+b[2]+'”':b[1];wv.copy(sel.p.position);wv.y+=sel.sp.seat!=null?2.05:2.5;B.localToWorld(wv);place(bubble,wv);}
+  bubble.hidden=false;sayIt(bubble,b,'live');wv.copy(sel.p.position);wv.y+=sel.sp.seat!=null?2.05:2.5;B.localToWorld(wv);placeBubble(bubble,wv,cam);}
  else if(selRoom){const key=people.map(o=>nowOf(o,t)[1]).join();if(key!==lastKey){lastKey=key;card.querySelectorAll('.crew button').forEach(btn=>{const o=byId[btn.dataset.p];if(o)btn.querySelector('small').textContent=nowOf(o,t)[1];});card.querySelectorAll('.kick .chip').forEach(c=>c.textContent=DAYN[d]);}}
  // the show: moving heads sweep, the marquee bulbs chase, the mast blinks, the dish turns, the jib swings
  const camStage=cam.position.distanceTo(B.localToWorld(wv.set(-6,2,-1)))<14;A.beams.forEach(b=>{b.beam.material.opacity+=((camStage?.012:.045)-b.beam.material.opacity)*.08;b.head.rotation.x=Math.sin(t*.55+b.ph)*.45-.15;b.head.rotation.z=Math.cos(t*.42+b.ph*1.3)*.4;});
@@ -265,6 +269,6 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/
  comp.render();requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
 addEventListener('resize',()=>{if(sel)selectPerson(sel);});
-window.__cam=cam;window.__ctl=ctl;window.__sel=o=>selectPerson(typeof o==='string'?byId[o]:o);window.__room=selectRoom;window.__people=people;window.__day=x=>{pinned=x;ledDay=-1;};window.ready=1;
+window.__cam=cam;window.__ctl=ctl;window.__sel=o=>selectPerson(typeof o==='string'?byId[o]:o);window.__room=selectRoom;window.__people=people;walkInit({isle:'live',ROOMS,go:selectRoom,people});window.__day=x=>{pinned=x;ledDay=-1;};window.ready=1;
 </script>
 <a id="wback" href="../world/index.html" onclick="if(window.parent!==window){parent.postMessage({leaveIsland:1,home:1},'*');return false;}" style="position:fixed;left:calc(16px + env(safe-area-inset-left,0px));top:calc(16px + env(safe-area-inset-top,0px));z-index:6;display:flex;align-items:center;gap:7px;height:48px;padding:0 18px 0 14px;border-radius:24px;background:#262119;color:#FFFCF5;font:800 14px 'Hanken Grotesk',system-ui,sans-serif;text-decoration:none;box-shadow:0 12px 30px -10px rgba(20,16,10,.6)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>All islands</a><script>(function(){var w=document.getElementById("wback"),x=16;["fsbtn","hsbtn"].forEach(function(id){var b=document.getElementById(id);if(b&&!b.hidden&&getComputedStyle(b).display!=="none")x+=56;});w.style.left="calc("+x+"px + env(safe-area-inset-left,0px))";})();</script></body></html>

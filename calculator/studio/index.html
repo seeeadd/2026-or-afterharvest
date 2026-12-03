@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Launch island"><meta name="theme-color" content="#F6F2F4"><link rel="manifest" href="manifest.webmanifest?v=1203031339?v=1203020521?v=1203014553?v=1203011309?v=1203004301?v=1203003252?v=1202131006?v=1202091507"><link rel="apple-touch-icon" href="../icon-180.png"><style>[hidden]{display:none!important}html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#c canvas{touch-action:none}</style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Launch island"><meta name="theme-color" content="#F6F2F4"><link rel="manifest" href="manifest.webmanifest?v=1203061636?v=1203032130?v=1203031339?v=1203020521?v=1203014553?v=1203011309?v=1203004301?v=1203003252?v=1202131006?v=1202091507"><link rel="apple-touch-icon" href="../icon-180.png"><style>[hidden]{display:none!important}html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#c canvas{touch-action:none}</style>
 <title>Content Studio</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700;800&display=swap">
 <style>:root{color-scheme:light}html,body{margin:0;height:100%;overflow:hidden;background:#F6F2F4;font-family:'Hanken Grotesk',system-ui,sans-serif}#c{position:fixed;inset:0}:root{--ink:#262119;--ink2:#58513F;--mute:#8C8273;--yolk:#C98F2E;--sage:#8A9068;--dusk:#B6AFC4;--rose:#C77E82;--crew:#3E6B57;--now:#C0391B}
@@ -53,14 +53,17 @@ h.onclick=()=>{g.style.display='flex';};document.getElementById('fsclose').oncli
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {P,U,rnd,setup,canvas,grassTex,plasterTex,woodTex,mat,crystalMat,geo,rbox,add,box,blob,leafTree,crystalTree,meadow,glints,bake,collectRefs,lightBudget} from './kit.js?v=1203031339';
-import {CREW,makePerson,pose} from './people.js?v=1203031339';
-import {buildStudio,ROOMS,F,D,W} from './building.js?v=1203031339';
-import {buildWing,stepWing,WROOMS,car} from './studio_wing.js?v=1203031339';
-import {renovateMain} from './studio_reno.js?v=1203031339';
-import * as PL from './plants.js?v=1203031339';
-import {MOCK,ensureCSS,startTimecode} from './mocks.js?v=1203031339';
-import {plaque,wirePlaque,clearShot} from './roomcard.js?v=1203031339';
+import {P,U,rnd,setup,canvas,grassTex,plasterTex,woodTex,mat,crystalMat,geo,rbox,add,box,blob,leafTree,crystalTree,meadow,glints,bake,collectRefs,lightBudget} from './kit.js?v=1203061636';
+import {CREW,makePerson,pose} from './people.js?v=1203061636';
+import {buildStudio,ROOMS,F,D,W} from './building.js?v=1203061636';
+import {buildWing,stepWing,WROOMS,car} from './studio_wing.js?v=1203061636';
+import {renovateMain} from './studio_reno.js?v=1203061636';
+import * as PL from './plants.js?v=1203061636';
+import {MOCK,ensureCSS,startTimecode} from './mocks.js?v=1203061636';
+import {plaque,wirePlaque,clearShot} from './roomcard.js?v=1203061636';
+import {walkInit,walkEv} from './walk.js?v=1203061636';
+import {sayIt,placeBubble} from './talk.js?v=1203061636';
+import {turnShot} from './roomcard.js?v=1203061636';
 ensureCSS();await document.fonts.ready;
 const {R,scene,cam,comp,sun}=setup(document.getElementById('c'));
 sun.shadow.camera.left=-38;sun.shadow.camera.right=38;sun.shadow.camera.top=38;sun.shadow.camera.bottom=-38;sun.shadow.camera.far=160;sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set((navigator.maxTouchPoints||0)>1?2048:4096,(navigator.maxTouchPoints||0)>1?2048:4096);sun.position.set(-34,48,30);
@@ -142,31 +145,31 @@ for(const s of [...CREW,...WCREW]){const sp=A.spots[s.id];const p=makePerson(s);
 // what everyone does: three beats per room, on a loop, so people work, turn to each other, talk and laugh (draft copy for Sean)
 const CALL=new THREE.Vector3(-14.6,F+1.9,-1.6);
 const BEATS={
- bodhi:[['film','Filming a test take'],['laugh','Cracks up behind the camera','Cut!','suki'],['talk','Asks for one more take','One more, a bit slower','suki']],
- otis:[['idle','Adjusting the key light'],['clap','Claps the take','Marker!','suki'],['point','Points the softbox down a little',null,'suki']],
- suki:[['talk','Standing in for the light check','Is this my good side?','bodhi'],['laugh','Laughs at the blooper',null,'bodhi'],['sit','Holds still for the light']],
- kofi:[['type','Testing your checkout'],['listen','Listens to Dash',null,'dash'],['wave','The test passes','Yes!','dash']],
- dash:[['type','Building your sign-up page'],['point','Shows Kofi the new form','One field less now','kofi'],['laugh','Celebrates the clean test',null,'kofi']],
- pip:[['type','Building your Day 1 slides'],['talk','Shows the guest expert the outline','Does this order work?','call'],['laugh','Laughs with the call',null,'call']],
- lotte:[['type','Turning your outline into slides'],['listen','Listens to the guest expert',null,'call'],['laugh','Laughs with the call',null,'call']],
- wren:[['type','Writing your invite email'],['talk','Reads the subject line out loud','Come and learn how to find your first clients','ines'],['laugh','Laughs at Ines',null,'ines']],
- ines:[['type','Designing the email in your colours'],['listen','Listens to Wren',null,'wren'],['talk','Jokes about the length','Shorter, or phones cut it','wren']],
- clem:[['type','Planning the reminder emails'],['listen','Listens to Wren',null,'wren'],['drink','Coffee, then back to it']],
- noor:[['write','Mapping the launch on the wall'],['talk','Walks the team through Day 2','Day 2 is where the offer lands','remy'],['point','Points at the cart week']],
- remy:[['type','Reading what your buyers say'],['listen','Listens to Noor',null,'noor'],['clap','Likes the plan',null,'noor']],
- rocco:[['think','Checking the price options'],['listen','Listens to Noor',null,'noor'],['talk','Suggests a payment plan','Pay in full, or in three','noor']],
- juno:[['talk','Films a hook for your launch','Wait for the last tip!'],['laugh','Watches the take back'],['point','Swaps the backdrop colour']],
- tia:[['wave','Welcomes a guest','Coffee while you wait?'],['type','Books the filming room'],['talk','Calls up to Zed','Your oat latte is ready','zed']],
- mika:[['type','Designing your thumbnails'],['point','Pins a new version up'],['think','Picks the colour that pops']],
- zed:[['type','Answers comments between rounds'],['laugh','Wins the round'],['talk','Reads a comment out','Someone asked about the replays','tia']]};
+ bodhi:[['film','Films the intro take'],['laugh','Cracks up at a blooper','Cut! Sorry, I snorted!','suki'],['talk','Asks for another intro take','Once more, a bit slower?','suki']],
+ otis:[['idle','Adjusts the key light'],['clap','Claps the intro take','Marker, please!','suki'],['point','Tilts the softbox down',null,'suki']],
+ suki:[['talk','Stands in for the light check','Is this my good side?','bodhi'],['laugh','Laughs at the blooper','I blame the lighting!','bodhi'],['sit','Holds still for the light']],
+ kofi:[['type','Tests your checkout page'],['listen','Hears Dash’s form change',null,'dash'],['wave','Passes the checkout test','Green light, Dash!','dash']],
+ dash:[['type','Builds your sign-up page'],['point','Shows Kofi the new form','Look, a lighter form!','kofi'],['laugh','Cheers the clean test','Not a single error!','kofi']],
+ pip:[['type','Builds your first-day slides'],['talk','Shows the guest the outline','Does this order work?','call'],['laugh','Laughs with the guest expert','Slides survived the call!','call']],
+ lotte:[['type','Turns your outline into slides'],['listen','Hears the guest’s notes',null,'call'],['laugh','Laughs with the guest expert','Slide fixed, promise!','call']],
+ wren:[['type','Writes your invite email'],['talk','Reads the subject line aloud','Come find your first clients!','ines'],['laugh','Laughs at Ines’s joke','Ha! Keep that one!','ines']],
+ ines:[['type','Designs the email in your colours'],['listen','Hears the subject line',null,'wren'],['talk','Jokes about email length','Shorter, or phones cut it!','wren']],
+ clem:[['type','Plans the reminder emails'],['listen','Hears the invite subject line',null,'wren'],['drink','Sips coffee between reminders']],
+ noor:[['write','Maps the launch on the wall'],['talk','Walks through the offer day','The offer lands mid-launch!','remy'],['point','Points at the cart week']],
+ remy:[['type','Reads what your buyers say'],['listen','Hears the offer-day plan',null,'noor'],['clap','Likes the launch plan','Buyers will love this!','noor']],
+ rocco:[['think','Checks the price options'],['listen','Hears the launch plan',null,'noor'],['talk','Suggests a payment plan','Pay in full, or in parts?','noor']],
+ juno:[['talk','Films a hook for your reel','Stay for the last tip!'],['laugh','Watches the take back'],['point','Swaps the backdrop colour']],
+ tia:[['wave','Welcomes a guest','Coffee while you wait?'],['type','Books the filming room'],['talk','Calls out Zed’s coffee order','Your oat latte is ready!','zed']],
+ mika:[['type','Designs your thumbnails'],['point','Pins a new thumbnail up'],['think','Picks the colour that pops']],
+ zed:[['type','Answers comments between rounds'],['laugh','Wins the game round'],['talk','Reads a comment out','Someone asked about replays!','tia']]};
 const WORK={pip:'slide',lotte:'slide',wren:'mail',ines:'mail',clem:'list',kofi:'checkout',dash:'web',noor:'plan',remy:'plan',rocco:'sheet',bodhi:'video',otis:'video',suki:'run',gus:'run',juno:'video',tia:'run',mika:'slide',zed:'mail'};
 const BEAT=5.5,ROOM_OFF={film:0,tech:1.8,slides:3.1,email:.7,strategy:2.4,lounge:0,reels:1.2,cafe:2.9,design:.4,games:3.6};
 const beatIx=(o,t)=>Math.floor((t+ROOM_OFF[o.sp.room])/BEAT)%3;
 // Gus walks between rooms and stops to check in
-const GPATH=[{x:.4,z:-3.5,stop:4.5,ry:Math.PI,mode:'drink',cap:'Coffee before the next check-in'},{x:.4,z:3.2},{x:-5.6,z:3.2,stop:4.5,ry:-Math.PI/2,mode:'talk',cap:'Checks in on the filming',say:'How is the intro going?'},{x:.4,z:3.2},{x:5.4,z:3.2,stop:4.5,ry:Math.PI/2,mode:'talk',cap:'Checks in on the tech lab',say:'Is checkout ready?'},{x:.4,z:3.2},{x:-1.4,z:-.4,stop:4,ry:0,mode:'wave',cap:'Says hi to the team',say:'Morning, team!'},{x:.4,z:.6}];
+const GPATH=[{x:.4,z:-3.5,stop:4.5,ry:Math.PI,mode:'drink',cap:'Sips coffee between check-ins'},{x:.4,z:3.2},{x:-5.6,z:3.2,stop:4.5,ry:-Math.PI/2,mode:'talk',cap:'Checks in on the filming',say:'How’s the intro looking?'},{x:.4,z:3.2},{x:5.4,z:3.2,stop:4.5,ry:Math.PI/2,mode:'talk',cap:'Checks in on the pages lab',say:'Checkout behaving yet?'},{x:.4,z:3.2},{x:-1.4,z:-.4,stop:4,ry:0,mode:'wave',cap:'Says hi to the team',say:'Morning, team! Who needs coffee?'},{x:.4,z:.6}];
 const gusState={i:0,t:0,dwell:0};const gus=byId.gus;gus.p.position.set(GPATH[0].x,0,GPATH[0].z);
 function stepGus(dt){const g=gus.p,cur=GPATH[gusState.i];if(gusState.dwell>0){gusState.dwell-=dt;g.rotation.y=lerpAng(g.rotation.y,cur.ry,dt*4);gus.now=cur;return;}
- const nx=GPATH[(gusState.i+1)%GPATH.length],dx=nx.x-g.position.x,dz=nx.z-g.position.z,d=Math.hypot(dx,dz);gus.now={mode:'walk',cap:'Walking to the next room'};
+ const nx=GPATH[(gusState.i+1)%GPATH.length],dx=nx.x-g.position.x,dz=nx.z-g.position.z,d=Math.hypot(dx,dz);gus.now={mode:'walk',cap:'Walks to the next room'};
  if(d<.05){gusState.i=(gusState.i+1)%GPATH.length;if(GPATH[gusState.i].stop)gusState.dwell=GPATH[gusState.i].stop;return;}
  const st=Math.min(d,1.5*dt);g.position.x+=dx/d*st;g.position.z+=dz/d*st;g.rotation.y=lerpAng(g.rotation.y,Math.atan2(dx,dz),dt*8);}
 function lerpAng(a,b,k){let d=((b-a+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;return a+d*Math.min(1,k);}
@@ -185,10 +188,10 @@ let sel=null,selRoom=null,follow=false,lastKey='';
 function renderCard(){if(!sel&&!selRoom){card.hidden=true;return;}card.hidden=false;const t=performance.now()/1000;
  if(selRoom){const r=ROOMS[selRoom];const ps=people.filter(o=>o.sp.room===selRoom||(o.id==='gus'&&selRoom==='lounge'));
   card.innerHTML=plaque({isle:'studio',ROOMS,key:selRoom,crew:ps.map(o=>({id:o.id,name:o.spec.name,dot:dot(o.spec),doing:nowOf(o,t)[1]}))});}
- else{const o=sel,s=o.spec,b=nowOf(o,t);const S=o.id==='gus'?[[ 'walk','Walks between the rooms'],['talk','Checks in on each team'],['drink','Coffee by the kitchen']]:BEATS[o.id];const ix=o.id==='gus'?-1:beatIx(o,t);
+ else{const o=sel,s=o.spec,b=nowOf(o,t);const S=o.id==='gus'?[[ 'walk','Walks between the rooms'],['talk','Checks in on each team'],['drink','Sips coffee in the kitchen']]:BEATS[o.id];const ix=o.id==='gus'?-1:beatIx(o,t);
   card.innerHTML=`<div class="ch"><div><div class="kick"><span class="chip live">Working now</span>${esc(ROOMS[o.sp.room].name)}</div><h2>${esc(s.name)}</h2><p class="role">${esc(s.role)}</p><p class="now">${esc(b[1])}</p></div><button class="x" data-x aria-label="Close">${X}</button></div>
   <div class="mock">${MOCK[WORK[o.id]]()}</div>
-  <div class="k">On a loop</div><div class="loop">${S.map((sc,i)=>`<span class="${i===ix?'on':''}">${esc(sc[1])}</span>`).join('')}</div>
+  <div class="k">Their day</div><div class="loop">${S.map((sc,i)=>`<span class="${i===ix?'on':''}">${esc(sc[1])}</span>`).join('')}</div>
   <div class="foot"><button data-room="${o.sp.room}">‹ ${esc(ROOMS[o.sp.room].name)}</button><button class="dark" data-next>Next: ${esc(people[(people.indexOf(o)+1)%people.length].spec.name)} ›</button></div>`;}
  card.querySelector('[data-x]').onclick=back;wirePlaque(card,{isle:'studio',onClose:()=>{sel=null;selRoom=null;bubble.hidden=true;renderCard();}});startTimecode(card);
  card.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>selectPerson(byId[b.dataset.p]));
@@ -211,12 +214,12 @@ function shotFor(o){const q=o.p.position,y=q.y,style=o.sp.shot;let t,c;
  if(wide()){const half=d*Math.tan(cam.fov*Math.PI/360)*cam.aspect,sh=half*(Math.min(420,innerWidth*.42)/innerWidth);tw.addScaledVector(right,sh);cw.addScaledVector(right,sh);}
  else{const hh=d*Math.tan(cam.fov*Math.PI/360);tw.y-=hh*.45;cw.y-=hh*.45;}
  return [tw,cw];}
-function selectPerson(o){sel=o;selRoom=null;lastKey='';const [t,p]=clearShot(scene,...shotFor(o),{from:o.p.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0,1.35,0)),skip:people.map(q=>q.p)});flyTo(t,p);follow=o.id==='gus';o.react=performance.now()/1000;renderCard();}
-function selectRoom(k){sel=null;selRoom=k;follow=false;lastKey='';const r=ROOMS[k],mx=(r.x0+r.x1)/2,y=r.floor*F;const tw=B.localToWorld(r.cam?new THREE.Vector3(r.cam.t[0],y+r.cam.t[1],r.cam.t[2]):new THREE.Vector3(mx,y+1.7,-1.6)),cw=B.localToWorld(r.cam?new THREE.Vector3(r.cam.c[0],y+r.cam.c[1],r.cam.c[2]):new THREE.Vector3(mx-1.5,y+4.2,13.5));
+function selectPerson(o){sel=o;walkEv('person',o.sp&&o.sp.room);selRoom=null;lastKey='';const [t,p]=clearShot(scene,...shotFor(o),{from:o.p.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0,1.35,0)),who:o.p,skip:people.map(q=>q.p)});flyTo(t,p);follow=o.id==='gus';o.react=performance.now()/1000;renderCard();}
+function selectRoom(k){sel=null;walkEv('room',k);selRoom=k;follow=false;lastKey='';const r=ROOMS[k],mx=(r.x0+r.x1)/2,y=r.floor*F;const tw=B.localToWorld(r.cam?new THREE.Vector3(r.cam.t[0],y+r.cam.t[1],r.cam.t[2]):new THREE.Vector3(mx,y+1.7,-1.6)),cw=B.localToWorld(r.cam?new THREE.Vector3(r.cam.c[0],y+r.cam.c[1],r.cam.c[2]):new THREE.Vector3(mx-1.5,y+4.2,13.5));
  if(wide()&&innerWidth>innerHeight){const dir=cw.clone().sub(tw).normalize(),right=new THREE.Vector3().crossVectors(new THREE.Vector3(0,1,0),dir).normalize(),half=cw.distanceTo(tw)*Math.tan(cam.fov*Math.PI/360)*cam.aspect,sh=half*(Math.min(420,innerWidth*.42)/innerWidth);tw.addScaledVector(right,sh);cw.addScaledVector(right,sh);}
  else{const hh=cw.distanceTo(tw)*Math.tan(cam.fov*Math.PI/360);tw.y-=hh*.3;cw.y-=hh*.3;}
  flyTo(tw,cw);renderCard();}
-function back(){sel=null;selRoom=null;follow=false;bubble.hidden=true;flyTo(HOME.t.clone(),HOME.p.clone());renderCard();}
+function back(){sel=null;walkEv('back');selRoom=null;follow=false;bubble.hidden=true;flyTo(HOME.t.clone(),HOME.p.clone());renderCard();}
 
 /* ============ taps ============ */
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let down=null;
@@ -235,7 +238,7 @@ const v=new THREE.Vector3(),wv=new THREE.Vector3();let last=performance.now();
 function place(el,w){v.copy(w).project(cam);const vis=v.z<1&&v.x>-1.05&&v.x<1.05&&v.y>-1.05&&v.y<1.05;el.style.display=vis?'':'none';el.style.transform=`translate(${((v.x*.5+.5)*innerWidth).toFixed(1)}px,${((-v.y*.5+.5)*innerHeight).toFixed(1)}px) translate(-50%,-100%)`;return vis;}
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;U.time.value=t;
  if(fly){const k=Math.min(1,(now-fly.t0)/fly.ms),e=ease(k);ctl.target.lerpVectors(fly.ft,fly.tt,e);cam.position.lerpVectors(fly.fp,fly.tp,e);if(k>=1)fly=null;}
- else if(follow&&sel){const [tw,cw]=shotFor(sel);ctl.target.lerp(tw,.06);cam.position.lerp(cw,.06);}
+ else if(follow&&sel){const [tw,cw]=turnShot(shotFor(sel),sel.p);ctl.target.lerp(tw,.06);cam.position.lerp(cw,.06);}
  ctl.update();
  shards.forEach(s=>{s.position.y+=Math.sin(t+s.userData.f)*.004;s.rotation.y+=.004;});
  stepGus(dt);
@@ -243,18 +246,18 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/
  people.forEach((o,i)=>{const b=nowOf(o,t);let m=b[0];if(o.react&&t-o.react<1.4&&m!=='type')m='wave';
   const seat=o.sp.seat!=null,stand=!!o.sp.stand;
   // turn toward whoever they talk to (desk people turn their chair a little; standing people turn fully)
-  if(o.id!=='gus'){let want=o.sp.ry;const lid=b[3];if(lid){const lp=lookPoint(lid);want=Math.atan2(lp.x-o.p.position.x,lp.z-o.p.position.z);if(seat){let d=((want-o.sp.ry+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;want=o.sp.ry+Math.max(-1,Math.min(1,d));}}o.p.rotation.y=lerpAng(o.p.rotation.y,want,dt*3);}
+  if(o.id!=='gus'){let want=o.sp.ry;const lid=b[3];if(lid){const lp=lookPoint(lid);want=Math.atan2(lp.x-o.p.position.x,lp.z-o.p.position.z);if(seat){let d=((want-o.sp.ry+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;want=o.sp.ry+Math.max(-1,Math.min(1,d));}}if(o===sel&&!seat){const lc=B.worldToLocal(cam.position.clone()),ca=Math.atan2(lc.x-o.p.position.x,lc.z-o.p.position.z);let e=((want-ca+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;want=ca+Math.max(-.6,Math.min(.6,e));}o.p.rotation.y=lerpAng(o.p.rotation.y,want,dt*3);}
   if(seat&&!['type','sit'].includes(m)&&m!=='talk'&&m!=='listen'&&m!=='laugh'&&m!=='clap'&&m!=='think'&&m!=='drink'&&m!=='wave'&&m!=='point')m='sit';
   pose(o.p,t,m,{seat,seatH:o.sp.seat,stand});
   wv.copy(o.p.position);wv.y+=seat?1.75:2.2;B.localToWorld(wv);const pd=cam.position.distanceTo(wv);
   const show=o!==sel&&(pd<26||selRoom===o.sp.room);if(show)place(tags[i],wv);else tags[i].style.display='none';tags[i].classList.toggle('on',o===sel);});
  if(sel){const b=nowOf(sel,t);const key=b[1];if(key!==lastKey){lastKey=key;const p=card.querySelector('.ch .now');if(p)p.textContent=b[1];const ix=sel.id==='gus'?-1:beatIx(sel,t);card.querySelectorAll('.loop span').forEach((e,k)=>e.classList.toggle('on',k===ix));}
-  bubble.hidden=false;bubble.className='bubble'+(b[2]?' say':'');bubble.textContent=b[2]?'“'+b[2]+'”':b[1];wv.copy(sel.p.position);wv.y+=sel.sp.seat!=null?2.05:2.5;B.localToWorld(wv);place(bubble,wv);}
+  bubble.hidden=false;sayIt(bubble,b,'studio');wv.copy(sel.p.position);wv.y+=sel.sp.seat!=null?2.05:2.5;B.localToWorld(wv);placeBubble(bubble,wv,cam);}
  else if(selRoom){const key=people.map(o=>nowOf(o,t)[1]).join();if(key!==lastKey){lastKey=key;card.querySelectorAll('.crew button').forEach(btn=>{const o=byId[btn.dataset.p];if(o)btn.querySelector('small').textContent=nowOf(o,t)[1];});}}
  stepWing(A,t);if(A.cam1&&A.cam1.userData.red)A.cam1.userData.red.visible=Math.sin(t*4)>0;if(A.leds)A.leds.forEach((l,i)=>l.visible=Math.sin(t*(3+i%5)+i)>-.2);glint(t);
  comp.render();requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
 addEventListener('resize',()=>{if(sel)selectPerson(sel);});
-window.__cam=cam;window.__ctl=ctl;window.__sel=o=>selectPerson(typeof o==='string'?byId[o]:o);window.__room=selectRoom;window.__people=people;window.ready=1;
+window.__cam=cam;window.__ctl=ctl;window.__sel=o=>selectPerson(typeof o==='string'?byId[o]:o);window.__room=selectRoom;window.__people=people;walkInit({isle:'studio',ROOMS,go:selectRoom,people});window.ready=1;
 </script>
 <a id="wback" href="../world/index.html" onclick="if(window.parent!==window){parent.postMessage({leaveIsland:1,home:1},'*');return false;}" style="position:fixed;left:calc(16px + env(safe-area-inset-left,0px));top:calc(16px + env(safe-area-inset-top,0px));z-index:6;display:flex;align-items:center;gap:7px;height:48px;padding:0 18px 0 14px;border-radius:24px;background:#262119;color:#FFFCF5;font:800 14px 'Hanken Grotesk',system-ui,sans-serif;text-decoration:none;box-shadow:0 12px 30px -10px rgba(20,16,10,.6)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>All islands</a><script>(function(){var w=document.getElementById("wback"),x=16;["fsbtn","hsbtn"].forEach(function(id){var b=document.getElementById(id);if(b&&!b.hidden&&getComputedStyle(b).display!=="none")x+=56;});w.style.left="calc("+x+"px + env(safe-area-inset-left,0px))";})();</script></body></html>

@@ -74,16 +74,17 @@ sheet:()=>`<div class="mk mk-rocco"><div class="tb"><b>Price options</b><span>Dr
  <div class="pc a"><b>Pay in full</b><div class="slot">$<i class="caret"></i></div><small>One payment</small><p><i></i><i></i><i></i></p></div>
  <div class="pc b"><b>Payment plan</b><div class="slot roll">price <span class="rl"><em>÷ 2</em><em>÷ 4</em><em>÷ 3</em></span></div><small>Three payments</small><p><i></i><i></i><i></i></p></div>
  <div class="pc c"><b>VIP</b><div class="slot">+ extras</div><small>The upgrade</small><p><i></i><i></i><i></i><i></i></p></div></div>${CUR}</div>`,
-/* Gus: the Day 1 run sheet on his clipboard (the one physical object in the set) */
-run:()=>`<div class="mk mk-gus"><div class="board"><div class="clip"></div><div class="paper"><div class="ph"><b>Day 1 run sheet</b><span>Draft times</span></div>
- ${[['−0:15','Doors open','#8A9068',1],['0:00','Welcome','#C98F2E',1],['0:10','Teach, part 1','#262119',0],['0:50','Break','#B6AFC4',0],['1:00','Teach, part 2','#262119',0],['1:40','Questions, live','#C77E82',0]].map((r,i)=>`<div class="r${i===2?' now':''}"><time>${r[0]}</time><span>${r[1]}</span><b style="background:${r[2]}"></b><i class="ck${r[3]?' done':''}${i===2?' draw':''}"><svg viewBox="0 0 14 14"><path d="M3 7.5l2.6 2.6L11 4.5"/></svg></i></div>`).join('')}</div>
+/* Gus: the Day 1 run sheet on his clipboard (the one physical object in the set). Step numbers only: clock times
+   would be invented figures (Winnow R1, fix 1) */
+run:()=>`<div class="mk mk-gus"><div class="board"><div class="clip"></div><div class="paper"><div class="ph"><b>Day 1 run sheet</b><span>Run order</span></div>
+ ${[['1','Doors open','#8A9068',1],['2','Welcome','#C98F2E',1],['3','Teach, part 1','#262119',0],['4','Break','#B6AFC4',0],['5','Teach, part 2','#262119',0],['6','Questions, live','#C77E82',0]].map((r,i)=>`<div class="r${i===2?' now':''}"><time>${r[0]}</time><span>${r[1]}</span><b style="background:${r[2]}"></b><i class="ck${r[3]?' done':''}${i===2?' draw':''}"><svg viewBox="0 0 14 14"><path d="M3 7.5l2.6 2.6L11 4.5"/></svg></i></div>`).join('')}</div>
  <div class="pen"></div></div></div>`};
 
 export const CSS=`@font-face{font-family:'Olivera';src:url(data:font/ttf;base64,${OLIVERA}) format('truetype');font-weight:400 700}
 .mk{--ink:#262119;--ink2:#58513F;--mute:#8C8273;--egg:#F9F9F7;--sand:#E8E0CF;--yolk:#C98F2E;--sage:#8A9068;--dusk:#B6AFC4;--plum:#6E6079;--rose:#C77E82;--rust:#B06A4A;
  position:relative;width:100%;border-radius:14px;overflow:hidden;background:#fff;font-family:'Hanken Grotesk',system-ui,sans-serif;color:var(--ink);font-size:12px;line-height:16px;
  box-shadow:0 0 0 1px rgba(38,33,25,.08),0 1px 2px rgba(38,33,25,.12),0 14px 28px -16px rgba(38,33,25,.5);-webkit-font-smoothing:antialiased;user-select:none}
-.mk *{box-sizing:border-box}.mk svg{flex:none}
+.mk,.mk *{box-sizing:border-box}.mk svg{flex:none}
 .mk .cursor{position:absolute;z-index:9;filter:drop-shadow(0 2px 2px rgba(38,33,25,.3));transform-origin:3px 2px;will-change:transform}
 .mk .caret{display:inline-block;width:1.5px;height:14px;background:var(--ink);vertical-align:-2px;animation:mkblink 1s steps(1) infinite}
 @keyframes mkblink{50%{opacity:0}}
@@ -368,7 +369,7 @@ const CSS3=`
 .mk-spt .pr{display:flex;align-items:center;gap:4px}.mk-spt .pr .slot{border-color:rgba(255,255,255,.6);color:#fff;font-size:11px;padding:1px 5px}.mk-spt .pr small{font-size:9px;line-height:10px;color:rgba(255,255,255,.75);width:40px}
 .mk-spt .sub{display:block;margin:7px 0 6px;height:22px;border-radius:4px;background:#F7F7F5;color:#1A1F36;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center}
 .mk-spt .inc{display:block;font-size:9.5px;color:rgba(255,255,255,.85);margin-bottom:2px}.mk-spt .ck{display:flex;align-items:center;gap:4px;font-size:9.5px;line-height:13px;margin-top:2px}.mk-spt .ck svg{flex:none;color:rgba(255,255,255,.85)}
-.mk-spt .pw{position:absolute;right:10px;bottom:6px;display:flex;align-items:center;gap:4px;font-size:9px;color:rgba(255,255,255,.75)}.mk-spt .pw img{height:12px;border-radius:2px}
+.mk-spt .pw{display:none!important;position:absolute;right:10px;bottom:6px;display:flex;align-items:center;gap:4px;font-size:9px;color:rgba(255,255,255,.75)}.mk-spt .pw img{height:12px;border-radius:2px}
 .mk-spt .cursor{left:0;top:0;animation:mksptc 5s ease-in-out infinite}
 @keyframes mksptc{0%,30%{transform:translate(120px,250px)}60%{transform:translate(280px,140px)}90%{transform:translate(280px,140px)}100%{transform:translate(120px,250px)}}
 /* Notion (AfterHarvest dream page layout) */

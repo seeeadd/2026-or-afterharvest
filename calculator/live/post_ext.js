@@ -4,8 +4,8 @@
 // boxes, white downpipes. Roof: twin slate fish-scale gables (a clock in one, an oculus in the other), chimneys, dormers,
 // and a verdigris cupola the envelopes fly out of.
 import * as THREE from 'three';
-import {canvas,mat,add,box,rnd} from './kit.js?v=1203031339';
-import * as PL from './plants.js?v=1203031339';
+import {canvas,mat,add,box,rnd} from './kit.js?v=1203061636';
+import * as PL from './plants.js?v=1203061636';
 
 const DS=THREE.DoubleSide,SERIF="'Fraunces',Georgia,serif";const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const STONE='#F2EDE4',BLUE='#8DB2D8',DOOR='#4E2620',SLATE='#5B6676';
