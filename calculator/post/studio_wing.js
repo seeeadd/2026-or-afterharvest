@@ -6,10 +6,10 @@
 // cabinets, air hockey, a bulb ring chandelier, velvet swivel chairs). The main building gets a lighting truss and a
 // skylight lantern. Everything is in B-local units, like building.js. The wing's open side faces right (+x).
 import * as THREE from 'three';
-import {rnd,canvas,woodTex,plasterTex,mat,geo,rbox,add,box} from './kit.js?v=1203093550';
-import * as PL from './plants.js?v=1203093550';
-import {tx,F,W,D,BLACK,plantPot,rug,pendant,softbox,camera,books,screenMat,monitor} from './building.js?v=1203093550';
-import {framed,hangingPlant,officeChair,macbook,bookStack} from './planning_in.js?v=1203093550';
+import {rnd,canvas,woodTex,plasterTex,mat,geo,rbox,add,box} from './kit.js?v=1203094045';
+import * as PL from './plants.js?v=1203094045';
+import {tx,F,W,D,BLACK,plantPot,rug,pendant,softbox,camera,books,screenMat,monitor} from './building.js?v=1203094045';
+import {framed,hangingPlant,officeChair,macbook,bookStack} from './planning_in.js?v=1203094045';
 
 const X0=15.3,X1=25.3,CX=20.3,ZB=-1.5,ZS=9,R=5,ZP=4;
 const FONT="'Hanken Grotesk',system-ui,sans-serif",SERIF="'Fraunces',Georgia,serif";const DS=THREE.DoubleSide;

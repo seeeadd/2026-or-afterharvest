@@ -4,7 +4,7 @@
 // "Who's in" (tap a person) · floor plan (tap a room, the camera flies there) · Whole island / See it in your plan.
 
 import * as THREE from 'three';
-import {skin} from './skin.js?v=1203093550';
+import {skin} from './skin.js?v=1203094045';
 
 // clearShot: a person's camera shot that something solid blocks (a plant, a wall, a column) is scaled in toward the
 // person until the camera sits just in front of the blocker. Scaling about the person keeps the framing; glass, light

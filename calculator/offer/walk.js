@@ -9,8 +9,8 @@
 //    islands are busy, and jump to that island. Task names and weeks come only from the calculator's plan rows.
 // An island calls walkInit() once and walkEv() from selectPerson / selectRoom / back; roomcard's wirePlaque() calls
 // window.__wkCard(card) after each card render, which adds the card's do-next button.
-import {ISLE,COPY,toWorld,restoreShot} from './roomcard.js?v=1203093550';
-import {skin} from './skin.js?v=1203093550';
+import {ISLE,COPY,toWorld,restoreShot} from './roomcard.js?v=1203094045';
+import {skin} from './skin.js?v=1203094045';
 
 const ORDER=['plan','offer','studio','post','live','shop','bank'];
 const TO={plan:'the planning office',offer:'the offer workshop',studio:'the content studio',post:'the post office',live:'the live stage',shop:'the shop',bank:'the results bank',throne:'the throne'};

@@ -107,9 +107,10 @@ const okey=o=>Object.keys(o).map(k=>{const v=o[k];return k+':'+(v&&v.isTexture?v
 export function mat(col,o={}){const k=col+'#'+okey(o);if(MC[k])return MC[k];
  const m=new THREE.MeshStandardMaterial({color:col,roughness:o.rough??.86,metalness:0,map:o.map||null,bumpMap:o.bump?(o.map||null):null,bumpScale:o.bump||0,transparent:!!o.opacity,opacity:o.opacity??1,side:o.side||THREE.FrontSide,emissive:o.glow||'#000',emissiveIntensity:o.glow?1:0});return MC[k]=m;}
 export function crystalMat(col){const k='cr'+col;if(MC[k])return MC[k];const c=new THREE.Color(col);
- // clear quartz: nearly colourless, bright facet edges, a faint tint from the brand colour and a soft rainbow sheen
- const tint=new THREE.Color('#FBF0F0').lerp(c,.05).lerp(new THREE.Color('#E99B98'),.24);// a soft rose blush, never green
- const m=new THREE.MeshPhysicalMaterial({color:tint,roughness:.04,metalness:0,clearcoat:1,clearcoatRoughness:.02,flatShading:true,transparent:true,opacity:.84,emissive:new THREE.Color('#E58E8A'),emissiveIntensity:.34,iridescence:0,sheen:.8,sheenColor:new THREE.Color('#F09A94'),sheenRoughness:.25,attenuationColor:new THREE.Color('#E8A0A0'),specularIntensity:1,specularColor:new THREE.Color('#FFD6D2'),envMap:ENV.tex,envMapIntensity:.55,depthWrite:true});
+ // quartz in the island's own colour (Thea, 3 Dec: "should all the crystals underneath be pink?" They were: every crystal
+ // was blended 95% toward one rose blush). Bright facet edges and a sheen in the same hue; a near-white colour stays clear quartz
+ const W=new THREE.Color('#FFFFFF'),tint=W.clone().lerp(c,.78),glow=c.clone().lerp(W,.15);
+ const m=new THREE.MeshPhysicalMaterial({color:tint,roughness:.04,metalness:0,clearcoat:1,clearcoatRoughness:.02,flatShading:true,transparent:true,opacity:.86,emissive:glow,emissiveIntensity:.26,iridescence:0,sheen:.8,sheenColor:c.clone().lerp(W,.35),sheenRoughness:.25,attenuationColor:c.clone(),specularIntensity:1,specularColor:W.clone().lerp(c,.25),envMap:ENV.tex,envMapIntensity:.55,depthWrite:true});
  return MC[k]=m;}
 
 /* ---------- shapes ---------- */
