@@ -11,11 +11,11 @@
 // (a chinoiserie blossom mural, lit bookcases, a marble-topped oak desk where every order lands).
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {rnd,canvas,woodTex,plasterTex,mat,geo,rbox,add,box} from './kit.js?v=1203061636';
-import * as PL from './plants.js?v=1203061636';
-import {tx,screenMat,chair,rug,pendant,BLACK,SCR} from './building.js?v=1203061636';
-import {cityWindow,bookStack,cup,framed,hangingPlant,macbook,ipad,officeChair,BOOKC} from './planning_in.js?v=1203061636';
-import {gardenView} from './offer.js?v=1203061636';
+import {rnd,canvas,woodTex,plasterTex,mat,geo,rbox,add,box} from './kit.js?v=1203081900';
+import * as PL from './plants.js?v=1203081900';
+import {tx,screenMat,chair,rug,pendant,BLACK,SCR} from './building.js?v=1203081900';
+import {cityWindow,bookStack,cup,framed,hangingPlant,macbook,ipad,officeChair,BOOKC} from './planning_in.js?v=1203081900';
+import {gardenView} from './offer.js?v=1203081900';
 
 export const W=30,W0=24,D=11,F=4.4,BACK=-D/2,TOP=2*F;
 const SERIF="'Fraunces',Georgia,serif";const V=(x,y,z)=>new THREE.Vector3(x,y,z);const DS=THREE.DoubleSide;
@@ -566,7 +566,7 @@ cityWindow(vp,-W0/2+.32,.6,-3.7,1.5,3.2,Math.PI/2,{arch:true,cols:3,rows:5,frame
   // the three counts above the chart tick up while the cart is open
   const kc=document.createElement('canvas');kc.width=1040;kc.height=170;const kt=new THREE.CanvasTexture(kc);kt.colorSpace=THREE.SRGBColorSpace;
   A.drawKpi=k=>{const c=kc.getContext('2d');c.clearRect(0,0,1040,170);c.fillStyle=UI.bg;c.fillRect(0,0,1040,170);[['Orders',UI.grn,41,3],['VIP upgrades',GOLD,9,7],['Payment plans',UI.acc,14,5]].forEach(([l,col,b0,ev],i)=>{const x=i*350;c.fillStyle='#fff';rr(c,x,10,330,150,16);c.fill();c.strokeStyle=UI.line;c.lineWidth=2;c.stroke();c.fillStyle=col;c.fillRect(x+24,34,10,10);c.fillStyle=UI.mute;c.font='600 22px system-ui,sans-serif';c.fillText(l,x+44,45);c.fillStyle=UI.ink;c.font='700 64px system-ui,sans-serif';c.fillText(String(b0+Math.floor(k/ev)),x+24,126);
-    c.strokeStyle=col;c.lineWidth=4;c.beginPath();for(let j=0;j<=12;j++){const xx=x+190+j*10,yy=120-j*4-6*Math.sin(j*1.3+i);j?c.lineTo(xx,yy):c.moveTo(xx,yy);}c.stroke();});kt.needsUpdate=true;};A.drawKpi(0);A.kpi=kt;
+    c.strokeStyle=col;c.lineWidth=4;c.beginPath();for(let j=0;j<=12;j++){const xx=x+190+j*10,yy=120-j*4-6*Math.sin(j*1.3+i);j?c.lineTo(xx,yy):c.moveTo(xx,yy);}c.stroke();});kt.needsUpdate=true;};A.drawKpi(0);A.kpi=kt;kt.userData.live=1;
   add(g,new THREE.PlaneGeometry(1040*PX,170*PX),new THREE.MeshBasicMaterial({map:kt,toneMapped:false,color:new THREE.Color(.94,.94,.94)}),(560-800)*PX,1.3+(450-195)*PX,.045,false);
   add(g,new THREE.PlaneGeometry(4.6,.9),new THREE.MeshBasicMaterial({color:new THREE.Color(1,1,1),transparent:true,opacity:.06}),0,-.6,.3,false).rotation.x=-Math.PI/2;}
  detailPlants(B);

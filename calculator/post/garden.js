@@ -2,8 +2,8 @@
 // a rose arch at the gate, a white picket fence, iron benches, lamp posts, a cypress pair, and in the middle a fountain
 // built around a big gold vintage microphone spraying into a scalloped shell basin.
 import * as THREE from 'three';
-import {P,canvas,mat,geo,add,box,rnd,woodTex,plasterTex} from './kit.js?v=1203061636';
-import * as PL from './plants.js?v=1203061636';
+import {P,canvas,mat,geo,add,box,rnd,woodTex,plasterTex} from './kit.js?v=1203081900';
+import * as PL from './plants.js?v=1203081900';
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);const FONT="'Hanken Grotesk',system-ui,sans-serif";
 function sign(p,x,y,z,text,ry=0){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;p.add(g);box(g,.06,.5,.06,'#8A6448',0,0,0,.01);
  const t=canvas(256,96,(c,w,h)=>{c.fillStyle='#F3E6CC';c.beginPath();c.roundRect(4,4,w-8,h-8,14);c.fill();c.strokeStyle='#8A6448';c.lineWidth=6;c.stroke();c.fillStyle='#5A3A22';c.font=`700 46px Georgia,serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(text,w/2,h/2+3);});

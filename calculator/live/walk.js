@@ -9,8 +9,8 @@
 //    islands are busy, and jump to that island. Task names and weeks come only from the calculator's plan rows.
 // An island calls walkInit() once and walkEv() from selectPerson / selectRoom / back; roomcard's wirePlaque() calls
 // window.__wkCard(card) after each card render, which adds the card's do-next button.
-import {ISLE,COPY,toWorld,restoreShot} from './roomcard.js?v=1203061636';
-import {skin} from './skin.js?v=1203061636';
+import {ISLE,COPY,toWorld,restoreShot} from './roomcard.js?v=1203081900';
+import {skin} from './skin.js?v=1203081900';
 
 const ORDER=['plan','offer','studio','post','live','shop','bank'];
 const TO={plan:'the planning office',offer:'the offer workshop',studio:'the content studio',post:'the post office',live:'the live stage',shop:'the shop',bank:'the results bank'};
@@ -70,7 +70,7 @@ const mix=(a,b,t)=>{const A=hx(a),B=hx(b);return '#'+A.map((v,i)=>Math.round(v+(
 const lum=h=>{const c=hx(h).map(v=>v/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2];};
 const con=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
 // AfterHarvest's lane mark: a two-leaf sprout (a tick on every bar read as 'already done')
-const SPROUT='<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 12.5V6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7 7.2C7 4.6 8.9 3 11.6 3c0 2.7-1.9 4.2-4.6 4.2zM7 8.6C7 6.4 5.4 5 3 5c0 2.3 1.6 3.6 4 3.6z" fill="currentColor"/></svg>';
+const SPROUT='<svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 12.5V6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7 7.2C7 4.6 8.9 3 11.6 3c0 2.7-1.9 4.2-4.6 4.2zM7 8.6C7 6.4 5.4 5 3 5c0 2.3 1.6 3.6 4 3.6z" fill="currentColor"/></svg>';
 // 'you have been in this room': an open eye, never a tick
 const EYE='<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 7C3 4.4 4.9 3.2 7 3.2S11 4.4 12.5 7C11 9.6 9.1 10.8 7 10.8S3 9.6 1.5 7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7" cy="7" r="1.8" fill="currentColor"/></svg>';
 const TICK='<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.3l2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -88,12 +88,13 @@ let W=null;  // the one walk on this page
 export function walkEv(kind,room){if(kind!=='person')restoreShot();if(!W)return;const i=W.steps.findIndex(s=>s[0]===room);
  if(kind==='person'){W.at=room;if(i>=0){W.cur=i;W.done.add(room);}W.touched=1;save();}
  else if(kind==='room'){W.at=room;if(i>=0)W.cur=i;W.touched=1;save();}
- else if(kind==='back')W.at=null;
+ else if(kind==='back'){W.at=null;save();}
  render();}
 
 export function walkInit({isle,ROOMS,go,people}){
  const start=()=>{
   if(!window.ready){setTimeout(start,300);return;}
+  setTimeout(slimTex,1500);
   const crew=new Set((people||window.__people||[]).map(o=>o.sp&&o.sp.room));
   const steps=(STEPS[isle]||[]).filter(s=>ROOMS[s[0]]&&crew.has(s[0]));if(!steps.length)return;
   let st={};try{st=JSON.parse(sessionStorage.getItem('walk:'+isle)||'{}');}catch(e){}
@@ -103,6 +104,7 @@ export function walkInit({isle,ROOMS,go,people}){
   // arrived from another island's timeline: a way back sits on the bubble and the plaque
   try{const f=JSON.parse(sessionStorage.getItem('walk:from')||'null');if(f&&f.to===isle&&f.isle!==isle&&ISLE[f.isle])W.from=f;}catch(e){}
   try{if(sessionStorage.getItem('walk:tl')==='all')W.mode='all';}catch(e){}
+  try{if(!sessionStorage.getItem('walk:tlp:'+isle)){W.tlPulse=1;sessionStorage.setItem('walk:tlp:'+isle,'1');setTimeout(()=>{W.tlPulse=0;},3000);}}catch(e){}
   // the plaque's kicker reads "Step 3 of 5" for a room on the walk
   window.__walkNote=k=>{const i=W.steps.findIndex(s=>s[0]===k);return i<0?'':`Step ${i+1} of ${W.steps.length}`;};
   window.__wkCard=wkCard;
@@ -113,12 +115,25 @@ export function walkInit({isle,ROOMS,go,people}){
   // sent here to one room (a timeline jump, or a link with #room=key): fly straight to it
   const m=/room=([a-z0-9]+)/.exec(location.hash);
   if(m&&ROOMS[m[1]]){W.touched=1;save();setTimeout(()=>go(m[1]),300);try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
+  else if(!location.hash&&st.at&&ROOMS[st.at]&&((performance.getEntriesByType('navigation')[0]||{}).type==='reload')){setTimeout(()=>go(st.at),300);}
+  else if(/tl=all/.test(location.hash)){setTimeout(()=>showOnTL({rows:Object.keys(MAP[isle]||{}),label:(ISLE[isle]||{}).name||'',mode:'all',isle}),400);try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
   // a visitor who has not tapped anything after 8 seconds gets one small bump
   setTimeout(()=>{if(!W.touched){const b=document.getElementById('wkb');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');}},8000);
  };
  start();}
 
-function save(){try{sessionStorage.setItem('walk:'+W.isle,JSON.stringify({done:[...W.done],touched:W.touched}));}catch(e){}}
+// the room you are in is kept too, so a reload (iOS reloads a page it had to free memory from) brings you back to it
+// memory (Thea, 3 Dec: the iPad reloaded the page by itself when it ran out). Every painted picture on an island is a
+// canvas the page keeps after the graphics chip has its own copy (about 150 MB). Once the island is built, each one is sent
+// to the chip and its canvas freed, except pictures that are redrawn (the live stage's LED wall is marked live). Nothing
+// drawn changes. If the browser ever drops and restores the graphics, the page reloads, and your room comes back.
+function slimTex(){const K=window.__kit;if(!K||!K.R||!K.scene)return;const R=K.R,tx=new Set(),live=new Set();
+ K.scene.traverse(o=>{for(const m of [].concat(o.material||[]))for(const k in m){const t=m[k];if(t&&t.isTexture&&t.image&&t.image.getContext&&!t.isRenderTargetTexture)(t.userData.live?live:tx).add(t);}});
+ const keep=new Set([...live].map(t=>t.image)),cv=new Set();
+ for(const t of tx){if(keep.has(t.image))continue;try{R.initTexture(t);cv.add(t.image);}catch(e){}}
+ for(const c of cv){c.width=1;c.height=1;}window.__slim=cv.size;
+ R.domElement.addEventListener('webglcontextrestored',()=>location.reload());}
+function save(){try{sessionStorage.setItem('walk:'+W.isle,JSON.stringify({done:[...W.done],touched:W.touched,at:W.at||''}));}catch(e){}}
 const short=k=>((COPY[W.isle]||{})[k]||{}).short||(W.ROOMS[k]||{}).name||k;
 // a room's name inside a sentence: "the stage", "the slides room"
 const rname=k=>{const n=((W.ROOMS[k]||{}).name||short(k)).replace(/^The /,'the ');return /^the /.test(n)?n:'the '+n.charAt(0).toLowerCase()+n.slice(1);};
@@ -153,10 +168,10 @@ function build(){css();skin(W.isle);
  setTimeout(layout,600);setTimeout(layout,2000);}
 
 function render(){if(!W)return;const p=document.getElementById('wk'),b=document.getElementById('wkb');if(!p)return;
- const n=W.steps.length;
+ const n=W.steps.length,pk=defPick(),nw=(ROWS[pk.i]||[])[1]||0;
  p.innerHTML=`<div class="wk-steps">${W.steps.map((s,i)=>{const d=W.done.has(s[0]),on=i===W.cur;
   return `${i?`<b class="wk-c${W.done.has(W.steps[i-1][0])&&d?' on':''}" aria-hidden="true"></b>`:''}<button class="wk-n${d?' done':''}${on?' cur':''}" data-i="${i}" aria-label="Step ${i+1} of ${n}, ${esc(short(s[0]))}${d?', seen':''}"${on?' aria-current="step"':''}><i>${d?TICK:i+1}</i><span>${esc(short(s[0]))}</span></button>`;}).join('')}</div>
-  <button class="wk-tl" data-tl aria-expanded="${!document.getElementById('wtl').hidden}" aria-label="Timeline: the launch plan">${TLI}<span>Timeline</span></button>`;
+  <button class="wk-tl${W.tlPulse?' pulse':''}" data-tl aria-expanded="${!document.getElementById('wtl').hidden}" aria-label="Launch timeline${nw?`, next job in week ${nw} of 8`:''}">${TLI}<span><b>Launch timeline</b>${nw?`<small>Week ${nw} of 8</small>`:''}</span></button>`;
  // the bubble: one sentence, one button that does it
  const a=nextAct(),j=a.j;let say,cap;
  if(j===undefined){say='That’s every room here.';cap=`${n} of ${n} rooms seen`;}
@@ -178,7 +193,7 @@ function layout(){const p=document.getElementById('wk'),b=document.getElementByI
  p.classList.toggle('tight',(two?vw-24:slot)<600);p.classList.toggle('icon',(two?vw-24:slot)<420);b.classList.toggle('strip',vh<600);
  if(two){p.style.top='calc(72px + env(safe-area-inset-top,0px))';L=12;R=vw-12;}else p.style.top='calc(12px + env(safe-area-inset-top,0px))';
  const w=Math.min(p.scrollWidth,R-L),x=Math.round(L+(R-L-w)/2);p.style.left=x+'px';p.style.maxWidth=(R-L)+'px';
- const pr=p.getBoundingClientRect(),bw=Math.min(400,R-L);b.style.top=Math.round(pr.bottom+10)+'px';
+ const pr=p.getBoundingClientRect(),bw=Math.min(420,R-L);b.style.top=Math.round(pr.bottom+10)+'px';
  b.style.left=Math.round(Math.max(L,Math.min(R-bw,pr.left+(pr.width-bw)/2)))+'px';b.style.width=bw+'px';}
 
 // ---------- the do-next button on the room plaque and the person card ----------
@@ -207,13 +222,16 @@ function wkCard(card){if(!W)return;
  if(rb&&!rb.dataset.wk){rb.dataset.wk=1;const nm=rb.textContent.replace(/^\s*‹\s*/,'');rb.innerHTML=`${BACKI}${esc(nm)}`;rb.className='wk-q';}
  const box=document.createElement('div');box.className='wk-dobox';
  box.innerHTML=`<button class="wk-do"><small>${esc(x.cap)}</small><b>${esc(x.label)}</b>${CHEV}</button>`;box.querySelector('.wk-do').onclick=x.act;
- f.classList.add('wk-foot');f.parentNode.insertBefore(box,f);}
+ f.classList.add('wk-foot');f.parentNode.insertBefore(box,f);
+ const pk=rb?rb.dataset.room:W.at,nm=((card.querySelector('.ch h2')||{}).textContent||'').trim();
+ if(pk&&window.__wkTL.person(nm,pk,true)&&!card.querySelector('.wk-tlk')){const tb=document.createElement('button');tb.className='wk-tlk';tb.innerHTML=`${TLI}See it on the timeline`;tb.onclick=()=>window.__wkTL.person(nm,pk);f.parentNode.insertBefore(tb,f.nextSibling);}}
 
 // ---------- the timeline sheet ----------
-function toggleTL(){const t=document.getElementById('wtl');if(t.hidden){t.hidden=false;document.body.classList.add('wtl-on');W.pick=null;renderTL();t.querySelector('[data-x]').focus({preventScroll:true});}else closeTL();render();}
-function closeTL(){const t=document.getElementById('wtl');if(!t||t.hidden)return;t.hidden=true;document.body.classList.remove('wtl-on');render();}
+function toggleTL(){const t=document.getElementById('wtl');if(t.hidden){t.hidden=false;document.body.classList.add('wtl-on');W.pick=null;W.hl=null;renderTL();t.querySelector('[data-x]').focus({preventScroll:true});}else closeTL();render();}
+function closeTL(){const t=document.getElementById('wtl');if(!t||t.hidden)return;t.hidden=true;W.hl=null;t.classList.remove('hlon','hlisle');document.body.classList.remove('wtl-on');render();}
 function onTL(e){const q=s=>e.target.closest(s);let x;
  if(q('[data-x]')){closeTL();return;}
+ if(q('[data-hlx]')){W.hl=null;e.target.closest('#wtl').classList.remove('hlon','hlisle');renderTL(true);return;}
  if((x=q('[data-mode]'))){W.mode=x.dataset.mode;W.pick=null;try{sessionStorage.setItem('walk:tl',W.mode);}catch(e){}renderTL();return;}
  if((x=q('[data-bar]'))){W.pick={t:'bar',i:+x.dataset.bar};renderTL(true);return;}
  if((x=q('[data-wk]'))){W.pick={t:'wk',w:+x.dataset.wk};renderTL(true);return;}
@@ -221,6 +239,16 @@ function onTL(e){const q=s=>e.target.closest(s);let x;
  if(q('[data-back]')){goBack();return;}
  if((x=q('[data-room]'))){const k=x.dataset.room,i=W.steps.findIndex(s=>s[0]===k);closeTL();if(i>=0){W.cur=i;W.touched=1;save();render();}W.go(k);
   const c=document.getElementById('card');if(c){c.classList.remove('wk-pulse');void c.offsetWidth;c.classList.add('wk-pulse');setTimeout(()=>c.classList.remove('wk-pulse'),1300);}}}
+// "see it on the timeline" (Thea, 3 Dec): from the plaque, a person card or the map, the sheet opens with that room's or
+// island's bars outlined in gold, the rest dimmed for two seconds, and the first of them shown on the right
+function rowsOfRoom(k){return Object.entries(MAP[W.isle]||{}).filter(x=>x[1]===k).map(x=>x[0]);}
+function showOnTL(o){if(!o.rows.length)return;W.hl={rows:new Set(o.rows),label:o.label,room:o.room||null,isle:o.isle||null};W.mode=o.mode||'isle';
+ const first=ROWS.findIndex(r=>W.hl.rows.has(r[0]));W.pick=first>=0?{t:'bar',i:first}:null;
+ const t=document.getElementById('wtl');if(t.hidden){t.hidden=false;document.body.classList.add('wtl-on');}
+ renderTL();t.classList.add('hlon');t.classList.toggle('hlisle',!!W.hl.isle);clearTimeout(W.hlT);W.hlT=setTimeout(()=>t.classList.remove('hlon'),2000);
+ const b=t.querySelector('.tb.hl');if(b)requestAnimationFrame(()=>b.scrollIntoView({block:'nearest',inline:'nearest'}));render();}
+window.__wkTL={room:(k,test)=>{const rows=rowsOfRoom(k);if(test)return rows.length>0;showOnTL({rows,label:short(k),room:k});return true;},
+ person:(nm,k,test)=>{const rows=rowsOfRoom(k);if(test)return rows.length>0;showOnTL({rows,label:`${short(k)}, where ${nm} works`,room:k});return true;}};
 // the bar that matches the next room on the walk, else this island's first bar
 function nextRoom(){const j=nextIx();return j<0?null:W.steps[j][0];}
 function defPick(){const m=MAP[W.isle]||{},nr=nextRoom();let i=ROWS.findIndex(r=>nr&&m[r[0]]===nr);if(i<0)i=ROWS.findIndex(r=>m[r[0]]);return {t:'bar',i};}
@@ -244,7 +272,7 @@ function detail(){const p=W.pick||defPick(),m=MAP[W.isle]||{};
   <div class="dgo">${k?`<button class="wk-do" data-room="${k}"><small>${nx?'Your next step':'On this island'}</small><b>Go to ${esc(rname(k))}</b>${CHEV}</button>`:''}
    ${(WHERE[r[0]]||[]).filter(q=>q[0]!==W.isle).map(q=>goBtn(q[0],q[1])).join('')}</div>`;}
 function rooms(nr){return `<div class="tl-rooms"><div class="tl-rk">Rooms on this island</div><div class="tl-rl">${W.steps.map((s,i)=>{const k=s[0];
-  return `<button class="tl-room${k===nr?' nx':''}${W.done.has(k)?' seen':''}" data-room="${k}"><b>${i+1}</b><span>${esc(short(k))}</span>${k===nr?'<em>Next</em>':W.done.has(k)?`<i title="You have been in this room">${EYE}</i>`:''}</button>`;}).join('')}</div></div>`;}
+  return `<button class="tl-room${k===nr?' nx':''}${W.done.has(k)?' seen':''}${W.hl&&W.hl.room===k?' hlr':''}" data-room="${k}"><b>${i+1}</b><span>${esc(short(k))}</span>${k===nr?'<em>Next</em>':W.done.has(k)?`<i title="You have been in this room">${EYE}</i>`:''}</button>`;}).join('')}</div></div>`;}
 function renderTL(keep){const t=document.getElementById('wtl'),m=MAP[W.isle]||{},all=W.mode==='all';
  const sc=t.querySelector('.tl-sc'),dt=t.querySelector('.tl-det'),sx=sc?sc.scrollLeft:0,sy=sc?sc.scrollTop:0;
  const mine=ROWS.filter(r=>m[r[0]]),rows=all?ROWS:mine,lo=Math.min(...mine.map(r=>r[1])),hi=Math.max(...mine.map(r=>r[2]));
@@ -253,9 +281,9 @@ function renderTL(keep){const t=document.getElementById('wtl'),m=MAP[W.isle]||{}
  const pack=who=>{const out=[];for(const r of rows.filter(r=>r[3]===who).sort((x,y)=>x[1]-y[1]||y[2]-x[2])){let row=out.find(q=>q[q.length-1][2]<r[1]);if(!row)out.push(row=[]);row.push(r);}return out;};
  const you=pack('y'),us=pack('u');
  const bar=(r,lane)=>{const id=ROWS.indexOf(r),k=m[r[0]],seen=k&&W.done.has(k),nxt=k&&k===nr,on=p.t==='bar'&&p.i===id,wk=wks(r[1],r[2]);
-  const dots=all?`<span class="tb-ds">${(WHERE[r[0]]||[]).map(q=>`<i class="${q[0]===W.isle?'me':''}" style="background:${ISLE[q[0]].ac}" title="${esc(ISLE[q[0]].name)}"></i>`).join('')}</span>`:'';
-  return `<button class="tb ${lane}${nxt?' nxt':''}${seen?' seen':''}${on?' sel':''}${all&&!k?' dim':''}${r[1]===r[2]?' one':''}" style="grid-column:${col(r[1])}/${col(r[2])+1}" data-bar="${id}" aria-pressed="${on}" aria-label="${esc(r[0])}, ${wk}, ${lane==='y'?'you':'AfterHarvest'}. Shows what is inside">
-   ${nxt?'<em class="tb-nx">Next</em>':''}${r[0]==='Teach live'?'<em class="tb-live">Live</em>':''}
+  const dots=all?`<span class="tb-ds">${(WHERE[r[0]]||[]).map(q=>`<i class="${q[0]===W.isle?'me':''}${W.hl&&W.hl.isle===q[0]?' hi':''}" style="background:${ISLE[q[0]].ac}" title="${esc(ISLE[q[0]].name)}"></i>`).join('')}</span>`:'';
+  return `<button class="tb ${lane}${nxt?' nxt':''}${seen?' seen':''}${on?' sel':''}${all&&!k?' dim':''}${r[1]===r[2]?' one':''}${W.hl?(W.hl.rows.has(r[0])?' hl':' lo'):''}" style="grid-column:${col(r[1])}/${col(r[2])+1}" data-bar="${id}" aria-pressed="${on}" aria-label="${esc(r[0])}, ${wk}, ${lane==='y'?'you':'AfterHarvest'}. Shows what is inside">
+   ${nxt?'<em class="tb-nx">Next</em>':''}${r[0]==='Teach live'?'<em class="tb-live"><i></i>Live</em>':''}
    <span class="tb-i">${lane==='y'?ico(r[4]):SPROUT}</span><span class="tb-t">${esc(r[0])}</span>${dots}${seen?`<span class="tb-s" title="You have been in this room">${EYE}</span>`:''}</button>`;};
  let R=0;const at=()=>`grid-row:${++R};`;
  let g=`<div class="tl-bg" style="grid-row:1/span @ROWS@;grid-column:2/${N+2};grid-template-columns:${all?'repeat(7,minmax(0,1fr)) minmax(0,1.25fr)':`repeat(${N},minmax(0,1fr))`}">${Array.from({length:N},(_,i)=>{const w=a+i;return `<i class="${!all&&(w<lo||w>hi)?'out':''} ${w>=8?'l':w>=6?'p':'b'}${p.t==='wk'&&p.w===w?' sel':''}"></i>`;}).join('')}</div>`;
@@ -268,7 +296,7 @@ function renderTL(keep){const t=document.getElementById('wtl'),m=MAP[W.isle]||{}
  const I=ISLE[W.isle]||{name:''};
  t.innerHTML=`<i class="tl-grab" aria-hidden="true"></i><div class="tl-hd"><div class="tl-ti"><div class="tl-k">${all?'Launch plan · 8 weeks':esc(I.name)+' · '+wks(lo,hi)}</div><h3>${all?'The whole launch':'This island, on your plan'}</h3>${all?`<div class="tl-key" aria-label="Island colours">${ORDER.map(is=>`<span><i style="background:${ISLE[is].ac}"></i>${esc(ISLE[is].name)}</span>`).join('')}</div>`:''}</div>
   <div class="tl-seg" role="group" aria-label="Show"><button data-mode="isle" aria-pressed="${!all}">This island</button><button data-mode="all" aria-pressed="${all}">Whole launch</button></div>
-  <button class="tl-x" data-x aria-label="Close the timeline">${XI}</button></div>
+  <button class="tl-x" data-x aria-label="Close the timeline">${XI}</button></div>${W.hl?`<div class="tl-hl"><span>Showing <b>${esc(W.hl.label)}</b></span><button data-hlx>Clear</button></div>`:''}
   <div class="tl-body"><div class="tl-sc"><div class="tl-g${all?' all':''}" style="--tl-cols:${all?'74px repeat(7,minmax(0,1fr)) minmax(0,1.25fr)':`96px repeat(${N},minmax(0,1fr))`};grid-template-columns:var(--tl-cols)">${g}</div>
    <p class="tl-tip">Tap a bar to see what’s inside it, or a week to see what happens.</p>${all?'':rooms(nr)}</div>
    <aside class="tl-det" aria-live="polite">${detail()}</aside></div>`;
@@ -354,7 +382,7 @@ body.wtl-on #card{visibility:hidden}
 #wtl .tb{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;min-width:0;padding:6px 10px 6px 10px;border-radius:12px;text-align:left;font:700 14px/17px var(--f-ui);transition:transform .08s}
 #wtl .tb:active{transform:scale(.98)}
 #wtl .tb.y{background:var(--wk-t);box-shadow:inset 0 0 0 1px var(--wk-40);color:#2B261E}#wtl .tb.y .tb-i{color:var(--wk-d)}
-#wtl .tb.u{background:#4A4238;color:#FFF8EA}#wtl .tb.u .tb-i{color:#E9DCC2}
+#wtl .tb.u{background:#4A4238;color:#FFF8EA}#wtl .tb.u .tb-i{color:#E7C77A}
 #wtl .tb.u.dim{background:#8A8074;color:#FFF8EA}#wtl .tb.y.dim{background:#FBF4E8;box-shadow:inset 0 0 0 1px #E6D9C2;color:#5B5348}#wtl .tb.y.dim .tb-i{color:#9A8E7C}
 #wtl .tl-g.all .tb{font-size:13px;line-height:16px;padding:6px 8px}#wtl .tl-g.all .tb.one .tb-i{display:none}
 #wtl .tl-g.all .tb-ds{position:absolute;top:-5px;right:8px;margin:0}#wtl .tl-g.all .tb-nx~.tb-ds{right:8px}
@@ -404,4 +432,47 @@ body.wtl-on #card{visibility:hidden}
 @media (max-width:899px){#wtl{max-height:72vh}#wtl .tl-body{display:block;overflow:auto;overscroll-behavior:contain}#wtl .tl-sc{overflow-x:auto;overflow-y:visible}#wtl .tl-det{margin-top:12px;overflow:visible}#wtl .tl-body::before,#wtl .tl-body::after{display:none}}
 @media (max-width:640px){#wtl .tl-hd{flex-wrap:wrap}#wtl .tl-seg{order:3;width:100%}#wtl .tl-seg button{flex:1}}
 @media (max-height:600px){#wtl{max-height:80vh}#wtl h3{font-size:21px;line-height:25px}}
+/* ---- 3 Dec (Thea + Winnow R2) ---- */
+/* the Timeline button: the pill's end cap, in the island colour, with the week of the next job; dark while the sheet is open */
+#wk{padding:0 0 0 14px;max-width:640px}
+#wk .wk-tl{height:64px;min-width:148px;margin:0 0 0 8px;padding:0 20px 0 16px;gap:10px;border-radius:32px;background:var(--wk-ac);color:var(--wk-ink);text-align:left;box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),0 4px 14px rgba(0,0,0,.2)}
+#wk .wk-tl svg{flex:none;width:22px;height:22px}
+#wk .wk-tl span{display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+#wk .wk-tl b{font:700 16px/19px var(--f-ui);white-space:nowrap}#wk .wk-tl small{font:600 12px/15px var(--f-ui);opacity:.85;white-space:nowrap}
+#wk .wk-tl[aria-expanded="true"]{background:#1E1B16;color:#FFF8EA}
+#wk .wk-tl.pulse{animation:wktlp .6s ease-in-out 2 .6s}@keyframes wktlp{50%{transform:scale(1.06)}}
+#wk.icon .wk-tl{min-width:64px;width:64px;padding:0;justify-content:center}#wk.icon .wk-tl span{display:none}
+@media (orientation:portrait){#wk .wk-tl{min-width:120px}#wk .wk-tl small{display:none}#wk .wk-n:not(.cur) span{display:none}}
+@media (max-width:1100px) and (orientation:landscape){#wk{max-width:600px}}
+/* see it on the timeline: the bars outlined in gold, the rest dimmed for two seconds, a "Showing ... · Clear" pill */
+#wtl .tb.hl{outline:3px solid #E3B84E;outline-offset:1px;z-index:2}
+#wtl .tb{transition:opacity .6s}#wtl.hlon .tb.lo{opacity:.55}
+#wtl.hlisle .tl-g.all .tb-ds i:not(.hi){opacity:.3}#wtl.hlisle .tb-ds i.hi{transform:scale(1.25)}
+#wtl .tl-hl{align-self:flex-start;display:flex;align-items:center;gap:4px;height:36px;margin:-2px 0 8px;padding:0 4px 0 14px;border-radius:18px;background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1.5px #E3B84E,0 4px 12px rgba(40,30,10,.08);font:600 14px var(--f-ui);color:#3E372C;white-space:nowrap;max-width:100%}
+#wtl .tl-hl span{overflow:hidden;text-overflow:ellipsis}#wtl .tl-hl b{font-weight:800;color:#1E1B16}
+#wtl .tl-hl button{flex:none;height:28px;padding:0 12px;border-radius:14px;background:#1E1B16;color:#FFF8EA;font:700 13px var(--f-ui)}
+#wtl .tl-room.hlr{box-shadow:0 0 0 3px #E3B84E}
+/* the person card's timeline row, and the plaque's timeline button */
+#card .wk-tlk{display:flex;align-items:center;gap:7px;min-height:36px;margin:8px 0 0;padding:0 2px;border:0;background:none;color:#4A4036;font:600 14px var(--f-ui);text-decoration:underline;text-decoration-color:var(--ac,var(--wk-ac));text-decoration-thickness:1.5px;text-underline-offset:4px;cursor:pointer}
+#card .wk-tlk svg{flex:none;width:18px;height:18px;color:var(--ac-d,var(--wk-d))}
+/* LIVE on a narrow bar: a small chip above the bar, the island dots keep the right corner */
+#wtl .tb-live{display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:visible}#wtl .tb-live i{width:6px;height:6px;border-radius:3px;background:#fff}
+#wtl .tb{container-type:inline-size}
+@container (max-width:149px){#wtl .tb-live,#wtl .tl-g.all .tb-live,#wtl .tl-g.all .tb-nx~.tb-live{top:-12px;left:0;right:auto;height:18px;padding:0 7px 0 6px;font-size:10px;line-height:18px}}
+#wtl .tb.one .tb-live{top:-12px;left:0;right:auto}
+/* the sheet's height: this island 62%, the whole launch 74%; a small iPad a little more; portrait the island sheet runs
+   under the pill and the whole launch takes 88% */
+#wtl{max-height:62vh}#wtl.all{max-height:74vh}
+@media (max-width:1100px) and (orientation:landscape){#wtl{max-height:66vh}#wtl.all{max-height:78vh}#wtl .tl-body{grid-template-columns:minmax(0,1fr) 260px}}
+@media (orientation:portrait) and (min-width:600px){#wtl{max-height:calc(100% - 96px)}#wtl.all{max-height:88vh}}
+@media (max-width:899px){#wtl .tl-g.all .tl-lab{position:sticky;left:0;z-index:4;align-self:stretch;align-items:center;margin-left:-6px;padding:0 6px;background:linear-gradient(90deg,rgba(253,250,244,.97) 82%,rgba(253,250,244,0))}}
+body.sk-bank #wtl{-webkit-backdrop-filter:blur(26px) saturate(1.4) brightness(1.05);backdrop-filter:blur(26px) saturate(1.4) brightness(1.05)}
+/* the cards: right-docked, 330px; the plaque under the pill line, the person card full height; small iPad 300px;
+   portrait, both are bottom sheets (plaque up to 42%, person card up to 46%). 'html body' outranks roomcard.js's own rules,
+   whose style tag is added later (on the first plaque) and otherwise wins */
+html body #card{width:330px;right:max(12px,env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));max-height:calc(100% - 24px)}
+html body #card.plq{width:330px;top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-height:calc(100% - 96px)}
+@media (max-width:1100px) and (orientation:landscape){html body #card,html body #card.plq{width:300px}html body #card.plq{max-height:calc(100% - 88px)}}
+@media (orientation:portrait) and (min-width:600px){html body #card,html body #card.plq{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));width:auto;top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+ html body #card.plq{max-height:42%}html body #card:not(.plq){max-height:46%}}
 `;document.head.appendChild(s);}

@@ -4,9 +4,9 @@
 // a ticket booth and a red carpet with people queuing in. Units as building.js.
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {P,rnd,canvas,woodTex,plasterTex,mat,crystalMat,geo,rbox,add,box,blob} from './kit.js?v=1203061636';
-import * as PL from './plants.js?v=1203061636';
-import {tx,screenMat,chair,plantPot,smallPlant,books,rug,pendant,track,camera,curtain,glassPane,windowWall,BLACK,SCR} from './building.js?v=1203061636';
+import {P,rnd,canvas,woodTex,plasterTex,mat,crystalMat,geo,rbox,add,box,blob} from './kit.js?v=1203081900';
+import * as PL from './plants.js?v=1203081900';
+import {tx,screenMat,chair,plantPot,smallPlant,books,rug,pendant,track,camera,curtain,glassPane,windowWall,BLACK,SCR} from './building.js?v=1203081900';
 
 export const W=30,D=11,F=4.4,BACK=-D/2,TOP=9.2,TT=11.6;
 const FONT="'Hanken Grotesk',system-ui,sans-serif";
@@ -87,7 +87,7 @@ export function buildLive(B){const X=tx();const A={screens:[],beams:[],seats:[]}
  box(st,10.6,1.5,.4,mat('#fff',{map:stone,bump:.6,rough:.9}),SX,DECK+6.6,BACK+.6,.03);add(st,new THREE.BoxGeometry(10.4,.05,.06),new THREE.MeshBasicMaterial({color:new THREE.Color(2.2,1.5,.8)}),SX,DECK+6.62,BACK+.84,false);
  box(st,9.0,.32,.7,'#22263A',SX,DECK+5.0,BACK+.95,.03);for(let i=0;i<7;i++)add(st,geo('dl',()=>new THREE.CircleGeometry(.07,14)),new THREE.MeshBasicMaterial({color:new THREE.Color(2,1.85,1.5)}),SX-3.6+i*1.2,DECK+4.995,BACK+1.0,false).rotation.x=Math.PI/2;
  const led=canvas(1024,480,(c,w,h)=>{c.fillStyle='#FBF8F1';c.fillRect(0,0,w,h);});led.wrapS=led.wrapT=THREE.ClampToEdgeWrapping;led.repeat.set(1,1);
- box(st,8.4,4.1,.16,'#0E0D11',SX,DECK+.55,BACK+.76,.02);const ledM=new THREE.MeshStandardMaterial({map:led,emissive:'#ffffff',emissiveMap:led,emissiveIntensity:.8,roughness:.35});add(st,new THREE.PlaneGeometry(8.1,3.8),ledM,SX,DECK+.55+2.05,BACK+.85,false);A.ledMat=ledM;A.ledTex=led;
+ box(st,8.4,4.1,.16,'#0E0D11',SX,DECK+.55,BACK+.76,.02);const ledM=new THREE.MeshStandardMaterial({map:led,emissive:'#ffffff',emissiveMap:led,emissiveIntensity:.8,roughness:.35});add(st,new THREE.PlaneGeometry(8.1,3.8),ledM,SX,DECK+.55+2.05,BACK+.85,false);A.ledMat=ledM;A.ledTex=(led.userData.live=1,led);
  // left: red velvet curtain between two gold lattice pillars
  curtain(st,3.4,TT-1.3,'#9E2333',-12.75,.09,BACK+.62);
  const lat=canvas(128,512,(c,w,h)=>{c.fillStyle='#1E1A14';c.fillRect(0,0,w,h);c.strokeStyle='#E0B25C';c.lineWidth=5;for(let y=-64;y<h+64;y+=48){c.beginPath();c.moveTo(0,y);c.lineTo(w/2,y+24);c.lineTo(w,y);c.moveTo(0,y+24);c.lineTo(w/2,y);c.lineTo(w,y+24);c.stroke();}});

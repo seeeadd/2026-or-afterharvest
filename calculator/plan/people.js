@@ -4,7 +4,7 @@
 // longer legs. Faces switch between states (open, blink, talk, smile, laugh).
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {bake} from './kit.js?v=1203061636';
+import {bake} from './kit.js?v=1203081900';
 
 export const CREW=[
  {id:'gus',name:'Gus',role:'Producer. Has run live events for 30 years.',skin:'#EFC6A2',age:1,build:1.08,
@@ -44,6 +44,20 @@ function mesh(p,g,m,x=0,y=0,z=0){const o=new THREE.Mesh(g,typeof m==='string'?M(
 const cap=(r,l,s=14)=>G('cap'+r+'_'+l,()=>new THREE.CapsuleGeometry(r,l,6,s));
 const sph=(r,ws=20,hs=14)=>G('s'+r+'_'+ws,()=>new THREE.SphereGeometry(r,ws,hs));
 function ctex(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
+
+// one face texture per person (Thea, 3 Dec: the iPad reloaded the page when it ran out of memory). The five expressions
+// differ only around the eyes, brows and mouth, inside FX..FX+FW, FY..FY+FH (checked pixel for pixel against the five
+// full faces: scratchpad/plan-map/facecheck.js). So each head keeps ONE 1024x512 texture, painted open, and a change of
+// expression copies that expression's small patch into it: the same pixels as five separate textures, at about a fifth of
+// the memory (five textures and five canvases per person were 2.8 MB of graphics memory and 2 MB of page memory each).
+const FX=160,FY=192,FW=192,FH=224,FACES=['open','blink','talk','smile','laugh'];
+function faceSet(s){const tex=faceTex(s,'open'),P={};
+ FACES.forEach(st=>{const cv=st==='open'?tex.image:faceTex(s,st).image;const d=cv.getContext('2d').getImageData(FX,FY,FW,FH).data;
+  const t=new THREE.DataTexture(new Uint8Array(d.buffer,d.byteOffset,d.byteLength),FW,FH);P[st]=t;});
+ return {tex,P,now:'open'};}
+const FPOS=new THREE.Vector2(FX,512-FY-FH);
+function setFace(F,st){if(F.now===st||!F.P[st])return;const R=window.__kit&&window.__kit.R;if(!R)return;F.now=st;R.copyTextureToTexture(FPOS,F.P[st],F.tex);}
+export {faceTex,faceSet,setFace,FX,FY,FW,FH};
 
 /* ---------- head: an oval with a jaw; skin and hair share one deform, so hair always sits on the head ---------- */
 const HR=.36;
@@ -151,8 +165,8 @@ export function makePerson(s){
   const hand=mesh(wr,sph(.07,16,12),skin,0,-.055,0);hand.scale.set(.82,1.05,.62);mesh(wr,sph(.032,10,8),skin,k*-.05,-.03,.03);
   arms.push({sh,el,wr});});
  const head=new THREE.Group();head.position.y=1.02;torso.add(head);
- const faces={};['open','blink','talk','smile','laugh'].forEach(st=>faces[st]=faceTex(s,st));
- const headMat=new THREE.MeshStandardMaterial({map:faces.open,roughness:.62});
+ const faces=faceSet(s);
+ const headMat=new THREE.MeshStandardMaterial({map:faces.tex,roughness:.62});
  mesh(head,G('head',()=>headGeo()),headMat);
  [-1,1].forEach(k=>{const e=mesh(head,sph(.075),skin,k*.345,-.01,-.02);e.scale.set(.45,1,.75);});
  hair(head,s);
@@ -233,4 +247,4 @@ export function pose(p,t,mode='idle',o={}){const r=p.userData.rig,T=t+p.userData
  if(o.look)head.rotation.y+=o.look;
  if(face!=='laugh'&&face!=='blink'&&(T%4.2)<.13)face='blink';
  if(o.face)face=o.face;
- const tex=p.userData.faces[face];if(p.userData.headMat.map!==tex)p.userData.headMat.map=tex;}
+ setFace(p.userData.faces,face);}

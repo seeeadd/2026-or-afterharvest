@@ -19,8 +19,10 @@ const rnd=(()=>{let s=11;return ()=>(s=(s*16807)%2147483647)/2147483647;})();exp
 
 /* ---------- renderer, light, post ---------- */
 export function setup(el,{fov=24}={}){
- const R=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});const TOUCH=(navigator.maxTouchPoints||0)>1;R.setPixelRatio(Math.min(TOUCH?1.5:2,devicePixelRatio||1));R.setSize(innerWidth,innerHeight);
- R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.NoToneMapping;el.appendChild(R.domElement);
+ // antialias off: every frame goes through the composer, whose last pass is one full-screen triangle, so the canvas's own
+ // multisampling had no edge to smooth and only held 4 extra copies of the screen (35 to 70 MB on an iPad). Same pixels.
+ const R=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});const TOUCH=(navigator.maxTouchPoints||0)>1;R.setPixelRatio(Math.min(TOUCH?1.5:2,devicePixelRatio||1));R.setSize(innerWidth,innerHeight);
+ R.debug.checkShaderErrors=false;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.NoToneMapping;el.appendChild(R.domElement);
  const scene=new THREE.Scene();scene.background=skyTex();
  const pm=new THREE.PMREMGenerator(R);const env=pm.fromScene(new RoomEnvironment(),.04).texture;ENV.tex=env;
  const cam=new THREE.PerspectiveCamera(fov,innerWidth/innerHeight,1,800);
@@ -35,10 +37,17 @@ export function setup(el,{fov=24}={}){
  comp.addPass(new OutputPass());
  const grade=new ShaderPass(GRADE);comp.addPass(grade);
  addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight);comp.setSize(innerWidth,innerHeight);R.shadowMap.needsUpdate=true;});
- const Q={lvl:0,frames:0,acc:0,last:0,max:TOUCH?1.5:2};
+ const Q={lvl:0,frames:0,acc:0,last:0,max:TOUCH?1.5:2},HOLD={on:false};
  const steps=[()=>{ao.enabled=false;},()=>{R.setPixelRatio(Math.min(1.25,devicePixelRatio||1));comp.setPixelRatio(R.getPixelRatio());},()=>{tilt.enabled=false;bloom.strength=.2;},()=>{R.setPixelRatio(1);comp.setPixelRatio(1);R.shadowMap.type=THREE.PCFShadowMap;sun.shadow.mapSize.set(1024,1024);sun.shadow.map?.dispose();sun.shadow.map=null;}];
- let sf=0;const render0=comp.render.bind(comp);comp.render=(d)=>{const t=performance.now();if(sf<4){sf++;R.shadowMap.needsUpdate=true;}if(Q.last){const dt=t-Q.last;if(dt<250){Q.acc+=dt;Q.frames++;}}Q.last=t;
+ let sf=0;const render0=comp.render.bind(comp);comp.render=(d)=>{if(HOLD.on)return;const t=performance.now();if(sf<4){sf++;R.shadowMap.needsUpdate=true;}if(Q.last){const dt=t-Q.last;if(dt<250){Q.acc+=dt;Q.frames++;}}Q.last=t;
   if(Q.frames>=90){const avg=Q.acc/Q.frames;Q.acc=0;Q.frames=0;if(avg>24&&Q.lvl<steps.length){steps[Q.lvl++]();R.shadowMap.needsUpdate=true;}}render0(d);};
+ // memory (Thea, 3 Dec: the iPad reloaded the page by itself when it ran out). Leaving the page hands its graphics memory
+ // back at once instead of when the browser gets round to it; a page kept in the back-forward cache is reloaded fresh
+ // when it comes back (its graphics are gone by then). The calculator hides an island it is not showing: {pause:true}
+ // stops drawing it.
+ addEventListener('pagehide',()=>{try{R.forceContextLoss();}catch(e){}});
+ addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
+ addEventListener('message',e=>{const d=e.data||{};if(d.pause!=null&&!d.plan)HOLD.on=!!d.pause;});
  window.__kit={R,scene,cam,sun,comp,ao,Q,shadowsNow:()=>{R.shadowMap.needsUpdate=true;}};return {R,scene,cam,sun,comp,env,tilt,ao,bloom};}
 // tilt-shift: sharp band in the middle, soft above and below (a miniature on a table)
 const TILT={uniforms:{tDiffuse:{value:null},focus:{value:.52},band:{value:.26},amt:{value:1.5},res:{value:new THREE.Vector2(1,1)}},
@@ -58,7 +67,9 @@ function skyTex(){const c=document.createElement('canvas');c.width=4;c.height=51
  g.addColorStop(0,'#F3EEF6');g.addColorStop(.45,'#FBF8F2');g.addColorStop(1,'#E6DFEE');x.fillStyle=g;x.fillRect(0,0,4,512);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
 
 /* ---------- textures (each one doubles as its own bump map) ---------- */
-export function canvas(w,h,f,{rep=[1,1],srgb=true}={}){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1]);return t;}
+// TEX.s below 1 draws every canvas texture at that scale (the world map sees each island from far away); the drawing is the same
+export const TEX={s:1};
+export function canvas(w,h,f,{rep=[1,1],srgb=true}={}){const c=document.createElement('canvas'),s=TEX.s;c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));const x=c.getContext('2d');if(s!==1)x.scale(c.width/w,c.height/h);f(x,w,h);const t=new THREE.CanvasTexture(c);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1]);return t;}
 const TC={};
 export function woodTex(base='#C4966A',planks=8,key='w'){const k=key+base+planks;if(TC[k])return TC[k];
  const t=canvas(512,512,(c,W,H)=>{const ph=H/planks;for(let i=0;i<planks;i++){const off=(i*137)%W;const col=new THREE.Color(base).offsetHSL((rnd()-.5)*.015,(rnd()-.5)*.05,(rnd()-.5)*.07);
@@ -91,7 +102,9 @@ export function plasterTex(col){const k='pl'+col;if(TC[k])return TC[k];const t=c
 
 /* ---------- materials ---------- */
 const MC={};
-export function mat(col,o={}){const k=col+JSON.stringify(o,(k2,v)=>v&&v.isTexture?v.uuid:v);if(MC[k])return MC[k];
+// the cache key names a texture by its id: JSON.stringify would call the texture's toJSON first, which encodes the whole image
+const okey=o=>Object.keys(o).map(k=>{const v=o[k];return k+':'+(v&&v.isTexture?v.uuid:v&&v.isColor?v.getHexString():typeof v==='object'&&v?JSON.stringify(v):v);}).join('|');
+export function mat(col,o={}){const k=col+'#'+okey(o);if(MC[k])return MC[k];
  const m=new THREE.MeshStandardMaterial({color:col,roughness:o.rough??.86,metalness:0,map:o.map||null,bumpMap:o.bump?(o.map||null):null,bumpScale:o.bump||0,transparent:!!o.opacity,opacity:o.opacity??1,side:o.side||THREE.FrontSide,emissive:o.glow||'#000',emissiveIntensity:o.glow?1:0});return MC[k]=m;}
 export function crystalMat(col){const k='cr'+col;if(MC[k])return MC[k];const c=new THREE.Color(col);
  // clear quartz: nearly colourless, bright facet edges, a faint tint from the brand colour and a soft rainbow sheen
@@ -101,6 +114,8 @@ export function crystalMat(col){const k='cr'+col;if(MC[k])return MC[k];const c=n
 
 /* ---------- shapes ---------- */
 const GC={};export const geo=(k,f)=>GC[k]||(GC[k]=f());
+// the shared shapes, for a page that lets go of its own copies once it is built (the world: geoSet, then geoClear)
+export const geoSet=()=>new Set(Object.values(GC));export function geoClear(){for(const k in GC)delete GC[k];}
 export const rbox=(w,h,d,r)=>geo(`rb${w}_${h}_${d}_${r}`,()=>new RoundedBoxGeometry(w,h,d,3,Math.min(r??Math.min(w,h,d)*.12,w/2-.001,h/2-.001,d/2-.001)));
 export function add(p,g,m,x=0,y=0,z=0,sh=true){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=sh;o.receiveShadow=true;p.add(o);return o;}
 // a box sitting on y (bottom at y)
@@ -172,11 +187,13 @@ export function glints(parent,targets,n=6){const t=canvas(64,64,(c)=>{const g=c.
    invisible meshes and materials with their own shader hooks (swaying leaves) are left alone too. */
 export function collectRefs(...objs){const out=new Set(),seen=new Set();const walk=(v,d)=>{if(!v||typeof v!=='object'||seen.has(v)||d>4)return;seen.add(v);if(v.isObject3D){out.add(v);return;}if(v.isTexture||v.isMaterial||v.isBufferGeometry)return;for(const k in v)walk(v[k],d+1);};objs.forEach(o=>walk(o,0));return out;}
 const VCM={};
+// a shared shape is expanded once (bake used to rebuild a rounded box from scratch every time it copied one)
+const NI=new WeakMap();
 export function bake(root,{keep=new Set(),minCaster=.12,freezeKept=false}={}){root.updateMatrixWorld(true);if(freezeKept)keep.forEach(k=>k.traverse&&k.traverse(o=>{if(o.isMesh&&o!==root)o.castShadow=false;}));const inv=new THREE.Matrix4().copy(root.matrixWorld).invert();
  const skip=new Set();keep.forEach(k=>k.traverse&&k.traverse(o=>skip.add(o)));
  const buckets=new Map(),done=[];const m4=new THREE.Matrix4(),sph=new THREE.Sphere();
  const visible=o=>{for(let p=o;p&&p!==root;p=p.parent)if(!p.visible)return false;return true;};
- const prep=(g,mx)=>{let n=g.index?g.toNonIndexed():g.clone();for(const k of Object.keys(n.attributes))if(!['position','normal','uv'].includes(k))n.deleteAttribute(k);n.morphAttributes={};
+ const prep=(g,mx)=>{let b=NI.get(g);if(!b){b=g.index?g.toNonIndexed():g;NI.set(g,b);}let n=new THREE.BufferGeometry().copy(b);for(const k of Object.keys(n.attributes))if(!['position','normal','uv'].includes(k))n.deleteAttribute(k);n.morphAttributes={};
   if(!n.attributes.normal)n.computeVertexNormals();if(!n.attributes.uv)n.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(n.attributes.position.count*2),2));
   n.applyMatrix4(mx);if(mx.determinant()<0){const p=n.attributes.position.array,no=n.attributes.normal.array,uv=n.attributes.uv.array;for(let i=0;i<p.length;i+=9){for(let k=0;k<3;k++){[p[i+3+k],p[i+6+k]]=[p[i+6+k],p[i+3+k]];[no[i+3+k],no[i+6+k]]=[no[i+6+k],no[i+3+k]];}const j=i/9*6;[uv[j+2],uv[j+4]]=[uv[j+4],uv[j+2]];[uv[j+3],uv[j+5]]=[uv[j+5],uv[j+3]];}}return n;};
  const slice=(g,start,count)=>{const s=new THREE.BufferGeometry();for(const k of ['position','normal','uv']){const a=g.attributes[k];s.setAttribute(k,new THREE.BufferAttribute(a.array.slice(start*a.itemSize,(start+count)*a.itemSize),a.itemSize));}return s;};
@@ -192,7 +209,7 @@ export function bake(root,{keep=new Set(),minCaster=.12,freezeKept=false}={}){ro
   const cast=o.castShadow&&sph.radius>=minCaster;const g=prep(o.geometry,m4);
   if(Array.isArray(o.material)){const groups=g.groups.length?g.groups:[{start:0,count:g.attributes.position.count,materialIndex:0}];for(const gr of groups){const cnt=Math.min(gr.count,g.attributes.position.count-gr.start);if(cnt>0)push(o.material[gr.materialIndex],slice(g,gr.start,cnt),cast);}}
   else push(o.material,g,cast);done.push(o);});
- for(const o of done){for(const c of [...o.children])if(!done.includes(c))o.parent.attach(c);o.parent.remove(o);}
+ const doneS=new Set(done);for(const o of done){for(const c of [...o.children])if(!doneS.has(c))o.parent.attach(c);o.parent.remove(o);}
  for(const {m,cast,list} of buckets.values()){list.forEach(g=>{g.groups=[];});const g=mergeGeometries(list,false);if(!g)continue;g.computeBoundingSphere();const mesh=new THREE.Mesh(g,m);mesh.castShadow=cast;mesh.receiveShadow=true;mesh.matrixAutoUpdate=false;mesh.userData.baked=true;root.add(mesh);}
  return {merged:done.length,meshes:buckets.size};}
 // keep only the strongest point and spot lights (each extra light costs every pixel of every surface)

@@ -6,10 +6,10 @@
 // the ribbed oval desk, the tiger chair corner). Outside: warm red brick, black shopfront windows, gold lettering.
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {P,rnd,canvas,woodTex,plasterTex,mat,crystalMat,geo,rbox,add,box} from './kit.js?v=1203061636';
-import * as PL from './plants.js?v=1203061636';
-import {tx,screenMat,chair,rug,pendant,track,BLACK,SCR} from './building.js?v=1203061636';
-import {cityWindow,bookStack,cup,laptop,lamp,framed,photo,hangingPlant,officeChair,macbook,ipad,wallPlane,BOOKC} from './planning_in.js?v=1203061636';
+import {P,rnd,canvas,woodTex,plasterTex,mat,crystalMat,geo,rbox,add,box} from './kit.js?v=1203081900';
+import * as PL from './plants.js?v=1203081900';
+import {tx,screenMat,chair,rug,pendant,track,BLACK,SCR} from './building.js?v=1203081900';
+import {cityWindow,bookStack,cup,laptop,lamp,framed,photo,hangingPlant,officeChair,macbook,ipad,wallPlane,BOOKC} from './planning_in.js?v=1203081900';
 
 export const W=26,D=11,F=4.4,BACK=-D/2,TOP=2*F;
 const FONT="'Fraunces',Georgia,serif";const V=(x,y,z)=>new THREE.Vector3(x,y,z);const DS=THREE.DoubleSide;

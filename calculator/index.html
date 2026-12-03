@@ -1296,7 +1296,9 @@ document.head.insertAdjacentHTML("beforeend",`<style>
 #wld{position:fixed;z-index:5;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px rgba(34,30,23,.06)}#wld iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 #wld.full{inset:0;width:auto;height:auto;border-radius:0;z-index:90}
 .wld-back{display:none;position:absolute;right:18px;top:calc(18px + env(safe-area-inset-top,0px));align-items:center;gap:7px;height:44px;padding:0 16px;border-radius:22px;background:#221E17;color:#FFFCF5;font:650 14px "Hanken Grotesk",system-ui,sans-serif;cursor:pointer;box-shadow:0 12px 30px -10px rgba(20,16,10,.6)}#wld.full .wld-back{display:flex}
-#wld iframe.isl{z-index:2;background:#F7F1E6}#wld.inside .wld-back{display:none!important}#wld.ready .wld-back{display:none!important}
+#wld iframe.isl{z-index:2;background:#F7F1E6}#wld .wld-snap{position:absolute;inset:0;z-index:3;background:#EEF0F3;transition:opacity .5s ease}#wld .wld-snap.out{opacity:0;pointer-events:none}#wld .wld-snap img{width:100%;height:100%;object-fit:cover;display:block}
+#wld .wld-wait{position:absolute;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:9px;height:40px;padding:0 18px;border-radius:20px;background:rgba(253,250,244,.82);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 6px 22px rgba(34,30,23,.14),inset 0 1px 0 rgba(255,255,255,.9);color:#221E17;font:600 14px/1 'Hanken Grotesk',sans-serif;white-space:nowrap}
+#wld .wld-wait i{width:8px;height:8px;border-radius:50%;background:#C98F2E;animation:wldw 1s ease-in-out infinite alternate}@keyframes wldw{from{opacity:.35;transform:scale(.8)}to{opacity:1;transform:scale(1.15)}}#wld.inside .wld-back{display:none!important}#wld.ready .wld-back{display:none!important}
 </style>`);
 document.body.insertAdjacentHTML("afterbegin",ST_DEFS);
 icon=(n,z)=>sicon(n,Math.round(z*1.2));
@@ -1606,11 +1608,18 @@ function trackerHTML(D){const today=dayNoon(Date.now()),ot=Math.round((today-D)/
 
 function worldHTML(){return `<div class="card rm wld"><div class="wld-h"><div class="h3 two sec-h">${secIc('timeline')}<em>Your launch <span>world</span></em></div><span class="wld-sub">Every stage of your launch is an island, in the order it runs. Tap one to look inside.</span><span class="wld-big" data-act="wldfull"><svg width="15" height="15" viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Full screen</span></div><div class="wld-slot" id="wldslot"><span class="wld-ph">Loading the islands</span></div></div>`;}
 function syncWorld(){let w=document.getElementById('wld');const slot=document.getElementById('wldslot');
- if(!w){if(!slot)return;w=document.createElement('div');w.id='wld';w.innerHTML='<iframe class="wf" src="world/index.html" title="Your launch world" allow="fullscreen"></iframe><span class="wld-back" data-wb><svg width="15" height="15" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to your dashboard</span>';document.body.appendChild(w);w.querySelector('[data-wb]').onclick=()=>{S.wldFull=false;syncWorld();};}
- const fr=w.querySelector('iframe.wf'),say=m=>{try{fr.contentWindow.postMessage(m,'*');}catch(e){}};const pk=JSON.stringify(rmD());if(pk!==W_SENT)sendPlan();
+ if(!w){if(!slot)return;w=document.createElement('div');w.id='wld';w.innerHTML='<span class="wld-back" data-wb><svg width="15" height="15" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to your dashboard</span>';document.body.appendChild(w);w.querySelector('[data-wb]').onclick=()=>{S.wldFull=false;syncWorld();};}
+ // one 3D page at a time (Thea, 3 Dec: the iPad reloaded the whole page by itself). The map and an island together were
+ // over 2 GB, past what an iPad lets one tab use, so the map is unloaded while an island is open and loads again, on that
+ // island, when you come back; its picture covers the wait
+ if(PEND_ISL){const q=PEND_ISL;PEND_ISL=null;addIsl(w,q.id,q.room,'');}
+ if(!w.querySelector('iframe.isl')&&!w.querySelector('iframe.wf')){const f=document.createElement('iframe');f.className='wf';f.title='Your launch world';f.setAttribute('allow','fullscreen');
+  f.src='world/index.html'+(W_AT?'#'+W_AT:'');w.insertBefore(f,w.firstChild);W_SENT='';w.classList.remove('ready');delete w.dataset.full;}
+ const fr=w.querySelector('iframe.wf'),isl=w.querySelector('iframe.isl'),say=m=>{if(fr)try{fr.contentWindow.postMessage(m,'*');}catch(e){}},sayI=m=>{if(isl)try{isl.contentWindow.postMessage(m,'*');}catch(e){}};
+ if(fr){const pk=JSON.stringify(rmD());if(pk!==W_SENT)sendPlan();}
  const over=S.menu||S.drawer||S.hist||S.calM||S.edit||S.a2hs;
- if(S.tab!=='plan'||!slot||(over&&!S.wldFull)){w.style.visibility='hidden';w.style.pointerEvents='none';say({pause:true});return;}
- w.style.visibility='visible';w.style.pointerEvents='auto';say({pause:!!w.querySelector('iframe.isl')});w.classList.toggle('inside',!!w.querySelector('iframe.isl'));
+ if(S.tab!=='plan'||!slot||(over&&!S.wldFull)){w.style.visibility='hidden';w.style.pointerEvents='none';say({pause:true});sayI({pause:true});return;}
+ w.style.visibility='visible';w.style.pointerEvents='auto';say({pause:false});sayI({pause:false});w.classList.toggle('inside',!!isl);
  if(w.dataset.full!==String(!!S.wldFull)){w.dataset.full=String(!!S.wldFull);say({full:!!S.wldFull});}
  if(S.wldFull){w.classList.add('full');w.style.left=w.style.top='0px';w.style.width=w.style.height='';}
  else{const r=slot.getBoundingClientRect();w.classList.remove('full');w.style.left=r.left+'px';w.style.top=r.top+'px';w.style.width=r.width+'px';w.style.height=r.height+'px';}}
@@ -1620,18 +1629,26 @@ let W_SENT='';
 function sendPlan(){const fr=document.querySelector('#wld iframe.wf');if(!fr)return;const {D,ex}=rmD();W_SENT=JSON.stringify({D,ex});
  const plan={D,ex,stages:RM_ST.map(x=>({k:x.k,a:x.a,b:x.b,t:x.t,h:x.h,s:x.s})),you:YOUD(D).map(y=>({id:y.id,t:y.t,d:y.d,len:y.len||1,time:y.time,what:y.what,steps:y.steps||[]})),us:RM_US.map(u=>({id:u.id,t:u.t,a:u.a,b:u.b,what:u.what,why:u.why,see:u.see}))};
  try{fr.contentWindow.postMessage({plan},'*');}catch(e){}}
-// going inside an island opens it over the world, full screen; the island's "Back to the map" comes back here
-function openIsland(id,room){const w=document.getElementById('wld');if(!w||w.querySelector('iframe.isl'))return;S.wldPrev=!!S.wldFull;S.wldFull=true;const f=document.createElement('iframe');f.className='isl';f.dataset.id=id;f.src=id+'/index.html?world=1'+(room?'#room='+encodeURIComponent(room):'');f.setAttribute('allow','fullscreen');f.title='Island';w.appendChild(f);syncWorld();}
-function closeIsland(home){const w=document.getElementById('wld');const f=w&&w.querySelector('iframe.isl');if(!f)return;const id=f.dataset.id;f.remove();S.wldFull=S.wldPrev;syncWorld();const fr=w.querySelector('iframe.wf');try{fr.contentWindow.postMessage(home?{home:1}:{focus:id},'*');}catch(e){}}
-// an island's timeline or its "On to the next island" button: swap straight to that island (opened on one room), and
-// keep the map behind it focused there, so leaving it lands on the right stop
+// going inside an island: the map is unloaded first (its graphics memory goes back at once), then the island opens full
+// screen; the island's "Back to the map" loads the map again on that island
+let W_AT='',W_SNAP='',PEND_ISL=null;
+function addIsl(w,id,room,tl){const f=document.createElement('iframe');f.className='isl';f.dataset.id=id;f.src=id+'/index.html?world=1'+(room?'#room='+encodeURIComponent(room):tl==='all'?'#tl=all':'');f.setAttribute('allow','fullscreen');f.title='Island';w.appendChild(f);W_AT=id;placeSave();}
+function dropWorld(w){const fr=w.querySelector('iframe.wf');if(fr){try{fr.contentWindow.postMessage({pause:true},'*');}catch(e){}fr.remove();}w.classList.remove('ready');const sn=w.querySelector('.wld-snap');if(sn)sn.remove();}
+function openIsland(id,room,tl){const w=document.getElementById('wld');if(!w||w.querySelector('iframe.isl'))return;S.wldPrev=!!S.wldFull;S.wldFull=true;dropWorld(w);addIsl(w,id,room,tl);syncWorld();}
+function snapOn(w){if(!W_SNAP)return;const im=document.createElement('div');im.className='wld-snap';im.innerHTML=`<img alt="" src="${W_SNAP}"><span class="wld-wait"><i></i>Loading the map</span>`;w.appendChild(im);
+ setTimeout(()=>{if(im.isConnected){im.classList.add('out');setTimeout(()=>im.remove(),500);}},12000);}
+function closeIsland(home){const w=document.getElementById('wld');const f=w&&w.querySelector('iframe.isl');if(!f)return;const id=f.dataset.id;f.remove();S.wldFull=S.wldPrev;W_AT=home?'home':id;snapOn(w);syncWorld();placeSave();}
+// an island's timeline or its "On to the next island" button: swap straight to that island (opened on one room); leaving it
+// later lands the map on that island
 const ISL_IDS=['plan','offer','studio','post','live','shop','bank'];
-function swapIsland(id,room){if(!ISL_IDS.includes(id))return;const w=document.getElementById('wld');const f=w&&w.querySelector('iframe.isl');const prev=f?S.wldPrev:!!S.wldFull;if(f)f.remove();
- openIsland(id,/^[a-z0-9]+$/.test(room||'')?room:'');S.wldPrev=prev;const fr=w&&w.querySelector('iframe.wf');try{fr.contentWindow.postMessage({focus:id},'*');}catch(e){}}
+function swapIsland(id,room){if(!ISL_IDS.includes(id))return;const w=document.getElementById('wld');if(!w)return;const f=w.querySelector('iframe.isl');const prev=f?S.wldPrev:!!S.wldFull;if(f)f.remove();
+ dropWorld(w);S.wldFull=true;addIsl(w,id,/^[a-z0-9]+$/.test(room||'')?room:'','');S.wldPrev=prev;syncWorld();}
 addEventListener('message',e=>{const d=e.data||{};if(!document.getElementById('wld'))return;
  if(d.world&&d.hello){sendPlan();const w=document.getElementById('wld');w.classList.add('ready');delete w.dataset.full;syncWorld();}
+ if(d.world&&d.shown){const sn=document.querySelector('#wld .wld-snap');if(sn)setTimeout(()=>{sn.classList.add('out');setTimeout(()=>sn.remove(),500);},350);}
+ if(d.world&&'island' in d){W_AT=d.island||'';placeSave();}
  if(d.world&&d.exitFull){S.wldFull=false;syncWorld();}
- if(d.world&&d.enter)openIsland(d.enter);
+ if(d.world&&d.enter){W_SNAP=typeof d.snap==='string'&&d.snap.startsWith('data:image/jpeg')?d.snap:'';try{sessionStorage.setItem('ah:calc:snap',W_SNAP);}catch(e){}openIsland(d.enter,/^[a-z0-9]+$/.test(d.room||'')?d.room:'',d.tl==='all'?'all':'');}
  if(d.leaveIsland){if(d.go)swapIsland(d.go,d.room);else closeIsland(!!d.home);}
  if(d.world&&d.pickDate){S.wldFull=false;S.edit='event';S.calSel=S.event||null;S.calStart=S.eventStart||null;S.calPick='live';S.calM=null;render();}});
 function roadmapHTML(){const {D,ex}=rmD(),view=S.rmView||'month',st=D-49*DAY,en=D+13*DAY;
@@ -2112,6 +2129,18 @@ let hT;const canHover=()=>document.body.classList.contains('hv');
 document.addEventListener('keydown',e=>{if(!isFS()&&!S.hwkb&&/^[0-9.]$|^Backspace$/.test(e.key)&&e.isTrusted){S.hwkb=true;const p=document.getElementById('kp');if(p)p.remove();const t=kpTarget();if(t){t.removeAttribute('readonly');t.removeAttribute('tabindex');t.classList.remove('kpin');t.setAttribute('inputmode','numeric');t.focus();}}},true);
 document.getElementById('root').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('vin'))commit(e.target.id.slice(3));if(e.key==='Escape'){S.menu=null;S.edit=null;S.drawer=false;S.focus=null;S.full=false;render();}});
 document.getElementById('root').addEventListener('change',e=>{if(e.target.type==='date')commit('event');if(e.target.type==='color'){const v=e.target.value.slice(1).toUpperCase();if(e.target.id==='pick-c1')setTheme(v,C2);else setTheme(C1,v);S.brand='Custom';render();}});
+// a reload must not lose your place (Thea, 3 Dec: on the iPad the page sometimes reloaded by itself and landed on the first
+// page; that is iOS freeing memory). The tab, the numbers, the open island and its room live in this tab's session
+// storage and come back on a reload. Closing the tab or the app clears them.
+const PLACE='ah:calc:place',PSKIP=new Set(['menu','edit','drawer','hist','calM','calSel','calStart','calPick','a2hs','wantFS','hwkb','focus','pos','chartBig','audOpen','saved','intro','full','advFull']);
+let PL_T=0;
+function placeSave(){clearTimeout(PL_T);PL_T=setTimeout(()=>{try{const o={};for(const k in S)if(!PSKIP.has(k))o[k]=S[k];const f=document.querySelector('#wld iframe.isl');
+ o.__isl=f?f.dataset.id:'';o.__at=W_AT;o.__c=[C1,C2];sessionStorage.setItem(PLACE,JSON.stringify(o));}catch(e){}},200);}
+(function placeLoad(){try{const o=JSON.parse(sessionStorage.getItem(PLACE)||'null');if(!o||typeof o!=='object')return;const isl=o.__isl,at=o.__at,c=o.__c;delete o.__isl;delete o.__at;delete o.__c;
+ for(const k in o)if(!PSKIP.has(k))S[k]=o[k];if(Array.isArray(c)&&/^[0-9A-F]{6}$/i.test(c[0]||'')&&/^[0-9A-F]{6}$/i.test(c[1]||''))setTheme(c[0],c[1]);
+ W_AT=typeof at==='string'&&/^[a-z]*$/.test(at)?at:'';try{const sn=sessionStorage.getItem('ah:calc:snap')||'';if(sn.startsWith('data:image/jpeg'))W_SNAP=sn;}catch(e){}
+ if(isl&&ISL_IDS.includes(isl)&&S.tab==='plan'){let room='';try{room=(JSON.parse(sessionStorage.getItem('walk:'+isl)||'{}').at)||'';}catch(e){}PEND_ISL={id:isl,room:/^[a-z0-9]+$/.test(room)?room:''};S.wldFull=true;}}catch(e){}})();
+{const r0=render;render=function(){r0();placeSave();};}
 S.intro=true;render();
 (function(){const W={Build:[1,2,3],Promote:[4,5,6,7],Live:[8],Cart:[8]};
  function phase(){const c=document.getElementById('planc');if(!c)return;const top=c.getBoundingClientRect().top+60;let cur=null;c.querySelectorAll('.phg').forEach(g=>{if(g.getBoundingClientRect().top<=top)cur=g;});cur=cur||c.querySelector('.phg');const pill=document.getElementById('phpill');if(!pill||!cur)return;document.getElementById('phname').textContent=cur.dataset.ph;document.getElementById('phweeks').textContent=cur.dataset.wk;pill.querySelectorAll('.wk i').forEach(i=>i.classList.toggle('on',W[cur.dataset.ph].includes(+i.dataset.w)));pill.classList.toggle('wide',c.scrollTop>20);}
@@ -2129,4 +2158,5 @@ S.intro=true;render();
   document.querySelectorAll('.gt,.cashbar b').forEach(t=>{const r=t.getBoundingClientRect();t.style.setProperty('--gx',((e.clientX-r.left)/Math.max(1,r.width)*100).toFixed(0)+'%');t.style.setProperty('--gy',((e.clientY-r.top)/Math.max(1,r.height)*100).toFixed(0)+'%');});});
  setTimeout(()=>{S.intro=false;const a=document.getElementById('app');if(a)a.classList.remove('intro');},1100);})();
 </script>
+
 </body></html>

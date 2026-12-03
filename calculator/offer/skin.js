@@ -45,7 +45,7 @@ ${K}{max-width:calc(100% - 44px);box-sizing:border-box}
 
 /* ---- content studio: white render, fluted pilaster edges, a gold arch, a sign on a gold double rule,
         a terracotta button with arched top corners ---- */
-body.sk-studio{--sk-btn:#B4553A;--sk-btn-d:#86391F;--sk-btn-ink:#fff;--sk-r:22px 22px 10px 10px;--sk-tail:rgba(255,254,251,.92);--sk-pill:rgba(255,254,251,.8);--gl-t:rgba(255,254,251,.74)}
+body.sk-studio{--sk-btn:#B4553A;--sk-btn-d:#86391F;--sk-btn-ink:#fff;--sk-r:22px 22px 10px 10px;--sk-tail:rgba(255,254,251,.92);--sk-pill:rgba(255,254,251,.8);--gl-t:rgba(253,250,244,.86)}
 .sk-studio ${P}{background:repeating-linear-gradient(90deg,rgba(176,140,90,.17) 0 2px,transparent 2px 5px) left top/13px 100% no-repeat,repeating-linear-gradient(90deg,rgba(176,140,90,.17) 0 2px,transparent 2px 5px) right top/13px 100% no-repeat,${GL};box-shadow:${RIM},0 0 0 1px #E8DCC6,0 14px 34px rgba(60,40,10,.22)}
 .sk-studio #card.paper,.sk-studio #wtl{border-radius:40px 40px 22px 22px}
 .sk-studio #card.paper::before,.sk-studio #wtl .tl-grab{content:"";display:block;width:46px;height:16px;margin:-8px auto 8px;border:2px solid #C9A55A;border-bottom:0;border-radius:23px 23px 0 0;background:linear-gradient(90deg,transparent 21px,#C9A55A 21px 23px,transparent 23px) bottom/100% 100% no-repeat}
@@ -145,5 +145,7 @@ body[class*="sk-"] #card.paper .loop{background:rgba(255,255,255,.5);box-shadow:
 body[class*="sk-"] #card.paper .loop span::before{background:#fff}
 body[class*="sk-"] #wtl .tl-det{background:rgba(255,255,255,.72);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(255,255,255,.8),0 4px 14px rgba(40,30,10,.08)}
 body[class*="sk-"] :is(#wtl .tl-room,#wtl .wk-isl,#wtl .dmore summary){background:rgba(255,255,255,.7)}
+/* studio (Winnow R2 fix 6): the white render behind the card greyed the glass; a whiter tint and a darker role line */
+.sk-studio #card.paper .ch p.role{color:#5A4F44}
 
 `;

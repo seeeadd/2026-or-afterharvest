@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Launch world"><meta name="theme-color" content="#F6F2F4"><link rel="manifest" href="manifest.webmanifest?v=1203061636?v=1203032130?v=1203031339?v=1203020521?v=1203014553?v=1203011309?v=1203004301?v=1203003252?v=1202131006?v=1202091507"><link rel="apple-touch-icon" href="../icon-180.png"><style>[hidden]{display:none!important}html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#c canvas{touch-action:none}</style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Launch world"><meta name="theme-color" content="#F6F2F4"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,400&display=swap" onload="['700 60px Olivera','600 40px Fraunces','700 40px Fraunces','italic 600 40px Fraunces','600 30px Caveat','500 40px \'Bodoni Moda\'','italic 400 40px \'Bodoni Moda\''].forEach(function(f){document.fonts.load(f).catch(function(){})})"><link rel="manifest" href="manifest.webmanifest?v=1203081900"><link rel="apple-touch-icon" href="../icon-180.png"><style>[hidden]{display:none!important}html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#c canvas{touch-action:none}</style>
 <title>Launch World</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700;800&display=swap">
 <style>:root{color-scheme:light}html,body{margin:0;height:100%;overflow:hidden;background:#F6F2F4;font-family:'Hanken Grotesk',system-ui,sans-serif}#c{position:fixed;inset:0}:root{--ink:#262119;--ink2:#58513F;--mute:#8C8273;--yolk:#C98F2E;--sage:#8A9068;--dusk:#B6AFC4;--rose:#C77E82;--crew:#3E6B57;--now:#C0391B}
@@ -30,7 +30,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .empty{font-size:13px;color:#8C8273;margin:0}
 </style>
 <style>
-html.embed #fsbtn,html.embed #hsbtn{display:none!important}html:not(.embed) #fsbtn{left:auto!important;right:max(16px,env(safe-area-inset-right,0px))}
+html.embed #fsbtn,html.embed #hsbtn{display:none!important}html:not(.embed) #fsbtn{left:auto!important;right:max(16px,env(safe-area-inset-right,0px))}html:not(.embed) #hsbtn{left:auto!important;right:calc(72px + env(safe-area-inset-right,0px))!important}#hsbtn[hidden]{display:none!important}
 :root{--paper:#FBF6EC;--ink:#262119;--ink2:#58513F;--mute:#8C8273;--gold:#E3B84E;--green:#3E6B57}
 /* island pins */
 .wtag{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:8px;padding:4px 13px 4px 4px;border-radius:18px;background:rgba(251,246,236,.96);box-shadow:0 10px 22px -12px rgba(38,33,25,.6),inset 0 0 0 1px rgba(255,255,255,.9);white-space:nowrap;text-align:left;font-family:'Hanken Grotesk',system-ui,sans-serif}
@@ -114,6 +114,54 @@ html.embed #fsbtn,html.embed #hsbtn{display:none!important}html:not(.embed) #fsb
 @media (max-width:600px){.wt-map span,.wt-dash span{display:none}.wt-map,.wt-dash{padding:0 13px}}
 @media (max-width:720px){#wcard{left:12px;right:12px;width:auto}}
 </style>
+<style>
+/* 3 Dec, Thea + Winnow R2: Go inside is the one thing to tap first; Fly to and the timeline link sit under it */
+#wcard{width:min(320px,44vw)}
+#wcard .wb{flex-direction:column;gap:10px;position:relative}
+#wcard .wb button{flex:none;width:100%}
+#wcard .wb .go{height:56px;border-radius:16px;background:#1E1B16;color:#fff;font:700 18px/1 'Hanken Grotesk',sans-serif;justify-content:flex-start;gap:10px;padding:0 14px 0 16px;box-shadow:0 10px 22px -12px rgba(20,16,10,.7)}
+#wcard .wb .go svg{flex:none}#wcard .wb .go .gch{margin-left:auto;opacity:.8}
+#wcard .wb .go.first{box-shadow:0 0 0 4px rgba(30,27,22,.3),0 10px 22px -12px rgba(20,16,10,.7)}
+#wcard .wb .wfirst{position:absolute;right:12px;top:-11px;z-index:1;height:22px;padding:0 10px;border-radius:11px;background:var(--gold);color:#1E1B16;font:800 11.5px/22px 'Hanken Grotesk',sans-serif;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 4px 10px -4px rgba(20,16,10,.5)}
+#wcard .wb .fly{height:44px;border-radius:14px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--ac);color:color-mix(in srgb,var(--ac) 58%,#1E1B16);font:600 15px/1 'Hanken Grotesk',sans-serif;justify-content:flex-start;gap:9px;padding:0 14px;text-overflow:ellipsis}
+#wcard .wb .fly span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#wcard .wb .wtlk{height:auto;min-height:32px;padding:2px 2px;justify-content:flex-start;gap:7px;background:none;color:#4A4036;font:600 14px/18px 'Hanken Grotesk',sans-serif;text-decoration:underline;text-decoration-color:var(--ac);text-decoration-thickness:1.5px;text-underline-offset:4px}
+#wcard .wb .wtlk svg{flex:none;color:var(--ac)}
+#wcard.tight .wb .go{height:52px}#wcard.tight .wb .fly{height:42px}
+.bp-img{background-color:var(--ac)}
+/* the departures board is quieter, and steps aside while a pass is open */
+.wchip{height:38px;gap:8px;padding:0 12px 0 6px;border-radius:12px}.wchip .wci{width:26px;height:26px}.wchip .fl i{width:14px;height:21px;font-size:12.5px;line-height:21px}.wchip .fl i.sp{width:5px}.wchip em{font-size:12.5px}
+#wtop.pass .wchip{visibility:hidden}
+/* labels: an island's pin only once it has landed; the others step back while one is chosen or the start card is up */
+.wtag.dim{opacity:.55}
+.wtag.start::before,.wtag.start>.r2{content:"";position:absolute;inset:-3px;border-radius:21px;box-shadow:0 0 0 3px var(--ac);animation:wring 1.6s ease-out infinite;pointer-events:none}
+.wtag.start>.r2{animation-delay:.8s}
+@keyframes wring{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
+/* the itinerary: a photo in every stamp, the island icon under it if the photo does not load */
+.it{height:86px}
+.it-dot{overflow:visible}.it-dot img{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);border-radius:50%;object-fit:cover}
+.it-dot svg{width:22px;height:22px}
+.it-s.on .it-dot{transform:none;width:52px;height:52px;border-radius:26px;margin-top:-3px;margin-bottom:5px}
+/* start here: the first thing to do, on the first open only */
+#wstart{position:fixed;z-index:8;left:50%;bottom:calc(var(--sb,110px) + 14px);transform:translateX(-50%);width:min(440px,calc(100vw - 24px));box-sizing:border-box;padding:18px 20px 14px;border-radius:24px;
+ background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,0) 46%),rgba(253,250,244,.78);-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);
+ box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.6),0 30px 60px -28px rgba(38,33,25,.6);font-family:'Hanken Grotesk',sans-serif;color:#1E1B16;transition:opacity .2s,transform .2s}
+#wstart[hidden]{display:none}#wstart.out{opacity:0;transform:translateX(-50%) translateY(10px)}
+#wstart .ws-k{display:inline-flex;align-items:center;gap:6px;font:700 12px/16px 'Olivera','Literata',serif;letter-spacing:.12em;text-transform:uppercase;color:#4E5DA0}
+#wstart .ws-k i{width:8px;height:8px;border-radius:4px;background:#7C8FCF;box-shadow:0 0 0 3px rgba(124,143,207,.25)}
+#wstart h2{margin:6px 0 6px;font:600 26px/31px 'Literata',serif;letter-spacing:-.02em}
+#wstart p{margin:0 0 14px;font-size:16px;line-height:22px;font-weight:500;color:#4A4036}
+#wstart .go{display:flex;align-items:center;gap:10px;width:100%;height:56px;padding:0 14px 0 16px;border:0;border-radius:16px;background:#1E1B16;color:#fff;font:700 18px/1 'Hanken Grotesk',sans-serif;cursor:pointer;box-shadow:0 10px 22px -12px rgba(20,16,10,.7)}
+#wstart .go .gch{margin-left:auto;opacity:.8}
+#wstart .ws-skip{display:block;margin:10px auto 0;min-height:32px;padding:0 6px;border:0;background:none;color:#4A4036;font:600 14px 'Hanken Grotesk',sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#wsline{position:fixed;inset:0;z-index:7;pointer-events:none;overflow:visible}#wsline[hidden]{display:none}
+#wstartbtn{position:fixed;z-index:7;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(var(--sb,110px) + 12px);display:flex;align-items:center;gap:7px;height:44px;padding:0 16px 0 6px;border:0;border-radius:22px;background:rgba(253,250,244,.92);color:#1E1B16;font:800 14px 'Hanken Grotesk',sans-serif;box-shadow:inset 0 0 0 1.5px #7C8FCF,0 12px 26px -14px rgba(38,33,25,.7);cursor:pointer}
+#wstartbtn[hidden]{display:none}@media (max-width:720px),(orientation:portrait) and (max-width:900px){#wcard:not([hidden])~#wstartbtn{display:none}}#wstartbtn i{width:32px;height:32px;border-radius:16px;background:#7C8FCF;color:#fff;display:flex;align-items:center;justify-content:center}
+/* the pass: placement on a small iPad and a portrait one (Winnow R2, ask 3) */
+@media (max-width:1100px) and (orientation:landscape){#wcard{width:300px;top:calc(68px + env(safe-area-inset-top,0px))}.it{height:80px}}
+@media (orientation:portrait) and (min-width:721px){#wcard{left:12px;right:12px;width:auto;top:auto;bottom:calc(var(--sb,104px) + 12px)}
+ .it-s small{display:none}.it-s:not(.on) b{opacity:.8}.it{height:76px}}
+</style>
 <div id="c"></div>
 <button id="fsbtn" aria-label="Full screen" style="position:fixed;left:max(16px,env(safe-area-inset-left,0px));top:calc(16px + env(safe-area-inset-top,0px));z-index:5;width:48px;height:48px;border-radius:24px;border:0;background:rgba(252,250,246,.9);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 10px 24px -12px rgba(38,33,25,.55);display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#262119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="hsbtn" aria-label="Add to Home Screen" hidden style="position:fixed;left:calc(72px + env(safe-area-inset-left,0px));top:calc(16px + env(safe-area-inset-top,0px));z-index:5;width:48px;height:48px;border-radius:24px;border:0;background:rgba(252,250,246,.9);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 10px 24px -12px rgba(38,33,25,.55);display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#262119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8.5v7M8.5 12h7"/></svg></button>
 <div id="fsguide" style="position:fixed;inset:0;z-index:20;background:rgba(38,33,25,.35);display:none;align-items:center;justify-content:center;padding:16px"><div style="max-width:420px;border-radius:24px;background:#FBF9F5;padding:22px 22px 18px;box-shadow:0 24px 60px -20px rgba(0,0,0,.5);font-family:'Hanken Grotesk',system-ui,sans-serif;color:#262119">
@@ -135,12 +183,12 @@ h.onclick=()=>{g.style.display='flex';};document.getElementById('fsclose').oncli
 
 <div style="position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:8px 14px;border-radius:14px;background:rgba(252,250,246,.86);box-shadow:0 6px 18px -10px rgba(38,33,25,.5);font-size:13px;font-weight:700;color:#58513F;white-space:nowrap;pointer-events:none;z-index:2">Tap an island · drag to turn · pinch to zoom</div><div id="ui"></div><aside id="card" hidden></aside>
 <div id="wplane" role="status" aria-live="polite"><div class="wp-win"><div class="wp-sky"><i class="c1"></i><i class="c2"></i><i class="c3"></i><b></b></div><div class="wp-shade"></div></div><div class="wp-t"><b>Boarding your launch world</b><span data-n>Loading the islands</span><div class="wp-bar"><i class="wp-fill"></i></div></div></div>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/geometries/RoundedBoxGeometry.js":"./rbox.js?v=1203081900","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js" crossorigin><link rel="modulepreload" href="./kit.js?v=1203081900"><link rel="modulepreload" href="./islands.js?v=1203081900"><link rel="modulepreload" href="./rbox.js?v=1203081900"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/EffectComposer.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/RenderPass.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/UnrealBloomPass.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/ShaderPass.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/OutputPass.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/GTAOPass.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js" crossorigin><link rel="modulepreload" href="./building.js?v=1203081900"><link rel="modulepreload" href="./live.js?v=1203081900"><link rel="modulepreload" href="./planning.js?v=1203081900"><link rel="modulepreload" href="./offer.js?v=1203081900"><link rel="modulepreload" href="./post.js?v=1203081900"><link rel="modulepreload" href="./shop.js?v=1203081900"><link rel="modulepreload" href="./bank.js?v=1203081900"><link rel="modulepreload" href="./studio_wing.js?v=1203081900"><link rel="modulepreload" href="./studio_reno.js?v=1203081900"><link rel="modulepreload" href="./cart.js?v=1203081900"><link rel="modulepreload" href="./plants.js?v=1203081900"><link rel="modulepreload" href="./garden.js?v=1203081900"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/CopyShader.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/MaskPass.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/Pass.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/LuminosityHighPassShader.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/OutputShader.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/GTAOShader.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/PoissonDenoiseShader.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/math/SimplexNoise.js" crossorigin><link rel="modulepreload" href="./planning_in.js?v=1203081900"><link rel="modulepreload" href="./post_ext.js?v=1203081900">
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {P,U,rnd,setup,canvas,mat,crystalMat,geo,add,box,leafTree,bake} from './kit.js?v=1203061636';
-import * as ISL from './islands.js?v=1203061636';
+import {P,U,rnd,setup,canvas,mat,crystalMat,geo,geoSet,geoClear,add,box,leafTree,bake,TEX} from './kit.js?v=1203081900';
+import * as ISL from './islands.js?v=1203081900';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 {const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,400&display=swap';document.head.appendChild(l);}await document.fonts.ready;await Promise.all(["700 60px Olivera","600 40px 'Fraunces'","700 40px 'Fraunces'","italic 600 40px 'Fraunces'","600 30px Caveat","500 40px 'Bodoni Moda'","italic 400 40px 'Bodoni Moda'"].map(f=>document.fonts.load(f).catch(()=>0)));
 // The launch world. Every stage of the launch is an island, laid out as a spiral that ends in the middle, at the results.
@@ -272,17 +320,50 @@ const parkAt=i=>{const L=LIST[i];plane.position.copy(L.g.position).add(L.pad).ad
 
 /* ---------- lights: only a few lamps at once, the ones of the island you look at ---------- */
 const LAMPS=[];const MAXL=(navigator.maxTouchPoints||0)>1?3:6;
-function collectLamps(L){L.g.traverse(o=>{if(o.isPointLight||o.isSpotLight){LAMPS.push({l:o,L,k:o.intensity*(o.distance||40)});}});}
-function setLamps(i){LAMPS.forEach(x=>x.l.visible=false);let pick=i>=0?LAMPS.filter(x=>x.L.i===i).sort((a,b)=>b.k-a.k).slice(0,MAXL):[];
+// a fixed rig: MAXL point lights and one spot light are always on, an unused one at zero. The islands' own lamps stay off and
+// the rig copies the chosen ones. Before, the number of lights on changed as islands arrived and as you flew between them,
+// and every change made the browser recompile every shader on the map (148 programs on an iPad)
+const RIG=[];for(let k=0;k<MAXL;k++){const l=new THREE.PointLight('#ffffff',0,1,2);scene.add(l);RIG.push(l);}
+{const l=new THREE.SpotLight('#ffffff',0,1,.5,.4,2);scene.add(l);scene.add(l.target);RIG.push(l);}
+function rigSync(l){const s=l.userData.src;if(!s)return;s.getWorldPosition(l.position);if(l.isSpotLight&&s.target)s.target.getWorldPosition(l.target.position);}
+function collectLamps(L){L.g.traverse(o=>{if(o.isPointLight||o.isSpotLight){o.visible=false;LAMPS.push({l:o,L,k:o.intensity*(o.distance||40)});}});}
+function setLamps(i){let pick=i>=0?LAMPS.filter(x=>x.L.i===i).sort((a,b)=>b.k-a.k).slice(0,MAXL):[];
  if(pick.length<MAXL){const per={};for(const x of [...LAMPS].sort((a,b)=>b.k-a.k)){if(pick.length>=MAXL)break;if(pick.includes(x))continue;if((per[x.L.i]||0)>=1&&i<0)continue;per[x.L.i]=(per[x.L.i]||0)+1;pick.push(x);}}
- pick.forEach(x=>x.l.visible=true);}
+ const P2=pick.filter(x=>x.l.isPointLight),S2=pick.filter(x=>x.l.isSpotLight);let pk=0,sk=0;
+ for(const l of RIG){const x=l.isSpotLight?S2[sk++]:P2[pk++];l.userData.src=x?x.l:null;if(!x){l.intensity=0;continue;}const o=x.l;
+  l.color.copy(o.color);l.intensity=o.intensity;l.distance=o.distance;l.decay=o.decay;if(l.isSpotLight){l.angle=o.angle;l.penumbra=o.penumbra;}rigSync(l);}}
 
 /* ---------- build the islands one at a time; each rises out of the clouds as it is ready ---------- */
 const pops=[];let built=0;const NB=LIST.filter(L=>!L.soon).length;
-async function buildAll(order){for(const i of order){const L=LIST[i];if(L.ready)continue;await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));
-  try{if(L.soon){soonIsland(L);}else{const r=ISL[L.fn](L.g);lowpoly(L.g);bake(r.B);const keep=new Set([r.B]);bake(r.isl,{keep});}padFor(L);}catch(e){console.warn('island',L.id,e);}
-  if(!L.soon)collectLamps(L);airFor(L);L.ready=true;pops.push({L,t0:performance.now()});if(!L.soon)built++;
-  setLamps(cur);R.shadowMap.needsUpdate=true;loading(built,NB);if(built>=NB)window.allBuilt=1;}}
+// one step at a time, with a frame in between, so the map keeps moving while the islands arrive
+const tick=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));
+// shaders compile off the main thread where the browser can (a still-compiling island would freeze the first frame it shows in)
+// compile against the post-processing buffer the scene is really drawn into: compiled for the screen, every shader was built
+// a second time on the first frame (a buffer draws in linear colour, the screen in sRGB, and the two are different programs)
+const warm=g=>{if(!R.compileAsync)return Promise.resolve();const rt=R.getRenderTarget();R.setRenderTarget(comp.readBuffer);let pr;try{pr=R.compileAsync(g,cam,scene).catch(()=>{});}finally{R.setRenderTarget(rt);}return Promise.race([pr,new Promise(r=>setTimeout(r,2500))]);};
+// memory (Thea, 3 Dec: the iPad reloaded the page by itself when it ran out). Every shape lives twice, once on the graphics
+// chip and once in the page; the page's copy of an island's own merged shapes (about 300 MB for the whole map) is let go
+// the moment it reaches the chip. Shared pieces that later islands build from keep theirs until every island is built, then
+// the build caches go and each painted picture is sent to the chip and its canvas freed (about 90 MB). Nothing drawn
+// changes. Picking an island uses boxes measured here, so it needs no shapes in the page.
+const DROP=function(){this.array=null;},PM=new THREE.Matrix4();
+function slim(L){const shared=geoSet(),low=new Set(LPC.values());L.g.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(L.g.matrixWorld).invert();L.box=[];
+ L.g.traverse(o=>{if(!o.isMesh||!o.geometry)return;const g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();if(!g.boundingSphere)g.computeBoundingSphere();
+  let vis=true;for(let q=o;q&&q!==L.g;q=q.parent)if(!q.visible){vis=false;break;}
+  if(vis&&!o.isInstancedMesh&&!g.boundingBox.isEmpty())L.box.push(g.boundingBox.clone().applyMatrix4(PM.multiplyMatrices(inv,o.matrixWorld)));
+  if(o.isInstancedMesh||o.isSkinnedMesh||shared.has(g)||low.has(g)||g.morphAttributes&&Object.keys(g.morphAttributes).length)return;
+  for(const k in g.attributes){const a=g.attributes[k];if(a.isBufferAttribute&&!a.isInstancedBufferAttribute)a.onUploadCallback=DROP;}if(g.index)g.index.onUploadCallback=DROP;});}
+function slimAll(){LPC.clear();geoClear();const tx=new Set();
+ scene.traverse(o=>{for(const m of [].concat(o.material||[]))for(const k in m){const t=m[k];if(t&&t.isTexture&&t.image&&t.image.getContext&&!t.isRenderTargetTexture)tx.add(t);}});
+ const cv=new Set();for(const t of tx){try{R.initTexture(t);cv.add(t.image);}catch(e){}}
+ for(const c of cv){c.width=1;c.height=1;}}
+R.domElement.addEventListener('webglcontextrestored',()=>location.reload());
+async function buildOne(L){await tick();L.g.visible=false;
+  try{if(L.soon){soonIsland(L);}else{TEX.s=.5;let r;try{r=ISL[L.fn](L.g);}finally{TEX.s=1;}prog(.55);await tick();lowpoly(L.g);prog(.65);await tick();bake(r.B);prog(.8);await tick();const keep=new Set([r.B]);bake(r.isl,{keep});}padFor(L);}catch(e){console.warn('island',L.id,e);}
+  if(!L.soon)collectLamps(L);airFor(L);slim(L);prog(.9);await warm(built?L.g:scene);L.g.visible=true;L.ready=true;pops.push({L,t0:performance.now()});if(!L.soon)built++;
+  setLamps(cur);R.shadowMap.needsUpdate=true;loading(built,NB);if(built>=NB&&!window.allBuilt){slimAll();window.allBuilt=1;}}
+async function buildAll(order,first){for(const i of order){const L=LIST[i];if(L.ready)continue;await buildOne(L);if(i===first&&onFirst){const f=onFirst;onFirst=null;f();await new Promise(r=>setTimeout(r,700));}}}
+let onFirst=null,START=false;
 
 /* ---------- camera ---------- */
 const HOME={p:new THREE.Vector3(0,290,430),t:new THREE.Vector3(0,6,0)};
@@ -292,13 +373,20 @@ if(tilt)tilt.enabled=false;
 let fly=null;function flyTo(t,p,ms=1300){fly={t0:performance.now(),ms,ft:ctl.target.clone(),fp:cam.position.clone(),tt:t,tp:p};}
 const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
 const panelW=()=>card.hidden?0:Math.min(380,innerWidth*.42);
+const sheetMode=()=>innerWidth<=720||(innerHeight>innerWidth&&innerWidth<=900);
 const shot=L=>{const c=L.g.position,s=L.s;const t=new THREE.Vector3(c.x,c.y+4.5*s,c.z-1.5*s),p=new THREE.Vector3(c.x-34*s,c.y+58*s,c.z+132*s);
- if(innerWidth>720){const dir=p.clone().sub(t).normalize(),right=new THREE.Vector3().crossVectors(new THREE.Vector3(0,1,0),dir).normalize(),half=p.distanceTo(t)*Math.tan(cam.fov*Math.PI/360)*cam.aspect,sh=half*(Math.min(400,innerWidth*.42)/innerWidth);t.addScaledVector(right,sh);p.addScaledVector(right,sh);}
- else{t.y-=10*s;p.y-=10*s;}
+ if(!sheetMode()){const dir=p.clone().sub(t).normalize(),right=new THREE.Vector3().crossVectors(new THREE.Vector3(0,1,0),dir).normalize(),half=p.distanceTo(t)*Math.tan(cam.fov*Math.PI/360)*cam.aspect,sh=half*(Math.min(400,innerWidth*.42)/innerWidth);t.addScaledVector(right,sh);p.addScaledVector(right,sh);}
+ else{t.y-=(innerWidth>720?16:10)*s;p.y-=(innerWidth>720?16:10)*s;}
  const lift=stripH()/innerHeight;t.y-=lift*20*s;p.y-=lift*20*s;return [t,p];};
 let cur=-1;
 function focus(i,ms=1300){cur=i;renderCard();const [t,p]=shot(LIST[i]);flyTo(t,p,ms);if(!flight)parkAt(i);setLamps(i);post({island:LIST[i].id});}
-function home(){cur=-1;flyTo(HOME.t.clone(),HOME.p.clone(),1300);renderCard();setLamps(-1);post({island:null});}
+// the whole map at any shape of screen: a narrow (portrait) screen backs the camera off until every island fits across, and
+// pans so the islands sit in the upper part, clear of the start card and the strip
+function homeShot(){const asp=innerWidth/innerHeight,k=Math.max(1,1.4/asp),t=HOME.t.clone(),p=t.clone().add(HOME.p.clone().sub(HOME.t).multiplyScalar(k));
+ ctl.maxDistance=Math.max(680,p.distanceTo(t)*1.1);
+ if(asp<1){const dir=t.clone().sub(p).normalize(),up=new THREE.Vector3(0,1,0).addScaledVector(dir,-dir.y).normalize(),off=p.distanceTo(t)*Math.tan(cam.fov*Math.PI/360)*.26;t.addScaledVector(up,-off);p.addScaledVector(up,-off);}
+ return [t,p];}
+function home(){cur=-1;flyTo(...homeShot(),1300);renderCard();setLamps(-1);post({island:null});}
 // the next island: the plane takes off from this island's pad, the camera rides behind it, then settles on the next island
 function next(){if(flight)return;const i=cur<0?0:cur,j=i+1;if(j>=LIST.length){home();return;}const cv=route[i];cur=j;card.hidden=true;fly=null;flight={cv,t0:performance.now(),ms:Math.max(3200,cv.getLength()*26),j};}
 function post(m){if(EMBED)try{parent.postMessage(Object.assign({world:1},m),'*');}catch(e){}}
@@ -329,19 +417,23 @@ const ico=(id,s=18,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" 
 const SVG={map:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>',
  back:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
  plane:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 13.5l8-1.5L16 4.5c.7-.9 2.2-1 3 0 .7.8.5 2-.3 2.6L13 13l-.5 8-2 .5-2-5.5-4 .5z"/></svg>',
- door:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21M3.5 21h17M14.5 12.5h.01"/></svg>',
+ door:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21M3.5 21h17M14.5 12.5h.01"/></svg>',
+ chev:'<svg class="gch" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ tl:'<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="8" height="3.2" rx="1.6" fill="currentColor"/><rect x="6.5" y="8.6" width="10" height="3.2" rx="1.6" fill="currentColor"/><rect x="4.5" y="13.2" width="6" height="3.2" rx="1.6" fill="currentColor"/></svg>',
  dash:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>'};
 const ui=document.getElementById('ui');
 // the loading screen is in the page itself (it shows while the code downloads); here it only gets its progress
 const loadEl=document.getElementById('wplane')||document.createElement('div');const loadTxt=loadEl.querySelector('[data-n]'),loadBar=loadEl.querySelector('.wp-fill');
-function loading(n,N){if(loadTxt)loadTxt.textContent=n<N?`Building island ${Math.min(N,n+1)} of ${N}`:'Landing';if(loadBar)loadBar.style.width=(Math.max(.06,n/N)*100).toFixed(0)+'%';
- if(n>=N&&!loadEl.dataset.done){loadEl.dataset.done=1;setTimeout(()=>{loadEl.classList.add('gone');setTimeout(()=>loadEl.remove(),900);},500);}}
+function loading(n,N){if(loadEl.dataset.done)return;if(loadTxt)loadTxt.textContent=n<1?'Getting your first island ready':'Landing';prog(n>=1?1:.12);
+ if(n>=1){loadEl.dataset.done=1;post({shown:1});setTimeout(()=>{loadEl.classList.add('gone');setTimeout(()=>loadEl.remove(),900);},250);}}
+function prog(f){if(loadBar&&!loadEl.dataset.done)loadBar.style.width=(Math.max(.06,f)*100).toFixed(0)+'%';}
 // the top bar: the whole map, the departures board, and (in full screen inside the calculator) back to the dashboard
 const wtop=document.createElement('div');wtop.id='wtop';wtop.innerHTML=`<button class="wt-map" data-home>${SVG.map}<span>All islands</span></button><button class="wchip" data-chip></button><button class="wt-dash" data-dash hidden>${SVG.dash}<span>Dashboard</span></button>`;document.body.appendChild(wtop);
-const chip=wtop.querySelector('[data-chip]');chip.onclick=()=>{if(PLAN.ex)post({pickDate:1});};wtop.querySelector('[data-home]').onclick=()=>home();wtop.querySelector('[data-dash]').onclick=()=>post({exitFull:1});
-const tags=LIST.map((L,i)=>{const b=document.createElement('button');b.className='wtag';b.style.setProperty('--ac',ACC[L.id]);b.onclick=e=>{e.stopPropagation();focus(i);};ui.appendChild(b);return b;});
-function renderTags(){LIST.forEach((L,i)=>{const st=stageOf(L),s=stateOf(st);tags[i].className='wtag '+s+(i===cur?' on':'');
- tags[i].innerHTML=`<i>${s==='done'?'<svg width="14" height="14" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':ico(L.id,15)}</i><span><b>${L.name}</b><small>${i+1} · ${s==='now'?'you are here':st.t}</small></span>`;});
+const chip=wtop.querySelector('[data-chip]');chip.onclick=()=>{if(PLAN.ex)post({pickDate:1});};wtop.querySelector('[data-home]').onclick=()=>{closeStart();home();};wtop.querySelector('[data-dash]').onclick=()=>post({exitFull:1});
+const tags=LIST.map((L,i)=>{const b=document.createElement('button');b.className='wtag';b.style.setProperty('--ac',ACC[L.id]);b.onclick=e=>{e.stopPropagation();closeStart();focus(i);};ui.appendChild(b);return b;});
+function renderTags(){LIST.forEach((L,i)=>{const st=stageOf(L),s=stateOf(st);tags[i].className='wtag '+s+(i===cur?' on':'')+(startOpen()?(L.id==='plan'?' start':' dim'):'');tags[i]._w=0;
+ tags[i].innerHTML=`<i>${s==='done'?'<svg width="14" height="14" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':ico(L.id,15)}</i><span><b>${L.name}</b><small>${i+1} · ${s==='now'?'you are here':st.t}</small></span>${startOpen()&&L.id==='plan'?'<span class="r2"></span>':''}`;});
+ wtop.classList.toggle('pass',cur>=0);
  wtop.querySelector('[data-home]').classList.toggle('on',cur<0);}
 let chipText='';
 function flap(txt){return `<span class="fl">${[...txt].map((c,k)=>c===' '?'<i class="sp"></i>':`<i style="--d:${k*18}ms">${esc(c)}</i>`).join('')}</span>`;}
@@ -366,7 +458,7 @@ function renderCard(){if(cur<0){card.hidden=true;renderTags();renderStrip();retu
    ${PLAN.you.length?`<button class="bp-sec" data-pg="you"><span class="bp-k">Your part</span><span class="bp-v">${Y.length?Y.map((y,k)=>`<em data-fit="${k>=2?3:9}">${k+1}. ${esc(y.t)}</em>`).join(''):'<em class="none">Nothing for you, we are building</em>'}</span><i>›</i></button>`:''}
    ${PLAN.us.length?`<button class="bp-sec" data-pg="us"><span class="bp-k">Our part</span><span class="bp-v"><em>${U2.length} job${U2.length>1?'s':''}: ${esc(U2.slice(0,2).map(u=>u.t).join(', '))}${U2.length>2?' and more':''}</em></span><i>›</i></button>`:''}
    ${sees.length?`<div class="wsee" data-fit="2"><span class="bp-k">You leave with</span>${sees.slice(0,3).map(x=>`<span>${esc(x.replace(/\.$/,''))}</span>`).join('')}</div>`:''}</div>
-   <div class="wb"><button class="dark" data-go>${SVG.door}Go inside</button>${N?`<button class="fly" data-next>${SVG.plane}<span><small>Fly to</small>${esc(N.name)}</span></button>`:`<button class="fly" data-home2>${SVG.map}<span><small>Back to</small>All islands</span></button>`}</div>`;}
+   <div class="wb">${firstHere(L)?'<span class="wfirst">Do this first</span>':''}<button class="go${firstHere(L)?' first':''}" data-go>${SVG.door}<span>Go inside</span>${SVG.chev}</button>${N?`<button class="fly" data-next>${SVG.plane}<span>Fly to ${esc(N.name)}</span></button>`:`<button class="fly" data-home2>${SVG.map}<span>Back to all islands</span></button>`}<button class="wtlk" data-tlk>${SVG.tl}See this island on the timeline</button></div>`;}
  else if(page==='you'||page==='us'){const list=page==='you'?Y:U2;
   h=`<div class="bp-bar"><button data-pg="main">${SVG.back}${esc(L.name)}</button><b>${page==='you'?'Your part':'Our part'}</b></div><div class="bp-list" data-list>${list.map((x,k)=>`<button class="bp-it" data-it="${x.id}">${page==='you'?`<em>${k+1}</em>`:'<em class="dot"></em>'}<span><b>${esc(x.t)}</b>${page==='you'?`<small>${esc(x.time)}${PLAN.D?' · '+fmtD(PLAN.D+x.d*DAY):''}</small>`:''}</span><i>›</i></button>`).join('')||'<p class="none">Nothing here this stage.</p>'}</div><div class="bp-pager" hidden><button data-pp="-1">‹</button><span></span><button data-pp="1">›</button></div>`;}
  else if(page==='it'){const x=[...Y,...U2].find(v=>v.id===pageArg);const you=Y.includes(x);
@@ -375,28 +467,61 @@ function renderCard(){if(cur<0){card.hidden=true;renderTags();renderStrip();retu
  card.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{page=b.dataset.pg;jobPage=0;renderCard();});
  card.querySelectorAll('[data-it]').forEach(b=>b.onclick=()=>{page='it';pageArg=b.dataset.it;renderCard();});
  card.querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>{jobPage+=+b.dataset.pp;fitList();});
- const go=card.querySelector('[data-go]');if(go)go.onclick=()=>enter(L);const nx=card.querySelector('[data-next]');if(nx)nx.onclick=next;const h2=card.querySelector('[data-home2]');if(h2)h2.onclick=home;
+ const go=card.querySelector('[data-go]');if(go)go.onclick=()=>enter(L,firstHere(L)?FIRST_ROOM:'');const tk=card.querySelector('[data-tlk]');if(tk)tk.onclick=()=>enter(L,'','all');const nx=card.querySelector('[data-next]');if(nx)nx.onclick=next;const h2=card.querySelector('[data-home2]');if(h2)h2.onclick=home;
  fit();renderTags();renderStrip();}
 // make the pass fit the space it has: drop the least important lines first, page long lists
 function room(){const t=wtop.getBoundingClientRect().bottom+10,b=innerHeight-(strip.offsetHeight+28);return Math.max(220,b-t);}
-function fit(){card.style.wtop=(wtop.getBoundingClientRect().bottom+10)+'px';card.style.maxHeight=room()+'px';card.querySelectorAll('[data-fit]').forEach(e=>e.hidden=false);card.classList.remove('tight');
+function fit(){card.style.wtop=(wtop.getBoundingClientRect().bottom+10)+'px';card.style.maxHeight=(sheetMode()&&innerWidth>720?Math.min(room(),Math.round(innerHeight*.4)):room())+'px';card.querySelectorAll('[data-fit]').forEach(e=>e.hidden=false);card.classList.remove('tight');
  const over=()=>card.scrollHeight>card.clientHeight+1;if(page==='main'){for(const lv of [1,2,3]){if(!over())break;card.querySelectorAll(`[data-fit="${lv}"]`).forEach(e=>e.hidden=true);}if(over())card.classList.add('tight');}
  else if(page==='you'||page==='us'){jobPage=0;fitList();}}
 function fitList(){const box=card.querySelector('[data-list]'),pg=card.querySelector('.bp-pager');if(!box)return;const its=[...box.children];its.forEach(e=>e.hidden=false);pg.hidden=true;
  if(card.scrollHeight<=card.clientHeight+1)return;pg.hidden=false;const avail=card.clientHeight-(card.scrollHeight-box.offsetHeight)-4;const per=Math.max(1,Math.floor(avail/((its[0]&&its[0].offsetHeight+6)||48)));const pages=Math.ceil(its.length/per);
  jobPage=Math.max(0,Math.min(pages-1,jobPage));its.forEach((e,k)=>e.hidden=Math.floor(k/per)!==jobPage);pg.querySelector('span').textContent=`${jobPage+1} of ${pages}`;pg.querySelector('[data-pp="-1"]').disabled=jobPage===0;pg.querySelector('[data-pp="1"]').disabled=jobPage===pages-1;}
 addEventListener('resize',()=>{if(!card.hidden)fit();});
-function enter(L){if(EMBED){post({enter:L.id});return;}location.href=`../${L.id}/index.html?world=1`;}
+// going inside: straight to one room (the kickoff call, from the start card), or with the whole-launch timeline open
+function enter(L,room,tl){if(L.id==='plan'&&startState()!=='done')setStart('went');
+ // in the calculator the map is unloaded while an island is open (two 3D pages at once ran an iPad out of memory), so it
+ // hands over a picture of itself to show while it loads again on the way back
+ if(EMBED){let snap='';try{comp.render();snap=R.domElement.toDataURL('image/jpeg',.82);}catch(e){}post({enter:L.id,room:room||'',tl:tl||'',snap});return;}location.href=`../${L.id}/index.html?world=1${room?'#room='+room:tl?'#tl='+tl:''}`;}
+// start here (Thea, 3 Dec): on the first open, one card says what to do first: the kickoff call, in the planning office.
+// state in this browser: none (show the card) · closed (a small Start here button stays) · went / done (the kickoff room was
+// opened or visited). ?start=1 shows it again.
+const FIRST_ROOM='kickoff';
+const SK='ah:world:start';
+const startState=()=>{try{const w=JSON.parse(sessionStorage.getItem('walk:plan')||'null');if(w&&(w.done||[]).includes(FIRST_ROOM)){localStorage.setItem(SK,'done');return 'done';}return localStorage.getItem(SK)||'';}catch(e){return '';}};
+const setStart=v=>{try{localStorage.setItem(SK,v);}catch(e){}};
+try{if(/[?&]start=1/.test(location.search))localStorage.removeItem(SK);}catch(e){}
+const firstHere=L=>L.id==='plan'&&startState()!=='done';
+const wstart=document.createElement('div');wstart.id='wstart';wstart.hidden=true;wstart.setAttribute('role','dialog');wstart.setAttribute('aria-label','Start here');
+wstart.innerHTML=`<span class="ws-k"><i></i>Start here</span><h2>Start with your kickoff call.</h2><p>It happens in the planning office. Go inside and meet the first person.</p><button class="go" data-sgo>${SVG.door}<span>Go to the planning office</span>${SVG.chev}</button><button class="ws-skip" data-sskip>Show me everything first</button>`;
+document.body.appendChild(wstart);
+const wsline=document.createElementNS('http://www.w3.org/2000/svg','svg');wsline.id='wsline';wsline.setAttribute('hidden','');wsline.innerHTML='<path fill="none" stroke="#7C8FCF" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/><circle r="5" fill="#7C8FCF"/>';document.body.appendChild(wsline);
+const wstartbtn=document.createElement('button');wstartbtn.id='wstartbtn';wstartbtn.hidden=true;wstartbtn.innerHTML=`<i>${ico('plan',18,2.2)}</i>Start here`;document.body.appendChild(wstartbtn);
+const startOpen=()=>!wstart.hidden;
+let SCR=null;
+function openStart(){wstart.hidden=false;wstart.classList.remove('out');wsline.removeAttribute('hidden');wstartbtn.hidden=true;if(cur>=0){cur=-1;card.hidden=true;}renderTags();requestAnimationFrame(syncSC);}
+function closeStart(how){if(!startOpen())return;SCR=null;if(how!=='go'&&startState()==='')setStart('closed');wstart.classList.add('out');wsline.setAttribute('hidden','');
+ setTimeout(()=>{wstart.hidden=true;wstart.classList.remove('out');syncStartBtn();renderTags();},200);}
+function syncStartBtn(){wstartbtn.hidden=startOpen()||startState()==='done'||startState()==='';}
+function startLine(){const L=LIST[0],el=tags[0];if(el.style.display==='none'){wsline.setAttribute('hidden','');return;}wsline.removeAttribute('hidden');
+ const t=el.getBoundingClientRect(),c=wstart.getBoundingClientRect(),x0=c.left+c.width/2,y0=c.top,x1=t.left+t.width/2,y1=t.bottom+8;
+ wsline.firstChild.setAttribute('d',`M${x0.toFixed(1)} ${y0.toFixed(1)} C${x0.toFixed(1)} ${(y0-60).toFixed(1)} ${x1.toFixed(1)} ${(y1+70).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`);
+ wsline.lastChild.setAttribute('cx',x1.toFixed(1));wsline.lastChild.setAttribute('cy',y1.toFixed(1));}
+wstart.querySelector('[data-sgo]').onclick=()=>{closeStart('go');setStart(startState()||'closed');focus(0);};
+wstart.querySelector('[data-sskip]').onclick=()=>{closeStart('skip');};
+wstartbtn.onclick=()=>{home();openStart();};
+addEventListener('message',e=>{const d=e.data||{};if(d.home||d.focus)setTimeout(()=>{syncStartBtn();if(cur>=0)renderCard();},50);});
 // the itinerary: island stamps on a dotted route, the plane where you are now
 const strip=document.createElement('div');strip.id='wstrip';document.body.appendChild(strip);
 const stripH=()=>strip.offsetHeight?strip.offsetHeight+24:0;
+const syncSB=()=>document.documentElement.style.setProperty('--sb',(strip.offsetHeight+14)+'px');addEventListener('resize',()=>requestAnimationFrame(syncSB));
 function renderStrip(){const o=todayOff(),N=PLAN.stages.length;let planeAt=null;
  if(!PLAN.ex&&o!=null){const k=PLAN.stages.findIndex(s=>o>=s.a&&o<=s.b);if(k>=0){const st=PLAN.stages[k];planeAt=Math.min(N-1,k+(o-st.a)/Math.max(1,st.b-st.a+1));}else if(o>PLAN.stages[N-1].b)planeAt=N-1;}
  const pos=k=>(k/(N-1)*100).toFixed(2);
  strip.innerHTML=`<div class="it"><div class="it-line"><i style="width:${planeAt==null?0:pos(planeAt)}%"></i></div>
-  ${PLAN.stages.map((st,k)=>{const i=LIST.findIndex(L=>L.st===st.k),L=LIST[i],s=stateOf(st);return `<button class="it-s ${s}${i===cur?' on':''}" data-i="${i}" style="left:${pos(k)}%;--ac:${ACC[L.id]}"><span class="it-dot" style="${THUMB(L.id)?`background-image:url('${THUMB(L.id)}')`:''}">${THUMB(L.id)?'':ico(L.id,16)}${s==='done'?'<em>✓</em>':''}</span><b>${esc(st.t)}</b><small>${PLAN.D?fmtD(PLAN.D+st.a*DAY):(st.a<0?'Week '+weekOf(st.a):st.k==='live'?'3 days':st.k==='cart'?'7 days':'after')}</small></button>`;}).join('')}
-  ${planeAt!=null?`<span class="it-plane" style="left:${pos(planeAt)}%">${SVG.plane}</span>`:''}</div>`;
- strip.querySelectorAll('.it-s').forEach(b=>b.onclick=e=>{e.stopPropagation();const i=+b.dataset.i;if(i===cur+1&&cur>=0)next();else focus(i);});}
+  ${PLAN.stages.map((st,k)=>{const i=LIST.findIndex(L=>L.st===st.k),L=LIST[i],s=stateOf(st);return `<button class="it-s ${s}${i===cur?' on':''}" data-i="${i}" style="left:${pos(k)}%;--ac:${ACC[L.id]}"><span class="it-dot">${ico(L.id,22,2)}${THUMB(L.id)?`<img src="${THUMB(L.id)}" alt="" onerror="this.remove()">`:''}${s==='done'?'<em>✓</em>':''}</span><b>${esc(st.t)}</b><small>${PLAN.D?fmtD(PLAN.D+st.a*DAY):(st.a<0?'Week '+weekOf(st.a):st.k==='live'?'3 days':st.k==='cart'?'7 days':'after')}</small></button>`;}).join('')}
+  ${planeAt!=null?`<span class="it-plane" style="left:${pos(planeAt)}%">${SVG.plane}</span>`:''}</div>`;syncSB();
+ strip.querySelectorAll('.it-s').forEach(b=>b.onclick=e=>{e.stopPropagation();closeStart();const i=+b.dataset.i;if(i===cur+1&&cur>=0)next();else focus(i);});}
 
 /* ---------- each island's own atmosphere, seen from the map: a glow of its own sky behind it, tinted cloud under it ---------- */
 const TINT={plan:'#D6CFF4',offer:'#F9DDA8',studio:'#F8D0BF',post:'#C4DAF4',live:'#C7AEEE',shop:'#F8C6D3',bank:'#F2DFA8'};
@@ -448,10 +573,14 @@ function stepSky(t){
 
 /* ---------- taps ---------- */
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let down=null;
+// the nearest island whose measured boxes the tap's ray goes through (ray moved into each island's own space)
+const LRAY=new THREE.Ray(),LINV=new THREE.Matrix4(),LHIT=new THREE.Vector3();
+function pickIsland(){let best=-1,bd=Infinity;LIST.forEach((L,i)=>{if(!L.ready||!L.box||!L.g.visible)return;L.g.updateMatrixWorld();LINV.copy(L.g.matrixWorld).invert();LRAY.copy(ray.ray).applyMatrix4(LINV);
+  for(const b of L.box){if(LRAY.intersectBox(b,LHIT)){LHIT.applyMatrix4(L.g.matrixWorld);const d=LHIT.distanceTo(ray.ray.origin);if(d<bd){bd=d;best=i;}}}});return best;}
 R.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,t:performance.now()};fly=null;});
 R.domElement.addEventListener('pointerup',e=>{if(!down||flight)return;const mv=Math.hypot(e.clientX-down.x,e.clientY-down.y),dt=performance.now()-down.t;down=null;if(mv>10||dt>500)return;
  ndc.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ndc,cam);
- const hit=ray.intersectObjects(LIST.map(L=>L.g),true)[0];if(hit){let x=hit.object;while(x&&!LIST.some(L=>L.g===x))x=x.parent;const i=LIST.findIndex(L=>L.g===x);if(i>=0){if(i===cur&&!LIST[i].soon){enter(LIST[i]);return;}focus(i);return;}}
+ const i=pickIsland();{if(i>=0){if(i===cur&&!LIST[i].soon){enter(LIST[i]);return;}focus(i);return;}}
  if(cur>=0)home();});
 let paused=false,lastAct=performance.now(),fc=0;const DUM=new THREE.Object3D();['pointerdown','pointermove','wheel','touchstart'].forEach(ev=>addEventListener(ev,()=>{lastAct=performance.now();},{passive:true}));
 addEventListener('message',e=>{const d=e.data||{};if(d.pause!=null){paused=!!d.pause;if(!paused)last=performance.now();}if(d.home)home();
@@ -464,8 +593,30 @@ const nowIsland=()=>{if(PLAN.ex)return -1;const o=todayOff();const st=PLAN.stage
 let last=performance.now();const v=new THREE.Vector3();
 function place(el,w){v.copy(w).project(cam);const vis=v.z<1&&v.x>-1.1&&v.x<1.1&&v.y>-1.1&&v.y<1.1;el.style.display=vis?'':'none';if(vis)el.style.transform=`translate(${((v.x*.5+.5)*innerWidth).toFixed(1)}px,${((-v.y*.5+.5)*innerHeight).toFixed(1)}px) translate(-50%,-100%)`;return vis;}
 const tmp=new THREE.Vector3(),tmp2=new THREE.Vector3(),UP=new THREE.Vector3(0,16,0);
-function frame(now){requestAnimationFrame(frame);if(paused)return;fc++;const busy=fly||flight||pops.some(p=>now-p.t0<1000)||now-lastAct<2500;if(!busy&&fc%3)return;const skip=false;const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;U.time.value=t;
+// every pin is projected, then pushed apart (8px between pins, 4 passes) and kept inside the screen and under the top bar;
+// with an island chosen only its neighbours in the plan keep their pins
+let topY=76;const syncTop=()=>{topY=Math.max(76,wtop.getBoundingClientRect().bottom+8);};addEventListener('resize',syncTop);
+// the start card is an obstacle: a pin that would sit under it goes above it
+function syncSC(){SCR=startOpen()?wstart.getBoundingClientRect():null;}addEventListener('resize',()=>requestAnimationFrame(syncSC));
+const PR=[];
+function placeTags(){PR.length=0;const W=innerWidth,H=innerHeight;
+ LIST.forEach((L,i)=>{const el=tags[i];tmp.copy(L.g.position);tmp.y+=(L.soon?7:17)*L.s;v.copy(tmp).project(cam);
+  const vis=L.ready&&(cur<0||Math.abs(i-cur)<=1)&&v.z<1&&v.x>-1.1&&v.x<1.1&&v.y>-1.1&&v.y<1.1;
+  if(!vis){if(el.style.display!=='none')el.style.display='none';return;}if(el.style.display==='none')el.style.display='';
+  if(!el._w){el._w=el.offsetWidth;el._h=el.offsetHeight+6;}const x=(v.x*.5+.5)*W,y=(-v.y*.5+.5)*H;PR.push({el,x:x-el._w/2,y:y-el._h,w:el._w,h:el._h});});
+ for(let pass=0;pass<4;pass++){let moved=false;
+  for(let a=0;a<PR.length;a++)for(let b=a+1;b<PR.length;b++){const A=PR[a],B=PR[b];
+   const ox=Math.min(A.x+A.w,B.x+B.w)-Math.max(A.x,B.x)+8,oy=Math.min(A.y+A.h,B.y+B.h)-Math.max(A.y,B.y)+8;if(ox<=0||oy<=0)continue;moved=true;
+   if(oy<=ox){const d=oy/2*(A.y<B.y?1:-1);A.y-=d;B.y+=d;}else{const d=ox/2*(A.x<B.x?1:-1);A.x-=d;B.x+=d;}}
+  for(const R of PR){R.x=Math.max(12,Math.min(W-12-R.w,R.x));R.y=Math.max(topY,R.y);
+   if(SCR&&R.x<SCR.right+6&&R.x+R.w>SCR.left-6&&R.y+R.h>SCR.top-6)R.y=Math.max(topY,SCR.top-6-R.h);}if(!moved)break;}
+ for(const R of PR)R.el.style.transform=`translate(${R.x.toFixed(1)}px,${R.y.toFixed(1)}px)`;
+ if(startOpen())startLine();}
+function frame(now){requestAnimationFrame(frame);if(paused)return;
+ // nothing is drawn while the loading screen covers the map: every frame there was time taken from building the first island
+ if(!loadEl.dataset.done)return;fc++;const busy=fly||flight||pops.some(p=>now-p.t0<1000)||now-lastAct<2500;if(!busy&&fc%3)return;const skip=false;const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;U.time.value=t;
  for(const p of pops){const k=Math.min(1,(now-p.t0)/900),e=1-Math.pow(1-k,3);p.L.g.position.y=p.L.y0-30*(1-e);p.L.g.scale.setScalar(p.L.s*(.6+.4*e));}
+ if(pops.some(p=>now-p.t0<1000)||flight)for(const l of RIG)rigSync(l);
  for(const c of clouds){c.position.x+=c.userData.v*dt;if(c.position.x>480)c.position.x=-480;}
  if(!skip)for(const im of airs){im.userData.p.forEach((u,k)=>{const a=u.a+t*u.s;DUM.position.set(Math.cos(a)*u.r,u.y+Math.sin(t*.5+u.f)*2,Math.sin(a)*u.r*.7);DUM.rotation.set(t*.7+u.f,t*.5+u.f,t*.9);DUM.updateMatrix();im.setMatrixAt(k,DUM.matrix);});im.instanceMatrix.needsUpdate=true;}
  if(flight){const k=Math.min(1,(now-flight.t0)/flight.ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;const cv=flight.cv;const p=cv.getPointAt(e),q=cv.getPointAt(Math.min(1,e+.01));plane.position.copy(p);plane.lookAt(q);
@@ -476,12 +627,18 @@ function frame(now){requestAnimationFrame(frame);if(paused)return;fc++;const bus
  else if(fly){const k=Math.min(1,(now-fly.t0)/fly.ms),e=ease(k);ctl.target.lerpVectors(fly.ft,fly.tt,e);cam.position.lerpVectors(fly.fp,fly.tp,e);if(k>=1)fly=null;}
  if(plane.userData.prop)plane.userData.prop.rotation.z+=dt*(flight?40:4);
  ctl.update();
- LIST.forEach((L,i)=>{tmp.copy(L.g.position);tmp.y+=(L.soon?7:17)*L.s;place(tags[i],tmp);});
+ // the haze starts behind whatever the camera looks at: the portrait map view sits twice as far back, and with a fixed fog
+ // every island washed out
+ {const dd=cam.position.distanceTo(ctl.target);scene.fog.near=Math.max(560,dd+60);scene.fog.far=Math.max(1400,dd+900);}
+ placeTags();
  stepSky(t);comp.render();}
 renderChip();renderTags();renderStrip();parkAt(0);requestAnimationFrame(frame);
 /* start: back from an island page, open on that island; otherwise the whole map */
-{const h=location.hash.slice(1),i=LIST.findIndex(L=>L.id===h);const order=[...LIST.keys()];if(i>=0){order.splice(order.indexOf(i),1);order.unshift(i);}
- window.ready=1;post({hello:1});loading(0,NB);if(i>=0)setTimeout(()=>focus(i,10),50);buildAll(order);}
-window.__cam=cam;window.__ctl=ctl;window.__focus=focus;window.__next=next;window.__home=home;window.__plan=d=>dispatchEvent(new MessageEvent('message',{data:{plan:d}}));
+{const h=location.hash.slice(1),i=LIST.findIndex(L=>L.id===h),s0=i>=0?i:0;const order=[...LIST.keys()];order.splice(order.indexOf(s0),1);order.unshift(s0);
+ window.ready=1;post({hello:1});loading(0,NB);
+ // the map opens as soon as the island you start on is ready: a first visit starts at the planning office (the kickoff),
+ // coming back from an island starts on that island. The others rise out of the clouds behind it
+ onFirst=()=>{START=i<0;syncTop();if(h==='home'){cur=-1;flyTo(...homeShot(),10);renderCard();setLamps(-1);syncStartBtn();}else if(START&&startState()===''){cur=-1;flyTo(...homeShot(),10);renderCard();setLamps(-1);openStart();}else{focus(s0,10);syncStartBtn();}};buildAll(order,s0);}
+window.__R=R;window.__scene=scene;window.__isl=()=>LIST.map(L=>({id:L.id,p:L.g.position.toArray(),ready:!!L.ready,soon:!!L.soon}));window.__cur=()=>cur;window.__cam=cam;window.__ctl=ctl;window.__focus=focus;window.__next=next;window.__home=home;window.__plan=d=>dispatchEvent(new MessageEvent('message',{data:{plan:d}}));
 </script>
 </body></html>

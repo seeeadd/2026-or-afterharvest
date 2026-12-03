@@ -4,7 +4,7 @@
 // "Who's in" (tap a person) · floor plan (tap a room, the camera flies there) · Whole island / See it in your plan.
 
 import * as THREE from 'three';
-import {skin} from './skin.js?v=1203061636';
+import {skin} from './skin.js?v=1203081900';
 
 // clearShot: a person's camera shot that something solid blocks (a plant, a wall, a column) is scaled in toward the
 // person until the camera sits just in front of the blocker. Scaling about the person keeps the framing; glass, light
@@ -155,7 +155,7 @@ function plan(isle,ROOMS,key){const C=COPY[isle]||{},ks=Object.keys(ROOMS),nf=1+
   rows+='<div class="fp-r">'+a.map(k=>{const lab=(C[k]&&C[k].short)||ROOMS[k].name,need=lab.length*6+8,w=wt(k)/tot*free,here=k===key;
    const st=`flex:${wt(k).toFixed(2)} 1 0`+(here?`;min-width:${Math.ceil(need+16)}px`:'');
    return here?`<span class="here" data-here style="${st}" aria-current="true">${PIN}${esc(lab)}</span>`
-    :`<button data-r="${k}" style="${st}${w>=need?'':`;font-size:${Math.max(9.5,Math.min(11,Math.floor(w/(lab.length*.56)*2)/2))}px`+(w<lab.length*5.3+6&&/ /.test(lab)?';white-space:normal;line-height:1.05;text-align:center':'')}" aria-label="${esc(ROOMS[k].name)}">${esc(lab)}</button>`;}).join('')+'</div>';}
+    :`<button data-r="${k}" style="${st};min-width:${Math.min(160,Math.ceil((/ /.test(lab)?Math.max(...lab.split(' ').map(x=>x.length)):lab.length)*7+14))}px${/ /.test(lab)?';white-space:normal;line-height:1.1;text-align:center':''}" aria-label="${esc(ROOMS[k].name)}">${esc(lab)}</button>`;}).join('')+'</div>';}
  // Winnow R1: every room shows its name (a nameless tile read as a missing room), shrinking or wrapping to fit; the
  // roof bar above the rooms read as a stray line, so it is a small label instead
  return `<div class="fp" aria-label="Floor plan"><span class="fp-l">Rooms here · tap one</span>${rows}<i class="fp-base"></i></div>`;}
@@ -175,7 +175,7 @@ export function plaque({isle,ROOMS,key,crew=[],note=''}){if(!note&&window.__walk
  ${c.get?`<p class="rp-get">${esc(c.get)}</p>`:''}
  ${crew.length?`<div class="crew">${crew.map(row).join('')}${more?`<button class="rp-more" data-more aria-label="Show ${more} more">+${more}</button>`:''}</div>`
   :`<p class="rp-empty">Nobody here right now. Tap another room to find the crew.</p>`}</div>
- <div class="rp-b">${plan(isle,ROOMS,key)}<button class="rp-go" data-plan>See it in your plan${CHEV}</button></div>
+ <div class="rp-b">${plan(isle,ROOMS,key)}<button class="rp-tl" data-tlroom="${key}"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="8" height="3.2" rx="1.6" fill="currentColor"/><rect x="6.5" y="8.6" width="10" height="3.2" rx="1.6" fill="currentColor"/><rect x="4.5" y="13.2" width="6" height="3.2" rx="1.6" fill="currentColor"/></svg>See it on the timeline</button></div>
  <button class="rp-x" data-x aria-label="Close and see the whole island">${XI}</button></div>`;}
 
 // leave the island: to the whole map, or to this island's stop in the plan (its boarding pass on the map)
@@ -191,6 +191,7 @@ export function wirePlaque(card,{isle}={}){ensureCSS();if(isle)skin(isle);const 
  // the island's walk (walk.js) adds the card's do-next button
  if(window.__wkCard)window.__wkCard(card);if(!isP)return;
  const pl=card.querySelector('[data-plan]');if(pl)pl.onclick=()=>toWorld(isle,true);
+ const tl=card.querySelector('[data-tlroom]');if(tl){const T=window.__wkTL;if(T&&T.room(tl.dataset.tlroom,true))tl.onclick=()=>T.room(tl.dataset.tlroom);else tl.remove();}
  const mo=card.querySelector('[data-more]');if(mo)mo.onclick=()=>{card.querySelector('.crew').classList.add('all');mo.remove();};
  const h=card.querySelector('[data-here]');if(h)h.onclick=()=>{h.classList.remove('bump');void h.offsetWidth;h.classList.add('bump');};}
 
@@ -228,12 +229,13 @@ body:has(#card.plq:not([hidden])) div[style*="white-space:nowrap;pointer-events:
 .rp-b{margin-top:14px}
 .fp{display:flex;flex-direction:column;gap:3px}
 .fp-l{display:block;margin:0 0 3px;font:700 11px/14px 'Hanken Grotesk',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#7A6E5C}
-.fp-r{display:flex;gap:3px}
-.fp-r>*{min-width:40px;height:44px;display:flex;align-items:center;justify-content:center;gap:3px;padding:0 3px;border-radius:8px;background:var(--ac-t);font:600 11px/13px 'Hanken Grotesk',sans-serif;color:#4A4236;white-space:nowrap;overflow:hidden}
+.fp-r{display:flex;flex-wrap:wrap;gap:3px}
+.fp-r>*{min-width:44px;min-height:44px;height:auto;display:flex;align-items:center;justify-content:center;gap:3px;padding:0 3px;border-radius:8px;background:var(--ac-t);font:600 12px/14px 'Hanken Grotesk',sans-serif;color:#4A4236;white-space:nowrap;overflow:hidden}
 .fp-r button:active{filter:brightness(.94)}
 .fp-r .here{background:var(--ac);color:var(--ac-ink);box-shadow:inset 0 0 0 3px var(--ac-d);font-weight:800}.fp-r .here svg{flex:none}
 .fp-r .bump{animation:rpb .38s ease}@keyframes rpb{40%{transform:translateY(-3px)}}
 .fp-base{display:block;height:6px;margin:1px -4px 0;border-radius:3px;background:#CFC3A8}
+.rp-tl{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;margin-top:12px;border-radius:14px;background:none;box-shadow:inset 0 0 0 1.5px var(--ac);color:var(--ac-d);font:600 15px 'Hanken Grotesk',sans-serif;cursor:pointer}.rp-tl svg{flex:none}
 .rp-go{margin-top:14px;width:100%;height:44px;border-radius:22px;background:var(--ac);color:var(--ac-ink);font:700 15px 'Hanken Grotesk',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 8px 16px -10px var(--ac-d)}
 @media (orientation:landscape) and (max-height:600px){.rp-line{display:none}.fp-r>*{height:38px}.rp-b{margin-top:10px}.rp-go{margin-top:10px}}
 @media (orientation:portrait){#card.plq{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto;max-height:62%}}

@@ -7,10 +7,10 @@
 // (ref 11); the email room gets candles, pleated lamps and bird prints (ref 16); the strategy room gets a wall of pinned
 // concept prints and a table buried in papers (ref 17). Everything is in B-local units, like building.js.
 import * as THREE from 'three';
-import {rnd,canvas,woodTex,plasterTex,mat,geo,rbox,add,box} from './kit.js?v=1203061636';
-import * as PL from './plants.js?v=1203061636';
-import {tx,F,W,D,BLACK,chair,rug,pendant,plantPot,smallPlant,books,camera,softbox} from './building.js?v=1203061636';
-import {cityWindow,framed,hangingPlant,officeChair,bookStack} from './planning_in.js?v=1203061636';
+import {rnd,canvas,woodTex,plasterTex,mat,geo,rbox,add,box} from './kit.js?v=1203081900';
+import * as PL from './plants.js?v=1203081900';
+import {tx,F,W,D,BLACK,chair,rug,pendant,plantPot,smallPlant,books,camera,softbox} from './building.js?v=1203081900';
+import {cityWindow,framed,hangingPlant,officeChair,bookStack} from './planning_in.js?v=1203081900';
 
 const BACK=-D/2,SERIF="'Fraunces',Georgia,serif";const DS=THREE.DoubleSide;
 const glowM=(c,k=1.8)=>new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k)});
