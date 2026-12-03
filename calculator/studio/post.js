@@ -8,12 +8,12 @@
 // and a flock of envelopes leaving the roof.
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {P,rnd,canvas,woodTex,plasterTex,mat,crystalMat,geo,rbox,add,box} from './kit.js?v=1203011309';
-import * as PL from './plants.js?v=1203011309';
-import {tx,screenMat,chair,rug,pendant,track,BLACK,SCR} from './building.js?v=1203011309';
-import {cityWindow,bookStack,cup,laptop,lamp,framed,photo,hangingPlant,officeChair,macbook,ipad,wallPlane,BOOKC} from './planning_in.js?v=1203011309';
-import {gardenView,planks,brickOut,paper} from './offer.js?v=1203011309';
-import {buildPostExterior,stepPostExterior} from './post_ext.js?v=1203011309';
+import {P,rnd,canvas,woodTex,plasterTex,mat,crystalMat,geo,rbox,add,box} from './kit.js?v=1203014553';
+import * as PL from './plants.js?v=1203014553';
+import {tx,screenMat,chair,rug,pendant,track,BLACK,SCR} from './building.js?v=1203014553';
+import {cityWindow,bookStack,cup,laptop,lamp,framed,photo,hangingPlant,officeChair,macbook,ipad,wallPlane,BOOKC} from './planning_in.js?v=1203014553';
+import {gardenView,planks,brickOut,paper} from './offer.js?v=1203014553';
+import {buildPostExterior,stepPostExterior} from './post_ext.js?v=1203014553';
 
 export const W=26,D=11,F=4.4,BACK=-D/2,TOP=2*F;
 const UPV=new THREE.Vector3(0,1,0);const FONT="'Fraunces',Georgia,serif";const V=(x,y,z)=>new THREE.Vector3(x,y,z);const DS=THREE.DoubleSide;

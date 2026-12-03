@@ -7,10 +7,10 @@
 // Outside: cream stone, a slate mansard roof with dormers and chimney pots, black arched windows, flower boxes.
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {P,rnd,canvas,woodTex,plasterTex,mat,crystalMat,geo,rbox,add,box,blob} from './kit.js?v=1203011309';
-import * as PL from './plants.js?v=1203011309';
-import {tx,screenMat,chair,books,rug,pendant,track,glassPane,BLACK,SCR} from './building.js?v=1203011309';
-import {buildInterior,skyline} from './planning_in.js?v=1203011309';
+import {P,rnd,canvas,woodTex,plasterTex,mat,crystalMat,geo,rbox,add,box,blob} from './kit.js?v=1203014705';
+import * as PL from './plants.js?v=1203014705';
+import {tx,screenMat,chair,books,rug,pendant,track,glassPane,BLACK,SCR} from './building.js?v=1203014705';
+import {buildInterior,skyline} from './planning_in.js?v=1203014705';
 
 export const W=26,D=11,F=4.4,BACK=-D/2,TOP=2*F;
 const FONT="'Hanken Grotesk',system-ui,sans-serif";
