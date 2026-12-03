@@ -1621,13 +1621,18 @@ function sendPlan(){const fr=document.querySelector('#wld iframe.wf');if(!fr)ret
  const plan={D,ex,stages:RM_ST.map(x=>({k:x.k,a:x.a,b:x.b,t:x.t,h:x.h,s:x.s})),you:YOUD(D).map(y=>({id:y.id,t:y.t,d:y.d,len:y.len||1,time:y.time,what:y.what,steps:y.steps||[]})),us:RM_US.map(u=>({id:u.id,t:u.t,a:u.a,b:u.b,what:u.what,why:u.why,see:u.see}))};
  try{fr.contentWindow.postMessage({plan},'*');}catch(e){}}
 // going inside an island opens it over the world, full screen; the island's "Back to the map" comes back here
-function openIsland(id){const w=document.getElementById('wld');if(!w||w.querySelector('iframe.isl'))return;S.wldPrev=!!S.wldFull;S.wldFull=true;const f=document.createElement('iframe');f.className='isl';f.dataset.id=id;f.src=id+'/index.html?world=1';f.setAttribute('allow','fullscreen');f.title='Island';w.appendChild(f);syncWorld();}
+function openIsland(id,room){const w=document.getElementById('wld');if(!w||w.querySelector('iframe.isl'))return;S.wldPrev=!!S.wldFull;S.wldFull=true;const f=document.createElement('iframe');f.className='isl';f.dataset.id=id;f.src=id+'/index.html?world=1'+(room?'#room='+encodeURIComponent(room):'');f.setAttribute('allow','fullscreen');f.title='Island';w.appendChild(f);syncWorld();}
 function closeIsland(home){const w=document.getElementById('wld');const f=w&&w.querySelector('iframe.isl');if(!f)return;const id=f.dataset.id;f.remove();S.wldFull=S.wldPrev;syncWorld();const fr=w.querySelector('iframe.wf');try{fr.contentWindow.postMessage(home?{home:1}:{focus:id},'*');}catch(e){}}
+// an island's timeline or its "On to the next island" button: swap straight to that island (opened on one room), and
+// keep the map behind it focused there, so leaving it lands on the right stop
+const ISL_IDS=['plan','offer','studio','post','live','shop','bank'];
+function swapIsland(id,room){if(!ISL_IDS.includes(id))return;const w=document.getElementById('wld');const f=w&&w.querySelector('iframe.isl');const prev=f?S.wldPrev:!!S.wldFull;if(f)f.remove();
+ openIsland(id,/^[a-z0-9]+$/.test(room||'')?room:'');S.wldPrev=prev;const fr=w&&w.querySelector('iframe.wf');try{fr.contentWindow.postMessage({focus:id},'*');}catch(e){}}
 addEventListener('message',e=>{const d=e.data||{};if(!document.getElementById('wld'))return;
  if(d.world&&d.hello){sendPlan();const w=document.getElementById('wld');w.classList.add('ready');delete w.dataset.full;syncWorld();}
  if(d.world&&d.exitFull){S.wldFull=false;syncWorld();}
  if(d.world&&d.enter)openIsland(d.enter);
- if(d.leaveIsland)closeIsland(!!d.home);
+ if(d.leaveIsland){if(d.go)swapIsland(d.go,d.room);else closeIsland(!!d.home);}
  if(d.world&&d.pickDate){S.wldFull=false;S.edit='event';S.calSel=S.event||null;S.calStart=S.eventStart||null;S.calPick='live';S.calM=null;render();}});
 function roadmapHTML(){const {D,ex}=rmD(),view=S.rmView||'month',st=D-49*DAY,en=D+13*DAY;
  const usOn=d=>{const o=Math.round((d-D)/DAY),wd=new Date(d).getDay();return RM_US.filter(u=>o>=u.a&&o<=u.b).length*(wd===0||wd===6?0:1);};
@@ -2124,5 +2129,4 @@ S.intro=true;render();
   document.querySelectorAll('.gt,.cashbar b').forEach(t=>{const r=t.getBoundingClientRect();t.style.setProperty('--gx',((e.clientX-r.left)/Math.max(1,r.width)*100).toFixed(0)+'%');t.style.setProperty('--gy',((e.clientY-r.top)/Math.max(1,r.height)*100).toFixed(0)+'%');});});
  setTimeout(()=>{S.intro=false;const a=document.getElementById('app');if(a)a.classList.remove('intro');},1100);})();
 </script>
-
 </body></html>
