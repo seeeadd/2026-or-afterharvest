@@ -166,6 +166,10 @@ section{position:relative}
 .playbtn:focus-visible{outline:3px solid var(--ground);outline-offset:-6px}
 .vsl .tag{position:absolute;left:12px;bottom:12px;z-index:1;padding:6px 10px;background:var(--ground);border-radius:var(--radius)}
 .vsl .tag .fill i{display:none}
+.vsl.fake .tag{left:8px;bottom:8px;height:28px;padding:2px 10px;font:500 16px/24px Supreme,sans-serif;color:var(--ink);z-index:3}
+.vsl .tag[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){.vsl.fake .tag.in{animation:tag-in .22s cubic-bezier(.3,0,.2,1)}}
+@keyframes tag-in{from{opacity:0;translate:0 6px}}
 .hero .af{padding:22px var(--m) 0;text-align:center}
 .hero .sub{width:min(100%,640px);margin-inline:auto}
 .hero .problem{margin-top:20px;font:700 20px/28px Supreme,sans-serif;text-wrap:balance}
@@ -220,6 +224,12 @@ section{position:relative}
 .day+.day .dn{--mp:-300px -200px}
 .inpdf{margin-top:20px;text-align:center;font:500 16px/24px Supreme,sans-serif;color:var(--sub)}
 .week .btn{--bt:28px;max-width:440px;margin-inline:auto}
+.week{overflow-x:clip}
+.sheet{margin-top:32px}
+.sheet .sx{position:relative;margin-right:calc((100vw - 100%) / -2);overflow:hidden}
+.sheet .tag{position:absolute;left:8px;bottom:8px;padding:4px 10px;background:var(--ink);color:var(--ground);border-radius:var(--radius);font:500 16px/20px Supreme,sans-serif}
+.sheet img{display:block;max-width:none;height:auto}
+@media (min-width:1024px){.sheet .sx{width:max-content;margin-inline:auto}}
 
 
 .story{padding:var(--pad) 0 0}
@@ -413,6 +423,23 @@ footer .mark-big svg{margin-inline:auto}
   34.83%{translate:0 1px;animation-timing-function:ease-out}
   37.5%,100%{translate:0 0}
 }
+
+
+.play{background:
+    radial-gradient(closest-side,rgba(17,19,18,.64),rgba(17,19,18,.56) 55%,rgba(17,19,18,.2)),
+    url(img/v7_vsl_poster.jpg) 50% 50% / calc(var(--vw) * 1.18) auto no-repeat var(--ink);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),inset -1px -1.5px 0 rgba(255,255,255,.22),
+    inset 0 0 calc(var(--pd) * .1) rgba(255,255,255,.14),inset 0 calc(var(--pd) * -.14) calc(var(--pd) * .2) rgba(0,0,0,.22),
+    0 0 0 1px rgba(17,19,18,.35),0 calc(var(--pd) * .08) calc(var(--pd) * .26) rgba(0,0,0,.34);
+  transition:transform .2s cubic-bezier(.3,0,.2,1)}
+.play::before{content:"";position:absolute;inset:0;border-radius:50%;padding:1.5px;pointer-events:none;
+  background:conic-gradient(rgba(244,242,236,0) 0 262deg,rgba(244,242,236,.7) 285deg 335deg,rgba(244,242,236,0) 356deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.play svg{position:relative;fill:var(--ground);filter:drop-shadow(0 1px 1px rgba(0,0,0,.45)) drop-shadow(0 0 5px rgba(17,19,18,.5))}
+.playbtn:hover .play{filter:none;transform:scale(1.04)}
+.playbtn:active .play{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.play{transition:none}.playbtn:hover .play,.playbtn:active .play{transform:none}}
 </style>
 </head>
 <body>
@@ -427,7 +454,7 @@ footer .mark-big svg{margin-inline:auto}
   </div>
   <div class="af">
     <p class="sub"><span class="ln">Joey’s done it in training: <span class="f"><b><span class="n head">745</span>, in elbow wraps.</b></span></span> <span class="ln">Best sanctioned bench: <span class="f"><b>580 raw</b> (RPS, 2022).</span></span></p>
-    <div class="stage"><div class="vsl still"><img src="img/v7_vsl_poster.jpg" width="1280" height="720" alt="Joey loading a plate: 10-week bench program" fetchpriority="high"></div></div>
+    <div class="stage"><div class="vsl fake"><img src="img/v7_vsl_poster.jpg" width="1280" height="720" alt="Joey loading a plate: 10-week bench program" fetchpriority="high"><button class="playbtn" type="button" aria-label="Joey’s video"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><span class="tag" role="status" hidden>Joey’s video goes here.</span></div></div>
     <p class="problem">Stuck at the same bench for months?</p>
     <a class="btn buy has-eb roll" href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><span class="eb">Instant download. Start Week 1 today.</span><span class="pw"><svg class="pi" viewBox="0 0 100 100" width="24" height="24" aria-hidden="true" focusable="false"><mask id="pi1"><circle cx="50" cy="50" r="50" fill="#fff"/><g fill="#000"><circle cx="50" cy="50" r="7"/><path d="M93.0 50.0L87.0 61.6L75.0 61.6L69.0 50.0L75.0 38.4L87.0 38.4Z"/><path d="M71.5 87.2L58.4 87.9L52.4 77.5L59.5 66.5L72.6 65.8L78.6 76.2Z"/><path d="M28.5 87.2L21.4 76.2L27.4 65.8L40.5 66.5L47.6 77.5L41.6 87.9Z"/><path d="M7.0 50.0L13.0 38.4L25.0 38.4L31.0 50.0L25.0 61.6L13.0 61.6Z"/><path d="M28.5 12.8L41.6 12.1L47.6 22.5L40.5 33.5L27.4 34.2L21.4 23.8Z"/><path d="M71.5 12.8L78.6 23.8L72.6 34.2L59.5 33.5L52.4 22.5L58.4 12.1Z"/></g></mask><g mask="url(#pi1)"><circle cx="50" cy="50" r="50" fill="#2A2B29"/><path d="M61.3 52.5L89.4 68.7L85.9 74.8L57.8 58.5ZM42.2 58.5L14.1 74.8L10.6 68.7L38.7 52.5ZM38.7 47.5L10.6 31.3L14.1 25.2L42.2 41.5ZM57.8 41.5L85.9 25.2L89.4 31.3L61.3 47.5Z" fill="#4A4C48"/><circle cx="50" cy="50" r="11" fill="#A7AAA5"/></g></svg><svg class="pi" viewBox="0 0 100 100" width="24" height="24" aria-hidden="true" focusable="false"><mask id="pi2"><circle cx="50" cy="50" r="50" fill="#fff"/><g fill="#000"><circle cx="50" cy="50" r="7"/><path d="M93.0 50.0L87.0 61.6L75.0 61.6L69.0 50.0L75.0 38.4L87.0 38.4Z"/><path d="M71.5 87.2L58.4 87.9L52.4 77.5L59.5 66.5L72.6 65.8L78.6 76.2Z"/><path d="M28.5 87.2L21.4 76.2L27.4 65.8L40.5 66.5L47.6 77.5L41.6 87.9Z"/><path d="M7.0 50.0L13.0 38.4L25.0 38.4L31.0 50.0L25.0 61.6L13.0 61.6Z"/><path d="M28.5 12.8L41.6 12.1L47.6 22.5L40.5 33.5L27.4 34.2L21.4 23.8Z"/><path d="M71.5 12.8L78.6 23.8L72.6 34.2L59.5 33.5L52.4 22.5L58.4 12.1Z"/></g></mask><g mask="url(#pi2)"><circle cx="50" cy="50" r="50" fill="#2A2B29"/><path d="M61.3 52.5L89.4 68.7L85.9 74.8L57.8 58.5ZM42.2 58.5L14.1 74.8L10.6 68.7L38.7 52.5ZM38.7 47.5L10.6 31.3L14.1 25.2L42.2 41.5ZM57.8 41.5L85.9 25.2L89.4 31.3L61.3 47.5Z" fill="#4A4C48"/><circle cx="50" cy="50" r="11" fill="#A7AAA5"/></g></svg></span><span>Get the 10-week program · $40</span></a>
     <ul class="chips" aria-label="The program"><li>2 bench days + 1 back day</li><li>PDF + spreadsheet</li></ul>
@@ -464,7 +491,7 @@ footer .mark-big svg{margin-inline:auto}
       <div class="day card"><p class="dn head">2</p><h3 class="dt head">bench days</h3><p class="dx">Sub-maximal training at realistic loads.</p></div>
       <div class="day card"><p class="dn head">1</p><h3 class="dt head">back day</h3><p class="dx">A full day for your back.</p></div>
     </div>
-    <p class="inpdf">Exercises, sets and loads are in the PDF and spreadsheet.</p>
+    <figure class="sheet"><div class="sx"><img src="img/v7_sheet.png" width="764" height="418" alt="A sample spreadsheet layout, cells pixelated. Joey’s real sheet goes here." loading="lazy"><span class="tag">Joey’s sheet goes here.</span></div><figcaption class="inpdf">Exercises, sets and loads are in the PDF and spreadsheet.</figcaption></figure>
     <a class="btn buy has-eb " href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><span class="eb">The whole plan downloads at once.</span><svg class="pi" viewBox="0 0 100 100" width="24" height="24" aria-hidden="true" focusable="false"><mask id="pi4"><circle cx="50" cy="50" r="50" fill="#fff"/><g fill="#000"><circle cx="50" cy="50" r="7"/><path d="M93.0 50.0L87.0 61.6L75.0 61.6L69.0 50.0L75.0 38.4L87.0 38.4Z"/><path d="M71.5 87.2L58.4 87.9L52.4 77.5L59.5 66.5L72.6 65.8L78.6 76.2Z"/><path d="M28.5 87.2L21.4 76.2L27.4 65.8L40.5 66.5L47.6 77.5L41.6 87.9Z"/><path d="M7.0 50.0L13.0 38.4L25.0 38.4L31.0 50.0L25.0 61.6L13.0 61.6Z"/><path d="M28.5 12.8L41.6 12.1L47.6 22.5L40.5 33.5L27.4 34.2L21.4 23.8Z"/><path d="M71.5 12.8L78.6 23.8L72.6 34.2L59.5 33.5L52.4 22.5L58.4 12.1Z"/></g></mask><g mask="url(#pi4)"><circle cx="50" cy="50" r="50" fill="#2A2B29"/><path d="M61.3 52.5L89.4 68.7L85.9 74.8L57.8 58.5ZM42.2 58.5L14.1 74.8L10.6 68.7L38.7 52.5ZM38.7 47.5L10.6 31.3L14.1 25.2L42.2 41.5ZM57.8 41.5L85.9 25.2L89.4 31.3L61.3 47.5Z" fill="#4A4C48"/><circle cx="50" cy="50" r="11" fill="#A7AAA5"/></g></svg><span>Get all 10 weeks · $40</span></a>
   </div>
 </section>
@@ -553,7 +580,11 @@ footer .mark-big svg{margin-inline:auto}
   document.querySelectorAll('main .btn.buy, #band').forEach(el => io.observe(el));
 })();
 </script>
-
+<script>
+document.querySelectorAll('.vsl.fake .playbtn').forEach(b => b.addEventListener('click', () => {
+  const t = b.parentNode.querySelector('.tag'); t.hidden = false; t.classList.remove('in'); void t.offsetWidth; t.classList.add('in');
+}));
+</script>
 <script>
 (() => {
   const rolls = document.querySelectorAll('.btn.roll');
