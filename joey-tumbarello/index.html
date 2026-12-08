@@ -156,7 +156,8 @@ section{position:relative}
 
 .who{padding:var(--pad) 0 0}
 .who .t{padding:0 var(--m)}
-.who .for{font:500 22px/30px Supreme,sans-serif}
+.who .for{font:700 20px/28px Supreme,sans-serif;color:var(--ink)}
+.story+.who{padding-top:96px}
 .who .q{margin-top:20px;font-size:34px;line-height:1.02;--mw:256px;--mp:-90px -300px;text-wrap:balance}
 .who .q2{margin-top:12px;font:500 22px/30px Supreme,sans-serif;text-wrap:pretty}
 .who .attr{margin-top:12px;font:500 16px/24px Supreme,sans-serif;color:var(--sub)}
@@ -198,6 +199,13 @@ section{position:relative}
 .slip .total dd{font:700 40px/1 Nippo,sans-serif}
 .slip .total::after{display:none}
 .inside .pq{margin-top:40px}
+
+.inside .prod{margin:16px calc(-1 * var(--m)) 0;--base-gap:calc(0.0765 * 100%)}
+.inside .prod img{display:block;width:100%;height:auto}
+.inside .prod figcaption{margin:calc(24px - var(--base-gap, 0px)) var(--m) 0;font:500 20px/28px Supreme,sans-serif;color:var(--ground);text-wrap:balance}
+.inside .slip{margin-top:28px}
+.nw{white-space:nowrap}
+.cover+.inside{margin-top:0}
 .inside blockquote{font:500 24px/34px Supreme,sans-serif}
 .inside figcaption{margin-top:8px;font:500 16px/24px Supreme,sans-serif;color:#C9C8C2}
 .inside .btn{margin-top:36px}
@@ -282,8 +290,18 @@ footer{padding-top:var(--pad)}
 .bar .btn{height:56px}
 @media (prefers-reduced-motion:reduce){.bar{transition:none}}
 
+
+.cover .tx{container-type:inline-size}
+.cover h1.h1x{color:var(--ink);font-weight:400}
+.h1x .s{display:block;font:500 22px/28px Supreme,sans-serif;text-transform:none;text-wrap:balance}
+.h1x .k{display:block;width:max-content;font-size:min(14.2cqw,92px);line-height:.88;margin:6px 0 8px}
+.h1x .k:first-of-type{--mp:-140px -60px}
+.h1x .hot{background:var(--ink) url(img/tex_coat.jpg) 0 0/1024px;background-blend-mode:multiply;color:var(--ground);
+  padding:.07em .12em .02em;margin-top:10px;--mp:-320px -200px}
 @media (min-width:1024px){
   :root{--pad:128px}
+  .story+.who{padding-top:128px}
+  .h1x .s{font-size:24px;line-height:32px}
   .btn{width:min(440px,100%)}
   .bar{display:none}
   .who .ph{grid-column:1 / 6;margin:0;width:auto;align-self:start}
@@ -291,14 +309,16 @@ footer{padding-top:var(--pad)}
   .who .q{font-size:56px;--mw:384px}
   .inside{padding:var(--pad) 0}
   .inside .label,.week .label{grid-column:1 / 13}
-  .slip{grid-column:1 / 6;grid-row:2 / 4;margin-top:24px;padding:28px 28px 48px}
+  .slip{grid-column:8 / 13;grid-row:2;margin-top:24px;padding:28px 28px 48px}
+  .inside .prod{grid-column:1 / 8;grid-row:2 / 5;margin:24px 0 0;align-self:start}
+  .inside .prod figcaption{margin-inline:0}
   .slip-mark svg{height:20px}
   .slip dl>div{font-size:22px;line-height:28px;padding:11px 0}
   .slip .total dd{font-size:48px}
-  .inside .g{grid-template-rows:auto 1fr 1fr}
-  .inside .pq{grid-column:7 / 13;grid-row:2;align-self:end;margin-top:48px}
+  .inside .g{grid-template-rows:auto auto auto 1fr}
+  .inside .pq{grid-column:8 / 13;grid-row:3;margin-top:40px}
   .inside blockquote{font-size:30px;line-height:40px}
-  .inside .btn{grid-column:7 / 13;grid-row:3;align-self:start;margin-top:40px}
+  .inside .btn{grid-column:8 / 13;grid-row:4;align-self:start;margin-top:32px}
   .week{padding:var(--pad) 0 0}
   .week>.g>.head{grid-column:1 / 13;margin-top:12px;font-size:80px;--mw:512px}
   .week .wq{grid-column:1 / 9;margin-top:20px}
@@ -343,32 +363,17 @@ footer{padding-top:var(--pad)}
 <section class="cover">
   <div class="ph"><img src="img/v5_cover.jpg" width="515" height="690" alt="Joey loading a plate onto the bar" fetchpriority="high"></div>
   <div class="tx">
-    <h1 class="head">There are more billionaires in the world than people who’ve ever benched 700 pounds.</h1>
+    <h1 class="h1x"><span class="s">There are more</span> <span class="k head">billionaires</span> <span class="s">in the world than people who’ve ever benched</span> <span class="k head">700 pounds.</span></h1>
     <p class="sub">Joey’s done it in training: 745, in elbow wraps. Best sanctioned bench: 580 raw (RPS, 2022).</p>
     <p class="problem">Stuck at the same bench for months?</p>
     <a class="btn buy " href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><img class="pi" src="img/plate_o_96.png" width="24" height="24" alt="" decoding="async"><span>Get the 10-week program · $40</span></a>
     <p class="micro"><span>10 weeks · 2 bench days and 1 back day ·</span> <span>PDF + spreadsheet</span></p>
   </div>
 </section>
-<section class="who">
-  <div class="g">
-    <figure class="ph"><img src="img/v5_smile.jpg" width="329" height="215" alt="Joey in the gym, smiling" loading="lazy"></figure>
-    <div class="t">
-      <p class="for">For guys who are stuck.</p>
-      <h2 class="head q">“It’s really the basics that you have to stick to…</h2>
-      <p class="q2">if you’re constantly changing things up, you’ll never see progress.”</p>
-      <p class="attr">Joey, How to bench: The basics</p>
-      <h3 class="nf">Not for</h3>
-      <ul class="nots">
-        <li><p>Guys who want a full-body program.</p><p class="say">“Plenty of good full body programs out there though.”</p></li>
-        <li><p>Guys who max out every session.</p><p class="say">“…save the big singles for when it counts.”</p></li>
-      </ul>
-    </div>
-  </div>
-</section>
 <section class="inside">
   <div class="g">
     <h2 class="label">What’s inside</h2>
+    <figure class="prod"><img src="img/v6_product.jpg" width="680" height="571" alt="The 10-week bench program: the PDF on a tablet, and printed and bound" loading="lazy"><figcaption><span class="nw">Instant download: PDF + spreadsheet.</span> Print it for the gym.</figcaption></figure>
     <div class="slip" role="group" aria-label="What you get for $40">
       <div class="slip-mark"><svg class="mark" viewBox="-10 -710 9658 720" role="img" aria-label="Joey Tumbarello" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor"><path d="M406.0 0.0H129.0L20.0 -109.0V-315.0H220.0V-180.0H315.0V-700.0H515.0V-109.0Z"/><path d="M1975.0 0.0H1485.0V-700.0H1969.0V-520.0H1685.0V-423.0H1895.0V-273.0H1685.0V-180.0H1975.0Z"/><path d="M2441.0 0.0H2241.0V-201.0L2035.0 -544.0V-700.0H2235.0V-572.0L2341.0 -379.0L2447.0 -572.0V-700.0H2647.0V-543.0L2441.0 -201.0Z"/><path d=""/><path d="M2887.0 -520.0V-700.0H3427.0V-520.0H3257.0V0.0H3057.0V-520.0Z"/><path d="M3912.0 -700.0H4112.0V-109.0L4003.0 0.0H3631.0L3522.0 -109.0V-700.0H3722.0V-180.0H3912.0Z"/><path d="M4463.0 0.0H4267.0V-700.0H4463.0V-625.0L4680.0 -408.0L4897.0 -625.0V-700.0H5093.0V0.0H4897.0V-230.0Q4897.0 -297.0 4906.0 -382.0L4774.0 -250.0V-122.0H4586.0V-250.0L4454.0 -382.0Q4463.0 -297.0 4463.0 -230.0Z"/><path d="M5704.0 0.0H5253.0V-700.0H5698.0L5807.0 -591.0V-423.0L5737.0 -353.0L5813.0 -277.0V-109.0ZM5607.0 -442.0V-540.0H5453.0V-420.0H5585.0ZM5613.0 -258.0 5591.0 -280.0H5453.0V-160.0H5613.0Z"/><path d="M6083.0 0.0H5883.0V-136.0L6059.0 -700.0H6337.0L6513.0 -137.0V0.0H6313.0V-114.0L6307.0 -138.0H6089.0L6083.0 -114.0ZM6198.0 -542.0 6124.0 -298.0H6272.0Z"/><path d="M6813.0 0.0H6613.0V-700.0H7060.0L7169.0 -591.0V-360.0L7098.0 -289.0L7173.0 -214.0V0.0H6973.0V-185.0L6951.0 -207.0H6813.0ZM6969.0 -389.0V-540.0H6813.0V-367.0H6947.0Z"/><path d="M7798.0 0.0H7308.0V-700.0H7792.0V-520.0H7508.0V-423.0H7718.0V-273.0H7508.0V-180.0H7798.0Z"/><path d="M8368.0 0.0H7918.0V-700.0H8118.0V-180.0H8368.0Z"/><path d="M8918.0 0.0H8468.0V-700.0H8668.0V-180.0H8918.0Z"/><path d="M9474.0 0.0H9102.0L8993.0 -109.0V-591.0L9102.0 -700.0H9474.0L9583.0 -591.0V-109.0ZM9193.0 -520.0V-180.0H9383.0V-520.0Z"/></g><defs><mask id="ps-m" maskUnits="userSpaceOnUse" x="646.0" y="-704.0" width="708.0" height="708.0"><circle cx="1000.0" cy="-350.0" r="350.0" fill="#fff"/><circle cx="1000.0" cy="-350.0" r="49.0" fill="#000"/><path d="M1301.0 -350.0L1259.0 -268.5L1175.0 -268.5L1133.0 -350.0L1175.0 -431.5L1259.0 -431.5Z" fill="#000"/><path d="M1150.5 -89.3L1058.9 -85.0L1016.9 -157.7L1066.5 -234.8L1158.1 -239.2L1200.1 -166.4Z" fill="#000"/><path d="M849.5 -89.3L799.9 -166.4L841.9 -239.2L933.5 -234.8L983.1 -157.7L941.1 -85.0Z" fill="#000"/><path d="M699.0 -350.0L741.0 -431.5L825.0 -431.5L867.0 -350.0L825.0 -268.5L741.0 -268.5Z" fill="#000"/><path d="M849.5 -610.7L941.1 -615.0L983.1 -542.3L933.5 -465.2L841.9 -460.8L799.9 -533.6Z" fill="#000"/><path d="M1150.5 -610.7L1200.1 -533.6L1158.1 -460.8L1066.5 -465.2L1016.9 -542.3L1058.9 -615.0Z" fill="#000"/></mask></defs><g class="pv" mask="url(#ps-m)"><circle cx="1000.0" cy="-350.0" r="350.0" fill="#2A2B29"/><path d="M1078.9 -332.7L1276.0 -219.0L1251.5 -176.5L1054.4 -290.3Z" fill="#4A4C48"/><path d="M945.6 -290.3L748.5 -176.5L724.0 -219.0L921.1 -332.7Z" fill="#4A4C48"/><path d="M921.1 -367.3L724.0 -481.0L748.5 -523.5L945.6 -409.7Z" fill="#4A4C48"/><path d="M1054.4 -409.7L1251.5 -523.5L1276.0 -481.0L1078.9 -367.3Z" fill="#4A4C48"/><circle cx="1000.0" cy="-350.0" r="77.0" fill="#A7AAA5"/></g></svg></div>
       <p class="slip-name">10-week bench program</p>
@@ -411,6 +416,22 @@ footer{padding-top:var(--pad)}
     <h2 class="head brick">Brick by brick, plate by plate.</h2>
     <figure class="now"><img src="img/v5_now.jpg" width="276" height="530" alt="Joey in the gym" loading="lazy"></figure>
     <a class="btn buy " href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><img class="pi" src="img/plate_o_96.png" width="24" height="24" alt="" decoding="async"><span>Get the 10-week program · $40</span></a>
+  </div>
+</section>
+<section class="who">
+  <div class="g">
+    <figure class="ph"><img src="img/v5_smile.jpg" width="329" height="215" alt="Joey in the gym, smiling" loading="lazy"></figure>
+    <div class="t">
+      <p class="for">For guys who are stuck.</p>
+      <h2 class="head q">“It’s really the basics that you have to stick to…</h2>
+      <p class="q2">if you’re constantly changing things up, you’ll never see progress.”</p>
+      <p class="attr">Joey, How to bench: The basics</p>
+      <h3 class="nf">Not for</h3>
+      <ul class="nots">
+        <li><p>Guys who want a full-body program.</p><p class="say">“Plenty of good full body programs out there though.”</p></li>
+        <li><p>Guys who max out every session.</p><p class="say">“…save the big singles for when it counts.”</p></li>
+      </ul>
+    </div>
   </div>
 </section>
 <section class="faq">
