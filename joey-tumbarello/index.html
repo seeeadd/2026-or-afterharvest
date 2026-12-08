@@ -32,12 +32,12 @@ a{color:inherit}
 .cover h1{font-size:var(--h1);line-height:var(--h1lh)}
 .cover .sub{margin-top:20px}
 .cover .problem{margin-top:24px;font:700 22px/30px Supreme,sans-serif}
-.cover .btn{margin-top:24px}
+.cover .btn{--bt:24px}
 .cover .spec{margin-top:12px;font:500 16px/24px Supreme,sans-serif;color:var(--sub)}
 .story{padding:88px var(--m) 0}
 .story .lead{font:500 22px/30px Supreme,sans-serif}
 .story figure img{filter:var(--photo)}
-.story .btn{margin-top:40px}
+.story .btn{--bt:40px}
 .story .brick{text-wrap:balance}
 footer{padding:88px var(--m) 48px}
 footer .mark-big{display:block;color:var(--ink)}
@@ -56,11 +56,11 @@ footer p{margin-top:20px;font:500 16px/24px Supreme,sans-serif;color:var(--sub)}
   .cover h1{font-size:var(--h1d)}
   .cover .sub{margin-top:28px;max-width:560px;font-size:22px;line-height:32px}
   .cover .problem{margin-top:20px;font-size:24px;line-height:32px}
-  .cover .btn{margin-top:32px}
+  .cover .btn{--bt:32px}
   .cover .spec{margin-top:14px;font-size:17px;line-height:24px}
   .story{padding:160px 0}
   .story .lead{grid-column:1 / 13;font-size:26px;line-height:36px}
-  .story .btn{grid-column:1 / 7;margin-top:56px}
+  .story .btn{grid-column:1 / 7;--bt:56px}
   footer{padding:120px 0 64px}
   footer .g>div{grid-column:1 / 13}
 }
@@ -208,7 +208,7 @@ section{position:relative}
 .cover+.inside{margin-top:0}
 .inside blockquote{font:500 24px/34px Supreme,sans-serif}
 .inside figcaption{margin-top:8px;font:500 16px/24px Supreme,sans-serif;color:#C9C8C2}
-.inside .btn{margin-top:36px}
+.inside .btn{--bt:36px}
 .inside :focus-visible{outline-color:var(--ground)}
 
 
@@ -223,7 +223,7 @@ section{position:relative}
 .week .day p{font:500 18px/26px Supreme,sans-serif}
 .week .day:nth-child(2) .head{--mp:-260px -80px}
 .week .inpdf{margin-top:14px;font:500 16px/24px Supreme,sans-serif;color:var(--sub)}
-.week .btn{margin-top:28px}
+.week .btn{--bt:28px}
 
 
 .results{padding:40px 0 0}
@@ -243,7 +243,7 @@ section{position:relative}
   .story .brick{margin-top:40px;font-size:34px;text-wrap:balance;--mw:256px}
   .story .now{margin:24px 0 0 calc(-1 * var(--m));width:200px}
   .story .now img{width:200px;height:auto}
-  .story .btn{margin-top:32px}
+  .story .btn{--bt:32px}
   .s4 .row{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:baseline}
   .s4 .lift{margin-top:0}
   .s4 .note,.s4 .strip{grid-column:1 / 3}
@@ -264,7 +264,7 @@ section{position:relative}
 
 .band{margin-top:var(--pad);padding:var(--pad) var(--m);background:var(--accent) url(img/tex_coat.jpg) 0 0/1024px;color:var(--ink)}
 .band .head{font-size:44px;line-height:1;--mw:256px;--mp:-200px -260px}
-.band .btn{margin-top:28px;background:var(--ground) url(img/tex_paper.jpg) 0 0/1024px;color:var(--ink)}
+.band .btn{--bt:28px}
 .band .small{margin-top:16px;font:500 18px/26px Supreme,sans-serif}
 .band :focus-visible{outline-color:var(--ink)}
 
@@ -318,7 +318,7 @@ footer{padding-top:var(--pad)}
   .inside .g{grid-template-rows:auto auto auto 1fr}
   .inside .pq{grid-column:8 / 13;grid-row:3;margin-top:40px}
   .inside blockquote{font-size:30px;line-height:40px}
-  .inside .btn{grid-column:8 / 13;grid-row:4;align-self:start;margin-top:32px}
+  .inside .btn{grid-column:8 / 13;grid-row:4;align-self:start;--bt:32px}
   .week{padding:var(--pad) 0 0}
   .week>.g>.head{grid-column:1 / 13;margin-top:12px;font-size:80px;--mw:512px}
   .week .wq{grid-column:1 / 9;margin-top:20px}
@@ -328,7 +328,7 @@ footer{padding-top:var(--pad)}
   .week .day{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding:24px 0}
   .week .day .head{grid-column:1 / 5;font-size:36px}
   .week .day p{grid-column:5 / 13;font-size:22px;line-height:30px;margin-top:2px}
-  .week .btn{grid-column:1 / 13;margin-top:40px}
+  .week .btn{grid-column:1 / 13;--bt:40px}
   .story{padding-bottom:0}
   .results{padding-top:72px}
   .results .cards{grid-column:1 / 10;padding:0;gap:24px;overflow:visible}
@@ -352,6 +352,57 @@ footer{padding-top:var(--pad)}
   .coach .dm{width:min(440px,100%)}
 }
 
+
+
+.btn.buy{position:relative;margin-top:calc(var(--bt, 0px) + var(--eb, 0px))}
+.btn.has-eb{--eb:32px}
+.btn .eb{position:absolute;left:0;right:0;bottom:calc(100% + 8px);font:500 16px/24px Supreme,sans-serif;color:var(--ink);text-align:left;white-space:nowrap}
+.inside .btn .eb{color:var(--ground)}
+
+
+.cover .sub{font-weight:500;font-size:18px;line-height:28px}
+.cover .sub .ln{display:block}
+.cover .sub b{font-weight:700}
+.cover .sub .f{white-space:nowrap}
+@media (max-width:1023px){.cover .sub .f{display:block}}
+.cover .problem{margin-top:16px;text-wrap:balance}
+@media (min-width:1024px){.cover .sub{font-size:22px;line-height:32px}.cover .problem{margin-top:20px}}
+
+.h1x.ladder .s{font-family:var(--headface);font-weight:var(--headweight);text-transform:uppercase;font-size:min(6.4cqw,40px);line-height:.95;text-wrap:balance;--mw:256px}
+@media (min-width:388px){.h1x.ladder .s{font-size:max(24px,min(6.4cqw,40px))}}
+.h1x.ladder .s:last-of-type{--mp:-200px -120px}
+.h1x.ladder .k{margin:4px 0 6px}
+
+.cover .sub .ln:first-child{font-size:20px;line-height:28px}
+.cover .sub .ln+.ln{margin-top:6px;font-size:16px;line-height:24px}
+.cover .problem{margin-top:24px}
+@media (min-width:1024px){
+  .cover .sub .ln:first-child{font-size:26px;line-height:34px}
+  .cover .sub .ln+.ln{font-size:20px;line-height:28px}
+  .cover .problem{margin-top:28px}
+}
+
+.cover .tx{background:var(--ground) url(img/tex_paper.jpg) 0 0/1024px}
+.cover h1{margin:-28px calc(-1 * var(--m)) 0;padding:38px var(--m) 32px;background:var(--accent) url(img/tex_coat.jpg) 0 0/1024px}
+.cover .sub{margin-top:28px}
+.cover .btn{background:var(--accent) url(img/tex_coat.jpg) 0 0/1024px;color:var(--on-accent)}
+@media (min-width:1024px){
+  .cover .tx{justify-content:flex-start;padding-top:0}
+  .cover h1{margin:0 calc(-1 * var(--side)) 0 -6.9444vw;padding:56px var(--side) 40px 6.9444vw}
+  .cover .sub{margin-top:25px}
+  .cover .btn{--bt:18px}
+}
+
+.band{padding:0;background:none}
+.band .field{padding:var(--pad) var(--m) 40px;background:var(--accent) url(img/tex_coat.jpg) 0 0/1024px}
+.band>.g{padding:0 var(--m) var(--pad)}
+.band .btn{--bt:32px}
+@media (min-width:1024px){.band .field{padding:56px 0 40px}.band>.g{padding:0 0 var(--pad)}.band .btn{--bt:40px}}
+
+.cover .sub .ln:first-child .f{display:block}
+.cover .sub .n{font-size:48px;line-height:1;--mw:256px;--mp:-60px -40px}
+@media (min-width:1024px){.cover .sub .n{font-size:64px}}
+
 </style>
 </head>
 <body>
@@ -363,10 +414,10 @@ footer{padding-top:var(--pad)}
 <section class="cover">
   <div class="ph"><img src="img/v5_cover.jpg" width="515" height="690" alt="Joey loading a plate onto the bar" fetchpriority="high"></div>
   <div class="tx">
-    <h1 class="h1x"><span class="s">There are more</span> <span class="k head">billionaires</span> <span class="s">in the world than people who’ve ever benched</span> <span class="k head">700 pounds.</span></h1>
-    <p class="sub">Joey’s done it in training: 745, in elbow wraps. Best sanctioned bench: 580 raw (RPS, 2022).</p>
+    <h1 class="h1x ladder"><span class="s head">There are more</span> <span class="k head">billionaires</span> <span class="s head">in the world than people who’ve ever benched</span> <span class="k head">700 pounds.</span></h1>
+    <p class="sub"><span class="ln">Joey’s done it in training: <span class="f"><b><span class="n head">745</span>, in elbow wraps.</b></span></span> <span class="ln">Best sanctioned bench: <span class="f"><b>580 raw</b> (RPS, 2022).</span></span></p>
     <p class="problem">Stuck at the same bench for months?</p>
-    <a class="btn buy " href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><img class="pi" src="img/plate_o_96.png" width="24" height="24" alt="" decoding="async"><span>Get the 10-week program · $40</span></a>
+    <a class="btn buy has-eb " href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><span class="eb">Instant download. Start Week 1 today.</span><svg class="pi" viewBox="0 0 100 100" width="24" height="24" aria-hidden="true" focusable="false"><mask id="pi5"><circle cx="50" cy="50" r="50" fill="#fff"/><g fill="#000"><circle cx="50" cy="50" r="7"/><path d="M93.0 50.0L87.0 61.6L75.0 61.6L69.0 50.0L75.0 38.4L87.0 38.4Z"/><path d="M71.5 87.2L58.4 87.9L52.4 77.5L59.5 66.5L72.6 65.8L78.6 76.2Z"/><path d="M28.5 87.2L21.4 76.2L27.4 65.8L40.5 66.5L47.6 77.5L41.6 87.9Z"/><path d="M7.0 50.0L13.0 38.4L25.0 38.4L31.0 50.0L25.0 61.6L13.0 61.6Z"/><path d="M28.5 12.8L41.6 12.1L47.6 22.5L40.5 33.5L27.4 34.2L21.4 23.8Z"/><path d="M71.5 12.8L78.6 23.8L72.6 34.2L59.5 33.5L52.4 22.5L58.4 12.1Z"/></g></mask><g mask="url(#pi5)"><circle cx="50" cy="50" r="50" fill="#2A2B29"/><path d="M61.3 52.5L89.4 68.7L85.9 74.8L57.8 58.5ZM42.2 58.5L14.1 74.8L10.6 68.7L38.7 52.5ZM38.7 47.5L10.6 31.3L14.1 25.2L42.2 41.5ZM57.8 41.5L85.9 25.2L89.4 31.3L61.3 47.5Z" fill="#4A4C48"/><circle cx="50" cy="50" r="11" fill="#A7AAA5"/></g></svg><span>Get the 10-week program · $40</span></a>
     <p class="micro"><span>10 weeks · 2 bench days and 1 back day ·</span> <span>PDF + spreadsheet</span></p>
   </div>
 </section>
@@ -389,7 +440,7 @@ footer{padding-top:var(--pad)}
       <blockquote>“These are what got me to that 700 plus level.”</blockquote>
       <figcaption>Joey, Road To 765, Week 1</figcaption>
     </figure>
-    <a class="btn buy " href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><img class="pi" src="img/plate_o_96.png" width="24" height="24" alt="" decoding="async"><span>Get the plan + spreadsheet · $40</span></a>
+    <a class="btn buy has-eb " href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><span class="eb">Checkout on Payhip.</span><svg class="pi" viewBox="0 0 100 100" width="24" height="24" aria-hidden="true" focusable="false"><mask id="pi1"><circle cx="50" cy="50" r="50" fill="#fff"/><g fill="#000"><circle cx="50" cy="50" r="7"/><path d="M93.0 50.0L87.0 61.6L75.0 61.6L69.0 50.0L75.0 38.4L87.0 38.4Z"/><path d="M71.5 87.2L58.4 87.9L52.4 77.5L59.5 66.5L72.6 65.8L78.6 76.2Z"/><path d="M28.5 87.2L21.4 76.2L27.4 65.8L40.5 66.5L47.6 77.5L41.6 87.9Z"/><path d="M7.0 50.0L13.0 38.4L25.0 38.4L31.0 50.0L25.0 61.6L13.0 61.6Z"/><path d="M28.5 12.8L41.6 12.1L47.6 22.5L40.5 33.5L27.4 34.2L21.4 23.8Z"/><path d="M71.5 12.8L78.6 23.8L72.6 34.2L59.5 33.5L52.4 22.5L58.4 12.1Z"/></g></mask><g mask="url(#pi1)"><circle cx="50" cy="50" r="50" fill="#2A2B29"/><path d="M61.3 52.5L89.4 68.7L85.9 74.8L57.8 58.5ZM42.2 58.5L14.1 74.8L10.6 68.7L38.7 52.5ZM38.7 47.5L10.6 31.3L14.1 25.2L42.2 41.5ZM57.8 41.5L85.9 25.2L89.4 31.3L61.3 47.5Z" fill="#4A4C48"/><circle cx="50" cy="50" r="11" fill="#A7AAA5"/></g></svg><span>Get the plan + spreadsheet · $40</span></a>
   </div>
 </section>
 <section class="week">
@@ -402,7 +453,7 @@ footer{padding-top:var(--pad)}
       <div class="day"><h3 class="head">1 back day</h3><p>A full day for your back.</p></div>
     </div>
     <p class="inpdf">Exercises, sets and loads are in the PDF and spreadsheet.</p>
-    <a class="btn buy " href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><img class="pi" src="img/plate_o_96.png" width="24" height="24" alt="" decoding="async"><span>Get all 10 weeks · $40</span></a>
+    <a class="btn buy has-eb " href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><span class="eb">The whole plan downloads at once.</span><svg class="pi" viewBox="0 0 100 100" width="24" height="24" aria-hidden="true" focusable="false"><mask id="pi2"><circle cx="50" cy="50" r="50" fill="#fff"/><g fill="#000"><circle cx="50" cy="50" r="7"/><path d="M93.0 50.0L87.0 61.6L75.0 61.6L69.0 50.0L75.0 38.4L87.0 38.4Z"/><path d="M71.5 87.2L58.4 87.9L52.4 77.5L59.5 66.5L72.6 65.8L78.6 76.2Z"/><path d="M28.5 87.2L21.4 76.2L27.4 65.8L40.5 66.5L47.6 77.5L41.6 87.9Z"/><path d="M7.0 50.0L13.0 38.4L25.0 38.4L31.0 50.0L25.0 61.6L13.0 61.6Z"/><path d="M28.5 12.8L41.6 12.1L47.6 22.5L40.5 33.5L27.4 34.2L21.4 23.8Z"/><path d="M71.5 12.8L78.6 23.8L72.6 34.2L59.5 33.5L52.4 22.5L58.4 12.1Z"/></g></mask><g mask="url(#pi2)"><circle cx="50" cy="50" r="50" fill="#2A2B29"/><path d="M61.3 52.5L89.4 68.7L85.9 74.8L57.8 58.5ZM42.2 58.5L14.1 74.8L10.6 68.7L38.7 52.5ZM38.7 47.5L10.6 31.3L14.1 25.2L42.2 41.5ZM57.8 41.5L85.9 25.2L89.4 31.3L61.3 47.5Z" fill="#4A4C48"/><circle cx="50" cy="50" r="11" fill="#A7AAA5"/></g></svg><span>Get all 10 weeks · $40</span></a>
   </div>
 </section>
 <section class="story s4" id="s7">
@@ -415,7 +466,7 @@ footer{padding-top:var(--pad)}
     </div>
     <h2 class="head brick">Brick by brick, plate by plate.</h2>
     <figure class="now"><img src="img/v5_now.jpg" width="276" height="530" alt="Joey in the gym" loading="lazy"></figure>
-    <a class="btn buy " href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><img class="pi" src="img/plate_o_96.png" width="24" height="24" alt="" decoding="async"><span>Get the 10-week program · $40</span></a>
+    <a class="btn buy has-eb " href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><span class="eb">Tag me in the video.</span><svg class="pi" viewBox="0 0 100 100" width="24" height="24" aria-hidden="true" focusable="false"><mask id="pi3"><circle cx="50" cy="50" r="50" fill="#fff"/><g fill="#000"><circle cx="50" cy="50" r="7"/><path d="M93.0 50.0L87.0 61.6L75.0 61.6L69.0 50.0L75.0 38.4L87.0 38.4Z"/><path d="M71.5 87.2L58.4 87.9L52.4 77.5L59.5 66.5L72.6 65.8L78.6 76.2Z"/><path d="M28.5 87.2L21.4 76.2L27.4 65.8L40.5 66.5L47.6 77.5L41.6 87.9Z"/><path d="M7.0 50.0L13.0 38.4L25.0 38.4L31.0 50.0L25.0 61.6L13.0 61.6Z"/><path d="M28.5 12.8L41.6 12.1L47.6 22.5L40.5 33.5L27.4 34.2L21.4 23.8Z"/><path d="M71.5 12.8L78.6 23.8L72.6 34.2L59.5 33.5L52.4 22.5L58.4 12.1Z"/></g></mask><g mask="url(#pi3)"><circle cx="50" cy="50" r="50" fill="#2A2B29"/><path d="M61.3 52.5L89.4 68.7L85.9 74.8L57.8 58.5ZM42.2 58.5L14.1 74.8L10.6 68.7L38.7 52.5ZM38.7 47.5L10.6 31.3L14.1 25.2L42.2 41.5ZM57.8 41.5L85.9 25.2L89.4 31.3L61.3 47.5Z" fill="#4A4C48"/><circle cx="50" cy="50" r="11" fill="#A7AAA5"/></g></svg><span>Get the 10-week program · $40</span></a>
   </div>
 </section>
 <section class="who">
@@ -445,9 +496,9 @@ footer{padding-top:var(--pad)}
   </div>
 </section>
 <section class="band" id="band">
+  <div class="field"><div class="g"><h2 class="head">Get stronger with me.</h2></div></div>
   <div class="g">
-    <h2 class="head">Get stronger with me.</h2>
-    <a class="btn buy " href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><img class="pi" src="img/plate_o_96.png" width="24" height="24" alt="" decoding="async"><span>Get the 10-week program · $40</span></a>
+    <a class="btn buy has-eb " href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><span class="eb">Instant download. Start today.</span><svg class="pi" viewBox="0 0 100 100" width="24" height="24" aria-hidden="true" focusable="false"><mask id="pi4"><circle cx="50" cy="50" r="50" fill="#fff"/><g fill="#000"><circle cx="50" cy="50" r="7"/><path d="M93.0 50.0L87.0 61.6L75.0 61.6L69.0 50.0L75.0 38.4L87.0 38.4Z"/><path d="M71.5 87.2L58.4 87.9L52.4 77.5L59.5 66.5L72.6 65.8L78.6 76.2Z"/><path d="M28.5 87.2L21.4 76.2L27.4 65.8L40.5 66.5L47.6 77.5L41.6 87.9Z"/><path d="M7.0 50.0L13.0 38.4L25.0 38.4L31.0 50.0L25.0 61.6L13.0 61.6Z"/><path d="M28.5 12.8L41.6 12.1L47.6 22.5L40.5 33.5L27.4 34.2L21.4 23.8Z"/><path d="M71.5 12.8L78.6 23.8L72.6 34.2L59.5 33.5L52.4 22.5L58.4 12.1Z"/></g></mask><g mask="url(#pi4)"><circle cx="50" cy="50" r="50" fill="#2A2B29"/><path d="M61.3 52.5L89.4 68.7L85.9 74.8L57.8 58.5ZM42.2 58.5L14.1 74.8L10.6 68.7L38.7 52.5ZM38.7 47.5L10.6 31.3L14.1 25.2L42.2 41.5ZM57.8 41.5L85.9 25.2L89.4 31.3L61.3 47.5Z" fill="#4A4C48"/><circle cx="50" cy="50" r="11" fill="#A7AAA5"/></g></svg><span>Get the 10-week program · $40</span></a>
     <p class="small">Small win’s a win. Take it.</p>
   </div>
 </section>
@@ -464,7 +515,7 @@ footer{padding-top:var(--pad)}
   <span class="mark-big"><svg class="mark" viewBox="-10 -710 9658 720" role="img" aria-label="Joey Tumbarello" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor"><path d="M406.0 0.0H129.0L20.0 -109.0V-315.0H220.0V-180.0H315.0V-700.0H515.0V-109.0Z"/><path d="M1975.0 0.0H1485.0V-700.0H1969.0V-520.0H1685.0V-423.0H1895.0V-273.0H1685.0V-180.0H1975.0Z"/><path d="M2441.0 0.0H2241.0V-201.0L2035.0 -544.0V-700.0H2235.0V-572.0L2341.0 -379.0L2447.0 -572.0V-700.0H2647.0V-543.0L2441.0 -201.0Z"/><path d=""/><path d="M2887.0 -520.0V-700.0H3427.0V-520.0H3257.0V0.0H3057.0V-520.0Z"/><path d="M3912.0 -700.0H4112.0V-109.0L4003.0 0.0H3631.0L3522.0 -109.0V-700.0H3722.0V-180.0H3912.0Z"/><path d="M4463.0 0.0H4267.0V-700.0H4463.0V-625.0L4680.0 -408.0L4897.0 -625.0V-700.0H5093.0V0.0H4897.0V-230.0Q4897.0 -297.0 4906.0 -382.0L4774.0 -250.0V-122.0H4586.0V-250.0L4454.0 -382.0Q4463.0 -297.0 4463.0 -230.0Z"/><path d="M5704.0 0.0H5253.0V-700.0H5698.0L5807.0 -591.0V-423.0L5737.0 -353.0L5813.0 -277.0V-109.0ZM5607.0 -442.0V-540.0H5453.0V-420.0H5585.0ZM5613.0 -258.0 5591.0 -280.0H5453.0V-160.0H5613.0Z"/><path d="M6083.0 0.0H5883.0V-136.0L6059.0 -700.0H6337.0L6513.0 -137.0V0.0H6313.0V-114.0L6307.0 -138.0H6089.0L6083.0 -114.0ZM6198.0 -542.0 6124.0 -298.0H6272.0Z"/><path d="M6813.0 0.0H6613.0V-700.0H7060.0L7169.0 -591.0V-360.0L7098.0 -289.0L7173.0 -214.0V0.0H6973.0V-185.0L6951.0 -207.0H6813.0ZM6969.0 -389.0V-540.0H6813.0V-367.0H6947.0Z"/><path d="M7798.0 0.0H7308.0V-700.0H7792.0V-520.0H7508.0V-423.0H7718.0V-273.0H7508.0V-180.0H7798.0Z"/><path d="M8368.0 0.0H7918.0V-700.0H8118.0V-180.0H8368.0Z"/><path d="M8918.0 0.0H8468.0V-700.0H8668.0V-180.0H8918.0Z"/><path d="M9474.0 0.0H9102.0L8993.0 -109.0V-591.0L9102.0 -700.0H9474.0L9583.0 -591.0V-109.0ZM9193.0 -520.0V-180.0H9383.0V-520.0Z"/></g><defs><mask id="pf-m" maskUnits="userSpaceOnUse" x="646.0" y="-704.0" width="708.0" height="708.0"><circle cx="1000.0" cy="-350.0" r="350.0" fill="#fff"/><circle cx="1000.0" cy="-350.0" r="49.0" fill="#000"/><path d="M1301.0 -350.0L1259.0 -268.5L1175.0 -268.5L1133.0 -350.0L1175.0 -431.5L1259.0 -431.5Z" fill="#000"/><path d="M1150.5 -89.3L1058.9 -85.0L1016.9 -157.7L1066.5 -234.8L1158.1 -239.2L1200.1 -166.4Z" fill="#000"/><path d="M849.5 -89.3L799.9 -166.4L841.9 -239.2L933.5 -234.8L983.1 -157.7L941.1 -85.0Z" fill="#000"/><path d="M699.0 -350.0L741.0 -431.5L825.0 -431.5L867.0 -350.0L825.0 -268.5L741.0 -268.5Z" fill="#000"/><path d="M849.5 -610.7L941.1 -615.0L983.1 -542.3L933.5 -465.2L841.9 -460.8L799.9 -533.6Z" fill="#000"/><path d="M1150.5 -610.7L1200.1 -533.6L1158.1 -460.8L1066.5 -465.2L1016.9 -542.3L1058.9 -615.0Z" fill="#000"/></mask></defs><g class="pv" mask="url(#pf-m)"><circle cx="1000.0" cy="-350.0" r="350.0" fill="#2A2B29"/><path d="M1078.9 -332.7L1276.0 -219.0L1251.5 -176.5L1054.4 -290.3Z" fill="#4A4C48"/><path d="M945.6 -290.3L748.5 -176.5L724.0 -219.0L921.1 -332.7Z" fill="#4A4C48"/><path d="M921.1 -367.3L724.0 -481.0L748.5 -523.5L945.6 -409.7Z" fill="#4A4C48"/><path d="M1054.4 -409.7L1251.5 -523.5L1276.0 -481.0L1078.9 -367.3Z" fill="#4A4C48"/><circle cx="1000.0" cy="-350.0" r="77.0" fill="#A7AAA5"/></g><image class="pf" href="img/plate_o_512.png" x="626.7" y="-723.3" width="746.7" height="746.7"/></svg></span>
   <p>@josephtumbarello · 181K on Instagram</p>
 </div></div></footer>
-<div class="bar" aria-hidden="true"><a tabindex="-1" class="btn buy " href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><img class="pi" src="img/plate_o_96.png" width="24" height="24" alt="" decoding="async"><span>Get the 10-week program · $40</span></a></div>
+<div class="bar" aria-hidden="true"><a tabindex="-1" class="btn buy " href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><svg class="pi" viewBox="0 0 100 100" width="24" height="24" aria-hidden="true" focusable="false"><mask id="pi6"><circle cx="50" cy="50" r="50" fill="#fff"/><g fill="#000"><circle cx="50" cy="50" r="7"/><path d="M93.0 50.0L87.0 61.6L75.0 61.6L69.0 50.0L75.0 38.4L87.0 38.4Z"/><path d="M71.5 87.2L58.4 87.9L52.4 77.5L59.5 66.5L72.6 65.8L78.6 76.2Z"/><path d="M28.5 87.2L21.4 76.2L27.4 65.8L40.5 66.5L47.6 77.5L41.6 87.9Z"/><path d="M7.0 50.0L13.0 38.4L25.0 38.4L31.0 50.0L25.0 61.6L13.0 61.6Z"/><path d="M28.5 12.8L41.6 12.1L47.6 22.5L40.5 33.5L27.4 34.2L21.4 23.8Z"/><path d="M71.5 12.8L78.6 23.8L72.6 34.2L59.5 33.5L52.4 22.5L58.4 12.1Z"/></g></mask><g mask="url(#pi6)"><circle cx="50" cy="50" r="50" fill="#2A2B29"/><path d="M61.3 52.5L89.4 68.7L85.9 74.8L57.8 58.5ZM42.2 58.5L14.1 74.8L10.6 68.7L38.7 52.5ZM38.7 47.5L10.6 31.3L14.1 25.2L42.2 41.5ZM57.8 41.5L85.9 25.2L89.4 31.3L61.3 47.5Z" fill="#4A4C48"/><circle cx="50" cy="50" r="11" fill="#A7AAA5"/></g></svg><span>Get the 10-week program · $40</span></a></div>
 <script>
 (() => {
   const bar = document.querySelector('.bar'), first = document.querySelector('.cover .btn');
