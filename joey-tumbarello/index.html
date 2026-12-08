@@ -32,12 +32,12 @@ a{color:inherit}
 .cover h1{font-size:var(--h1);line-height:var(--h1lh)}
 .cover .sub{margin-top:20px}
 .cover .problem{margin-top:24px;font:700 22px/30px Supreme,sans-serif}
-.cover .btn{--bt:24px}
+.cover .btn{margin-top:24px}
 .cover .spec{margin-top:12px;font:500 16px/24px Supreme,sans-serif;color:var(--sub)}
 .story{padding:88px var(--m) 0}
 .story .lead{font:500 22px/30px Supreme,sans-serif}
 .story figure img{filter:var(--photo)}
-.story .btn{--bt:40px}
+.story .btn{margin-top:40px}
 .story .brick{text-wrap:balance}
 footer{padding:88px var(--m) 48px}
 footer .mark-big{display:block;color:var(--ink)}
@@ -56,11 +56,11 @@ footer p{margin-top:20px;font:500 16px/24px Supreme,sans-serif;color:var(--sub)}
   .cover h1{font-size:var(--h1d)}
   .cover .sub{margin-top:28px;max-width:560px;font-size:22px;line-height:32px}
   .cover .problem{margin-top:20px;font-size:24px;line-height:32px}
-  .cover .btn{--bt:32px}
+  .cover .btn{margin-top:32px}
   .cover .spec{margin-top:14px;font-size:17px;line-height:24px}
   .story{padding:160px 0}
   .story .lead{grid-column:1 / 13;font-size:26px;line-height:36px}
-  .story .btn{grid-column:1 / 7;--bt:56px}
+  .story .btn{grid-column:1 / 7;margin-top:56px}
   footer{padding:120px 0 64px}
   footer .g>div{grid-column:1 / 13}
 }
@@ -127,63 +127,66 @@ body{background:var(--ground) url(img/tex_paper.jpg) 0 0/1024px}
 
 
 
-:root{--pad:48px;--rule:2px solid var(--ink)}
-.fill .fl:empty{display:none}
+:root{--pad:72px;--rule:2px solid var(--ink);--hair:rgba(17,19,18,.2);--vw:min(680px, calc(100vw - 2 * var(--m)))}
 section{position:relative}
+.wrap{width:min(1080px, calc(100% - 2 * var(--m)));margin-inline:auto}
+.sh{text-align:center;font-size:40px;line-height:1;text-wrap:balance;--mw:256px}
+.card{--cp:20px;background:var(--ground) url(img/tex_paper.jpg) 0 0/1024px;border:var(--rule);border-radius:var(--radius)}
 .btn{width:100%;gap:10px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.14);transition:filter 120ms ease-out,transform 120ms ease-out}
 .btn.hdr{width:auto;min-width:0;padding:0 14px}
 @media (max-width:374px){.top .mark-link svg{height:25px}.btn.hdr{padding:0 10px}}
-.btn:hover{filter:brightness(1.07)}
-.btn:active{transform:translateY(1px);box-shadow:inset 0 -1px 0 rgba(0,0,0,.16)}
+.btn:active{transform:translateY(1px)}
 .btn .pi{flex:none;width:24px;height:24px;margin-left:-4px}
 .btn.line{background:var(--ink);color:var(--ground);background-image:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.5)}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:active{transform:none}}
 .fill .fl{display:block;font:500 16px/24px Supreme,sans-serif;color:var(--ink)}
 .fill i{display:block;height:.62em;margin-top:.5em;background:rgba(17,19,18,.16)}
-.fill.on-iron .fl{color:var(--ground)}
-.fill.on-iron i{background:rgba(244,242,236,.24)}
+.nw{white-space:nowrap}
 
 
-.micro{margin-top:12px;font:500 16px/24px Supreme,sans-serif}
-.micro span{white-space:nowrap}
-@media (max-width:1023px){
-  .cover{display:flex;flex-direction:column}
-  .cover .tx{order:1;padding:28px var(--m) 36px}
-  .cover .ph{order:2;height:330px}
-  .cover .ph img{object-position:50% 12%}
-}
+.hero .fw{padding:28px var(--m) 30px;background:var(--accent) url(img/tex_coat.jpg) 0 0/1024px}
+.hero .hd{text-align:center;container-type:inline-size;width:min(100%, 760px);margin-inline:auto}
+.hero h1{color:var(--ink);font-weight:400}
+.h1x .s{display:block;font-size:min(6.4cqw,40px);line-height:.95;text-wrap:balance;--mw:256px}
+@media (min-width:388px){.h1x .s{font-size:max(24px,min(6.4cqw,40px))}}
+.h1x .s:last-of-type{--mp:-200px -120px}
+.h1x .k{display:block;width:max-content;margin:4px auto 6px;font-size:min(14.2cqw,92px);line-height:.88;--mw:256px}
+.h1x .k:first-of-type{--mp:-140px -60px}
+.hero .stage{position:relative;margin-top:20px;display:flex;justify-content:center}
+.vsl{position:relative;width:var(--vw);aspect-ratio:16/9;overflow:hidden;border-radius:var(--radius);background:var(--ink)}
+.vsl img,.vsl iframe{display:block;width:100%;height:100%;object-fit:cover;border:0}
+.vsl::after{content:"";position:absolute;inset:0;background:url(img/tex_grain.jpg) 0 0/128px;mix-blend-mode:overlay;opacity:.2;pointer-events:none}
+.vsl:has(iframe)::after{display:none}
+.play{--pd:max(56px, calc(var(--vw) * .12));position:absolute;left:50%;top:50%;width:var(--pd);height:var(--pd);margin:calc(var(--pd) / -2) 0 0 calc(var(--pd) / -2);
+  border-radius:50%;background:var(--accent) url(img/tex_coat.jpg) 0 0/1024px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 -3px 0 rgba(0,0,0,.25);z-index:1}
+.play svg{width:45%;height:45%;margin-left:6%;fill:var(--ink)}
+.playbtn{position:absolute;inset:0;border:0;background:none;cursor:pointer;z-index:2}
+.playbtn:hover .play{filter:brightness(1.08)}
+.playbtn:focus-visible{outline:3px solid var(--ground);outline-offset:-6px}
+.vsl .tag{position:absolute;left:12px;bottom:12px;z-index:1;padding:6px 10px;background:var(--ground);border-radius:var(--radius)}
+.vsl .tag .fill i{display:none}
+.hero .af{padding:22px var(--m) 0;text-align:center}
+.hero .sub{width:min(100%,640px);margin-inline:auto}
+.hero .problem{margin-top:20px;font:700 20px/28px Supreme,sans-serif;text-wrap:balance}
+.sub .ln{display:block}
+.sub .ln:first-child{font:500 20px/28px Supreme,sans-serif}
+.sub .ln+.ln{margin-top:6px;font:500 16px/24px Supreme,sans-serif}
+.sub b{font-weight:700}
+.sub .f{white-space:nowrap}
+.sub .ln:first-child .f{display:block}
+.sub .n{font-size:48px;line-height:1;--mw:256px;--mp:-60px -40px}
+.hero .btn{--bt:12px;max-width:440px;margin-inline:auto}
+.chips{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.chips li{padding:4px 10px;border-radius:var(--radius);background:rgba(17,19,18,.08);font:500 16px/24px Supreme,sans-serif;white-space:nowrap}
 
 
-.who{padding:var(--pad) 0 0}
-.who .t{padding:0 var(--m)}
-.who .for{font:700 20px/28px Supreme,sans-serif;color:var(--ink)}
-.story+.who{padding-top:96px}
-.who .q{margin-top:20px;font-size:34px;line-height:1.02;--mw:256px;--mp:-90px -300px;text-wrap:balance}
-.who .q2{margin-top:12px;font:500 22px/30px Supreme,sans-serif;text-wrap:pretty}
-.who .attr{margin-top:12px;font:500 16px/24px Supreme,sans-serif;color:var(--sub)}
-.who .nf{margin-top:48px;font:700 22px/30px Supreme,sans-serif}
-.who .nots{list-style:none;margin-top:8px}
-.who .nots li+li{margin-top:16px}
-.who .nots p{font:700 20px/28px Supreme,sans-serif;text-wrap:pretty}
-.who .nots .say{font-weight:500}
-.who .ph{margin:0 0 28px auto;width:min(300px,80vw)}
-@media (max-width:1023px){
-  .who .g{display:flex;flex-direction:column}
-  .who .t{display:contents}
-  .who .for,.who .q,.who .q2,.who .attr,.who .nf,.who .nots{padding-inline:var(--m)}
-  .who .for{order:1}.who .q{order:2}.who .q2{order:3}.who .attr{order:4}
-  .who .ph{order:5;align-self:flex-end;width:234px;margin:32px 0 0}
-  .who .nf{order:6;margin-top:32px}.who .nots{order:7}
-}
-.who .ph img{width:100%;height:auto}
-
-.who .ph{position:relative}
-.who .ph::after{content:"";position:absolute;inset:0;background:url(img/tex_grain.jpg) 0 0/128px;mix-blend-mode:overlay;opacity:.2;pointer-events:none}
-
-
-.inside{margin-top:var(--pad);padding:var(--pad) var(--m);background:var(--ink);color:var(--ground)}
-.label{font:700 20px/28px Supreme,sans-serif}
-.slip{margin-top:16px;padding:22px 20px 40px;background:var(--ground) url(img/tex_paper.jpg) 0 0/1024px;color:var(--ink);
+.inside{margin-top:var(--pad);padding:var(--pad) 0;background:var(--ink);color:var(--ground)}
+.inside .sh{color:var(--ground)}
+.inside .prod{margin:24px calc(-1 * var(--m)) 0;--base-gap:calc(0.0765 * 100%)}
+.inside .prod img{display:block;width:100%;height:auto}
+.inside .prod figcaption{margin:calc(24px - var(--base-gap, 0px)) var(--m) 0;text-align:center;font:500 20px/28px Supreme,sans-serif;color:var(--ground);text-wrap:balance}
+.slip{margin:32px auto 0;max-width:440px;padding:22px 20px 40px;background:var(--ground) url(img/tex_paper.jpg) 0 0/1024px;color:var(--ink);
   -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;
           mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%}
 .slip-mark{display:flex;justify-content:center}
@@ -193,216 +196,179 @@ section{position:relative}
 .slip dl>div{display:flex;align-items:baseline;gap:8px;padding:9px 0;font:700 20px/26px Supreme,sans-serif}
 .slip dl>div::after{content:"";order:1;flex:1;min-width:16px;border-bottom:2px dotted rgba(17,19,18,.4)}
 .slip dd{order:2;font-weight:500}
-.slip dl>div:has(dd:empty)::after{display:none}
 .slip .total{margin-top:8px;padding-top:14px;border-top:2px solid var(--ink);justify-content:space-between}
 .slip .total dt{font-size:22px}
 .slip .total dd{font:700 40px/1 Nippo,sans-serif}
 .slip .total::after{display:none}
-.inside .pq{margin-top:40px}
-
-.inside .prod{margin:16px calc(-1 * var(--m)) 0;--base-gap:calc(0.0765 * 100%)}
-.inside .prod img{display:block;width:100%;height:auto}
-.inside .prod figcaption{margin:calc(24px - var(--base-gap, 0px)) var(--m) 0;font:500 20px/28px Supreme,sans-serif;color:var(--ground);text-wrap:balance}
-.inside .slip{margin-top:28px}
-.nw{white-space:nowrap}
-.cover+.inside{margin-top:0}
-.inside blockquote{font:500 24px/34px Supreme,sans-serif}
-.inside figcaption{margin-top:8px;font:500 16px/24px Supreme,sans-serif;color:#C9C8C2}
-.inside .btn{--bt:36px}
+.inside .rc{text-align:center}
+.inside .pq{margin:36px auto 0;max-width:440px}
+.inside blockquote{font:500 24px/34px Supreme,sans-serif;text-wrap:balance}
+.inside .pq figcaption{margin-top:8px;font:500 16px/24px Supreme,sans-serif;color:#C9C8C2}
+.inside .btn{--bt:32px;max-width:440px;margin-inline:auto}
 .inside :focus-visible{outline-color:var(--ground)}
 
 
-.week{padding:var(--pad) var(--m) 0}
-.week>.g>.head{margin-top:8px;font-size:44px;line-height:1;text-wrap:balance;--mw:256px;--mp:-300px -150px}
-.week .wq{margin-top:16px}
+.week{padding:var(--pad) 0 0}
+.week .wq{margin-top:16px;text-align:center}
 .week .wq blockquote{font:500 22px/30px Supreme,sans-serif}
 .week .wq figcaption{margin-top:6px;font:500 16px/24px Supreme,sans-serif;color:var(--sub)}
-.week .days{margin-top:28px;border-bottom:var(--rule)}
-.week .day{border-top:var(--rule);padding:16px 0 18px;display:grid;grid-template-columns:minmax(0,1fr);row-gap:8px;align-items:start}
-.week .day .head{font-size:24px;line-height:1;--mw:256px;white-space:nowrap}
-.week .day p{font:500 18px/26px Supreme,sans-serif}
-.week .day:nth-child(2) .head{--mp:-260px -80px}
-.week .inpdf{margin-top:14px;font:500 16px/24px Supreme,sans-serif;color:var(--sub)}
-.week .btn{--bt:28px}
+.days{display:grid;gap:16px;margin-top:32px}
+.day{padding:24px 20px 26px;text-align:center}
+.day .dn{font-size:96px;line-height:.85;--mw:256px;--mp:-120px -40px}
+.day .dt{margin-top:8px;font-size:32px;line-height:1;--mw:256px;--mp:-260px -80px}
+.day .dx{margin-top:10px;font:500 18px/26px Supreme,sans-serif}
+.day+.day .dn{--mp:-300px -200px}
+.inpdf{margin-top:20px;text-align:center;font:500 16px/24px Supreme,sans-serif;color:var(--sub)}
+.week .btn{--bt:28px;max-width:440px;margin-inline:auto}
 
 
-.results{padding:40px 0 0}
-.results .cards{display:flex;gap:16px;margin-top:0;padding:0 var(--m);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.results .cards::-webkit-scrollbar{display:none}
-.results .card{flex:none;width:200px;aspect-ratio:9/16;scroll-snap-align:start;scroll-margin-left:var(--m);background:var(--ink);color:var(--ground);
-  padding:24px 20px;display:flex;flex-direction:column;gap:22px}
-.results .card .fill{font-size:22px}
-.results .card .foot{margin-top:auto;font:500 16px/22px Supreme,sans-serif;color:#C9C8C2}
-.results .cap{padding:0 var(--m);margin-top:16px;font:500 16px/24px Supreme,sans-serif;color:var(--sub)}
-.results .cap span{white-space:nowrap}
+.story{padding:var(--pad) 0 0}
+.story .lead{margin-top:16px;text-align:center;font:500 22px/30px Supreme,sans-serif;text-wrap:balance}
+.story .cols{display:grid;gap:20px;margin-top:32px}
+.story .now{margin:0 auto;width:220px;position:relative}
+.story .now img{width:100%;height:auto;border-radius:var(--radius)}
+.story .now::after{border-radius:var(--radius)}
+.story .log{padding:4px var(--cp)}
+.story .log .strip{width:auto;max-width:none;margin-inline:calc(-1 * var(--cp));padding-inline:var(--cp)}
+.story .log .sheet{margin-top:0;border-bottom:0}
+.story .log .row:first-child{border-top:0}
+.story .btn{--bt:32px;max-width:440px;margin-inline:auto}
+.s4 .row{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:baseline}
+.s4 .lift{margin-top:0}
+.s4 .note,.s4 .strip{grid-column:1 / 3}
+.story .cols{grid-template-columns:minmax(0,1fr)}
+@media (max-width:389px){.story .log{--cp:14px}.inside .prod figcaption{font-size:18px;line-height:26px}}
 
 
-.story{padding-top:var(--pad)}
-@media (max-width:1023px){
-  .story .g{display:block}
-  .story .brick{margin-top:40px;font-size:34px;text-wrap:balance;--mw:256px}
-  .story .now{margin:24px 0 0 calc(-1 * var(--m));width:200px}
-  .story .now img{width:200px;height:auto}
-  .story .btn{--bt:32px}
-  .s4 .row{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:baseline}
-  .s4 .lift{margin-top:0}
-  .s4 .note,.s4 .strip{grid-column:1 / 3}
-}
+.who{padding:var(--pad) 0 0}
+.who .bq{margin-top:28px;text-align:center}
+.who .av{width:96px;height:96px;margin:0 auto;border-radius:50%;object-fit:cover;object-position:4% 50%}
+.who .q1{margin-top:20px;font-size:32px;line-height:1.02;text-wrap:balance;--mw:256px;--mp:-90px -300px}
+.who .q2{margin-top:12px;font:500 22px/30px Supreme,sans-serif;text-wrap:balance}
+.who .bq figcaption{margin-top:10px;font:500 16px/24px Supreme,sans-serif;color:var(--sub)}
+.nfc{margin:40px auto 0;max-width:640px;text-align:left}
+.nf{font:700 22px/30px Supreme,sans-serif}
+.nots{list-style:none;margin-top:12px}
+.nots li{display:flex;gap:12px;align-items:flex-start}
+.nots li+li{margin-top:16px;padding-top:16px;border-top:1px solid var(--hair)}
+.nots .xk{flex:none;width:22px;height:22px;margin-top:3px;padding:3px;border-radius:50%;background:var(--ink);color:var(--ground)}
+.nots p{font:700 20px/28px Supreme,sans-serif;text-wrap:pretty}
+.nots .say{margin-top:4px;font-weight:500}
 
 
-.faq{padding:var(--pad) var(--m) 0}
-.faq .head{font-size:44px;line-height:1;--mw:256px;--mp:-60px -420px}
-.faq .qs{margin-top:28px;border-bottom:var(--rule)}
+.faq{padding:var(--pad) 0 0}
+.faq .qs{margin:28px auto 0;max-width:760px;border-bottom:var(--rule)}
 .faq details{border-top:var(--rule)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:15px 0;font:700 20px/28px Supreme,sans-serif}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 0;font:700 20px/28px Supreme,sans-serif}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";flex:none;font:700 28px/28px Nippo,sans-serif}
 .faq details[open] summary::after{content:"\2013"}
 .faq .a{padding:0 0 22px}
-.faq .a .fill{font-size:18px}
 
 
-.band{margin-top:var(--pad);padding:var(--pad) var(--m);background:var(--accent) url(img/tex_coat.jpg) 0 0/1024px;color:var(--ink)}
-.band .head{font-size:44px;line-height:1;--mw:256px;--mp:-200px -260px}
+.band{margin-top:var(--pad)}
+.band .field{padding:var(--pad) var(--m) 120px;background:var(--accent) url(img/tex_coat.jpg) 0 0/1024px}
+.band .sh{font-size:48px;--mp:-200px -260px}
+.offer{position:relative;margin:-88px auto 0;max-width:520px;padding:28px 20px 24px;text-align:center}
+.om{display:flex;justify-content:center}
+.om svg{height:18px;width:auto}
+.on{margin-top:10px;font:500 18px/26px Supreme,sans-serif}
+.op{margin-top:6px;font-size:72px;line-height:1;--mw:256px;--mp:-40px -200px}
+.ckl{list-style:none;margin:20px auto 0;max-width:340px;text-align:left}
+.ckl li{display:flex;gap:10px;align-items:center;padding:8px 0;font:700 18px/26px Supreme,sans-serif}
+.ckl li+li{border-top:1px solid var(--hair)}
+.ckl .ck{flex:none;width:20px;height:20px;color:var(--ink)}
 .band .btn{--bt:28px}
-.band .small{margin-top:16px;font:500 18px/26px Supreme,sans-serif}
-.band :focus-visible{outline-color:var(--ink)}
+.band .small{margin-top:14px;font:500 18px/26px Supreme,sans-serif}
 
 
-.coach{padding:var(--pad) var(--m) 0}
-.coach .panel{display:block}
-.coach .panel+.panel{margin-top:48px}
-.coach .head{font-size:28px;line-height:1.05;--mw:256px;--mp:-40px -120px}
-.coach .panel+.panel .head{--mp:-380px -310px}
-.coach p{margin-top:8px}
-.coach .two{display:grid;gap:12px;margin-top:20px}
-.coach .em{display:block;margin-top:20px}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.coach input{display:block;width:100%;height:56px;margin-top:6px;padding:0 16px;border:2px solid var(--ink);border-radius:var(--radius);background:transparent;font:400 18px Supreme,sans-serif;color:var(--ink)}
-.coach button.btn{margin-top:12px;cursor:pointer}
-.coach .dm{margin-top:20px}
-footer{padding-top:var(--pad)}
+.coach{padding:var(--pad) 0 0}
+.cc{max-width:640px;margin:0 auto;text-align:center}
+.cc .head{font-size:30px;line-height:1.05;--mw:256px;--mp:-40px -120px}
+.cc .dm{margin:20px auto 0;max-width:440px}
+footer{padding-top:var(--pad);text-align:center}
+footer .mark-big svg{margin-inline:auto}
 
 
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px var(--m) calc(10px + env(safe-area-inset-bottom));
-  background:var(--ground) url(img/tex_paper.jpg) 0 0/1024px;border-top:var(--rule);transform:translateY(110%);transition:transform 200ms ease-out}
+  background:var(--ground) url(img/tex_paper.jpg) 0 0/1024px;border-top:2px solid var(--ink);transform:translateY(110%);transition:transform 200ms ease-out}
 .bar.on{transform:none}
 .bar .btn{height:56px}
 @media (prefers-reduced-motion:reduce){.bar{transition:none}}
 
-
-.cover .tx{container-type:inline-size}
-.cover h1.h1x{color:var(--ink);font-weight:400}
-.h1x .s{display:block;font:500 22px/28px Supreme,sans-serif;text-transform:none;text-wrap:balance}
-.h1x .k{display:block;width:max-content;font-size:min(14.2cqw,92px);line-height:.88;margin:6px 0 8px}
-.h1x .k:first-of-type{--mp:-140px -60px}
-.h1x .hot{background:var(--ink) url(img/tex_coat.jpg) 0 0/1024px;background-blend-mode:multiply;color:var(--ground);
-  padding:.07em .12em .02em;margin-top:10px;--mp:-320px -200px}
 @media (min-width:1024px){
-  :root{--pad:128px}
-  .story+.who{padding-top:128px}
-  .h1x .s{font-size:24px;line-height:32px}
-  .btn{width:min(440px,100%)}
+  :root{--pad:112px;--vw:min(640px, calc(100vw - 2 * var(--side)))}
   .bar{display:none}
-  .who .ph{grid-column:1 / 6;margin:0;width:auto;align-self:start}
-  .who .t{grid-column:7 / 13;padding:0}
-  .who .q{font-size:56px;--mw:384px}
-  .inside{padding:var(--pad) 0}
-  .inside .label,.week .label{grid-column:1 / 13}
-  .slip{grid-column:8 / 13;grid-row:2;margin-top:24px;padding:28px 28px 48px}
-  .inside .prod{grid-column:1 / 8;grid-row:2 / 5;margin:24px 0 0;align-self:start}
+  .sh{font-size:72px;--mw:384px}
+  .btn{width:100%}
+  .hero .fw{padding:24px var(--side) 24px}
+  .h1x .s{font-size:40px}
+  .hero .stage{margin-top:20px}
+  .hero .af{padding-top:20px}
+  .sub .ln:first-child .f{display:inline}
+  .sub .ln+.ln{margin-top:2px}
+  .hero .problem{margin-top:24px;font-size:24px;line-height:32px}
+  .sub .ln:first-child{font-size:26px;line-height:34px}
+  .sub .ln+.ln{font-size:20px;line-height:28px}
+  .sub .n{font-size:48px}
+  .hero .btn{--bt:12px}
+  .chips{margin-top:20px}
+  .inside .cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:48px;align-items:center;margin-top:40px}
+  .inside .prod{margin:0}
   .inside .prod figcaption{margin-inline:0}
+  .slip{margin-top:0;padding:28px 28px 48px}
   .slip-mark svg{height:20px}
   .slip dl>div{font-size:22px;line-height:28px;padding:11px 0}
   .slip .total dd{font-size:48px}
-  .inside .g{grid-template-rows:auto auto auto 1fr}
-  .inside .pq{grid-column:8 / 13;grid-row:3;margin-top:40px}
-  .inside blockquote{font-size:30px;line-height:40px}
-  .inside .btn{grid-column:8 / 13;grid-row:4;align-self:start;--bt:32px}
-  .week{padding:var(--pad) 0 0}
-  .week>.g>.head{grid-column:1 / 13;margin-top:12px;font-size:80px;--mw:512px}
-  .week .wq{grid-column:1 / 9;margin-top:20px}
+  .inside blockquote{font-size:28px;line-height:38px}
   .week .wq blockquote{font-size:26px;line-height:34px}
-  .week .days{grid-column:1 / 13;margin-top:48px}
-  .week .inpdf{grid-column:1 / 13}
-  .week .day{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding:24px 0}
-  .week .day .head{grid-column:1 / 5;font-size:36px}
-  .week .day p{grid-column:5 / 13;font-size:22px;line-height:30px;margin-top:2px}
-  .week .btn{grid-column:1 / 13;--bt:40px}
-  .story{padding-bottom:0}
-  .results{padding-top:72px}
-  .results .cards{grid-column:1 / 10;padding:0;gap:24px;overflow:visible}
-  .results .card{width:240px;padding:24px 20px}
-  .results .cap{grid-column:10 / 13;align-self:end;margin-top:0;padding:0;text-wrap:balance}
-  .faq{padding:var(--pad) 0 0}
-  .faq .head{grid-column:1 / 5;font-size:56px;--mw:384px;align-self:start;position:sticky;top:40px}
-  .faq .qs{grid-column:5 / 13;margin-top:0}
+  .days{grid-template-columns:1fr 1fr;gap:24px;max-width:880px;margin:48px auto 0}
+  .day{padding:36px 28px 36px}
+  .day .dn{font-size:144px;--mw:384px}
+  .day .dt{font-size:44px;--mw:384px}
+  .day .dx{font-size:22px;line-height:30px}
+  .story .lead{font-size:28px;line-height:38px}
+  .story .cols{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;align-items:stretch;max-width:960px;margin:48px auto 0}
+  .story .now{width:100%;grid-column:1;grid-row:1;margin:0}
+  .story .now img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+  .story .log{grid-column:2;grid-row:1}
+  .btn.hdr{display:flex}
+  .story .log{--cp:32px;padding:8px var(--cp)}
+  .s4 .row{grid-template-columns:auto 1fr;column-gap:16px;padding:24px 0}
+  .s4 .note,.s4 .strip{grid-column:1 / 3}
+  .s4 .strip{margin-top:12px}
+  .s4 .note{margin-top:4px}
+  .story .cols{grid-template-columns:minmax(0,4fr) minmax(0,6fr);max-width:880px}
+  .who .av{width:120px;height:120px}
+  .who .q1{font-size:56px;--mw:384px}
+  .who .q2{font-size:26px;line-height:34px}
   .faq summary{font-size:22px;line-height:30px;padding:22px 0}
-  .band{padding:var(--pad) 0}
-  .band .head{grid-column:1 / 13;font-size:120px;line-height:.95;--mw:512px}
-  .band .btn,.band .small{grid-column:1 / 7}
-  .coach{padding:var(--pad) 0 0}
-  .who .nf{margin-top:64px}
-  .coach .panel+.panel{margin-top:0}
-  .coach .panel:first-child{grid-column:1 / 7}
-  .coach .panel+.panel{grid-column:7 / 13}
-  .coach .head{font-size:44px;--mw:384px}
-  .coach .two{width:min(440px,100%);grid-template-columns:1fr 1fr}
-  .coach .em,.coach button.btn{width:min(440px,100%)}
-  .coach .dm{width:min(440px,100%)}
+  .band .sh{font-size:120px;line-height:.95;--mw:512px}
+  .band .field{padding:var(--pad) var(--side) 160px}
+  .offer{margin-top:-120px;padding:40px 48px 32px}
+  .op{font-size:96px;--mw:384px}
+  .cc .head{font-size:44px;--mw:384px}
 }
 
 
-
+.btn.buy,.btn.hdr{background:var(--ink);color:var(--ground);box-shadow:inset 0 -3px 0 rgba(0,0,0,.5)}
+.btn.buy:hover,.btn.hdr:hover{filter:none;background:#2A2B29}
+.btn .pi{box-sizing:border-box;width:24px;height:24px;padding:2px;background:var(--ground);border-radius:50%}
+.inside .btn.buy{background:var(--ground) url(img/tex_paper.jpg) 0 0/1024px;color:var(--ink);box-shadow:inset 0 -2px 0 rgba(0,0,0,.14)}
+.inside .btn.buy:hover{background:#FFFFFF}
 .btn.buy{position:relative;margin-top:calc(var(--bt, 0px) + var(--eb, 0px))}
 .btn.has-eb{--eb:32px}
-.btn .eb{position:absolute;left:0;right:0;bottom:calc(100% + 8px);font:500 16px/24px Supreme,sans-serif;color:var(--ink);text-align:left;white-space:nowrap}
+.btn .eb{position:absolute;left:0;right:0;bottom:calc(100% + 8px);font:500 16px/24px Supreme,sans-serif;color:var(--ink);text-align:center;white-space:nowrap}
 .inside .btn .eb{color:var(--ground)}
 
 
-.cover .sub{font-weight:500;font-size:18px;line-height:28px}
-.cover .sub .ln{display:block}
-.cover .sub b{font-weight:700}
-.cover .sub .f{white-space:nowrap}
-@media (max-width:1023px){.cover .sub .f{display:block}}
-.cover .problem{margin-top:16px;text-wrap:balance}
-@media (min-width:1024px){.cover .sub{font-size:22px;line-height:32px}.cover .problem{margin-top:20px}}
-
-.h1x.ladder .s{font-family:var(--headface);font-weight:var(--headweight);text-transform:uppercase;font-size:min(6.4cqw,40px);line-height:.95;text-wrap:balance;--mw:256px}
-@media (min-width:388px){.h1x.ladder .s{font-size:max(24px,min(6.4cqw,40px))}}
-.h1x.ladder .s:last-of-type{--mp:-200px -120px}
-.h1x.ladder .k{margin:4px 0 6px}
-
-.cover .sub .ln:first-child{font-size:20px;line-height:28px}
-.cover .sub .ln+.ln{margin-top:6px;font-size:16px;line-height:24px}
-.cover .problem{margin-top:24px}
-@media (min-width:1024px){
-  .cover .sub .ln:first-child{font-size:26px;line-height:34px}
-  .cover .sub .ln+.ln{font-size:20px;line-height:28px}
-  .cover .problem{margin-top:28px}
-}
-
-.cover .tx{background:var(--ground) url(img/tex_paper.jpg) 0 0/1024px}
-.cover h1{margin:-28px calc(-1 * var(--m)) 0;padding:38px var(--m) 32px;background:var(--accent) url(img/tex_coat.jpg) 0 0/1024px}
-.cover .sub{margin-top:28px}
-.cover .btn{background:var(--accent) url(img/tex_coat.jpg) 0 0/1024px;color:var(--on-accent)}
-@media (min-width:1024px){
-  .cover .tx{justify-content:flex-start;padding-top:0}
-  .cover h1{margin:0 calc(-1 * var(--side)) 0 -6.9444vw;padding:56px var(--side) 40px 6.9444vw}
-  .cover .sub{margin-top:25px}
-  .cover .btn{--bt:18px}
-}
-
-.band{padding:0;background:none}
-.band .field{padding:var(--pad) var(--m) 40px;background:var(--accent) url(img/tex_coat.jpg) 0 0/1024px}
-.band>.g{padding:0 var(--m) var(--pad)}
-.band .btn{--bt:32px}
-@media (min-width:1024px){.band .field{padding:56px 0 40px}.band>.g{padding:0 0 var(--pad)}.band .btn{--bt:40px}}
-
-.cover .sub .ln:first-child .f{display:block}
-.cover .sub .n{font-size:48px;line-height:1;--mw:256px;--mp:-60px -40px}
-@media (min-width:1024px){.cover .sub .n{font-size:64px}}
-
+.hero .fw{background:none;padding-bottom:0}
+.hero .stage{--sb:36px;padding-bottom:var(--sb)}
+.hero .stage::before{content:"";position:absolute;left:calc(-1 * var(--m));right:calc(-1 * var(--m));top:calc((100% - var(--sb)) / 2);bottom:0;
+  background:var(--accent) url(img/tex_coat.jpg) 0 0/1024px}
+.hero .vsl{z-index:1}
+.hero .problem{margin-top:24px}
+@media (min-width:1024px){.hero .fw{padding-bottom:0}.hero .stage{--sb:44px}}
 </style>
 </head>
 <body>
@@ -411,83 +377,88 @@ footer{padding-top:var(--pad)}
   <a class="btn hdr" href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener">10-week program · $40</a>
 </header>
 <main>
-<section class="cover">
-  <div class="ph"><img src="img/v5_cover.jpg" width="515" height="690" alt="Joey loading a plate onto the bar" fetchpriority="high"></div>
-  <div class="tx">
-    <h1 class="h1x ladder"><span class="s head">There are more</span> <span class="k head">billionaires</span> <span class="s head">in the world than people who’ve ever benched</span> <span class="k head">700 pounds.</span></h1>
+<section class="hero">
+  <div class="fw">
+    <div class="hd"><h1 class="h1x ladder"><span class="s head">There are more</span> <span class="k head">billionaires</span> <span class="s head">in the world than people who’ve ever benched</span> <span class="k head">700 pounds.</span></h1></div>
+  </div>
+  <div class="af">
     <p class="sub"><span class="ln">Joey’s done it in training: <span class="f"><b><span class="n head">745</span>, in elbow wraps.</b></span></span> <span class="ln">Best sanctioned bench: <span class="f"><b>580 raw</b> (RPS, 2022).</span></span></p>
+    <div class="stage"><div class="vsl still"><img src="img/v7_vsl_poster.jpg" width="1280" height="720" alt="Joey loading a plate: 10-week bench program" fetchpriority="high"></div></div>
     <p class="problem">Stuck at the same bench for months?</p>
-    <a class="btn buy has-eb " href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><span class="eb">Instant download. Start Week 1 today.</span><svg class="pi" viewBox="0 0 100 100" width="24" height="24" aria-hidden="true" focusable="false"><mask id="pi5"><circle cx="50" cy="50" r="50" fill="#fff"/><g fill="#000"><circle cx="50" cy="50" r="7"/><path d="M93.0 50.0L87.0 61.6L75.0 61.6L69.0 50.0L75.0 38.4L87.0 38.4Z"/><path d="M71.5 87.2L58.4 87.9L52.4 77.5L59.5 66.5L72.6 65.8L78.6 76.2Z"/><path d="M28.5 87.2L21.4 76.2L27.4 65.8L40.5 66.5L47.6 77.5L41.6 87.9Z"/><path d="M7.0 50.0L13.0 38.4L25.0 38.4L31.0 50.0L25.0 61.6L13.0 61.6Z"/><path d="M28.5 12.8L41.6 12.1L47.6 22.5L40.5 33.5L27.4 34.2L21.4 23.8Z"/><path d="M71.5 12.8L78.6 23.8L72.6 34.2L59.5 33.5L52.4 22.5L58.4 12.1Z"/></g></mask><g mask="url(#pi5)"><circle cx="50" cy="50" r="50" fill="#2A2B29"/><path d="M61.3 52.5L89.4 68.7L85.9 74.8L57.8 58.5ZM42.2 58.5L14.1 74.8L10.6 68.7L38.7 52.5ZM38.7 47.5L10.6 31.3L14.1 25.2L42.2 41.5ZM57.8 41.5L85.9 25.2L89.4 31.3L61.3 47.5Z" fill="#4A4C48"/><circle cx="50" cy="50" r="11" fill="#A7AAA5"/></g></svg><span>Get the 10-week program · $40</span></a>
-    <p class="micro"><span>10 weeks · 2 bench days and 1 back day ·</span> <span>PDF + spreadsheet</span></p>
+    <a class="btn buy has-eb " href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><span class="eb">Instant download. Start Week 1 today.</span><svg class="pi" viewBox="0 0 100 100" width="24" height="24" aria-hidden="true" focusable="false"><mask id="pi1"><circle cx="50" cy="50" r="50" fill="#fff"/><g fill="#000"><circle cx="50" cy="50" r="7"/><path d="M93.0 50.0L87.0 61.6L75.0 61.6L69.0 50.0L75.0 38.4L87.0 38.4Z"/><path d="M71.5 87.2L58.4 87.9L52.4 77.5L59.5 66.5L72.6 65.8L78.6 76.2Z"/><path d="M28.5 87.2L21.4 76.2L27.4 65.8L40.5 66.5L47.6 77.5L41.6 87.9Z"/><path d="M7.0 50.0L13.0 38.4L25.0 38.4L31.0 50.0L25.0 61.6L13.0 61.6Z"/><path d="M28.5 12.8L41.6 12.1L47.6 22.5L40.5 33.5L27.4 34.2L21.4 23.8Z"/><path d="M71.5 12.8L78.6 23.8L72.6 34.2L59.5 33.5L52.4 22.5L58.4 12.1Z"/></g></mask><g mask="url(#pi1)"><circle cx="50" cy="50" r="50" fill="#2A2B29"/><path d="M61.3 52.5L89.4 68.7L85.9 74.8L57.8 58.5ZM42.2 58.5L14.1 74.8L10.6 68.7L38.7 52.5ZM38.7 47.5L10.6 31.3L14.1 25.2L42.2 41.5ZM57.8 41.5L85.9 25.2L89.4 31.3L61.3 47.5Z" fill="#4A4C48"/><circle cx="50" cy="50" r="11" fill="#A7AAA5"/></g></svg><span>Get the 10-week program · $40</span></a>
+    <ul class="chips" aria-label="The program"><li>2 bench days + 1 back day</li><li>PDF + spreadsheet</li></ul>
   </div>
 </section>
 <section class="inside">
-  <div class="g">
-    <h2 class="label">What’s inside</h2>
-    <figure class="prod"><img src="img/v6_product.jpg" width="680" height="571" alt="The 10-week bench program: the PDF on a tablet, and printed and bound" loading="lazy"><figcaption><span class="nw">Instant download: PDF + spreadsheet.</span> Print it for the gym.</figcaption></figure>
-    <div class="slip" role="group" aria-label="What you get for $40">
-      <div class="slip-mark"><svg class="mark" viewBox="-10 -710 9658 720" role="img" aria-label="Joey Tumbarello" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor"><path d="M406.0 0.0H129.0L20.0 -109.0V-315.0H220.0V-180.0H315.0V-700.0H515.0V-109.0Z"/><path d="M1975.0 0.0H1485.0V-700.0H1969.0V-520.0H1685.0V-423.0H1895.0V-273.0H1685.0V-180.0H1975.0Z"/><path d="M2441.0 0.0H2241.0V-201.0L2035.0 -544.0V-700.0H2235.0V-572.0L2341.0 -379.0L2447.0 -572.0V-700.0H2647.0V-543.0L2441.0 -201.0Z"/><path d=""/><path d="M2887.0 -520.0V-700.0H3427.0V-520.0H3257.0V0.0H3057.0V-520.0Z"/><path d="M3912.0 -700.0H4112.0V-109.0L4003.0 0.0H3631.0L3522.0 -109.0V-700.0H3722.0V-180.0H3912.0Z"/><path d="M4463.0 0.0H4267.0V-700.0H4463.0V-625.0L4680.0 -408.0L4897.0 -625.0V-700.0H5093.0V0.0H4897.0V-230.0Q4897.0 -297.0 4906.0 -382.0L4774.0 -250.0V-122.0H4586.0V-250.0L4454.0 -382.0Q4463.0 -297.0 4463.0 -230.0Z"/><path d="M5704.0 0.0H5253.0V-700.0H5698.0L5807.0 -591.0V-423.0L5737.0 -353.0L5813.0 -277.0V-109.0ZM5607.0 -442.0V-540.0H5453.0V-420.0H5585.0ZM5613.0 -258.0 5591.0 -280.0H5453.0V-160.0H5613.0Z"/><path d="M6083.0 0.0H5883.0V-136.0L6059.0 -700.0H6337.0L6513.0 -137.0V0.0H6313.0V-114.0L6307.0 -138.0H6089.0L6083.0 -114.0ZM6198.0 -542.0 6124.0 -298.0H6272.0Z"/><path d="M6813.0 0.0H6613.0V-700.0H7060.0L7169.0 -591.0V-360.0L7098.0 -289.0L7173.0 -214.0V0.0H6973.0V-185.0L6951.0 -207.0H6813.0ZM6969.0 -389.0V-540.0H6813.0V-367.0H6947.0Z"/><path d="M7798.0 0.0H7308.0V-700.0H7792.0V-520.0H7508.0V-423.0H7718.0V-273.0H7508.0V-180.0H7798.0Z"/><path d="M8368.0 0.0H7918.0V-700.0H8118.0V-180.0H8368.0Z"/><path d="M8918.0 0.0H8468.0V-700.0H8668.0V-180.0H8918.0Z"/><path d="M9474.0 0.0H9102.0L8993.0 -109.0V-591.0L9102.0 -700.0H9474.0L9583.0 -591.0V-109.0ZM9193.0 -520.0V-180.0H9383.0V-520.0Z"/></g><defs><mask id="ps-m" maskUnits="userSpaceOnUse" x="646.0" y="-704.0" width="708.0" height="708.0"><circle cx="1000.0" cy="-350.0" r="350.0" fill="#fff"/><circle cx="1000.0" cy="-350.0" r="49.0" fill="#000"/><path d="M1301.0 -350.0L1259.0 -268.5L1175.0 -268.5L1133.0 -350.0L1175.0 -431.5L1259.0 -431.5Z" fill="#000"/><path d="M1150.5 -89.3L1058.9 -85.0L1016.9 -157.7L1066.5 -234.8L1158.1 -239.2L1200.1 -166.4Z" fill="#000"/><path d="M849.5 -89.3L799.9 -166.4L841.9 -239.2L933.5 -234.8L983.1 -157.7L941.1 -85.0Z" fill="#000"/><path d="M699.0 -350.0L741.0 -431.5L825.0 -431.5L867.0 -350.0L825.0 -268.5L741.0 -268.5Z" fill="#000"/><path d="M849.5 -610.7L941.1 -615.0L983.1 -542.3L933.5 -465.2L841.9 -460.8L799.9 -533.6Z" fill="#000"/><path d="M1150.5 -610.7L1200.1 -533.6L1158.1 -460.8L1066.5 -465.2L1016.9 -542.3L1058.9 -615.0Z" fill="#000"/></mask></defs><g class="pv" mask="url(#ps-m)"><circle cx="1000.0" cy="-350.0" r="350.0" fill="#2A2B29"/><path d="M1078.9 -332.7L1276.0 -219.0L1251.5 -176.5L1054.4 -290.3Z" fill="#4A4C48"/><path d="M945.6 -290.3L748.5 -176.5L724.0 -219.0L921.1 -332.7Z" fill="#4A4C48"/><path d="M921.1 -367.3L724.0 -481.0L748.5 -523.5L945.6 -409.7Z" fill="#4A4C48"/><path d="M1054.4 -409.7L1251.5 -523.5L1276.0 -481.0L1078.9 -367.3Z" fill="#4A4C48"/><circle cx="1000.0" cy="-350.0" r="77.0" fill="#A7AAA5"/></g></svg></div>
-      <p class="slip-name">10-week bench program</p>
-      <dl>
-        <div><dt>10-week plan</dt><dd>PDF</dd></div>
-        <div><dt>Spreadsheet</dt><dd>XLSX</dd></div>
-        <div><dt>The accessories list</dt><dd>Included</dd></div>
-        <div><dt>Delivery</dt><dd>Instant download</dd></div>
-        <div class="total"><dt>Total</dt><dd>$40</dd></div>
-      </dl>
+  <div class="wrap">
+    <h2 class="sh head">What’s inside</h2>
+    <div class="cols">
+      <figure class="prod"><img src="img/v6_product.jpg" width="680" height="571" alt="The 10-week bench program: the PDF on a tablet, and printed and bound" loading="lazy"><figcaption><span class="nw">Instant download: PDF + spreadsheet.</span> Print it for the gym.</figcaption></figure>
+      <div class="rc">
+        <div class="slip" role="group" aria-label="What you get for $40">
+          <div class="slip-mark"><svg class="mark" viewBox="-10 -710 9658 720" role="img" aria-label="Joey Tumbarello" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor"><path d="M406.0 0.0H129.0L20.0 -109.0V-315.0H220.0V-180.0H315.0V-700.0H515.0V-109.0Z"/><path d="M1975.0 0.0H1485.0V-700.0H1969.0V-520.0H1685.0V-423.0H1895.0V-273.0H1685.0V-180.0H1975.0Z"/><path d="M2441.0 0.0H2241.0V-201.0L2035.0 -544.0V-700.0H2235.0V-572.0L2341.0 -379.0L2447.0 -572.0V-700.0H2647.0V-543.0L2441.0 -201.0Z"/><path d=""/><path d="M2887.0 -520.0V-700.0H3427.0V-520.0H3257.0V0.0H3057.0V-520.0Z"/><path d="M3912.0 -700.0H4112.0V-109.0L4003.0 0.0H3631.0L3522.0 -109.0V-700.0H3722.0V-180.0H3912.0Z"/><path d="M4463.0 0.0H4267.0V-700.0H4463.0V-625.0L4680.0 -408.0L4897.0 -625.0V-700.0H5093.0V0.0H4897.0V-230.0Q4897.0 -297.0 4906.0 -382.0L4774.0 -250.0V-122.0H4586.0V-250.0L4454.0 -382.0Q4463.0 -297.0 4463.0 -230.0Z"/><path d="M5704.0 0.0H5253.0V-700.0H5698.0L5807.0 -591.0V-423.0L5737.0 -353.0L5813.0 -277.0V-109.0ZM5607.0 -442.0V-540.0H5453.0V-420.0H5585.0ZM5613.0 -258.0 5591.0 -280.0H5453.0V-160.0H5613.0Z"/><path d="M6083.0 0.0H5883.0V-136.0L6059.0 -700.0H6337.0L6513.0 -137.0V0.0H6313.0V-114.0L6307.0 -138.0H6089.0L6083.0 -114.0ZM6198.0 -542.0 6124.0 -298.0H6272.0Z"/><path d="M6813.0 0.0H6613.0V-700.0H7060.0L7169.0 -591.0V-360.0L7098.0 -289.0L7173.0 -214.0V0.0H6973.0V-185.0L6951.0 -207.0H6813.0ZM6969.0 -389.0V-540.0H6813.0V-367.0H6947.0Z"/><path d="M7798.0 0.0H7308.0V-700.0H7792.0V-520.0H7508.0V-423.0H7718.0V-273.0H7508.0V-180.0H7798.0Z"/><path d="M8368.0 0.0H7918.0V-700.0H8118.0V-180.0H8368.0Z"/><path d="M8918.0 0.0H8468.0V-700.0H8668.0V-180.0H8918.0Z"/><path d="M9474.0 0.0H9102.0L8993.0 -109.0V-591.0L9102.0 -700.0H9474.0L9583.0 -591.0V-109.0ZM9193.0 -520.0V-180.0H9383.0V-520.0Z"/></g><defs><mask id="ps-m" maskUnits="userSpaceOnUse" x="646.0" y="-704.0" width="708.0" height="708.0"><circle cx="1000.0" cy="-350.0" r="350.0" fill="#fff"/><circle cx="1000.0" cy="-350.0" r="49.0" fill="#000"/><path d="M1301.0 -350.0L1259.0 -268.5L1175.0 -268.5L1133.0 -350.0L1175.0 -431.5L1259.0 -431.5Z" fill="#000"/><path d="M1150.5 -89.3L1058.9 -85.0L1016.9 -157.7L1066.5 -234.8L1158.1 -239.2L1200.1 -166.4Z" fill="#000"/><path d="M849.5 -89.3L799.9 -166.4L841.9 -239.2L933.5 -234.8L983.1 -157.7L941.1 -85.0Z" fill="#000"/><path d="M699.0 -350.0L741.0 -431.5L825.0 -431.5L867.0 -350.0L825.0 -268.5L741.0 -268.5Z" fill="#000"/><path d="M849.5 -610.7L941.1 -615.0L983.1 -542.3L933.5 -465.2L841.9 -460.8L799.9 -533.6Z" fill="#000"/><path d="M1150.5 -610.7L1200.1 -533.6L1158.1 -460.8L1066.5 -465.2L1016.9 -542.3L1058.9 -615.0Z" fill="#000"/></mask></defs><g class="pv" mask="url(#ps-m)"><circle cx="1000.0" cy="-350.0" r="350.0" fill="#2A2B29"/><path d="M1078.9 -332.7L1276.0 -219.0L1251.5 -176.5L1054.4 -290.3Z" fill="#4A4C48"/><path d="M945.6 -290.3L748.5 -176.5L724.0 -219.0L921.1 -332.7Z" fill="#4A4C48"/><path d="M921.1 -367.3L724.0 -481.0L748.5 -523.5L945.6 -409.7Z" fill="#4A4C48"/><path d="M1054.4 -409.7L1251.5 -523.5L1276.0 -481.0L1078.9 -367.3Z" fill="#4A4C48"/><circle cx="1000.0" cy="-350.0" r="77.0" fill="#A7AAA5"/></g></svg></div>
+          <p class="slip-name">10-week bench program</p>
+          <dl>
+            <div><dt>10-week plan</dt><dd>PDF</dd></div>
+            <div><dt>Spreadsheet</dt><dd>XLSX</dd></div>
+            <div><dt>The accessories list</dt><dd>Included</dd></div>
+            <div><dt>Delivery</dt><dd>Instant download</dd></div>
+            <div class="total"><dt>Total</dt><dd>$40</dd></div>
+          </dl>
+        </div>
+        <figure class="pq"><blockquote>“These are what got me to that 700 plus level.”</blockquote><figcaption>Joey, Road To 765, Week 1</figcaption></figure>
+        <a class="btn buy has-eb " href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><span class="eb">Checkout on Payhip.</span><svg class="pi" viewBox="0 0 100 100" width="24" height="24" aria-hidden="true" focusable="false"><mask id="pi2"><circle cx="50" cy="50" r="50" fill="#fff"/><g fill="#000"><circle cx="50" cy="50" r="7"/><path d="M93.0 50.0L87.0 61.6L75.0 61.6L69.0 50.0L75.0 38.4L87.0 38.4Z"/><path d="M71.5 87.2L58.4 87.9L52.4 77.5L59.5 66.5L72.6 65.8L78.6 76.2Z"/><path d="M28.5 87.2L21.4 76.2L27.4 65.8L40.5 66.5L47.6 77.5L41.6 87.9Z"/><path d="M7.0 50.0L13.0 38.4L25.0 38.4L31.0 50.0L25.0 61.6L13.0 61.6Z"/><path d="M28.5 12.8L41.6 12.1L47.6 22.5L40.5 33.5L27.4 34.2L21.4 23.8Z"/><path d="M71.5 12.8L78.6 23.8L72.6 34.2L59.5 33.5L52.4 22.5L58.4 12.1Z"/></g></mask><g mask="url(#pi2)"><circle cx="50" cy="50" r="50" fill="#2A2B29"/><path d="M61.3 52.5L89.4 68.7L85.9 74.8L57.8 58.5ZM42.2 58.5L14.1 74.8L10.6 68.7L38.7 52.5ZM38.7 47.5L10.6 31.3L14.1 25.2L42.2 41.5ZM57.8 41.5L85.9 25.2L89.4 31.3L61.3 47.5Z" fill="#4A4C48"/><circle cx="50" cy="50" r="11" fill="#A7AAA5"/></g></svg><span>Get the plan + spreadsheet · $40</span></a>
+      </div>
     </div>
-    <figure class="pq">
-      <blockquote>“These are what got me to that 700 plus level.”</blockquote>
-      <figcaption>Joey, Road To 765, Week 1</figcaption>
-    </figure>
-    <a class="btn buy has-eb " href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><span class="eb">Checkout on Payhip.</span><svg class="pi" viewBox="0 0 100 100" width="24" height="24" aria-hidden="true" focusable="false"><mask id="pi1"><circle cx="50" cy="50" r="50" fill="#fff"/><g fill="#000"><circle cx="50" cy="50" r="7"/><path d="M93.0 50.0L87.0 61.6L75.0 61.6L69.0 50.0L75.0 38.4L87.0 38.4Z"/><path d="M71.5 87.2L58.4 87.9L52.4 77.5L59.5 66.5L72.6 65.8L78.6 76.2Z"/><path d="M28.5 87.2L21.4 76.2L27.4 65.8L40.5 66.5L47.6 77.5L41.6 87.9Z"/><path d="M7.0 50.0L13.0 38.4L25.0 38.4L31.0 50.0L25.0 61.6L13.0 61.6Z"/><path d="M28.5 12.8L41.6 12.1L47.6 22.5L40.5 33.5L27.4 34.2L21.4 23.8Z"/><path d="M71.5 12.8L78.6 23.8L72.6 34.2L59.5 33.5L52.4 22.5L58.4 12.1Z"/></g></mask><g mask="url(#pi1)"><circle cx="50" cy="50" r="50" fill="#2A2B29"/><path d="M61.3 52.5L89.4 68.7L85.9 74.8L57.8 58.5ZM42.2 58.5L14.1 74.8L10.6 68.7L38.7 52.5ZM38.7 47.5L10.6 31.3L14.1 25.2L42.2 41.5ZM57.8 41.5L85.9 25.2L89.4 31.3L61.3 47.5Z" fill="#4A4C48"/><circle cx="50" cy="50" r="11" fill="#A7AAA5"/></g></svg><span>Get the plan + spreadsheet · $40</span></a>
   </div>
 </section>
 <section class="week">
-  <div class="g">
-    <p class="label">Your week</p>
-    <h2 class="head">Big back, big bench.</h2>
+  <div class="wrap">
+    <h2 class="sh head">Big back, big bench.</h2>
     <figure class="wq"><blockquote>“That was a big weakness of mine.”</blockquote><figcaption>Joey, Road To 765, Week 1</figcaption></figure>
     <div class="days">
-      <div class="day"><h3 class="head">2 bench days</h3><p>Sub-maximal training at realistic loads.</p></div>
-      <div class="day"><h3 class="head">1 back day</h3><p>A full day for your back.</p></div>
+      <div class="day card"><p class="dn head">2</p><h3 class="dt head">bench days</h3><p class="dx">Sub-maximal training at realistic loads.</p></div>
+      <div class="day card"><p class="dn head">1</p><h3 class="dt head">back day</h3><p class="dx">A full day for your back.</p></div>
     </div>
     <p class="inpdf">Exercises, sets and loads are in the PDF and spreadsheet.</p>
-    <a class="btn buy has-eb " href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><span class="eb">The whole plan downloads at once.</span><svg class="pi" viewBox="0 0 100 100" width="24" height="24" aria-hidden="true" focusable="false"><mask id="pi2"><circle cx="50" cy="50" r="50" fill="#fff"/><g fill="#000"><circle cx="50" cy="50" r="7"/><path d="M93.0 50.0L87.0 61.6L75.0 61.6L69.0 50.0L75.0 38.4L87.0 38.4Z"/><path d="M71.5 87.2L58.4 87.9L52.4 77.5L59.5 66.5L72.6 65.8L78.6 76.2Z"/><path d="M28.5 87.2L21.4 76.2L27.4 65.8L40.5 66.5L47.6 77.5L41.6 87.9Z"/><path d="M7.0 50.0L13.0 38.4L25.0 38.4L31.0 50.0L25.0 61.6L13.0 61.6Z"/><path d="M28.5 12.8L41.6 12.1L47.6 22.5L40.5 33.5L27.4 34.2L21.4 23.8Z"/><path d="M71.5 12.8L78.6 23.8L72.6 34.2L59.5 33.5L52.4 22.5L58.4 12.1Z"/></g></mask><g mask="url(#pi2)"><circle cx="50" cy="50" r="50" fill="#2A2B29"/><path d="M61.3 52.5L89.4 68.7L85.9 74.8L57.8 58.5ZM42.2 58.5L14.1 74.8L10.6 68.7L38.7 52.5ZM38.7 47.5L10.6 31.3L14.1 25.2L42.2 41.5ZM57.8 41.5L85.9 25.2L89.4 31.3L61.3 47.5Z" fill="#4A4C48"/><circle cx="50" cy="50" r="11" fill="#A7AAA5"/></g></svg><span>Get all 10 weeks · $40</span></a>
+    <a class="btn buy has-eb " href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><span class="eb">The whole plan downloads at once.</span><svg class="pi" viewBox="0 0 100 100" width="24" height="24" aria-hidden="true" focusable="false"><mask id="pi3"><circle cx="50" cy="50" r="50" fill="#fff"/><g fill="#000"><circle cx="50" cy="50" r="7"/><path d="M93.0 50.0L87.0 61.6L75.0 61.6L69.0 50.0L75.0 38.4L87.0 38.4Z"/><path d="M71.5 87.2L58.4 87.9L52.4 77.5L59.5 66.5L72.6 65.8L78.6 76.2Z"/><path d="M28.5 87.2L21.4 76.2L27.4 65.8L40.5 66.5L47.6 77.5L41.6 87.9Z"/><path d="M7.0 50.0L13.0 38.4L25.0 38.4L31.0 50.0L25.0 61.6L13.0 61.6Z"/><path d="M28.5 12.8L41.6 12.1L47.6 22.5L40.5 33.5L27.4 34.2L21.4 23.8Z"/><path d="M71.5 12.8L78.6 23.8L72.6 34.2L59.5 33.5L52.4 22.5L58.4 12.1Z"/></g></mask><g mask="url(#pi3)"><circle cx="50" cy="50" r="50" fill="#2A2B29"/><path d="M61.3 52.5L89.4 68.7L85.9 74.8L57.8 58.5ZM42.2 58.5L14.1 74.8L10.6 68.7L38.7 52.5ZM38.7 47.5L10.6 31.3L14.1 25.2L42.2 41.5ZM57.8 41.5L85.9 25.2L89.4 31.3L61.3 47.5Z" fill="#4A4C48"/><circle cx="50" cy="50" r="11" fill="#A7AAA5"/></g></svg><span>Get all 10 weeks · $40</span></a>
   </div>
 </section>
 <section class="story s4" id="s7">
-  <div class="g">
+  <div class="wrap">
+    <h2 class="sh head">Brick by brick, plate by plate.</h2>
     <p class="lead">Started at 14, after 8th-grade wrestling: first bench 95 for 4.</p>
-    <div class="sheet">
+    <div class="cols">
+      <figure class="now"><img src="img/v5_now.jpg" width="276" height="530" alt="Joey in the gym" loading="lazy"></figure>
+      <div class="card log"><div class="sheet">
       <div class="row"><span class="w">95</span><span class="lift">Bench</span><span class="note">First bench, for 4</span></div>
       <div class="row"><span class="w">580</span><span class="lift">Bench</span><span class="strip">Raw · RPS 2022 ·<svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><polyline points="2.5,8.5 6.5,12.5 13.5,3.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>Sanctioned</span></div>
       <div class="row"><span class="w">745</span><span class="lift">Bench</span><span class="strip">In training · In elbow wraps</span></div>
+    </div></div>
     </div>
-    <h2 class="head brick">Brick by brick, plate by plate.</h2>
-    <figure class="now"><img src="img/v5_now.jpg" width="276" height="530" alt="Joey in the gym" loading="lazy"></figure>
-    <a class="btn buy has-eb " href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><span class="eb">Tag me in the video.</span><svg class="pi" viewBox="0 0 100 100" width="24" height="24" aria-hidden="true" focusable="false"><mask id="pi3"><circle cx="50" cy="50" r="50" fill="#fff"/><g fill="#000"><circle cx="50" cy="50" r="7"/><path d="M93.0 50.0L87.0 61.6L75.0 61.6L69.0 50.0L75.0 38.4L87.0 38.4Z"/><path d="M71.5 87.2L58.4 87.9L52.4 77.5L59.5 66.5L72.6 65.8L78.6 76.2Z"/><path d="M28.5 87.2L21.4 76.2L27.4 65.8L40.5 66.5L47.6 77.5L41.6 87.9Z"/><path d="M7.0 50.0L13.0 38.4L25.0 38.4L31.0 50.0L25.0 61.6L13.0 61.6Z"/><path d="M28.5 12.8L41.6 12.1L47.6 22.5L40.5 33.5L27.4 34.2L21.4 23.8Z"/><path d="M71.5 12.8L78.6 23.8L72.6 34.2L59.5 33.5L52.4 22.5L58.4 12.1Z"/></g></mask><g mask="url(#pi3)"><circle cx="50" cy="50" r="50" fill="#2A2B29"/><path d="M61.3 52.5L89.4 68.7L85.9 74.8L57.8 58.5ZM42.2 58.5L14.1 74.8L10.6 68.7L38.7 52.5ZM38.7 47.5L10.6 31.3L14.1 25.2L42.2 41.5ZM57.8 41.5L85.9 25.2L89.4 31.3L61.3 47.5Z" fill="#4A4C48"/><circle cx="50" cy="50" r="11" fill="#A7AAA5"/></g></svg><span>Get the 10-week program · $40</span></a>
+    <a class="btn buy has-eb " href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><span class="eb">Tag me in the video.</span><svg class="pi" viewBox="0 0 100 100" width="24" height="24" aria-hidden="true" focusable="false"><mask id="pi4"><circle cx="50" cy="50" r="50" fill="#fff"/><g fill="#000"><circle cx="50" cy="50" r="7"/><path d="M93.0 50.0L87.0 61.6L75.0 61.6L69.0 50.0L75.0 38.4L87.0 38.4Z"/><path d="M71.5 87.2L58.4 87.9L52.4 77.5L59.5 66.5L72.6 65.8L78.6 76.2Z"/><path d="M28.5 87.2L21.4 76.2L27.4 65.8L40.5 66.5L47.6 77.5L41.6 87.9Z"/><path d="M7.0 50.0L13.0 38.4L25.0 38.4L31.0 50.0L25.0 61.6L13.0 61.6Z"/><path d="M28.5 12.8L41.6 12.1L47.6 22.5L40.5 33.5L27.4 34.2L21.4 23.8Z"/><path d="M71.5 12.8L78.6 23.8L72.6 34.2L59.5 33.5L52.4 22.5L58.4 12.1Z"/></g></mask><g mask="url(#pi4)"><circle cx="50" cy="50" r="50" fill="#2A2B29"/><path d="M61.3 52.5L89.4 68.7L85.9 74.8L57.8 58.5ZM42.2 58.5L14.1 74.8L10.6 68.7L38.7 52.5ZM38.7 47.5L10.6 31.3L14.1 25.2L42.2 41.5ZM57.8 41.5L85.9 25.2L89.4 31.3L61.3 47.5Z" fill="#4A4C48"/><circle cx="50" cy="50" r="11" fill="#A7AAA5"/></g></svg><span>Get the 10-week program · $40</span></a>
   </div>
 </section>
 <section class="who">
-  <div class="g">
-    <figure class="ph"><img src="img/v5_smile.jpg" width="329" height="215" alt="Joey in the gym, smiling" loading="lazy"></figure>
-    <div class="t">
-      <p class="for">For guys who are stuck.</p>
-      <h2 class="head q">“It’s really the basics that you have to stick to…</h2>
-      <p class="q2">if you’re constantly changing things up, you’ll never see progress.”</p>
-      <p class="attr">Joey, How to bench: The basics</p>
+  <div class="wrap">
+    <h2 class="sh head">For guys who are stuck.</h2>
+    <figure class="bq">
+      <img class="av" src="img/v5_smile.jpg" width="329" height="215" alt="Joey, smiling" loading="lazy">
+      <blockquote><p class="q1 head">“It’s really the basics that you have to stick to…</p><p class="q2">if you’re constantly changing things up, you’ll never see progress.”</p></blockquote>
+      <figcaption>Joey, How to bench: The basics</figcaption>
+    </figure>
+    <div class="nfc">
       <h3 class="nf">Not for</h3>
       <ul class="nots">
-        <li><p>Guys who want a full-body program.</p><p class="say">“Plenty of good full body programs out there though.”</p></li>
-        <li><p>Guys who max out every session.</p><p class="say">“…save the big singles for when it counts.”</p></li>
+        <li><svg class="xk" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="2.6" fill="none"/></svg><div><p>Guys who want a <span class="nw">full-body</span> program.</p><p class="say">“Plenty of good full body programs out there though.”</p></div></li>
+        <li><svg class="xk" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="2.6" fill="none"/></svg><div><p>Guys who max out every session.</p><p class="say">“…save the big singles for when it counts.”</p></div></li>
       </ul>
     </div>
   </div>
 </section>
 <section class="faq">
-  <div class="g">
-    <h2 class="head">FAQ</h2>
+  <div class="wrap">
+    <h2 class="sh head">FAQ</h2>
     <div class="qs">
       <details name="faq" open><summary>How much without the elbow wraps?</summary><div class="a"><p>Best sanctioned bench: 580 raw (RPS, 2022).</p></div></details>
       <details name="faq"><summary>PDF or app?</summary><div class="a"><p>PDF + spreadsheet, instant download.</p></div></details>
@@ -496,29 +467,39 @@ footer{padding-top:var(--pad)}
   </div>
 </section>
 <section class="band" id="band">
-  <div class="field"><div class="g"><h2 class="head">Get stronger with me.</h2></div></div>
-  <div class="g">
-    <a class="btn buy has-eb " href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><span class="eb">Instant download. Start today.</span><svg class="pi" viewBox="0 0 100 100" width="24" height="24" aria-hidden="true" focusable="false"><mask id="pi4"><circle cx="50" cy="50" r="50" fill="#fff"/><g fill="#000"><circle cx="50" cy="50" r="7"/><path d="M93.0 50.0L87.0 61.6L75.0 61.6L69.0 50.0L75.0 38.4L87.0 38.4Z"/><path d="M71.5 87.2L58.4 87.9L52.4 77.5L59.5 66.5L72.6 65.8L78.6 76.2Z"/><path d="M28.5 87.2L21.4 76.2L27.4 65.8L40.5 66.5L47.6 77.5L41.6 87.9Z"/><path d="M7.0 50.0L13.0 38.4L25.0 38.4L31.0 50.0L25.0 61.6L13.0 61.6Z"/><path d="M28.5 12.8L41.6 12.1L47.6 22.5L40.5 33.5L27.4 34.2L21.4 23.8Z"/><path d="M71.5 12.8L78.6 23.8L72.6 34.2L59.5 33.5L52.4 22.5L58.4 12.1Z"/></g></mask><g mask="url(#pi4)"><circle cx="50" cy="50" r="50" fill="#2A2B29"/><path d="M61.3 52.5L89.4 68.7L85.9 74.8L57.8 58.5ZM42.2 58.5L14.1 74.8L10.6 68.7L38.7 52.5ZM38.7 47.5L10.6 31.3L14.1 25.2L42.2 41.5ZM57.8 41.5L85.9 25.2L89.4 31.3L61.3 47.5Z" fill="#4A4C48"/><circle cx="50" cy="50" r="11" fill="#A7AAA5"/></g></svg><span>Get the 10-week program · $40</span></a>
-    <p class="small">Small win’s a win. Take it.</p>
+  <div class="field"><h2 class="sh head">Get stronger with me.</h2></div>
+  <div class="wrap">
+    <div class="offer card">
+      <div class="om"><svg class="mark" viewBox="-10 -710 9658 720" role="img" aria-label="Joey Tumbarello" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor"><path d="M406.0 0.0H129.0L20.0 -109.0V-315.0H220.0V-180.0H315.0V-700.0H515.0V-109.0Z"/><path d="M1975.0 0.0H1485.0V-700.0H1969.0V-520.0H1685.0V-423.0H1895.0V-273.0H1685.0V-180.0H1975.0Z"/><path d="M2441.0 0.0H2241.0V-201.0L2035.0 -544.0V-700.0H2235.0V-572.0L2341.0 -379.0L2447.0 -572.0V-700.0H2647.0V-543.0L2441.0 -201.0Z"/><path d=""/><path d="M2887.0 -520.0V-700.0H3427.0V-520.0H3257.0V0.0H3057.0V-520.0Z"/><path d="M3912.0 -700.0H4112.0V-109.0L4003.0 0.0H3631.0L3522.0 -109.0V-700.0H3722.0V-180.0H3912.0Z"/><path d="M4463.0 0.0H4267.0V-700.0H4463.0V-625.0L4680.0 -408.0L4897.0 -625.0V-700.0H5093.0V0.0H4897.0V-230.0Q4897.0 -297.0 4906.0 -382.0L4774.0 -250.0V-122.0H4586.0V-250.0L4454.0 -382.0Q4463.0 -297.0 4463.0 -230.0Z"/><path d="M5704.0 0.0H5253.0V-700.0H5698.0L5807.0 -591.0V-423.0L5737.0 -353.0L5813.0 -277.0V-109.0ZM5607.0 -442.0V-540.0H5453.0V-420.0H5585.0ZM5613.0 -258.0 5591.0 -280.0H5453.0V-160.0H5613.0Z"/><path d="M6083.0 0.0H5883.0V-136.0L6059.0 -700.0H6337.0L6513.0 -137.0V0.0H6313.0V-114.0L6307.0 -138.0H6089.0L6083.0 -114.0ZM6198.0 -542.0 6124.0 -298.0H6272.0Z"/><path d="M6813.0 0.0H6613.0V-700.0H7060.0L7169.0 -591.0V-360.0L7098.0 -289.0L7173.0 -214.0V0.0H6973.0V-185.0L6951.0 -207.0H6813.0ZM6969.0 -389.0V-540.0H6813.0V-367.0H6947.0Z"/><path d="M7798.0 0.0H7308.0V-700.0H7792.0V-520.0H7508.0V-423.0H7718.0V-273.0H7508.0V-180.0H7798.0Z"/><path d="M8368.0 0.0H7918.0V-700.0H8118.0V-180.0H8368.0Z"/><path d="M8918.0 0.0H8468.0V-700.0H8668.0V-180.0H8918.0Z"/><path d="M9474.0 0.0H9102.0L8993.0 -109.0V-591.0L9102.0 -700.0H9474.0L9583.0 -591.0V-109.0ZM9193.0 -520.0V-180.0H9383.0V-520.0Z"/></g><defs><mask id="po-m" maskUnits="userSpaceOnUse" x="646.0" y="-704.0" width="708.0" height="708.0"><circle cx="1000.0" cy="-350.0" r="350.0" fill="#fff"/><circle cx="1000.0" cy="-350.0" r="49.0" fill="#000"/><path d="M1301.0 -350.0L1259.0 -268.5L1175.0 -268.5L1133.0 -350.0L1175.0 -431.5L1259.0 -431.5Z" fill="#000"/><path d="M1150.5 -89.3L1058.9 -85.0L1016.9 -157.7L1066.5 -234.8L1158.1 -239.2L1200.1 -166.4Z" fill="#000"/><path d="M849.5 -89.3L799.9 -166.4L841.9 -239.2L933.5 -234.8L983.1 -157.7L941.1 -85.0Z" fill="#000"/><path d="M699.0 -350.0L741.0 -431.5L825.0 -431.5L867.0 -350.0L825.0 -268.5L741.0 -268.5Z" fill="#000"/><path d="M849.5 -610.7L941.1 -615.0L983.1 -542.3L933.5 -465.2L841.9 -460.8L799.9 -533.6Z" fill="#000"/><path d="M1150.5 -610.7L1200.1 -533.6L1158.1 -460.8L1066.5 -465.2L1016.9 -542.3L1058.9 -615.0Z" fill="#000"/></mask></defs><g class="pv" mask="url(#po-m)"><circle cx="1000.0" cy="-350.0" r="350.0" fill="#2A2B29"/><path d="M1078.9 -332.7L1276.0 -219.0L1251.5 -176.5L1054.4 -290.3Z" fill="#4A4C48"/><path d="M945.6 -290.3L748.5 -176.5L724.0 -219.0L921.1 -332.7Z" fill="#4A4C48"/><path d="M921.1 -367.3L724.0 -481.0L748.5 -523.5L945.6 -409.7Z" fill="#4A4C48"/><path d="M1054.4 -409.7L1251.5 -523.5L1276.0 -481.0L1078.9 -367.3Z" fill="#4A4C48"/><circle cx="1000.0" cy="-350.0" r="77.0" fill="#A7AAA5"/></g></svg></div>
+      <p class="on">10-week bench program</p>
+      <p class="op head">$40</p>
+      <ul class="ckl">
+        <li><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><polyline points="2.5,8.5 6.5,12.5 13.5,3.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>10-week plan (PDF)</li>
+        <li><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><polyline points="2.5,8.5 6.5,12.5 13.5,3.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>Spreadsheet (XLSX)</li>
+        <li><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><polyline points="2.5,8.5 6.5,12.5 13.5,3.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>The accessories list</li>
+      </ul>
+      <a class="btn buy has-eb " href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><span class="eb">Instant download. Start today.</span><svg class="pi" viewBox="0 0 100 100" width="24" height="24" aria-hidden="true" focusable="false"><mask id="pi5"><circle cx="50" cy="50" r="50" fill="#fff"/><g fill="#000"><circle cx="50" cy="50" r="7"/><path d="M93.0 50.0L87.0 61.6L75.0 61.6L69.0 50.0L75.0 38.4L87.0 38.4Z"/><path d="M71.5 87.2L58.4 87.9L52.4 77.5L59.5 66.5L72.6 65.8L78.6 76.2Z"/><path d="M28.5 87.2L21.4 76.2L27.4 65.8L40.5 66.5L47.6 77.5L41.6 87.9Z"/><path d="M7.0 50.0L13.0 38.4L25.0 38.4L31.0 50.0L25.0 61.6L13.0 61.6Z"/><path d="M28.5 12.8L41.6 12.1L47.6 22.5L40.5 33.5L27.4 34.2L21.4 23.8Z"/><path d="M71.5 12.8L78.6 23.8L72.6 34.2L59.5 33.5L52.4 22.5L58.4 12.1Z"/></g></mask><g mask="url(#pi5)"><circle cx="50" cy="50" r="50" fill="#2A2B29"/><path d="M61.3 52.5L89.4 68.7L85.9 74.8L57.8 58.5ZM42.2 58.5L14.1 74.8L10.6 68.7L38.7 52.5ZM38.7 47.5L10.6 31.3L14.1 25.2L42.2 41.5ZM57.8 41.5L85.9 25.2L89.4 31.3L61.3 47.5Z" fill="#4A4C48"/><circle cx="50" cy="50" r="11" fill="#A7AAA5"/></g></svg><span>Get the 10-week program · $40</span></a>
+      <p class="small">Small win’s a win. Take it.</p>
+    </div>
   </div>
 </section>
 <section class="coach">
-  <div class="g">
-    <div class="panel">
+  <div class="wrap">
+    <div class="cc">
       <h2 class="head">Want me in your corner?</h2>
       <a class="btn line dm" href="https://ig.me/m/josephtumbarello" target="_blank" rel="noopener">DM me BENCH</a>
     </div>
   </div>
 </section>
 </main>
-<footer><div class="g"><div>
+<footer><div class="wrap">
   <span class="mark-big"><svg class="mark" viewBox="-10 -710 9658 720" role="img" aria-label="Joey Tumbarello" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor"><path d="M406.0 0.0H129.0L20.0 -109.0V-315.0H220.0V-180.0H315.0V-700.0H515.0V-109.0Z"/><path d="M1975.0 0.0H1485.0V-700.0H1969.0V-520.0H1685.0V-423.0H1895.0V-273.0H1685.0V-180.0H1975.0Z"/><path d="M2441.0 0.0H2241.0V-201.0L2035.0 -544.0V-700.0H2235.0V-572.0L2341.0 -379.0L2447.0 -572.0V-700.0H2647.0V-543.0L2441.0 -201.0Z"/><path d=""/><path d="M2887.0 -520.0V-700.0H3427.0V-520.0H3257.0V0.0H3057.0V-520.0Z"/><path d="M3912.0 -700.0H4112.0V-109.0L4003.0 0.0H3631.0L3522.0 -109.0V-700.0H3722.0V-180.0H3912.0Z"/><path d="M4463.0 0.0H4267.0V-700.0H4463.0V-625.0L4680.0 -408.0L4897.0 -625.0V-700.0H5093.0V0.0H4897.0V-230.0Q4897.0 -297.0 4906.0 -382.0L4774.0 -250.0V-122.0H4586.0V-250.0L4454.0 -382.0Q4463.0 -297.0 4463.0 -230.0Z"/><path d="M5704.0 0.0H5253.0V-700.0H5698.0L5807.0 -591.0V-423.0L5737.0 -353.0L5813.0 -277.0V-109.0ZM5607.0 -442.0V-540.0H5453.0V-420.0H5585.0ZM5613.0 -258.0 5591.0 -280.0H5453.0V-160.0H5613.0Z"/><path d="M6083.0 0.0H5883.0V-136.0L6059.0 -700.0H6337.0L6513.0 -137.0V0.0H6313.0V-114.0L6307.0 -138.0H6089.0L6083.0 -114.0ZM6198.0 -542.0 6124.0 -298.0H6272.0Z"/><path d="M6813.0 0.0H6613.0V-700.0H7060.0L7169.0 -591.0V-360.0L7098.0 -289.0L7173.0 -214.0V0.0H6973.0V-185.0L6951.0 -207.0H6813.0ZM6969.0 -389.0V-540.0H6813.0V-367.0H6947.0Z"/><path d="M7798.0 0.0H7308.0V-700.0H7792.0V-520.0H7508.0V-423.0H7718.0V-273.0H7508.0V-180.0H7798.0Z"/><path d="M8368.0 0.0H7918.0V-700.0H8118.0V-180.0H8368.0Z"/><path d="M8918.0 0.0H8468.0V-700.0H8668.0V-180.0H8918.0Z"/><path d="M9474.0 0.0H9102.0L8993.0 -109.0V-591.0L9102.0 -700.0H9474.0L9583.0 -591.0V-109.0ZM9193.0 -520.0V-180.0H9383.0V-520.0Z"/></g><defs><mask id="pf-m" maskUnits="userSpaceOnUse" x="646.0" y="-704.0" width="708.0" height="708.0"><circle cx="1000.0" cy="-350.0" r="350.0" fill="#fff"/><circle cx="1000.0" cy="-350.0" r="49.0" fill="#000"/><path d="M1301.0 -350.0L1259.0 -268.5L1175.0 -268.5L1133.0 -350.0L1175.0 -431.5L1259.0 -431.5Z" fill="#000"/><path d="M1150.5 -89.3L1058.9 -85.0L1016.9 -157.7L1066.5 -234.8L1158.1 -239.2L1200.1 -166.4Z" fill="#000"/><path d="M849.5 -89.3L799.9 -166.4L841.9 -239.2L933.5 -234.8L983.1 -157.7L941.1 -85.0Z" fill="#000"/><path d="M699.0 -350.0L741.0 -431.5L825.0 -431.5L867.0 -350.0L825.0 -268.5L741.0 -268.5Z" fill="#000"/><path d="M849.5 -610.7L941.1 -615.0L983.1 -542.3L933.5 -465.2L841.9 -460.8L799.9 -533.6Z" fill="#000"/><path d="M1150.5 -610.7L1200.1 -533.6L1158.1 -460.8L1066.5 -465.2L1016.9 -542.3L1058.9 -615.0Z" fill="#000"/></mask></defs><g class="pv" mask="url(#pf-m)"><circle cx="1000.0" cy="-350.0" r="350.0" fill="#2A2B29"/><path d="M1078.9 -332.7L1276.0 -219.0L1251.5 -176.5L1054.4 -290.3Z" fill="#4A4C48"/><path d="M945.6 -290.3L748.5 -176.5L724.0 -219.0L921.1 -332.7Z" fill="#4A4C48"/><path d="M921.1 -367.3L724.0 -481.0L748.5 -523.5L945.6 -409.7Z" fill="#4A4C48"/><path d="M1054.4 -409.7L1251.5 -523.5L1276.0 -481.0L1078.9 -367.3Z" fill="#4A4C48"/><circle cx="1000.0" cy="-350.0" r="77.0" fill="#A7AAA5"/></g><image class="pf" href="img/plate_o_512.png" x="626.7" y="-723.3" width="746.7" height="746.7"/></svg></span>
   <p>@josephtumbarello · 181K on Instagram</p>
-</div></div></footer>
+</div></footer>
 <div class="bar" aria-hidden="true"><a tabindex="-1" class="btn buy " href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><svg class="pi" viewBox="0 0 100 100" width="24" height="24" aria-hidden="true" focusable="false"><mask id="pi6"><circle cx="50" cy="50" r="50" fill="#fff"/><g fill="#000"><circle cx="50" cy="50" r="7"/><path d="M93.0 50.0L87.0 61.6L75.0 61.6L69.0 50.0L75.0 38.4L87.0 38.4Z"/><path d="M71.5 87.2L58.4 87.9L52.4 77.5L59.5 66.5L72.6 65.8L78.6 76.2Z"/><path d="M28.5 87.2L21.4 76.2L27.4 65.8L40.5 66.5L47.6 77.5L41.6 87.9Z"/><path d="M7.0 50.0L13.0 38.4L25.0 38.4L31.0 50.0L25.0 61.6L13.0 61.6Z"/><path d="M28.5 12.8L41.6 12.1L47.6 22.5L40.5 33.5L27.4 34.2L21.4 23.8Z"/><path d="M71.5 12.8L78.6 23.8L72.6 34.2L59.5 33.5L52.4 22.5L58.4 12.1Z"/></g></mask><g mask="url(#pi6)"><circle cx="50" cy="50" r="50" fill="#2A2B29"/><path d="M61.3 52.5L89.4 68.7L85.9 74.8L57.8 58.5ZM42.2 58.5L14.1 74.8L10.6 68.7L38.7 52.5ZM38.7 47.5L10.6 31.3L14.1 25.2L42.2 41.5ZM57.8 41.5L85.9 25.2L89.4 31.3L61.3 47.5Z" fill="#4A4C48"/><circle cx="50" cy="50" r="11" fill="#A7AAA5"/></g></svg><span>Get the 10-week program · $40</span></a></div>
 <script>
 (() => {
-  const bar = document.querySelector('.bar'), first = document.querySelector('.cover .btn');
+  const bar = document.querySelector('.bar'), first = document.querySelector('.hero .btn.buy');
   if (!bar || !('IntersectionObserver' in window)) return;
   const band = document.getElementById('band'), seen = new Set(); let pastFirst = false, pastBand = false;
   const set = () => bar.classList.toggle('on', pastFirst && !pastBand && seen.size === 0);
@@ -528,5 +509,6 @@ footer{padding-top:var(--pad)}
   document.querySelectorAll('main .btn.buy, #band').forEach(el => io.observe(el));
 })();
 </script>
+
 </body>
 </html>
