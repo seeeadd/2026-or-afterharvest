@@ -225,11 +225,14 @@ section{position:relative}
 .inpdf{margin-top:20px;text-align:center;font:500 16px/24px Supreme,sans-serif;color:var(--sub)}
 .week .btn{--bt:28px;max-width:440px;margin-inline:auto}
 .week{overflow-x:clip}
-.sheet{margin-top:32px}
-.sheet .sx{position:relative;margin-right:calc((100vw - 100%) / -2);overflow:hidden}
-.sheet .tag{position:absolute;left:8px;bottom:8px;padding:4px 10px;background:var(--ink);color:var(--ground);border-radius:var(--radius);font:500 16px/20px Supreme,sans-serif}
-.sheet img{display:block;max-width:none;height:auto}
-@media (min-width:1024px){.sheet .sx{width:max-content;margin-inline:auto}}
+
+.peek{margin-top:32px}
+.peek .sx{position:relative;margin-right:calc((100vw - 100%) / -2);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.peek .sx::-webkit-scrollbar{display:none}
+.peek .sx:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.peek img{display:block;max-width:none;height:auto;width:var(--sw);margin-right:var(--m)}
+@media (max-width:374px){.peek img{width:calc(var(--sw) * .9)}}
+@media (min-width:1024px){.peek .sx{width:max-content;margin-inline:auto;overflow:visible}.peek img{width:var(--sw);margin-right:0}}
 
 
 .story{padding:var(--pad) 0 0}
@@ -491,7 +494,7 @@ footer .mark-big svg{margin-inline:auto}
       <div class="day card"><p class="dn head">2</p><h3 class="dt head">bench days</h3><p class="dx">Sub-maximal training at realistic loads.</p></div>
       <div class="day card"><p class="dn head">1</p><h3 class="dt head">back day</h3><p class="dx">A full day for your back.</p></div>
     </div>
-    <figure class="sheet"><div class="sx"><img src="img/v7_sheet.png" width="764" height="418" alt="A sample spreadsheet layout, cells pixelated. Joey’s real sheet goes here." loading="lazy"><span class="tag">Joey’s sheet goes here.</span></div><figcaption class="inpdf">Exercises, sets and loads are in the PDF and spreadsheet.</figcaption></figure>
+    <figure class="peek"><div class="sx" style="--sw:880px" tabindex="0" role="region" aria-label="Sample sheet, scrolls sideways"><img src="img/v7_sheet.png" width="880" height="602" alt="A sample spreadsheet layout, cells pixelated." loading="lazy"></div><figcaption class="inpdf">Exercises, sets and loads are in the PDF and spreadsheet.</figcaption></figure>
     <a class="btn buy has-eb " href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><span class="eb">The whole plan downloads at once.</span><svg class="pi" viewBox="0 0 100 100" width="24" height="24" aria-hidden="true" focusable="false"><mask id="pi4"><circle cx="50" cy="50" r="50" fill="#fff"/><g fill="#000"><circle cx="50" cy="50" r="7"/><path d="M93.0 50.0L87.0 61.6L75.0 61.6L69.0 50.0L75.0 38.4L87.0 38.4Z"/><path d="M71.5 87.2L58.4 87.9L52.4 77.5L59.5 66.5L72.6 65.8L78.6 76.2Z"/><path d="M28.5 87.2L21.4 76.2L27.4 65.8L40.5 66.5L47.6 77.5L41.6 87.9Z"/><path d="M7.0 50.0L13.0 38.4L25.0 38.4L31.0 50.0L25.0 61.6L13.0 61.6Z"/><path d="M28.5 12.8L41.6 12.1L47.6 22.5L40.5 33.5L27.4 34.2L21.4 23.8Z"/><path d="M71.5 12.8L78.6 23.8L72.6 34.2L59.5 33.5L52.4 22.5L58.4 12.1Z"/></g></mask><g mask="url(#pi4)"><circle cx="50" cy="50" r="50" fill="#2A2B29"/><path d="M61.3 52.5L89.4 68.7L85.9 74.8L57.8 58.5ZM42.2 58.5L14.1 74.8L10.6 68.7L38.7 52.5ZM38.7 47.5L10.6 31.3L14.1 25.2L42.2 41.5ZM57.8 41.5L85.9 25.2L89.4 31.3L61.3 47.5Z" fill="#4A4C48"/><circle cx="50" cy="50" r="11" fill="#A7AAA5"/></g></svg><span>Get all 10 weeks · $40</span></a>
   </div>
 </section>
