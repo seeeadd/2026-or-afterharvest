@@ -176,6 +176,9 @@ section{position:relative}
 }
 .who .ph img{width:100%;height:auto}
 
+.who .ph{position:relative}
+.who .ph::after{content:"";position:absolute;inset:0;background:url(img/tex_grain.jpg) 0 0/128px;mix-blend-mode:overlay;opacity:.2;pointer-events:none}
+
 
 .inside{margin-top:var(--pad);padding:var(--pad) var(--m);background:var(--ink);color:var(--ground)}
 .label{font:700 20px/28px Supreme,sans-serif}
@@ -338,7 +341,7 @@ footer{padding-top:var(--pad)}
 </header>
 <main>
 <section class="cover">
-  <div class="ph"><img src="img/v3_cover.jpg" width="515" height="690" alt="Joey loading a plate onto the bar" fetchpriority="high"></div>
+  <div class="ph"><img src="img/v5_cover.jpg" width="515" height="690" alt="Joey loading a plate onto the bar" fetchpriority="high"></div>
   <div class="tx">
     <h1 class="head">There are more billionaires in the world than people who’ve ever benched 700 pounds.</h1>
     <p class="sub">Joey’s done it in training: 745, in elbow wraps. Best sanctioned bench: 580 raw (RPS, 2022).</p>
@@ -349,7 +352,7 @@ footer{padding-top:var(--pad)}
 </section>
 <section class="who">
   <div class="g">
-    <figure class="ph"><img src="img/v3_smile.jpg" width="329" height="215" alt="Joey in the gym, smiling" loading="lazy"></figure>
+    <figure class="ph"><img src="img/v5_smile.jpg" width="329" height="215" alt="Joey in the gym, smiling" loading="lazy"></figure>
     <div class="t">
       <p class="for">For guys who are stuck.</p>
       <h2 class="head q">“It’s really the basics that you have to stick to…</h2>
@@ -406,7 +409,7 @@ footer{padding-top:var(--pad)}
       <div class="row"><span class="w">745</span><span class="lift">Bench</span><span class="strip">In training · In elbow wraps</span></div>
     </div>
     <h2 class="head brick">Brick by brick, plate by plate.</h2>
-    <figure class="now"><img src="img/v3_now.jpg" width="276" height="530" alt="Joey in the gym" loading="lazy"></figure>
+    <figure class="now"><img src="img/v5_now.jpg" width="276" height="530" alt="Joey in the gym" loading="lazy"></figure>
     <a class="btn buy " href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><img class="pi" src="img/plate_o_96.png" width="24" height="24" alt="" decoding="async"><span>Get the 10-week program · $40</span></a>
   </div>
 </section>
