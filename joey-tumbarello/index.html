@@ -158,17 +158,22 @@ section{position:relative}
 .who .t{padding:0 var(--m)}
 .who .for{font:500 22px/30px Supreme,sans-serif}
 .who .q{margin-top:20px;font-size:34px;line-height:1.02;--mw:256px;--mp:-90px -300px;text-wrap:balance}
+.who .q2{margin-top:12px;font:500 22px/30px Supreme,sans-serif;text-wrap:pretty}
 .who .attr{margin-top:12px;font:500 16px/24px Supreme,sans-serif;color:var(--sub)}
 .who .nf{margin-top:48px;font:700 22px/30px Supreme,sans-serif}
-.who .nf+.fill{margin-top:8px;font-size:20px}
+.who .nots{list-style:none;margin-top:8px}
+.who .nots li+li{margin-top:16px}
+.who .nots p{font:700 20px/28px Supreme,sans-serif;text-wrap:pretty}
+.who .nots .say{font-weight:500}
+.who .attr2{margin-top:12px}
 .who .ph{margin:0 0 28px auto;width:min(300px,80vw)}
 @media (max-width:1023px){
   .who .g{display:flex;flex-direction:column}
   .who .t{display:contents}
-  .who .for,.who .q,.who .attr,.who .nf,.who .fill{padding-inline:var(--m)}
-  .who .for{order:1}.who .q{order:2}.who .attr{order:3}
-  .who .ph{order:4;align-self:flex-end;width:234px;margin:32px 0 0}
-  .who .nf{order:5;margin-top:32px}.who .fill{order:6}
+  .who .for,.who .q,.who .q2,.who .attr,.who .nf,.who .nots{padding-inline:var(--m)}
+  .who .for{order:1}.who .q{order:2}.who .q2{order:3}.who .attr{order:4}
+  .who .ph{order:5;align-self:flex-end;width:234px;margin:32px 0 0}
+  .who .nf{order:6;margin-top:32px}.who .nots{order:7}.who .attr2{order:8}
 }
 .who .ph img{width:100%;height:auto}
 
@@ -186,9 +191,6 @@ section{position:relative}
 .slip dl>div::after{content:"";order:1;flex:1;min-width:16px;border-bottom:2px dotted rgba(17,19,18,.4)}
 .slip dd{order:2;font-weight:500}
 .slip dl>div:has(dd:empty)::after{display:none}
-.slip .more{display:block}
-.slip .more::after{display:none}
-.slip .more .fill{font-size:20px}
 .slip .total{margin-top:8px;padding-top:14px;border-top:2px solid var(--ink);justify-content:space-between}
 .slip .total dt{font-size:22px}
 .slip .total dd{font:700 40px/1 Nippo,sans-serif}
@@ -202,12 +204,15 @@ section{position:relative}
 
 .week{padding:var(--pad) var(--m) 0}
 .week>.g>.head{margin-top:8px;font-size:44px;line-height:1;text-wrap:balance;--mw:256px;--mp:-300px -150px}
-.week .fl-once{margin-top:16px;font:500 16px/24px Supreme,sans-serif}
-.week .days{margin-top:16px}
-.week .day{border-top:var(--rule);padding:14px 0 20px;display:grid;grid-template-columns:168px minmax(0,1fr);column-gap:14px;align-items:start}
+.week .wq{margin-top:16px}
+.week .wq blockquote{font:500 22px/30px Supreme,sans-serif}
+.week .wq figcaption{margin-top:6px;font:500 16px/24px Supreme,sans-serif;color:var(--sub)}
+.week .days{margin-top:28px;border-bottom:var(--rule)}
+.week .day{border-top:var(--rule);padding:16px 0 18px;display:grid;grid-template-columns:minmax(0,1fr);row-gap:8px;align-items:start}
 .week .day .head{font-size:24px;line-height:1;--mw:256px;white-space:nowrap}
-.week .day:nth-child(2) .head{--mp:-260px -80px}.week .day:nth-child(3) .head{--mp:-120px -330px}
-.week .fill{margin-top:-2px;font-size:18px}
+.week .day p{font:500 18px/26px Supreme,sans-serif}
+.week .day:nth-child(2) .head{--mp:-260px -80px}
+.week .inpdf{margin-top:14px;font:500 16px/24px Supreme,sans-serif;color:var(--sub)}
 .week .btn{margin-top:28px}
 
 
@@ -265,6 +270,7 @@ section{position:relative}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .coach input{display:block;width:100%;height:56px;margin-top:6px;padding:0 16px;border:2px solid var(--ink);border-radius:var(--radius);background:transparent;font:400 18px Supreme,sans-serif;color:var(--ink)}
 .coach button.btn{margin-top:12px;cursor:pointer}
+.coach .dm{margin-top:20px}
 footer{padding-top:var(--pad)}
 
 
@@ -293,11 +299,13 @@ footer{padding-top:var(--pad)}
   .inside .btn{grid-column:7 / 13;grid-row:3;align-self:start;margin-top:40px}
   .week{padding:var(--pad) 0 0}
   .week>.g>.head{grid-column:1 / 13;margin-top:12px;font-size:80px;--mw:512px}
-  .week .fl-once{grid-column:1 / 13}
-  .week .days{grid-column:1 / 13;margin-top:48px;border-bottom:var(--rule)}
+  .week .wq{grid-column:1 / 9;margin-top:20px}
+  .week .wq blockquote{font-size:26px;line-height:34px}
+  .week .days{grid-column:1 / 13;margin-top:48px}
+  .week .inpdf{grid-column:1 / 13}
   .week .day{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding:24px 0}
   .week .day .head{grid-column:1 / 5;font-size:36px}
-  .week .day .fill{grid-column:5 / 13;font-size:20px}
+  .week .day p{grid-column:5 / 13;font-size:22px;line-height:30px;margin-top:2px}
   .week .btn{grid-column:1 / 13;margin-top:40px}
   .story{padding-bottom:0}
   .results{padding-top:72px}
@@ -319,6 +327,7 @@ footer{padding-top:var(--pad)}
   .coach .head{font-size:44px;--mw:384px}
   .coach .two{width:min(440px,100%);grid-template-columns:1fr 1fr}
   .coach .em,.coach button.btn{width:min(440px,100%)}
+  .coach .dm{width:min(440px,100%)}
 }
 
 </style>
@@ -343,11 +352,16 @@ footer{padding-top:var(--pad)}
   <div class="g">
     <figure class="ph"><img src="img/v3_smile.jpg" width="329" height="215" alt="Joey in the gym, smiling" loading="lazy"></figure>
     <div class="t">
-      <p class="for">For guys who are stuck and keep changing things up.</p>
-      <h2 class="head q">“It’s really the basics that you have to stick to.”</h2>
+      <p class="for">For guys who are stuck.</p>
+      <h2 class="head q">“It’s really the basics that you have to stick to…</h2>
+      <p class="q2">if you’re constantly changing things up, you’ll never see progress.”</p>
       <p class="attr">Joey, How to bench: The basics</p>
       <h3 class="nf">Not for</h3>
-      <div class="fill "><span class="fl">Joey writes this</span><i style="width:100%"></i><i style="width:72%"></i></div>
+      <ul class="nots">
+        <li><p>Guys who want a full-body program.</p><p class="say">“Plenty of good full body programs out there though.”</p></li>
+        <li><p>Guys who max out every session.</p><p class="say">“…save the big singles for when it counts.”</p></li>
+      </ul>
+      <p class="attr attr2">Joey, in his YouTube replies</p>
     </div>
   </div>
 </section>
@@ -360,8 +374,7 @@ footer{padding-top:var(--pad)}
       <dl>
         <div><dt>10-week plan</dt><dd>PDF</dd></div>
         <div><dt>Spreadsheet</dt><dd>XLSX</dd></div>
-        <div><dt>The accessories list</dt><dd></dd></div>
-        <div class="more"><div class="fill "><span class="fl">Joey confirms the rest</span><i style="width:70%"></i></div></div>
+        <div><dt>The accessories list</dt><dd>Included</dd></div>
         <div><dt>Delivery</dt><dd>Instant download</dd></div>
         <div class="total"><dt>Total</dt><dd>$40</dd></div>
       </dl>
@@ -375,14 +388,14 @@ footer{padding-top:var(--pad)}
 </section>
 <section class="week">
   <div class="g">
-    <p class="label">Sample week</p>
+    <p class="label">Your week</p>
     <h2 class="head">Big back, big bench.</h2>
-    <p class="fl-once">From the program PDF: Sean adds</p>
+    <figure class="wq"><blockquote>“That was a big weakness of mine.”</blockquote><figcaption>Joey, Road To 765, Week 1</figcaption></figure>
     <div class="days">
-      <div class="day"><h3 class="head">Bench day 1</h3><div class="fill "><span class="fl"></span><i style="width:100%"></i><i style="width:82%"></i><i style="width:64%"></i></div></div>
-      <div class="day"><h3 class="head">Bench day 2</h3><div class="fill "><span class="fl"></span><i style="width:100%"></i><i style="width:82%"></i><i style="width:64%"></i></div></div>
-      <div class="day"><h3 class="head">Back day</h3><div class="fill "><span class="fl"></span><i style="width:100%"></i><i style="width:82%"></i><i style="width:64%"></i></div></div>
+      <div class="day"><h3 class="head">2 bench days</h3><p>Sub-maximal training at realistic loads.</p></div>
+      <div class="day"><h3 class="head">1 back day</h3><p>A full day for your back.</p></div>
     </div>
+    <p class="inpdf">Exercises, sets and loads are in the PDF and spreadsheet.</p>
     <a class="btn buy " href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><img class="pi" src="img/plate_o_96.png" width="24" height="24" alt="" decoding="async"><span>Get all 10 weeks · $40</span></a>
   </div>
 </section>
@@ -399,23 +412,13 @@ footer{padding-top:var(--pad)}
     <a class="btn buy " href="https://payhip.com/b/FrLAc" target="_blank" rel="noopener"><img class="pi" src="img/plate_o_96.png" width="24" height="24" alt="" decoding="async"><span>Get the 10-week program · $40</span></a>
   </div>
 </section>
-<section class="results" aria-label="Program results">
-  <div class="g">
-    <div class="cards" tabindex="0" aria-label="Client results, three placeholders"><div class="card"><div class="fill on-iron"><span class="fl">Lift</span><i style="width:70%"></i></div><div class="fill on-iron"><span class="fl">Gear</span><i style="width:88%"></i></div><div class="fill on-iron"><span class="fl">Timeframe</span><i style="width:56%"></i></div><p class="foot">Client result, with consent</p></div><div class="card"><div class="fill on-iron"><span class="fl">Lift</span><i style="width:70%"></i></div><div class="fill on-iron"><span class="fl">Gear</span><i style="width:88%"></i></div><div class="fill on-iron"><span class="fl">Timeframe</span><i style="width:56%"></i></div><p class="foot">Client result, with consent</p></div><div class="card"><div class="fill on-iron"><span class="fl">Lift</span><i style="width:70%"></i></div><div class="fill on-iron"><span class="fl">Gear</span><i style="width:88%"></i></div><div class="fill on-iron"><span class="fl">Timeframe</span><i style="width:56%"></i></div><p class="foot">Client result, with consent</p></div></div>
-    <p class="cap"><span>One lifter’s result.</span> <span>Gear and timeframe shown.</span></p>
-  </div>
-</section>
 <section class="faq">
   <div class="g">
     <h2 class="head">FAQ</h2>
     <div class="qs">
-      <details name="faq" open><summary>Do I need wraps?</summary><div class="a"><div class="fill "><span class="fl">Joey answers</span><i style="width:100%"></i><i style="width:74%"></i></div></div></details>
-      <details name="faq"><summary>What equipment do I need?</summary><div class="a"><div class="fill "><span class="fl">Joey answers</span><i style="width:100%"></i><i style="width:58%"></i></div></div></details>
-      <details name="faq"><summary>How many days a week?</summary><div class="a"><p>2 bench days and 1 back day.</p></div></details>
+      <details name="faq" open><summary>How much without the elbow wraps?</summary><div class="a"><p>Best sanctioned bench: 580 raw (RPS, 2022).</p></div></details>
       <details name="faq"><summary>PDF or app?</summary><div class="a"><p>PDF + spreadsheet, instant download.</p></div></details>
-      <details name="faq"><summary>How much without the elbow wraps?</summary><div class="a"><p>Best sanctioned bench: 580 raw (RPS, 2022).</p></div></details>
-      <details name="faq"><summary>What’s the difference between the $40 and $65?</summary><div class="a"><div class="fill "><span class="fl">Sean decides</span><i style="width:90%"></i></div></div></details>
-      <details name="faq"><summary>Can I get a refund?</summary><div class="a"><div class="fill "><span class="fl">Joey states his policy</span><i style="width:100%"></i><i style="width:64%"></i></div></div></details>
+      <details name="faq"><summary>How many days a week?</summary><div class="a"><p>2 bench days and 1 back day.</p></div></details>
     </div>
   </div>
 </section>
@@ -430,15 +433,8 @@ footer{padding-top:var(--pad)}
   <div class="g">
     <div class="panel">
       <h2 class="head">Want me in your corner?</h2>
-      <p>DM me BENCH or apply</p>
-      <div class="two"><a class="btn line" href="#" data-inert aria-disabled="true">DM me BENCH</a><a class="btn line" href="#" data-inert aria-disabled="true">Apply</a></div>
+      <a class="btn line dm" href="https://ig.me/m/josephtumbarello" target="_blank" rel="noopener">DM me BENCH</a>
     </div>
-    <form class="panel" onsubmit="return false">
-      <h2 class="head">Advanced program</h2>
-      <p>Join the waitlist</p>
-      <label class="em"><span class="vh">Email</span><input type="email" autocomplete="email" placeholder="Your email"></label>
-      <button class="btn line" type="submit">Join the waitlist</button>
-    </form>
   </div>
 </section>
 </main>
@@ -459,6 +455,5 @@ footer{padding-top:var(--pad)}
   document.querySelectorAll('main .btn.buy, #band').forEach(el => io.observe(el));
 })();
 </script>
-<script>document.querySelectorAll("[data-inert],[data-checkout]").forEach(a => a.addEventListener("click", e => e.preventDefault()))</script>
 </body>
 </html>
