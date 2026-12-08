@@ -446,11 +446,13 @@ footer .mark-big svg{margin-inline:auto}
   .btn.buy .ld i{transition:transform 120ms ease-in 160ms}
   .btn.buy .ld::before{transition:transform 180ms ease-in 40ms,opacity 80ms linear 140ms}
   .btn.buy .ld::after{transition:transform 100ms ease-in,opacity 60ms linear 40ms}
-  .btn.buy:is(:hover,:focus-visible) .ld i{transition:transform 150ms cubic-bezier(.2,.8,.2,1)}
-  .btn.buy:is(:hover,:focus-visible) .ld::before{transition:transform 330ms cubic-bezier(.3,.9,.4,1.12) 90ms,opacity 70ms linear 90ms}
-  .btn.buy:is(:hover,:focus-visible) .ld::after{transition:transform 140ms cubic-bezier(.2,.9,.3,1.4) 450ms,opacity 50ms linear 450ms}
-  .btn.buy:is(:hover,:focus-visible){animation:load-set 250ms 420ms}
-  .btn.roll.go:is(:hover,:focus-visible){animation:bar-set 6s infinite,load-set 250ms 420ms}
+  .btn.buy:is(:hover,:focus-visible) .ld i{transition:transform 120ms cubic-bezier(.2,.8,.2,1)}
+  .btn.buy:is(:hover,:focus-visible) .ld::before{transition:transform 230ms cubic-bezier(.3,.9,.4,1.12) 70ms,opacity 60ms linear 70ms}
+  .btn.buy:is(:hover,:focus-visible) .ld::after{transition:transform 130ms cubic-bezier(.2,.9,.3,1.4) 320ms,opacity 50ms linear 320ms}
+  .btn.buy:is(:hover,:focus-visible){animation:load-set 250ms 300ms}
+  .btn.roll.go:is(:hover,:focus-visible){animation:bar-set 6s infinite,load-set 250ms 300ms}
+  .btn.roll.go.held,.btn.roll.go.held .pw .pi{animation-play-state:paused}
+  .btn.roll.go.held:is(:hover,:focus-visible){animation-play-state:paused,running}
 }
 @keyframes load-set{
   0%{translate:0 0;animation-timing-function:ease-in}
@@ -634,7 +636,7 @@ footer .mark-big svg{margin-inline:auto}
 .wkp{position:relative;margin-top:20px}
 .wkp img{display:block;max-width:none;height:auto}
 .pp{border:1px solid rgba(17,19,18,.15)}
-.pw{background-color:#fff;box-shadow:0 1px 2px rgba(17,19,18,.12)}
+.ppw{background-color:#fff;box-shadow:0 1px 2px rgba(17,19,18,.12)}
 .dsk{display:none}
 .p1s,.pt.mob{display:flex;gap:12px;margin-right:calc((100vw - 100%) / -2);padding-right:var(--m);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
 .p1s::-webkit-scrollbar,.pt.mob::-webkit-scrollbar{display:none}
@@ -658,11 +660,15 @@ footer .mark-big svg{margin-inline:auto}
 .pt.mob{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-right:0;padding-right:0;overflow:visible}
 .pt.mob figure{width:auto}
 .pt.mob .pi{width:100%;height:auto;aspect-ratio:240 / 426;background:url(img/v9l_thumbs_phone.png) calc(var(--i) * 50%) 0/300% 100% no-repeat}
-.pt .bl .pi{border-color:transparent;box-shadow:none;-webkit-mask-image:linear-gradient(rgba(0,0,0,.85),transparent);mask-image:linear-gradient(rgba(0,0,0,.85),transparent)}
+.pt .bl .pi{-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
 @media (max-width:1023.98px){.pt.mob{display:grid}}
+@media (max-width:379.98px){.pt.mob figcaption{font-size:15px;white-space:nowrap}}
 @media (min-width:1024px){
-  .pt.dsk{grid-template-columns:min(194px, 100%);justify-content:center}
-  .pt.dsk .pi{aspect-ratio:388 / 502;background-size:300% 100%;background-position:calc(var(--i) * 50%) 0}
+  .wkp{align-items:stretch}
+  .pt.dsk{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr}
+  .pt.dsk .pi{aspect-ratio:388 / 502;background-size:200% 100%;background-position:calc(var(--i) * 100%) 0}
+  .pt.dsk .bl{grid-column:1 / -1;display:flex;flex-direction:column}
+  .pt.dsk .bl .pi{flex:1;aspect-ratio:auto;background:#fff url(img/v9l_more_print.png) 0 0/cover no-repeat}
 }
 
 
@@ -799,7 +805,7 @@ footer .mark-big svg{margin-inline:auto}
       <div class="day card"><p class="dn head">1</p><h3 class="dt head">back day</h3><p class="dx">A full day for your back.</p></div>
     </div>
     
-    <div class="wk"><h3 class="wkh head">Week 1 to Week 10</h3><div class="wkp" id="week1"><div class="sr"><div class="w1"><div class="w1h"><p class="wn head">Week 1</p><p class="w1p">Build</p></div><div class="w1d"><h4 class="w1n">Bench day 1</h4><ul><li class="mn"><span class="e">Paused bench</span><span class="n">5 × 5 · 70%</span><small><span class="nb">1-count</span> pause on the chest</small></li><li><span class="e">Bench, touch and go</span><span class="n">2 × 8 · 60%</span><small>Same setup, no pause</small></li><li><span class="e">Dumbbell bench</span><span class="n">3 × 8–10</span><small>Last set: a drop set, 2 drops</small></li><li><span class="e">Triceps rope pushdown</span><span class="n">3 × 12–15</span></li></ul></div><div class="w1d"><h4 class="w1n">Bench day 2</h4><ul><li class="mn"><span class="e">Larsen press</span><span class="n">4 × 6 · 62.5%</span><small>Feet up, same grip</small></li><li><span class="e">Incline dumbbell press</span><span class="n">3 × 10</span></li><li><span class="e">Overhead triceps extension</span><span class="n">3 × 12</span></li><li><span class="e">Dumbbell lateral raise</span><span class="n">3 × 15</span></li></ul></div><div class="w1d"><h4 class="w1n">Back day</h4><ul><li class="mn"><span class="e"><span class="nb">Chest-supported</span> row</span><span class="n">4 × 8–10</span><small>Hold 1 second at the top</small></li><li><span class="e">Lat pulldown or <span class="nb">pull-up</span></span><span class="n">4 × 8–12</span></li><li><span class="e">Barbell row</span><span class="n">3 × 8</span></li><li><span class="e">Face pull</span><span class="n">3 × 15</span></li><li><span class="e">Hammer curl</span><span class="n">3 × 10–12</span></li></ul></div><p class="w1f">Every % is of your training max. Everything else: stop with 2 or 3 reps still in you.</p></div></div><figure class="p1 dsk"><img class="pp pw" src="img/v9l_w1_print.png" width="680" height="880" alt="" loading="lazy"></figure><div class="p1s mob" tabindex="0" role="region" aria-label="Week 1, three pages, scrolls sideways"><img class="pp" src="img/v9l_w1_p1.png" width="390" height="692" alt="" loading="lazy"><img class="pp" src="img/v9l_w1_p2.png" width="390" height="692" alt="" loading="lazy"><img class="pp" src="img/v9l_w1_p3.png" width="390" height="692" alt="" loading="lazy"></div><div class="pt dsk"><figure><span class="pi pp pw" role="img" aria-label="Week 2 page, pixelated" style="--i:0"></span><figcaption>Week 2</figcaption></figure><figure><span class="pi pp pw" role="img" aria-label="Week 3 page, pixelated" style="--i:1"></span><figcaption>Week 3</figcaption></figure><figure class="bl"><span class="pi pp pw" role="img" aria-label="Weeks 4 to 10, blurred" style="--i:2"></span><figcaption>Weeks 4 to 10</figcaption></figure></div><div class="pt mob"><figure><span class="pi pp" role="img" aria-label="Week 2 page, pixelated" style="--i:0"></span><figcaption>Week 2</figcaption></figure><figure><span class="pi pp" role="img" aria-label="Week 3 page, pixelated" style="--i:1"></span><figcaption>Week 3</figcaption></figure><figure class="bl"><span class="pi pp" role="img" aria-label="Weeks 4 to 10, blurred" style="--i:2"></span><figcaption>Weeks 4 to 10</figcaption></figure></div></div></div><figure class="peek"><div class="sx" style="--sw:1080px" tabindex="0" role="region" aria-label="The spreadsheet, scrolls sideways"><img src="img/v9l_sheet.png" width="1080" height="654" alt="The spreadsheet’s Week 3 tab: the exercises, with every number pixelated." loading="lazy"></div><figcaption class="inpdf">Week 3 in the spreadsheet. Type your max once and every weight fills in.</figcaption></figure>
+    <div class="wk"><h3 class="wkh head">Week 1 to Week 10</h3><div class="wkp" id="week1"><div class="sr"><div class="w1"><div class="w1h"><p class="wn head">Week 1</p><p class="w1p">Build</p></div><div class="w1d"><h4 class="w1n">Bench day 1</h4><ul><li class="mn"><span class="e">Paused bench</span><span class="n">5 × 5 · 70%</span><small><span class="nb">1-count</span> pause on the chest</small></li><li><span class="e">Bench, touch and go</span><span class="n">2 × 8 · 60%</span><small>Same setup, no pause</small></li><li><span class="e">Dumbbell bench</span><span class="n">3 × 8–10</span><small>Last set: a drop set, 2 drops</small></li><li><span class="e">Triceps rope pushdown</span><span class="n">3 × 12–15</span></li></ul></div><div class="w1d"><h4 class="w1n">Bench day 2</h4><ul><li class="mn"><span class="e">Larsen press</span><span class="n">4 × 6 · 62.5%</span><small>Feet up, same grip</small></li><li><span class="e">Incline dumbbell press</span><span class="n">3 × 10</span></li><li><span class="e">Overhead triceps extension</span><span class="n">3 × 12</span></li><li><span class="e">Dumbbell lateral raise</span><span class="n">3 × 15</span></li></ul></div><div class="w1d"><h4 class="w1n">Back day</h4><ul><li class="mn"><span class="e"><span class="nb">Chest-supported</span> row</span><span class="n">4 × 8–10</span><small>Hold 1 second at the top</small></li><li><span class="e">Lat pulldown or <span class="nb">pull-up</span></span><span class="n">4 × 8–12</span></li><li><span class="e">Barbell row</span><span class="n">3 × 8</span></li><li><span class="e">Face pull</span><span class="n">3 × 15</span></li><li><span class="e">Hammer curl</span><span class="n">3 × 10–12</span></li></ul></div><p class="w1f">Every % is of your training max. Everything else: stop with 2 or 3 reps still in you.</p></div></div><figure class="p1 dsk"><img class="pp ppw" src="img/v9l_w1_print.png" width="680" height="880" alt="" loading="lazy"></figure><div class="p1s mob" tabindex="0" role="region" aria-label="Week 1, three pages, scrolls sideways"><img class="pp" src="img/v9l_w1_p1.png" width="390" height="692" alt="" loading="lazy"><img class="pp" src="img/v9l_w1_p2.png" width="390" height="692" alt="" loading="lazy"><img class="pp" src="img/v9l_w1_p3.png" width="390" height="692" alt="" loading="lazy"></div><div class="pt dsk"><figure><span class="pi pp ppw" role="img" aria-label="Week 2 page, pixelated" style="--i:0"></span><figcaption>Week 2</figcaption></figure><figure><span class="pi pp ppw" role="img" aria-label="Week 3 page, pixelated" style="--i:1"></span><figcaption>Week 3</figcaption></figure><figure class="bl"><span class="pi pp ppw" role="img" aria-label="Weeks 4 to 10, blurred" style="--i:2"></span><figcaption>Weeks 4 to 10</figcaption></figure></div><div class="pt mob"><figure><span class="pi pp" role="img" aria-label="Week 2 page, pixelated" style="--i:0"></span><figcaption>Week 2</figcaption></figure><figure><span class="pi pp" role="img" aria-label="Week 3 page, pixelated" style="--i:1"></span><figcaption>Week 3</figcaption></figure><figure class="bl"><span class="pi pp" role="img" aria-label="Weeks 4 to 10, blurred" style="--i:2"></span><figcaption>Weeks 4 to 10</figcaption></figure></div></div></div><figure class="peek"><div class="sx" style="--sw:1080px" tabindex="0" role="region" aria-label="The spreadsheet, scrolls sideways"><img src="img/v9l_sheet.png" width="1080" height="654" alt="The spreadsheet’s Week 3 tab: the exercises, with every number pixelated." loading="lazy"></div><figcaption class="inpdf">Week 3 in the spreadsheet. Type your max once and every weight fills in.</figcaption></figure>
     <a class="btn buy has-eb " href="#" data-checkout="payhip.com/b/FrLAc"><span class="eb">The whole plan downloads at once.</span><svg class="pi" viewBox="0 0 100 100" width="24" height="24" aria-hidden="true" focusable="false"><mask id="pi4"><circle cx="50" cy="50" r="50" fill="#fff"/><g fill="#000"><circle cx="50" cy="50" r="7"/><path d="M93.0 50.0L87.0 61.6L75.0 61.6L69.0 50.0L75.0 38.4L87.0 38.4Z"/><path d="M71.5 87.2L58.4 87.9L52.4 77.5L59.5 66.5L72.6 65.8L78.6 76.2Z"/><path d="M28.5 87.2L21.4 76.2L27.4 65.8L40.5 66.5L47.6 77.5L41.6 87.9Z"/><path d="M7.0 50.0L13.0 38.4L25.0 38.4L31.0 50.0L25.0 61.6L13.0 61.6Z"/><path d="M28.5 12.8L41.6 12.1L47.6 22.5L40.5 33.5L27.4 34.2L21.4 23.8Z"/><path d="M71.5 12.8L78.6 23.8L72.6 34.2L59.5 33.5L52.4 22.5L58.4 12.1Z"/></g></mask><g mask="url(#pi4)"><circle cx="50" cy="50" r="50" fill="#2A2B29"/><path d="M61.3 52.5L89.4 68.7L85.9 74.8L57.8 58.5ZM42.2 58.5L14.1 74.8L10.6 68.7L38.7 52.5ZM38.7 47.5L10.6 31.3L14.1 25.2L42.2 41.5ZM57.8 41.5L85.9 25.2L89.4 31.3L61.3 47.5Z" fill="#4A4C48"/><circle cx="50" cy="50" r="11" fill="#A7AAA5"/></g></svg><span>Get all 10 weeks · $40</span><span class="ld" aria-hidden="true"><i></i></span><span class="ld r" aria-hidden="true"><i></i></span></a>
   </div>
 </section>
@@ -916,6 +922,15 @@ document.querySelectorAll('.vsl.fake .playbtn').forEach(b => b.addEventListener(
   }), { threshold: 0.5 });
   rolls.forEach(b => {
     io.observe(b);
+    const hold = () => {
+      if (!b.matches(':hover, :focus-visible')) return;
+      const an = b.getAnimations({ subtree: true }).filter(a => a.animationName === 'plate-out'); if (!an.length) return;
+      const t = an[0].currentTime % 6000; if (t >= 1200 && t < 2500) { setTimeout(hold, 2520 - t); return; }
+      b.classList.add('held');
+    };
+    const free = () => { if (!b.matches(':hover, :focus-visible')) b.classList.remove('held'); };
+    b.addEventListener('mouseenter', hold); b.addEventListener('focus', () => setTimeout(hold));
+    b.addEventListener('mouseleave', free); b.addEventListener('blur', () => setTimeout(free));
   });
 })();
 </script>
