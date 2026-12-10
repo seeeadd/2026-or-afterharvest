@@ -468,7 +468,7 @@ footer .mark-big svg{margin-inline:auto}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .vs{width:100%;max-width:760px;margin:32px auto 0;border-collapse:separate;border-spacing:0;
   font:400 17px/24px Supreme,sans-serif;color:#C9C8C2;table-layout:fixed}
-.vs th,.vs td{padding:14px 10px;text-align:center;vertical-align:middle;border-top:1px solid rgba(244,242,236,.1)}
+.vs th,.vs td{padding:14px 10px;text-align:center;vertical-align:middle;border-top:1px solid rgba(244,242,236,.1);text-wrap:balance}
 .vs thead td,.vs thead th{border-top:0;padding-top:18px;padding-bottom:16px}
 .vs thead th{font:700 16px/22px Supreme,sans-serif;color:#C9C8C2}
 .vs tbody th{text-align:left;padding-left:16px;font:700 17px/24px Supreme,sans-serif;color:var(--ground)}
@@ -489,12 +489,15 @@ footer .mark-big svg{margin-inline:auto}
   .vs thead th{padding:16px 12px 14px}
   .vs thead th+th{border-left:1px solid rgba(244,242,236,.1)}
 }
-.who .rp{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:14px;max-width:520px;margin:32px auto 0;padding:18px 20px 20px;
-  text-align:left;background:#FFFFFF66;border:1px solid var(--hair);border-radius:14px}
-.who .rp-av{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:4% 50%}
-.who .rp-to{font:500 15px/22px Supreme,sans-serif;color:var(--sub)}
-.who .rp blockquote p{margin-top:4px;font:700 26px/32px Supreme,sans-serif;color:var(--ink)}
-.who .rp figcaption{margin-top:8px;font:500 14px/20px Supreme,sans-serif;color:var(--sub)}
+.who .rp{max-width:640px;margin:36px auto 0;text-align:left}
+.who .rp-c{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:12px;align-items:start}
+.who .rp-j{margin:14px 0 0 48px}
+.who .rp-av{display:block;width:32px;height:32px;border-radius:50%;object-fit:cover}
+.who .rp-anon{background:rgba(17,19,18,.14)}
+.who .rp-n{font:700 16px/22px Supreme,sans-serif;color:var(--ink)}
+.who .rp-t{margin-top:2px;font:400 18px/26px Supreme,sans-serif;color:var(--ink);text-wrap:pretty}
+.who .rp-r p{margin-top:2px;font:700 22px/30px Supreme,sans-serif;color:var(--ink)}
+.who .rp figcaption{margin-top:16px;font:500 16px/24px Supreme,sans-serif;color:var(--sub);text-wrap:balance}
 .inside .ih{margin-top:72px}
 .inc{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%, 300px);gap:16px;margin:28px calc(-1 * var(--m)) 0;padding:0 var(--m) 6px;
   overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--m);overscroll-behavior-x:contain}
@@ -896,7 +899,7 @@ footer .mark-big svg{margin-inline:auto}
       <blockquote><p class="q1 head">“It’s really the basics that you have to stick to…</p><p class="q2">if you’re constantly changing things up, you’ll never see progress.”</p></blockquote>
       <figcaption>Joey, How to bench: The basics</figcaption>
     </figure>
-    <figure class="rp"><img class="rp-av" src="img/v5_smile.jpg" width="329" height="215" alt="" loading="lazy"><div class="rp-b"><p class="rp-to">To a viewer who hit 315 for&nbsp;3</p><blockquote><p>“You are still cool!”</p></blockquote><figcaption>Joey, in the comments on How to bench: The basics</figcaption></div></figure>
+    <figure class="rp" aria-label="A comment and Joey’s reply"><div class="rp-c"><span class="rp-av rp-anon" aria-hidden="true"></span><div><p class="rp-n">A viewer</p><p class="rp-t">I just hit 315 for 3 and felt pretty cool until watching this</p></div></div><div class="rp-c rp-j"><img class="rp-av" src="img/joey_yt_avatar.jpg" width="96" height="96" alt="" loading="lazy"><div><p class="rp-n">@JosephTumbarello</p><blockquote class="rp-r"><p>You are still cool!</p></blockquote></div></div><figcaption>In the comments on How to bench: The basics</figcaption></figure>
     <div class="nfc">
       <h3 class="nf">Not for</h3>
       <ul class="nots">
