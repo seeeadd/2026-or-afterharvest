@@ -1,5 +1,5 @@
 /* You're in page v4: the parts page.js does not cover. The videos (shown only once they exist), the city pin, the
-   February floor, the header glass, the road and its car, the frozen checklist, the inbox demo. Nothing is sent anywhere. */
+   calendar floor, the header glass, the road and its car, the frozen checklist, the inbox demo. Nothing is sent anywhere. */
 (function(){
 'use strict';
 var q = new URLSearchParams(location.search);
@@ -12,7 +12,7 @@ var KEY = 'nms27-yi-commit';
 function firstLine(){
   var wd = null, dn = null, main = $('[data-hd-main]');
   var tm = main ? (main.textContent.split(' · ')[1] || '') : '';
-  return 'See you ' + (window.__yiFirstLocal || 'Tuesday, February 23') + '.';
+  return 'See you ' + (window.__yiFirstLocal || 'Wednesday, March 10') + '.';
 }
 function pick(a, quiet){
   $$('[data-ans]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.ans === a ? 'true' : 'false'); });
@@ -100,7 +100,7 @@ $$('[data-play]').forEach(function(b){
 
 if (new URLSearchParams(location.search).has('still')) document.documentElement.classList.add('still');
 
-/* the summit's two days, held on the hero's February floor: their own dates (Manila holds Wed 24 and Thu 25),
+/* the summit's two days, held on the hero's calendar floor: their own dates (Manila holds Thu 11 and Fri 12),
    centred under Cameron's video, each day a third of the video's width */
 (function(){
   var hero = document.getElementById('hero'), fl = hero && hero.querySelector('.cal-floor'), vid = hero && hero.querySelector('.hero-player');

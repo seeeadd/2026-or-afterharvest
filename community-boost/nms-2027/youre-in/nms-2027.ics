@@ -6,9 +6,10 @@ METHOD:PUBLISH
 X-WR-CALNAME:Nonprofit Marketing Summit 2027
 BEGIN:VEVENT
 UID:nms2027-day1@communityboost.org
-DTSTAMP:20261116T000000Z
-DTSTART:20270223T170000Z
-DTEND:20270223T223000Z
+DTSTAMP:20261214T000000Z
+SEQUENCE:1
+DTSTART:20270310T170000Z
+DTEND:20270310T223000Z
 SUMMARY:Nonprofit Marketing Summit 2027\, Day 1: The Blueprint
 DESCRIPTION:Free and live online\, hosted by Community Boost.\nYour persona
  l link to join comes by email before the summit: search your inbox for "No
@@ -27,9 +28,10 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nms2027-day2@communityboost.org
-DTSTAMP:20261116T000000Z
-DTSTART:20270224T170000Z
-DTEND:20270224T223000Z
+DTSTAMP:20261214T000000Z
+SEQUENCE:1
+DTSTART:20270311T170000Z
+DTEND:20270311T223000Z
 SUMMARY:Nonprofit Marketing Summit 2027\, Day 2: The Build
 DESCRIPTION:Free and live online\, hosted by Community Boost.\nYour persona
  l link to join comes by email before the summit: search your inbox for "No

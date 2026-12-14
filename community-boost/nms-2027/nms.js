@@ -19,7 +19,7 @@
   }
 
   // the countdown to Day 1, 9:00 am Pacific (as on the previous page)
-  var start = new Date(NMS.day1Start || '2027-02-23T09:00:00-08:00').getTime();
+  var start = new Date(NMS.day1Start || '2027-03-10T09:00:00-08:00').getTime();
   var cd = document.querySelector('.cd');
   if (cd) {
     var pad = function (n) { return (n < 10 ? '0' : '') + n; };

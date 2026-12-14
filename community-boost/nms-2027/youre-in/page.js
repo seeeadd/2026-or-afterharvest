@@ -1,6 +1,6 @@
 /* Nonprofit Marketing Summit 2027 · You're in page, v4
    One config block below. No tracking, no outside requests, no form posts.
-   Test any moment with ?now=2027-02-23T18:00:00Z, any state with ?state=pre|week|morning|live|between|after,
+   Test any moment with ?now=2027-03-10T18:00:00Z, any state with ?state=pre|week|morning|live|between|after,
    sample details with ?first=Maya&last=Chen&org=Riverside%20Food%20Bank (testing only: the opt-in page passes details in
    sessionStorage, never in the URL), ?still stops the motion, ?videos shows the video slots before the videos exist. */
 (function(){
@@ -10,12 +10,12 @@
    Times are Pacific (PT); 9:00 am is the first session on the published schedule. Run make_ics.py after any change. */
 var EVENT = {
   days: [
-    {n:1, date:'2027-02-23', title:'The Blueprint'},
-    {n:2, date:'2027-02-24', title:'The Build'}
+    {n:1, date:'2027-03-10', title:'The Blueprint'},
+    {n:2, date:'2027-03-11', title:'The Build'}
   ],
   startPT: '09:00',
   endPT:   '14:30',
-  utcOffset: -8,      // PST in February
+  utcOffset: -8,      // still PST on March 10-11 (US daylight time starts March 14)
   name: 'Nonprofit Marketing Summit 2027',
   optinUrl: 'https://2026-or-afterharvest.vercel.app/community-boost/nms-2027/',
   icsUrl: 'nms-2027.ics',
@@ -85,7 +85,7 @@ if (city) {
     endNext: inTz(at(first.date, EVENT.endPT), {day: 'numeric'}) !== inTz(start1, {day: 'numeric'}) ? ' the next day' : ''
   };
   L.domLast = +inTz(at(last.date, EVENT.startPT), {day: 'numeric'});
-  window.__yiShift = L.dom - first.dom;   /* the hero's February floor holds their own dates */
+  window.__yiShift = L.dom - first.dom;   /* the hero's calendar floor holds their own dates */
 }
 var rangePT = shortPT(first) + ' to ' + shortPT(last) + ', 2027';
 /* the hero's dates line, and the line under it */
@@ -98,7 +98,7 @@ each('[data-when-pt]', function(el){
 });
 /* the header's clock: their dates and start time first, PT under it (v3's markup, so its narrow-screen rules still apply) */
 (function(){
-  var short = L ? L.mo + ' ' + L.dom + ' to ' + L.domLast : MOL[1].slice(0, 3) + ' ' + first.dom + ' to ' + last.dom;
+  var short = L ? L.mo + ' ' + L.dom + ' to ' + L.domLast : MOL[+first.date.split('-')[1] - 1].slice(0, 3) + ' ' + first.dom + ' to ' + last.dom;
   var startL = L ? L.start : startPT;
   each('[data-hd-main]', function(el){ el.innerHTML = '<span class="nw">' + short + '</span><span class="tm"> · <span class="nw">' + startL + (L ? ' in ' + city : ' PT') + '</span></span>'; });
   each('[data-hd-sub]', function(el){ el.innerHTML = '<span class="tm2"><span class="nw">' + startL + (L ? ' in ' + city : ' PT') + '</span>' + (L ? ' · ' : '') + '</span>' + (L ? startPT + ' PT' : '') + '<span class="free">' + (L ? ' · free' : 'Free') + ', live online</span>'; });
@@ -164,7 +164,7 @@ each('[data-copy="share"]', function(b){ b.addEventListener('click', function(){
     var inp = $('[data-share-link]'); if (inp) { inp.classList.remove('sr'); inp.classList.add('share-show'); inp.focus(); inp.select(); }
   });
 }); });
-var invite = 'Hi,\n\nI’m registered for Community Boost’s free Nonprofit Marketing Summit, February 23–24, 2027 PT. The two days cover nonprofit strategy, marketing planning and hands-on campaign work.\n\nWant to join me? We can choose a few sessions together and compare notes afterward.\n\nRegister for the summit: ' + share;
+var invite = 'Hi,\n\nI’m registered for Community Boost’s free Nonprofit Marketing Summit, March 10–11, 2027 PT. The two days cover nonprofit strategy, marketing planning and hands-on campaign work.\n\nWant to join me? We can choose a few sessions together and compare notes afterward.\n\nRegister for the summit: ' + share;
 each('[data-mail="team"]', function(a){ a.href = 'mailto:?subject=' + encodeURIComponent('Join me at the Nonprofit Marketing Summit?') + '&body=' + encodeURIComponent(invite); });
 var noteEl = $('[data-note]');
 if (noteEl) {

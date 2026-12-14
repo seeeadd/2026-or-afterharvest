@@ -49,6 +49,21 @@
       ],
       "destination": "/ana-calin/workshop/",
       "permanent": false
+    },
+    {
+      "source": "/community-boost/nms-2027/partners",
+      "destination": "/community-boost/nms-2027/",
+      "permanent": false
+    },
+    {
+      "source": "/community-boost/nms-2027/partners/",
+      "destination": "/community-boost/nms-2027/",
+      "permanent": false
+    },
+    {
+      "source": "/community-boost/nms-2027/partners/index.html",
+      "destination": "/community-boost/nms-2027/",
+      "permanent": false
     }
   ],
   "rewrites": [

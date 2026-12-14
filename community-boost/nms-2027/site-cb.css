@@ -8,6 +8,9 @@
  --cb-ink2:rgba(7,20,7,.72);--cb-line:rgba(7,20,7,.12);--cb-sun:#FC7540}
 html body{background:#fff}
 [data-cb-removed]{display:none!important}
+/* stronger, for removed bits inside components that set their own display with !important (the menu links, CB 12.11):
+   :not(#cb-none) only adds an id's weight */
+body [data-cb-removed]:not(#cb-none){display:none!important}
 
 /* ---- buttons: CB's own (communityboost.org): a plain green rectangle with the label, no graphic (CB 11.10: "remove the icon in
    the CTA button"; Sean 2026-11-13: "remove the graphic on the buttons ... the button being green ... pops out more").
@@ -398,7 +401,7 @@ footer.footer{flex-wrap:wrap!important}
  .cbc .cbc-art{max-width:100%;height:auto}
  .cbc .cbc-chips{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
-/* the header's date mark (cb_edits _CAL): three day pages, Feb 23 in front, fanned out on hover */
+/* the header's date mark (cb_edits _CAL): three day pages, Mar 10 in front, fanned out on hover */
 .cb-days3{position:relative;display:block;width:31px;height:31px;flex:none;margin-right:3px}
 .cb-days3 i{position:absolute;left:2px;top:2px;width:24px;height:27px;border-radius:4px;background:#fff;overflow:hidden;
  display:grid;grid-template-rows:8px 1fr;font-style:normal;transform-origin:50% 100%;
@@ -1144,7 +1147,7 @@ section.pb{contain-intrinsic-size:auto 1440px}#voices{contain-intrinsic-size:aut
 @media (max-width:760px){.pt-nm-t{font-size:19px}.pt-history-marks{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pt-history-marks .pt-nm{font-size:15px}}
 
 /* ===== phone pass (Sean 2026-11-21) ===== */
-/* the visitor's dates first, the US dates as a plain aside ("Feb 23-24 PT" beside Manila read as Manila's dates) */
+/* the visitor's dates first, the US dates as a plain aside ("Mar 10-11 PT" beside Manila read as Manila's dates) */
 .cb-us{white-space:nowrap;color:var(--cb-ink2);font-weight:500}
 /* the schedule calendar on the main page fills the phone ("not full width": it sat flush left with 32px open on the right) */
 @media (max-width:760px){
@@ -3377,6 +3380,19 @@ html.ccx-lb-on,html.ccx-lb-on body{overflow:hidden}
 .cb-live{background:#F2392B!important;box-shadow:0 0 0 2px rgba(255,255,255,.92),0 0 9px rgba(242,57,43,.55)}
 .cb-live::after{background:#F2392B!important}
 .closing-live-pill .closing-status-light{background:#F2392B!important;box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(242,57,43,.22),0 0 8px rgba(242,57,43,.5)!important}
+/* sessions without pictures (CB 12.11 feedback: "Remove images associated with each session"): the title takes the row */
+figure.cbc .cbc-list .cbc-ev.cbc-nopic{grid-template-columns:minmax(0,1fr)!important;min-height:0;padding:10px 12px!important}
+figure.cbc .cbc-list .cbc-chips li{padding:6px 10px!important}
+/* CB 12.11: Tara Quarrie beside Adam as the second keynote; the "More keynotes" card as one tile, an empty speaker where
+   the others have their photo (same size), so the rows stay full (four across on a computer, two on a phone) */
+.sp-cards .cb-more-key.cb-mk1{grid-column:span 1!important}
+.sp-cards .cb-more-key.cb-mk1 .sp-topic.cb-mk{display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:14px;padding:0 18px 18px!important;height:100%}
+.sp-cards .cb-mk1 .sp-topic>span.cb-mk-who{display:grid;place-items:center;margin:0 -18px;aspect-ratio:223/186;border-bottom:1px dashed rgba(199,235,162,.45);background:rgba(255,255,255,.04);border-radius:6px 6px 0 0}
+.cb-mk1 .cb-mk-who svg{width:52%;height:auto}
+.sp-cards .cb-more-key.cb-mk1 .sp-topic>span.cb-mk-h{font-size:clamp(1rem,1.3vw,1.2rem);line-height:1.2;max-width:none}
+.cb-mk1 .cb-mk-link{margin-top:auto;font-size:14px}
+@media (max-width:760px){.sp-cards .cb-more-key.cb-mk1 .sp-topic.cb-mk{padding:0 12px 12px!important;gap:10px}.sp-cards .cb-mk1 .sp-topic>span.cb-mk-who{margin:0 -12px}
+ .sp-cards .cb-more-key.cb-mk1 .sp-topic>span.cb-mk-h{font-size:15px}.cb-mk1 .cb-mk-link{font-size:13px}}
 
 /* The day plates' motion (art/make_days.py draws them; site-cb.js adds .cb-motion to <html> and .is-in to a plate the
    first time it is on screen, and starts its SMIL). Without .cb-motion, or with reduced motion, every plate is simply
