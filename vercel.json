@@ -64,6 +64,26 @@
       "source": "/community-boost/nms-2027/partners/index.html",
       "destination": "/community-boost/nms-2027/",
       "permanent": false
+    },
+    {
+      "source": "/community-boost/nms-2027/partners/street.html",
+      "destination": "/community-boost/nms-2027/",
+      "permanent": false
+    },
+    {
+      "source": "/community-boost/nms-2027/join",
+      "destination": "/community-boost/nms-2027/",
+      "permanent": false
+    },
+    {
+      "source": "/community-boost/nms-2027/join/",
+      "destination": "/community-boost/nms-2027/",
+      "permanent": false
+    },
+    {
+      "source": "/community-boost/nms-2027/join/index.html",
+      "destination": "/community-boost/nms-2027/",
+      "permanent": false
     }
   ],
   "rewrites": [

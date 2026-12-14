@@ -126,6 +126,26 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
   });
 })();
 
+/* the nav pill lights the link for the part of the page you are reading: Speakers over the two speaker sections, The two days
+   over Day 1 and Day 2, Schedule over the schedule; nothing over the rest (cb-brand.css, "the page links in a soft pill") */
+(function(){
+  var nav=document.querySelector('.event-nav .nav-links');if(!nav)return;
+  var groups=[['#speakers',['speakers','past-summit-speakers']],['#days',['days','build']],['schedule/',['schedule']]].map(function(g){
+    return {a:nav.querySelector('a[href="'+g[0]+'"]'),els:g[1].map(function(id){return document.getElementById(id)}).filter(Boolean)}
+  }).filter(function(g){return g.a&&g.els.length});
+  if(!groups.length)return;
+  var lit=null,queued=false;
+  function paint(){queued=false;var line=innerHeight*0.35,hit=null;
+    groups.forEach(function(g){g.els.forEach(function(el){if(el.hidden)return;var r=el.getBoundingClientRect();
+      if(r.height&&r.top<=line&&r.bottom>line)hit=g})});
+    if(hit===lit)return;
+    if(lit){lit.a.classList.remove('is-here');lit.a.removeAttribute('aria-current')}
+    lit=hit;
+    if(lit){lit.a.classList.add('is-here');if(lit.a.getAttribute('href').charAt(0)==='#')lit.a.setAttribute('aria-current','location')}}
+  function ask(){if(!queued){queued=true;requestAnimationFrame(paint)}}
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);paint();
+})();
+
 ;(function () {
   if (!window.CSS || !CSS.supports('content-visibility', 'auto')) return;
   var root = document.documentElement, t, first = true;
