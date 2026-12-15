@@ -3591,6 +3591,10 @@ body header.nav-shell.event-nav,body header.nav-shell.event-nav.is-scrolled{box-
 html.cb-at-end .cb-mbar.is-shown{opacity:0;pointer-events:none}
 @media (forced-colors:active){.cb-end-brand img{filter:none}.cb-end-plate{border-top:1px solid CanvasText}}
 
+/* Tara's company logo (2026-12-15): two lines, so the name reads at card size */
+.sp-logo.brand-qdg img{height:30px;max-width:95%}
+@media (max-width:760px){.sp-logo.brand-qdg img{height:24px}}
+
 /* The day plates' motion (art/make_days.py draws them; site-cb.js adds .cb-motion to <html> and .is-in to a plate the
    first time it is on screen, and starts its SMIL). Without .cb-motion, or with reduced motion, every plate is simply
    its finished drawing. One build per plate that acts out the day, then a quiet loop that pauses off screen.
