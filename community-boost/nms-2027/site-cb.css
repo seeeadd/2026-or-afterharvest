@@ -1315,10 +1315,9 @@ section.wa .wa-ia .wa-behind{display:none}
  .cb-hero-b .hb-main .hb-pano-balanced .hb-side.r li.cb-cohost>img{z-index:4;
   -webkit-mask-image:radial-gradient(ellipse 30% 62% at 0% 0%,transparent 45%,#000 85%);mask-image:radial-gradient(ellipse 30% 62% at 0% 0%,transparent 45%,#000 85%)}
 }
-/* the narrowest phones: Ashley a step to the right so she never reaches Cameron's face */
-@container hero-stage (max-width: 330px){
- .cb-hero-b .hb-main .hb-pano-balanced .hb-side.r li.cb-cohost>img{transform:translateX(9px)}
-}
+/* RETIRED 2026-12-15 (Winnow round 7, fix 2): left over from the six-person line-up; it pushed Ashley's face 9px off her
+   slot on the narrowest phones. Cameron's head layer now keeps her off his face. Kept here for the record:
+   @container hero-stage (max-width: 330px){ .cb-hero-b .hb-main .hb-pano-balanced .hb-side.r li.cb-cohost>img{transform:translateX(9px)} } */
 /* phones: Ashley a little smaller (Sean 2026-11-21) */
 @container hero-stage (max-width: 740px){
  .cb-hero-b .hb-main .hb-pano-balanced .hb-side li.is-host.cb-cohost{--ih:calc(var(--ph) + 6px)!important}
@@ -3667,6 +3666,12 @@ html.cb-at-end .cb-mbar.is-shown{opacity:0;pointer-events:none}
 /* the row of seven on the smallest phones (hero under 343px, iPhone SE and older Androids): photos shrink with the
    screen, so faces keep the same gaps they have at 375 */
 @container hero-stage (max-width: 342px){.cb-hero-b .hb-main .hb-pano-balanced .hb-side{--ph:33.8cqi}}
+/* Winnow round 7, fix 1: the head copy kept the photo's drop shadow, which the head mask cut into a grey ring; same colour,
+   no second shadow */
+.cb-hero-b .hb-main .hb-pano-balanced .hb-side li>img.hb-face.hb-face.hb-face.hb-face{filter:saturate(.95)!important}
+/* laptops 1221-1279 (the panorama's narrowest band beside the sign-up card): photos scale with the slots, so faces keep
+   the same gaps they have at 1280 */
+@media (min-width:1001px){@container hero-stage (min-width: 741px) and (max-width: 799px){.cb-hero-b .hb-main .hb-pano-balanced .hb-side{--ph:min(126px,15.75cqi)}}}
 
 /* The day plates' motion (art/make_days.py draws them; site-cb.js adds .cb-motion to <html> and .is-in to a plate the
    first time it is on screen, and starts its SMIL). Without .cb-motion, or with reduced motion, every plate is simply
