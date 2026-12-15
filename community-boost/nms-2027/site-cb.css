@@ -3634,8 +3634,7 @@ html.cb-at-end .cb-mbar.is-shown{opacity:0;pointer-events:none}
 /* Sean 2026-12-15: "make sure Tara doesn't cover Chloe", then "dont cover cameron". Tara stands behind both: Chloe (5) and
    Cameron (6) in front of her (4), and she is nudged right just enough that Chloe's curls stay off her face while
    Cameron's shoulder stays off it too (5% on wide screens, 8% in the phone row). Tags stay above every photo. */
-.cb-hero-b .hb-main .hb-pano-balanced .hb-side li.cb-keynote-l>img{z-index:4;translate:5% 0}
-@container hero-stage (max-width: 740px){.cb-hero-b .hb-main .hb-pano-balanced .hb-side li.cb-keynote-l>img{translate:8% 0}}
+.cb-hero-b .hb-main .hb-pano-balanced .hb-side li.cb-keynote-l>img{z-index:4}
 .cb-hero-b .hb-main .hb-pano-balanced .hb-side.l.hb-side-four li.is-host>img{z-index:6!important}
 .cb-hero-b .hb-main .hb-pano-balanced .hb-side.l.hb-side-four li:nth-child(2)>img{position:relative;z-index:5}
 .cb-hero-b .hb-main .hb-pano-balanced .hb-side li .hb-chest{z-index:8!important}
@@ -3651,6 +3650,23 @@ html.cb-at-end .cb-mbar.is-shown{opacity:0;pointer-events:none}
 /* Tara's tag: her company's full lockup, like the icon plus wordmark on every other tag */
 .cb-hero-b .hb-main .hb-pano-balanced .hb-side li.cb-keynote-l .hb-org{height:auto}
 .cb-hero-b .hb-main .hb-pano-balanced .hb-side li.cb-keynote-l .hb-org img{width:100%!important;max-width:48px!important;height:auto!important;max-height:none!important}
+
+/* Faces on top (Sean 2026-12-15: "don't let anyone be left behind ... You can personalize the cutout: which cutout
+   part should be on top or behind. Go very specific"). Each person's second photo copy (.hb-face, added by
+   cb_hero_1215.py) shows only their head (ear to ear, hair to chin, no neck or shoulders) with a short soft edge, so
+   every shoulder sits behind every face. Where two heads meet, --fz decides, in the same order as the bodies: Chloe over
+   Jazzmin and Tara, Cameron over Tara, Adam over Ashley and Dani. Body and head move together: --tx centres each face in
+   its slot so the gaps between faces are even; Tara is 6% bigger and 3% lower (--ts, --ty) with her bottom trimmed
+   (--tclip) so she still stands on the road. Tags (z 10) stay above every photo. */
+.cb-hero-b .hb-main .hb-pano-balanced .hb-side li>img{translate:var(--tx,0%) var(--ty,0%);scale:var(--ts,1);transform-origin:50% 0}
+.cb-hero-b .hb-main .hb-pano-balanced .hb-side li.cb-keynote-l>img:not(.hb-face){clip-path:inset(0 0 var(--tclip,0%) 0)}
+.cb-hero-b .hb-main .hb-pano-balanced .hb-side li .hb-chest.hb-chest{z-index:10!important}
+.cb-hero-b .hb-main .hb-pano-balanced .hb-side li>img.hb-face.hb-face.hb-face.hb-face{position:absolute;top:0;left:50%;translate:calc(var(--tx,0%) - 50%) var(--ty,0%);margin:0;z-index:var(--fz,7)!important;pointer-events:none;clip-path:none!important;
+ -webkit-mask-image:radial-gradient(ellipse var(--frx) var(--fry) at var(--fx) var(--fy),#000 85%,transparent 100%)!important;
+ mask-image:radial-gradient(ellipse var(--frx) var(--fry) at var(--fx) var(--fy),#000 85%,transparent 100%)!important}
+/* the row of seven on the smallest phones (hero under 343px, iPhone SE and older Androids): photos shrink with the
+   screen, so faces keep the same gaps they have at 375 */
+@container hero-stage (max-width: 342px){.cb-hero-b .hb-main .hb-pano-balanced .hb-side{--ph:33.8cqi}}
 
 /* The day plates' motion (art/make_days.py draws them; site-cb.js adds .cb-motion to <html> and .is-in to a plate the
    first time it is on screen, and starts its SMIL). Without .cb-motion, or with reduced motion, every plate is simply
