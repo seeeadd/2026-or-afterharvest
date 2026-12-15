@@ -3612,6 +3612,8 @@ body header.nav-shell.event-nav,body header.nav-shell.event-nav.is-scrolled{box-
  html.cb-at-end .hb-form{opacity:0;transform:translateY(16px);pointer-events:none;visibility:hidden;transition:opacity .4s ease,transform .4s ease,visibility 0s .4s}
 }
 html.cb-at-end .cb-mbar.is-shown{opacity:0;pointer-events:none}
+/* on phones the bar slides down out of the way as the sunrise starts, so it never sits over the sign-off button (Winnow round 5) */
+@media (max-width:760px){html.cb-at-end .cb-mbar.is-shown{transform:translateY(calc(100% + 12px))}}
 @media (forced-colors:active){.cb-end-brand img{filter:none}.cb-end-plate{border-top:1px solid CanvasText}}
 
 /* Tara's company logo (2026-12-15): two lines, so the name reads at card size */

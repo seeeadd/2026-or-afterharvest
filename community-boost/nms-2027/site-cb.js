@@ -151,9 +151,18 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
   // bottom of a phone step aside, since the sign-off carries its own button; scrolling back up brings them back
   var plate = document.querySelector('.cb-end-plate');
   if (!plate || !('IntersectionObserver' in window)) return;
-  new IntersectionObserver(function (es) {
-    document.documentElement.classList.toggle('cb-at-end', es[es.length - 1].isIntersecting);
-  }, { rootMargin: '0px 0px -20% 0px' }).observe(plate);
+  // phones: the bottom bar leaves before the sign-off reaches it (it would otherwise sit over the sign-off's button);
+  // larger screens: the card steps aside once the sign-off is a fifth of the way up the screen
+  var phone = window.matchMedia ? matchMedia('(max-width:760px)') : null, io;
+  function watch() {
+    if (io) io.disconnect();
+    io = new IntersectionObserver(function (es) {
+      document.documentElement.classList.toggle('cb-at-end', es[es.length - 1].isIntersecting);
+    }, { rootMargin: phone && phone.matches ? '0px 0px 120px 0px' : '0px 0px -20% 0px' });
+    io.observe(plate);
+  }
+  watch();
+  if (phone) { if (phone.addEventListener) phone.addEventListener('change', watch); else if (phone.addListener) phone.addListener(watch); }
 })();
 ;(function () {
   // the sunrise at the end (Sean 2026-12-15: "smooth, premium, personalized animation for the closing mountains"): as the
@@ -178,7 +187,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
   function tick(t) {
     var dt = last ? Math.min(t - last, 64) : 16.7; last = t;
     var d = target - cur;
-    cur = Math.abs(d) < 0.002 ? target : cur + d * (1 - Math.pow(0.86, dt / 16.7));
+    cur = Math.abs(d) < 0.002 ? target : cur + d * (1 - Math.pow(0.93, dt / 16.7));
     put(cur);
     raf = cur !== target ? requestAnimationFrame(tick) : 0;
     if (!raf) last = 0;
