@@ -3658,7 +3658,7 @@ html.cb-at-end .cb-mbar.is-shown{opacity:0;pointer-events:none}
    its slot so the gaps between faces are even; Tara is 6% bigger and 3% lower (--ts, --ty) with her bottom trimmed
    (--tclip) so she still stands on the road. Tags (z 10) stay above every photo. */
 .cb-hero-b .hb-main .hb-pano-balanced .hb-side li>img{translate:var(--tx,0%) var(--ty,0%);scale:var(--ts,1);transform-origin:50% 0}
-.cb-hero-b .hb-main .hb-pano-balanced .hb-side li.cb-keynote-l>img:not(.hb-face){clip-path:inset(0 0 var(--tclip,0%) 0)}
+.cb-hero-b .hb-main .hb-pano-balanced .hb-side li.cb-keynote-l>img:not(.hb-face){clip-path:inset(-40px -40px var(--tclip,0%) -40px)}
 .cb-hero-b .hb-main .hb-pano-balanced .hb-side li .hb-chest.hb-chest{z-index:12!important}
 .cb-hero-b .hb-main .hb-pano-balanced .hb-side li>img.hb-face.hb-face.hb-face.hb-face{position:absolute;top:0;left:50%;translate:calc(var(--tx,0%) - 50%) var(--ty,0%);margin:0;z-index:var(--fz,7)!important;pointer-events:none;clip-path:none!important;
  -webkit-mask-image:radial-gradient(ellipse var(--frx) var(--fry) at var(--fx) var(--fy),#000 85%,transparent 100%)!important;
@@ -3678,9 +3678,9 @@ html.cb-at-end .cb-mbar.is-shown{opacity:0;pointer-events:none}
 /* Sean 2026-12-15 "make the right side ppl a bit bigger same scale as the left": Ashley, Adam and Dani grow from their
    face centre (--ts, --ty) so their faces match the left group (about 50-52px at 1440, the left runs 49-60), with the
    bottom trimmed (--tclip) so they still stand on the road and --tx scaled with them so the face gaps stay even.
-   Panorama and the row of seven get their own sizes (Winnow round 7 measured both); Dani's arm keeps clear of the
-   sign-up card */
-.cb-hero-b .hb-main .hb-pano-balanced .hb-side.r li>img:not(.hb-face){clip-path:inset(0 0 var(--tclip,0%) 0)}
+   Panorama and the row of seven get their own sizes (Winnow round 7 measured both). The trim's negative top and side
+   insets keep the drop shadow whole (Winnow round 8, fix 1). Dani's clearance from the card is set by the block below */
+.cb-hero-b .hb-main .hb-pano-balanced .hb-side.r li>img:not(.hb-face){clip-path:inset(-40px -40px var(--tclip,0%) -40px)}
 @container hero-stage (min-width: 741px){
  .cb-hero-b .hb-main .hb-pano-balanced .hb-side.r li:nth-child(1){--ts:1.33!important;--ty:-10.2%!important;--tclip:17.1%!important;--tx:4.5%!important}
  .cb-hero-b .hb-main .hb-pano-balanced .hb-side.r li:nth-child(2){--ts:1.28!important;--ty:-8.4%!important;--tclip:15.3%!important;--tx:8%!important}
@@ -3689,6 +3689,20 @@ html.cb-at-end .cb-mbar.is-shown{opacity:0;pointer-events:none}
  .cb-hero-b .hb-main .hb-pano-balanced .hb-side.r li:nth-child(1){--ts:1.18!important;--ty:-5.6%!important;--tclip:10.5%!important;--tx:4%!important}
  .cb-hero-b .hb-main .hb-pano-balanced .hb-side.r li:nth-child(2){--ts:1.24!important;--ty:-7.2%!important;--tclip:13.5%!important;--tx:7.7%!important}
  .cb-hero-b .hb-main .hb-pano-balanced .hb-side.r li:nth-child(3){--ts:1.22!important;--ty:-5.6%!important;--tclip:13.4%!important;--tx:3.4%!important}}
+/* Winnow round 8 (measured from the cut-outs' own edges, not boxes): at 1.24 Dani's arm ran under the sign-up card
+   (-5px at 1282, -1px at 1222). From 1001px wide, the panorama's right group moves 10px left and Dani grows less (1.16),
+   so her arm clears the card by 9-16px and Ashley's hair clears the tagline rule by 10-12px, mirroring Jazzmin and
+   Cameron on the left; her face stays near Jazzmin's (47.5 vs 48) */
+@media (min-width:1001px){@container hero-stage (min-width: 741px){
+ .cb-hero-b .hb-main .hb-pano-balanced .hb-side.r{translate:-10px 0}
+ .cb-hero-b .hb-main .hb-pano-balanced .hb-side.r li:nth-child(3){--ts:1.16!important;--ty:-4%!important;--tclip:10.3%!important;--tx:3.2%!important}}}
+/* Winnow round 8, the row of seven on laptops (1001-1220 wide, beside the card): the photos were a fixed 126px, so the
+   row ran under the card at 1001. They now scale with the stage and the row sits 5px left (left, not translate: the
+   lists are display:contents here, and a translate per li would break heads over bodies). Dani to the card 9-23px,
+   Jazzmin to the screen edge 9-28px; faces are 40px at 1001 and back to 48 from about 1106 */
+@media (min-width:1001px){@container hero-stage (max-width: 740px){
+ .cb-hero-b .hb-main .hb-pano-balanced .hb-side li{left:-5px}
+ .cb-hero-b .hb-main .hb-pano-balanced .hb-side{--ph:min(126px,21.5cqi)}}}
 
 /* The day plates' motion (art/make_days.py draws them; site-cb.js adds .cb-motion to <html> and .is-in to a plate the
    first time it is on screen, and starts its SMIL). Without .cb-motion, or with reduced motion, every plate is simply
