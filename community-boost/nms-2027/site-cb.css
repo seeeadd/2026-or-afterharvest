@@ -3620,6 +3620,21 @@ html.cb-at-end .cb-mbar.is-shown{opacity:0;pointer-events:none}
 .sp-logo.brand-qdg img{height:30px;max-width:95%}
 @media (max-width:760px){.sp-logo.brand-qdg img{height:24px}}
 
+/* Tara in the hero line-up (2026-12-15, Winnow round 6): 4 | 3 on wide screens with the same step on both sides,
+   one row of seven below; tilts for four tags on the left; Tara stands in front of Chloe and Cameron, under the tags */
+@container hero-stage (min-width: 741px){
+ .cb-hero-b .hb-main .hb-pano-balanced{grid-template-columns:27% minmax(0,1fr) 20%}
+ .cb-hero-b .hb-main .hb-pano-balanced .hb-chest{width:clamp(52px,6.4cqi,72px)!important}
+ .cb-hero-b .hb-main .hb-pano-balanced .hb-side.l.hb-side-four{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@container hero-stage (max-width: 740px){
+ .cb-hero-b .hb-main .hb-pano-balanced{grid-template-columns:repeat(14,minmax(0,1fr))}
+ .cb-hero-b .hb-main .hb-pano-balanced .hb-chest{width:calc(100% - 3px)!important;min-width:0!important}
+}
+.cb-hero-b .hb-main .hb-pano-balanced .hb-side li.cb-keynote-l>img{z-index:4}
+.hb-main .hb-side.l.hb-side-four li:nth-child(3) .hb-chest{--ry:0deg;--r:0deg}
+.hb-main .hb-side.l.hb-side-four li:nth-child(4) .hb-chest{--ry:9deg;--r:-1deg}
+
 /* The day plates' motion (art/make_days.py draws them; site-cb.js adds .cb-motion to <html> and .is-in to a plate the
    first time it is on screen, and starts its SMIL). Without .cb-motion, or with reduced motion, every plate is simply
    its finished drawing. One build per plate that acts out the day, then a quiet loop that pauses off screen.
