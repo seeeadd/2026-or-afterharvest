@@ -5,10 +5,10 @@
 /* the page links in a soft pill, this page lit, as on the summit page (cb-brand.css, "the page links in a soft pill";
    Sean 2026-12-14: "go with the pill, three links", "not too round") */
 @media (min-width:1181px){
- header .links{display:flex;gap:2px;padding:4px;border-radius:8px;background:#EEF8E5;box-shadow:inset 0 0 0 1px rgba(7,20,7,.07)}
+ header .links{display:flex;gap:2px;padding:4px;border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(228,244,216,.42));border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(0,122,31,.06),0 0 0 1px rgba(7,20,7,.05),0 1px 3px -1px rgba(7,20,7,.06);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6)}
  header .links a{padding:7px 14px;border-radius:5px;color:#152b17;font-weight:500;text-decoration:none}
- header .links a:hover{background:rgba(255,255,255,.72);color:#007A1F}
- header .links a[aria-current]{background:#fff;color:#007A1F;box-shadow:0 1px 2px rgba(7,20,7,.12),0 0 0 1px rgba(7,20,7,.06)}
+ header .links a:hover{background:rgba(255,255,255,.5);color:#007A1F}
+ header .links a[aria-current]{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,255,255,.72));color:#007A1F;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.7),0 0 0 1px rgba(7,20,7,.05),0 1px 2px rgba(7,20,7,.07)}
  header .links a:focus-visible{outline:2px solid #009B27;outline-offset:1px}
 }
 /* phones and tablets: the page links behind a menu, so a visitor on the schedule or the sponsors page can always get home and to
