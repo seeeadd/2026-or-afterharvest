@@ -147,6 +147,16 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
 })();
 
 ;(function () {
+  // the page's ending (cb_ending.py): as the green sign-off arrives, the floating sign-up card (desktop) and the bar at the
+  // bottom of a phone step aside, since the sign-off carries its own button; scrolling back up brings them back
+  var plate = document.querySelector('.cb-end-plate');
+  if (!plate || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (es) {
+    document.documentElement.classList.toggle('cb-at-end', es[es.length - 1].isIntersecting);
+  }, { rootMargin: '0px 0px -20% 0px' }).observe(plate);
+})();
+
+;(function () {
   if (!window.CSS || !CSS.supports('content-visibility', 'auto')) return;
   var root = document.documentElement, t, first = true;
   function prime() {
