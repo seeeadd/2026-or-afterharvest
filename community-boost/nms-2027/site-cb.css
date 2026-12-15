@@ -1340,8 +1340,9 @@ section.wa .wa-ia .wa-behind{display:none}
 .m-nav>summary::-webkit-details-marker{display:none}
 .m-nav>summary:focus-visible{outline:2px solid #009B27;outline-offset:2px}
 .m-nav[open]>summary{background:#E1EADD}
-.m-nav-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:60;display:grid;min-width:230px;padding:6px;border-radius:12px;background:#fff;
- box-shadow:0 0 0 1px rgba(7,20,7,.1),0 18px 40px -14px rgba(7,20,7,.35)}
+.m-nav-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:60;display:grid;min-width:230px;padding:6px;border-radius:12px;
+ background:rgba(250,253,248,.9);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);border:1px solid rgba(255,255,255,.85);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(7,20,7,.08),0 10px 24px -14px rgba(7,20,7,.22)} /* glass like the bar (Winnow 12.15 round 2) */
 .m-nav-panel a{display:flex;align-items:center;min-height:46px;padding:0 14px;border-radius:8px;font:600 16px/1.2 Geist,system-ui,sans-serif;color:#0D1A0E;text-decoration:none}
 .m-nav-panel a:hover,.m-nav-panel a:focus-visible{background:#F1F8EB}
 @media (max-width:1180px){.m-nav{display:block}}
@@ -3401,7 +3402,7 @@ figure.cbc .cbc-list .cbc-chips li{padding:6px 10px!important}
  body .event-nav .nav-links,body .event-nav.is-scrolled .nav-links{margin-left:auto;margin-right:auto;gap:2px;padding:4px;border-radius:8px;
   background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(228,244,216,.42));border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(0,122,31,.06),0 0 0 1px rgba(7,20,7,.05),0 1px 3px -1px rgba(7,20,7,.06);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6)}
  body .event-nav .nav-links a,body .event-nav.is-scrolled .nav-links a{padding:7px 14px;border-radius:5px;color:#152b17;font-weight:500;text-decoration:none}
- body .event-nav .nav-links a:hover{background:rgba(255,255,255,.5);color:#007A1F}
+ body .event-nav .nav-links a:hover{background:rgba(255,255,255,.32);color:#152b17}
  body .event-nav .nav-links a.is-here{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,255,255,.72));color:#007A1F;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.7),0 0 0 1px rgba(7,20,7,.05),0 1px 2px rgba(7,20,7,.07)}
  body .event-nav .nav-links a:focus-visible{outline:2px solid #009B27;outline-offset:1px}
 }
@@ -3409,20 +3410,20 @@ figure.cbc .cbc-list .cbc-chips li{padding:6px 10px!important}
  body .event-nav .nav-links a{transition:background-color .2s,color .2s,box-shadow .2s}
 }
 
-/* the date and the countdown read bigger now the links take less room (Sean 2026-12-14: "you can make date + timer bigger") */
+/* the date and the countdown read bigger now the links take less room (Sean 2026-12-14: "you can make date + timer bigger"); 2026-12-15 a step back down on desktop and tablets: "make thse 2 a bit smaller"; phones unchanged) */
 @media (min-width:1101px){
- body .event-nav .nav-event-schedule,body .event-nav.is-scrolled .nav-event-schedule{width:auto;grid-template-columns:auto auto;gap:16px}
+ body .event-nav .nav-event-schedule,body .event-nav.is-scrolled .nav-event-schedule{width:auto;grid-template-columns:auto auto;gap:14px}
  body .event-nav .nav-countdown,body .event-nav.is-scrolled .nav-countdown{width:auto}
  body .event-nav .cb-navdate,body .event-nav .cb-navdate b{overflow:visible}
  body .event-nav .nav-event-schedule .signup-hours-pacific{gap:12px}
- body .event-nav .nav-event-clock .cb-days3{zoom:1.22}
- body .event-nav .cb-navdate b{font-size:17px;letter-spacing:-.01em;max-width:none}
- body .event-nav .cb-navdate small{font-size:13px;max-width:none}
+ body .event-nav .nav-event-clock .cb-days3{zoom:1.1}
+ body .event-nav .cb-navdate b{font-size:15.5px;letter-spacing:-.01em;max-width:none}
+ body .event-nav .cb-navdate small{font-size:12px;max-width:none}
  body .event-nav .cb-navdate{gap:2px}
- body .event-nav .nav-countdown .cd-soon{font-size:11.5px}
+ body .event-nav .nav-countdown .cd-soon{font-size:11px}
  body .event-nav .nav-countdown .countdown-digits{gap:4px}
- body .event-nav .nav-countdown .countdown-unit b,body .event-nav.is-scrolled .nav-countdown .countdown-unit b{font-size:19px;min-width:34px;padding:3px 4px 2px;line-height:1.15}
- body .event-nav .nav-countdown .countdown-unit small{font-size:9px}
+ body .event-nav .nav-countdown .countdown-unit b,body .event-nav.is-scrolled .nav-countdown .countdown-unit b{font-size:17px;min-width:31px;padding:3px 4px 2px;line-height:1.15}
+ body .event-nav .nav-countdown .countdown-unit small{font-size:8.5px}
 }
 /* between 1101 and 1219 the date and countdown sit on a second row under the logo: start them at the left edge */
 @media (min-width:1101px) and (max-width:1219px){
@@ -3435,12 +3436,12 @@ figure.cbc .cbc-list .cbc-chips li{padding:6px 10px!important}
  body .event-nav .nav-event-schedule,body .event-nav.is-scrolled .nav-event-schedule{grid-template-columns:auto auto;justify-content:space-between}
  body .event-nav .nav-countdown,body .event-nav.is-scrolled .nav-countdown{width:auto}
  body .event-nav .cb-navdate,body .event-nav .cb-navdate b,body .event-nav .cb-navdate small,body .event-nav .signup-hours-date{overflow:visible;text-overflow:clip;max-width:none}
- body .event-nav .cb-navdate b{font-size:17px;letter-spacing:-.01em}
- body .event-nav .cb-navdate small{font-size:13px}
- body .event-nav .nav-event-schedule .cb-days3{zoom:1.15}
+ body .event-nav .cb-navdate b{font-size:16px;letter-spacing:-.01em}
+ body .event-nav .cb-navdate small{font-size:12.5px}
+ body .event-nav .nav-event-schedule .cb-days3{zoom:1.08}
  body .event-nav .nav-countdown .countdown-digits{gap:4px}
- body .event-nav .nav-countdown .countdown-unit b,body .event-nav.is-scrolled .nav-countdown .countdown-unit b{font-size:17px;min-width:30px;padding:3px 3px 2px;line-height:1.15}
- body .event-nav .nav-countdown .countdown-unit:first-child b{min-width:34px}
+ body .event-nav .nav-countdown .countdown-unit b,body .event-nav.is-scrolled .nav-countdown .countdown-unit b{font-size:16px;min-width:28px;padding:3px 3px 2px;line-height:1.15}
+ body .event-nav .nav-countdown .countdown-unit:first-child b{min-width:32px}
  body .event-nav .nav-countdown .countdown-unit small{font-size:8.5px}
 }
 @media (max-width:760px){
@@ -3480,13 +3481,44 @@ section#build.d2 .cq-in{margin-top:0;box-shadow:inset 0 0 0 1px rgba(199,235,162
    clip-path instead of the mask brings the unblurred text back. */
 body header.nav-shell.event-nav,body header.nav-shell.event-nav.is-scrolled{background-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;--gr:0px}
 body header.nav-shell.event-nav::before{content:"";position:absolute;left:0;right:0;top:0;height:200%;z-index:-1;pointer-events:none;border-radius:inherit;
- background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);
+ background:linear-gradient(180deg,rgba(250,253,248,.9),rgba(238,246,233,.8));box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+ -webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);
  -webkit-mask-image:linear-gradient(#000 calc(100% - var(--gr)),transparent 0),linear-gradient(90deg,transparent var(--gr),#000 0,#000 calc(100% - var(--gr)),transparent 0),radial-gradient(circle var(--gr) at var(--gr) calc(100% - var(--gr)),#000 98%,transparent),radial-gradient(circle var(--gr) at calc(100% - var(--gr)) calc(100% - var(--gr)),#000 98%,transparent);
  mask-image:linear-gradient(#000 calc(100% - var(--gr)),transparent 0),linear-gradient(90deg,transparent var(--gr),#000 0,#000 calc(100% - var(--gr)),transparent 0),radial-gradient(circle var(--gr) at var(--gr) calc(100% - var(--gr)),#000 98%,transparent),radial-gradient(circle var(--gr) at calc(100% - var(--gr)) calc(100% - var(--gr)),#000 98%,transparent);
  -webkit-mask-size:100% 50%;mask-size:100% 50%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0}
 @media (min-width:761px){ body header.nav-shell.event-nav.is-scrolled{--gr:4px} }
 /* less shadow on the glass (Sean 2026-12-15: "less shadow on the glassmorphism sections"): the bar keeps a hairline and a faint lift; the pill and its lit link lost their green drop shadows */
 body header.nav-shell.event-nav,body header.nav-shell.event-nav.is-scrolled{box-shadow:0 1px 0 rgba(29,48,31,.06),0 4px 12px -10px rgba(21,35,22,.12)}
+/* the glass on every browser and device (Sean 2026-12-15: "make sure its optimized to all kinds of devices + browsers"):
+   a browser with no backdrop blur gets a near-solid bar, so page text never reads through the date; people who ask their
+   system for less transparency get solid; Windows high contrast gets system colours; touch screens drop the sticky hover */
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+ body header.nav-shell.event-nav::before{background:rgba(255,255,255,.95)}
+ body .event-nav .nav-links,body .event-nav.is-scrolled .nav-links{background:#F4FAEF}
+ .m-nav-panel{background:#fff}
+}
+@media (prefers-reduced-transparency:reduce){
+ body header.nav-shell.event-nav::before{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+ body .event-nav .nav-links,body .event-nav.is-scrolled .nav-links{background:#F4FAEF;-webkit-backdrop-filter:none;backdrop-filter:none}
+ .m-nav-panel{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media (forced-colors:active){
+ body header.nav-shell.event-nav::before{background:Canvas;-webkit-backdrop-filter:none;backdrop-filter:none}
+ body header.nav-shell.event-nav{border-bottom:1px solid CanvasText}
+ body .event-nav .nav-links a.is-here{outline:2px solid Highlight;outline-offset:-2px}
+}
+@media (hover:none){ body .event-nav .nav-links a:not(.is-here):hover{background:transparent;color:#152b17} }
+/* phones on their side: one row, the round mark without its words, so the bar takes about a sixth of the screen
+   instead of nearly a third (2 rows were 100px of a 340-360px tall screen) */
+@media (orientation:landscape) and (max-height:500px) and (min-width:600px) and (max-width:1100px){
+ body .event-nav .nav{grid-template-columns:auto minmax(0,1fr) auto 48px!important;grid-template-rows:auto;align-items:center}
+ body .event-nav .nav .brand{grid-area:1/1}
+ body .event-nav .nav .nms-word{display:none}
+ body .event-nav .nav .brand>.summit-wordmark{width:auto;max-width:none}
+ body .event-nav .nav .nav-event-clock{grid-area:1/2;justify-self:center;border-top:0;padding-top:0}
+ body .event-nav .nav .button-small{grid-area:1/3}
+ body .event-nav .nav .m-nav,body .event-nav .nav .menu-toggle{grid-area:1/4}
+}
 
 /* The day plates' motion (art/make_days.py draws them; site-cb.js adds .cb-motion to <html> and .is-in to a plate the
    first time it is on screen, and starts its SMIL). Without .cb-motion, or with reduced motion, every plate is simply

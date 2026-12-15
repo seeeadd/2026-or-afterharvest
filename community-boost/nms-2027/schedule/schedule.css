@@ -11,6 +11,11 @@
  header .links a[aria-current]{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,255,255,.72));color:#007A1F;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.7),0 0 0 1px rgba(7,20,7,.05),0 1px 2px rgba(7,20,7,.07)}
  header .links a:focus-visible{outline:2px solid #009B27;outline-offset:1px}
 }
+/* the pill on every browser (Sean 2026-12-15: "make sure its optimized to all kinds of devices + browsers") */
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){ header .links{background:#F4FAEF} }
+@media (prefers-reduced-transparency:reduce){ header .links{background:#F4FAEF;-webkit-backdrop-filter:none;backdrop-filter:none} }
+@media (forced-colors:active){ header .links a[aria-current]{outline:2px solid Highlight;outline-offset:-2px} }
+@media (hover:none){ header .links a:not([aria-current]):hover{background:transparent;color:#152b17} }
 /* phones and tablets: the page links behind a menu, so a visitor on the schedule or the sponsors page can always get home and to
    the other pages (Sean 2026-11-21: "I still want them to be able to go back home or have an option to see the subpages") */
 .m-nav{display:none;position:relative;flex:none}
