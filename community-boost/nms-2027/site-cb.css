@@ -3624,16 +3624,30 @@ html.cb-at-end .cb-mbar.is-shown{opacity:0;pointer-events:none}
    one row of seven below; tilts for four tags on the left; Tara stands in front of Chloe and Cameron, under the tags */
 @container hero-stage (min-width: 741px){
  .cb-hero-b .hb-main .hb-pano-balanced{grid-template-columns:27% minmax(0,1fr) 20%}
- .cb-hero-b .hb-main .hb-pano-balanced .hb-chest{width:clamp(52px,6.4cqi,72px)!important}
+ .cb-hero-b .hb-main .hb-pano-balanced .hb-chest{width:clamp(44px,6.1cqi,72px)!important}
  .cb-hero-b .hb-main .hb-pano-balanced .hb-side.l.hb-side-four{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @container hero-stage (max-width: 740px){
  .cb-hero-b .hb-main .hb-pano-balanced{grid-template-columns:repeat(14,minmax(0,1fr))}
  .cb-hero-b .hb-main .hb-pano-balanced .hb-chest{width:calc(100% - 3px)!important;min-width:0!important}
 }
-.cb-hero-b .hb-main .hb-pano-balanced .hb-side li.cb-keynote-l>img{z-index:4}
-.hb-main .hb-side.l.hb-side-four li:nth-child(3) .hb-chest{--ry:0deg;--r:0deg}
-.hb-main .hb-side.l.hb-side-four li:nth-child(4) .hb-chest{--ry:9deg;--r:-1deg}
+/* Sean 2026-12-15: "make sure Tara doesn't cover Chloe". Chloe stands in front of Tara's left side; Tara is nudged right so
+   Chloe's curls stay off her face; Tara still stands in front of Cameron's shoulder. Tags stay above every photo. */
+.cb-hero-b .hb-main .hb-pano-balanced .hb-side li.cb-keynote-l>img{z-index:4;translate:12% 0}
+.cb-hero-b .hb-main .hb-pano-balanced .hb-side.l.hb-side-four li:nth-child(2)>img{position:relative;z-index:5}
+.cb-hero-b .hb-main .hb-pano-balanced .hb-side li .hb-chest{z-index:8!important}
+/* Winnow round 6 verify: tilts only where the line-up is a panorama, so phone and tablet tags stay flat */
+@media (min-width:1001px){
+ .hb-main .hb-side.l.hb-side-four li:nth-child(3) .hb-chest{--ry:0deg;--r:0deg}
+ .hb-main .hb-side.l.hb-side-four li:nth-child(4) .hb-chest{--ry:9deg;--r:-1deg}
+}
+/* the road (z 3) covered the tags at 811-1000; the sides go above it */
+@container hero-stage (min-width: 741px){.cb-hero-b .hb-main .hb-pano-balanced .hb-side{z-index:4}}
+/* the single row on laptops 1001-1220: a little more air between tags (phones untouched) */
+@media (min-width:1001px){@container hero-stage (max-width: 740px){.cb-hero-b .hb-main .hb-pano-balanced .hb-chest{width:calc(95% - 3px)!important}}}
+/* Tara's tag: her company's full lockup, like the icon plus wordmark on every other tag */
+.cb-hero-b .hb-main .hb-pano-balanced .hb-side li.cb-keynote-l .hb-org{height:auto}
+.cb-hero-b .hb-main .hb-pano-balanced .hb-side li.cb-keynote-l .hb-org img{width:100%!important;max-width:48px!important;height:auto!important;max-height:none!important}
 
 /* The day plates' motion (art/make_days.py draws them; site-cb.js adds .cb-motion to <html> and .is-in to a plate the
    first time it is on screen, and starts its SMIL). Without .cb-motion, or with reduced motion, every plate is simply
