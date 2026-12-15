@@ -1,0 +1,4 @@
+/* Cause Command early beta: the few changes on top of the summit's You're in look (v3.css + v4.css). */
+.cf-d.h1 .cf-ev:after{content:"Unveiling"}
+.btn-app .app img{width:22px;height:22px;display:block}
+.brand img[src$=".svg"]{border-radius:0}
