@@ -3633,9 +3633,9 @@ html.cb-at-end .cb-mbar.is-shown{opacity:0;pointer-events:none}
 /* Sean 2026-12-15: "make sure Tara doesn't cover Chloe", then "dont cover cameron". Tara stands behind both: Chloe (5) and
    Cameron (6) in front of her (4), and she is nudged right just enough that Chloe's curls stay off her face while
    Cameron's shoulder stays off it too (5% on wide screens, 8% in the phone row). Tags stay above every photo. */
-.cb-hero-b .hb-main .hb-pano-balanced .hb-side li.cb-keynote-l>img{z-index:4}
+.cb-hero-b .hb-main .hb-pano-balanced .hb-side li.cb-keynote-l>img{z-index:5}
 .cb-hero-b .hb-main .hb-pano-balanced .hb-side.l.hb-side-four li.is-host>img{z-index:6!important}
-.cb-hero-b .hb-main .hb-pano-balanced .hb-side.l.hb-side-four li:nth-child(2)>img{position:relative;z-index:5}
+.cb-hero-b .hb-main .hb-pano-balanced .hb-side.l.hb-side-four li:nth-child(2)>img{position:relative;z-index:4}
 .cb-hero-b .hb-main .hb-pano-balanced .hb-side li .hb-chest{z-index:8!important}
 /* Winnow round 6 verify: tilts only where the line-up is a panorama, so phone and tablet tags stay flat */
 @media (min-width:1001px){
@@ -3659,7 +3659,7 @@ html.cb-at-end .cb-mbar.is-shown{opacity:0;pointer-events:none}
    (--tclip) so she still stands on the road. Tags (z 10) stay above every photo. */
 .cb-hero-b .hb-main .hb-pano-balanced .hb-side li>img{translate:var(--tx,0%) var(--ty,0%);scale:var(--ts,1);transform-origin:50% 0}
 .cb-hero-b .hb-main .hb-pano-balanced .hb-side li.cb-keynote-l>img:not(.hb-face){clip-path:inset(0 0 var(--tclip,0%) 0)}
-.cb-hero-b .hb-main .hb-pano-balanced .hb-side li .hb-chest.hb-chest{z-index:10!important}
+.cb-hero-b .hb-main .hb-pano-balanced .hb-side li .hb-chest.hb-chest{z-index:12!important}
 .cb-hero-b .hb-main .hb-pano-balanced .hb-side li>img.hb-face.hb-face.hb-face.hb-face{position:absolute;top:0;left:50%;translate:calc(var(--tx,0%) - 50%) var(--ty,0%);margin:0;z-index:var(--fz,7)!important;pointer-events:none;clip-path:none!important;
  -webkit-mask-image:radial-gradient(ellipse var(--frx) var(--fry) at var(--fx) var(--fy),#000 85%,transparent 100%)!important;
  mask-image:radial-gradient(ellipse var(--frx) var(--fry) at var(--fx) var(--fy),#000 85%,transparent 100%)!important}
@@ -3672,6 +3672,9 @@ html.cb-at-end .cb-mbar.is-shown{opacity:0;pointer-events:none}
 /* laptops 1221-1279 (the panorama's narrowest band beside the sign-up card): photos scale with the slots, so faces keep
    the same gaps they have at 1280 */
 @media (min-width:1001px){@container hero-stage (min-width: 741px) and (max-width: 799px){.cb-hero-b .hb-main .hb-pano-balanced .hb-side{--ph:min(126px,15.75cqi)}}}
+/* Sean 2026-12-15 "tara looks like shes fkin peeking": bodies are now a staircase, Jazzmin < Chloe (4) < Tara (5) <
+   Cameron (6), each in front of the one on their left; heads follow the same order (7, 8, 9, 10), tags 12. Tara sits
+   6.9% toward Chloe and 5% higher so Cameron's shoulder no longer cuts across her chin */
 
 /* The day plates' motion (art/make_days.py draws them; site-cb.js adds .cb-motion to <html> and .is-in to a plate the
    first time it is on screen, and starts its SMIL). Without .cb-motion, or with reduced motion, every plate is simply
