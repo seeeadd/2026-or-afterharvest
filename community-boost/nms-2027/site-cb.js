@@ -155,6 +155,51 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     document.documentElement.classList.toggle('cb-at-end', es[es.length - 1].isIntersecting);
   }, { rootMargin: '0px 0px -20% 0px' }).observe(plate);
 })();
+;(function () {
+  // the sunrise at the end (Sean 2026-12-15: "smooth, premium, personalized animation for the closing mountains"): as the
+  // sky scrolls in, --p goes 0 to 1 and the sun rises from behind the summit, the rays open and the peaks settle
+  // (cb-brand.css). The value glides toward the scroll position, so a jumpy wheel or a jump to the end still reads as one
+  // smooth rise. With reduced motion nothing runs and the picture stands still (--p stays 1).
+  var sky = document.querySelector('.cb-end-sky');
+  if (!sky || !window.requestAnimationFrame) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cur = 1, target = 1, raf = 0, last = 0, near = true;
+  function prog() {
+    // starts once a quarter of the sky is on screen; done when the sky's top is near the top of the screen, or at the
+    // very end of the page if the page cannot scroll that far (phones), so the sun always finishes rising
+    var de = document.documentElement, vh = window.innerHeight || de.clientHeight, r = sky.getBoundingClientRect();
+    var y = window.pageYOffset || de.scrollTop, lastTop = r.top - Math.max(0, de.scrollHeight - vh - y);
+    var from = vh - r.height * 0.25, to = Math.max(vh * 0.18, lastTop + 8);
+    var x = (from - r.top) / Math.max(1, from - to);
+    x = x < 0 ? 0 : x > 1 ? 1 : x;
+    return x * x * (3 - 2 * x);
+  }
+  function put(v) { sky.style.setProperty('--p', v.toFixed(4)); }
+  function tick(t) {
+    var dt = last ? Math.min(t - last, 64) : 16.7; last = t;
+    var d = target - cur;
+    cur = Math.abs(d) < 0.002 ? target : cur + d * (1 - Math.pow(0.86, dt / 16.7));
+    put(cur);
+    raf = cur !== target ? requestAnimationFrame(tick) : 0;
+    if (!raf) last = 0;
+  }
+  function go() {
+    if (!near) return;
+    target = prog();
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+  cur = target = prog(); put(cur);
+  addEventListener('scroll', go, { passive: true });
+  addEventListener('resize', go);
+  if ('IntersectionObserver' in window) {
+    near = false;
+    new IntersectionObserver(function (es) {
+      near = es[es.length - 1].isIntersecting;
+      sky.classList.toggle('is-near', near);
+      if (near) go();
+    }, { rootMargin: '240px 0px 240px 0px' }).observe(sky);
+  } else sky.classList.add('is-near');
+})();
 
 ;(function () {
   if (!window.CSS || !CSS.supports('content-visibility', 'auto')) return;

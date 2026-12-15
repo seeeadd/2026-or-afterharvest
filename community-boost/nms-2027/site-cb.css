@@ -3543,7 +3543,29 @@ body header.nav-shell.event-nav,body header.nav-shell.event-nav.is-scrolled{box-
 .cb-end a{color:inherit}
 .cb-end-in{width:min(100% - 48px,1120px);margin:0 auto}
 .cb-end-sky{position:relative;height:210px;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(180deg,transparent 0,#000 24%);mask:linear-gradient(180deg,transparent 0,#000 24%)}
-.cb-end-land{position:absolute;left:50%;bottom:-1px;width:180%;height:auto;max-width:none;transform:translateX(-50%);display:block}
+.cb-end-art{position:absolute;left:50%;bottom:-1px;width:180%;aspect-ratio:1800/798;transform:translateX(-50%)}
+/* the sunrise in layers (cb_ending.py, cb-ending.js): --p runs 0 to 1 as the ending scrolls in; 1 is the still picture */
+.cb-end-sky{--p:1}
+.cb-end-art>*{position:absolute}
+.cb-end-art svg{display:block;width:100%;height:100%}
+.cbe-rays{left:14.4444%;top:-21.3033%;width:71.1111%;height:160.401%;opacity:var(--p);transform:translateY(calc((1 - var(--p)) * 11.72%)) scale(calc(1 - (1 - var(--p)) * .12))}
+.cbe-spin{width:100%;height:100%}
+.cbe-sun{left:30.1111%;top:14.0351%;width:39.7778%;height:89.7243%;transform:translateY(calc((1 - var(--p)) * 20.95%))}
+.cbe-sun>*{position:absolute;inset:0}
+.cbe-glow{opacity:var(--p)}
+.cbe-halo{opacity:.55}
+.cbe-back,.cbe-range{inset:0}
+.cbe-back{transform:translateY(calc((1 - var(--p)) * 5%))}
+.cbe-range{transform:translateY(calc((1 - var(--p)) * 2%))}
+.cb-end-sky.is-near .cbe-rays,.cb-end-sky.is-near .cbe-sun,.cb-end-sky.is-near .cbe-glow,.cb-end-sky.is-near .cbe-back,.cb-end-sky.is-near .cbe-range{will-change:transform,opacity}
+@supports not (aspect-ratio:1){.cb-end-art{height:0;padding-bottom:79.8%}}
+@media (prefers-reduced-motion:no-preference){
+ .cbe-spin{animation:cbe-spin 120s linear infinite;animation-play-state:paused}
+ .cbe-halo{animation:cbe-glow 6s cubic-bezier(.45,0,.55,1) infinite alternate;animation-play-state:paused}
+ .cb-end-sky.is-near .cbe-spin,.cb-end-sky.is-near .cbe-halo{animation-play-state:running}
+}
+@keyframes cbe-spin{to{transform:rotate(360deg)}}
+@keyframes cbe-glow{from{opacity:.35}to{opacity:1}}
 .cb-end-plate{background:linear-gradient(180deg,#009B27 0,#007E20 110px,#006E1B 100%);margin-top:-1px}
 .cb-end-ridge{display:none}
 .cb-end-body{text-align:center;padding:4px 0 44px}
@@ -3565,7 +3587,8 @@ body header.nav-shell.event-nav,body header.nav-shell.event-nav.is-scrolled{box-
 .cb-end-credit a{color:#fff}
 @media (min-width:761px){
  .cb-end-sky{height:calc(31vw + 24px);-webkit-mask:linear-gradient(180deg,transparent 0,#000 90px);mask:linear-gradient(180deg,transparent 0,#000 90px)}
- .cb-end-land{width:118%;bottom:-70px}
+ .cb-end-art{width:118%;bottom:-70px}
+ @supports not (aspect-ratio:1){.cb-end-art{padding-bottom:52.31%}}
  .cb-end-body{padding:6px 0 60px}
  .cb-end-foot{grid-template-columns:1fr auto;align-items:end;gap:22px 40px;padding:28px 0 32px}
  .cb-end-links{justify-content:flex-end;gap:6px 28px}
