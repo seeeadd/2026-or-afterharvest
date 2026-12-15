@@ -3675,6 +3675,20 @@ html.cb-at-end .cb-mbar.is-shown{opacity:0;pointer-events:none}
 /* Sean 2026-12-15 "tara looks like shes fkin peeking": bodies are now a staircase, Jazzmin < Chloe (4) < Tara (5) <
    Cameron (6), each in front of the one on their left; heads follow the same order (7, 8, 9, 10), tags 12. Tara sits
    6.9% toward Chloe and 5% higher so Cameron's shoulder no longer cuts across her chin */
+/* Sean 2026-12-15 "make the right side ppl a bit bigger same scale as the left": Ashley, Adam and Dani grow from their
+   face centre (--ts, --ty) so their faces match the left group (about 50-52px at 1440, the left runs 49-60), with the
+   bottom trimmed (--tclip) so they still stand on the road and --tx scaled with them so the face gaps stay even.
+   Panorama and the row of seven get their own sizes (Winnow round 7 measured both); Dani's arm keeps clear of the
+   sign-up card */
+.cb-hero-b .hb-main .hb-pano-balanced .hb-side.r li>img:not(.hb-face){clip-path:inset(0 0 var(--tclip,0%) 0)}
+@container hero-stage (min-width: 741px){
+ .cb-hero-b .hb-main .hb-pano-balanced .hb-side.r li:nth-child(1){--ts:1.33!important;--ty:-10.2%!important;--tclip:17.1%!important;--tx:4.5%!important}
+ .cb-hero-b .hb-main .hb-pano-balanced .hb-side.r li:nth-child(2){--ts:1.28!important;--ty:-8.4%!important;--tclip:15.3%!important;--tx:8%!important}
+ .cb-hero-b .hb-main .hb-pano-balanced .hb-side.r li:nth-child(3){--ts:1.24!important;--ty:-6.1%!important;--tclip:14.4%!important;--tx:3.5%!important}}
+@container hero-stage (max-width: 740px){
+ .cb-hero-b .hb-main .hb-pano-balanced .hb-side.r li:nth-child(1){--ts:1.18!important;--ty:-5.6%!important;--tclip:10.5%!important;--tx:4%!important}
+ .cb-hero-b .hb-main .hb-pano-balanced .hb-side.r li:nth-child(2){--ts:1.24!important;--ty:-7.2%!important;--tclip:13.5%!important;--tx:7.7%!important}
+ .cb-hero-b .hb-main .hb-pano-balanced .hb-side.r li:nth-child(3){--ts:1.22!important;--ty:-5.6%!important;--tclip:13.4%!important;--tx:3.4%!important}}
 
 /* The day plates' motion (art/make_days.py draws them; site-cb.js adds .cb-motion to <html> and .is-in to a plate the
    first time it is on screen, and starts its SMIL). Without .cb-motion, or with reduced motion, every plate is simply
