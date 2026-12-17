@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=1260"><title>Studio card preview</title><meta charset=utf-8><style>
+<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=1260"><title>Studio card preview</title><!-- v18 fast --><meta charset=utf-8><style>
 @font-face{font-family:Geist;src:url(Geist-Variable.woff2) format('woff2');font-weight:100 900}
 *{box-sizing:border-box;margin:0;padding:0}html,body{background:#fff}body{font-family:Geist,system-ui;-webkit-font-smoothing:antialiased;padding:40px}
 .card{position:relative;width:1180px;height:600px;border-radius:28px;overflow:hidden;background:#f6f8f4;color:#071407;box-shadow:0 0 0 1px rgba(22,25,26,.07),0 30px 60px -40px rgba(7,20,7,.35)}
@@ -147,18 +147,18 @@ function bg(el,c,w,h,push=0){const rh=Math.min(c[3]*(1-push),1500,2000*h/w), rw=
 const RECT={raw:[520,132,564,317,12], reel:[687,141.3,230,409.4,13.8], yt:[520,132,564,317,12], igimg:[678.8,178.4,246.4,308,0]}
 const STAGE={reel:{x:687-924,y:141.3-204,s:1.15}, ig:{x:678.8-490,y:141-180,s:1.1}}
 // timeline, seconds (Lumi round 1)
-const SB=[1.3,1.55,1.8,2.05,2.3,2.55], LT=[2.8,2.9,3.0,3.1], PICK=3.3
-const MD=.5, M1=3.95, R0=M1+MD, R1=7.45, R2=8.45, M2=10.0, Y0=M2+MD, M3=12.95, I0=M3+MD, SPLIT=15.75, APV=17.05, END=18.1
+const SB=[.35,.47,.59,.71,.83,.95], LT=[1.12,1.17,1.22,1.27], PICK=1.4
+const MD=.4, M1=1.85, R0=M1+MD, R1=99, R2=99, M2=2.75, Y0=M2+MD, M3=3.55, I0=M3+MD, SPLIT=4.3, APV=5.6, END=7.0
 let t=0
 function show(id,t0,dy=6,dur=.35){const e=$(id),k=eo((t-t0)/dur); e.style.opacity=k; e.style.transform=`translateY(${(1-k)*dy}px)`}
 function render(tt){ t=tt
  // chat
- show('intro',.9)
- SB.forEach((s,i)=>{const e=$('sb'+i),k=eo((t-s)/.3); e.style.opacity=k; e.style.transform=`scale(${.92+.08*k})`})
- show('cur',2.75); LT.forEach((s,i)=>{const e=$('lt'+i),k=eo((t-s)/.25); e.style.transform=`scale(${.85+.15*k})`; e.style.opacity=i===0&&t>=PICK?1:k*.55})
+ show('intro',.15,6,.25)
+ SB.forEach((s,i)=>{const e=$('sb'+i),k=eo((t-s)/.22); e.style.opacity=k; e.style.transform=`scale(${.92+.08*k})`})
+ show('cur',1.1,6,.25); LT.forEach((s,i)=>{const e=$('lt'+i),k=eo((t-s)/.2); e.style.transform=`scale(${.85+.15*k})`; e.style.opacity=i===0&&t>=PICK?1:k*.55})
  $('lt0').classList.toggle('on',t>=PICK)
- show('close',3.55); show('chk',3.7); show('sgs',3.85)
- let lit=-1; if(t>=PICK) lit=2; if(t>=R0&&t<R1) lit=0; else if(t>=R1&&t<R2) lit=1; else if(t>=R2) lit=2; if(t>=SPLIT+.3) lit=0
+ show('close',1.55,6,.25); show('chk',1.65,6,.25); show('sgs',1.75,6,.25)
+ let lit=-1; if(t>=PICK) lit=2; if(t>=R0&&t<R1) lit=0; else if(t>=R1&&t<R2) lit=1; else if(t>=R2) lit=2; if(t>=SPLIT+.2) lit=0
  for(let i=0;i<6;i++) $('sb'+i).classList.toggle('on',i===lit)
  // approve: a press, then green
  const apv=$('apv'), ak=eo((t-APV)/.25)
@@ -170,14 +170,13 @@ function render(tt){ t=tt
  const pv=$('pv'), pv2=$('pv2'), yt=$('yt'), ig=$('ig'), reel=$('reel'), op=(e,v)=>e.style.opacity=v
  let rect=null; pv2.style.opacity=0
  if(t<M1){ rect=RECT.raw
-   let ci=-1, st0=0; SB.forEach((s,i)=>{if(t>=s){ci=i;st0=s}}); if(t>=PICK){ci=2;st0=PICK}
-   if(ci<0) bg(pv,CL.raw,564,317,.06*clamp(t/1.3)); else bg(pv,CL.pre[ci],564,317,.04*clamp((t-st0)/1.2))
+   bg(pv,CL.raw,564,317,.06*clamp(t/1.85)); bg(pv2,CL.pre[2],564,317,.03*clamp((t-PICK)/.5)); pv2.style.opacity=lin(t,PICK,.25)
    $('rawtxt').textContent= t>=PICK?'From your library · 0:04':'drive.mov · raw footage'
  }
  op($('rawtag'), t<M1?1:1-eo((t-M1)/.15))
- const morph=(t0,a,b,cOut,pOut,cIn)=>{const k=eio((t-t0)/MD); rect=a.map((v,i)=>lerp(v,b[i],k)); bg(pv,cOut,rect[2],rect[3],pOut); bg(pv2,cIn,rect[2],rect[3],0); pv2.style.opacity=lin(t,t0+.15,.2)}
- if(t>=M1&&t<R0) morph(M1,RECT.raw,RECT.reel,CL.pre[2],.04*clamp((M1-PICK)/1.2),CL.reel[0])
- if(t>=M2&&t<Y0) morph(M2,RECT.reel,RECT.yt,CL.reel[2],.05*clamp((M2-R2)/2),CL.yt)
+ const morph=(t0,a,b,cOut,pOut,cIn)=>{const k=eio((t-t0)/MD); rect=a.map((v,i)=>lerp(v,b[i],k)); bg(pv,cOut,rect[2],rect[3],pOut); bg(pv2,cIn,rect[2],rect[3],0); pv2.style.opacity=lin(t,t0+.1,.2)}
+ if(t>=M1&&t<R0) morph(M1,RECT.raw,RECT.reel,CL.pre[2],.03,CL.reel[0])
+ if(t>=M2&&t<Y0) morph(M2,RECT.reel,RECT.yt,CL.reel[0],.05*clamp((M2-R0)/2),CL.yt)
  if(t>=M3&&t<I0) morph(M3,RECT.yt,RECT.igimg,CL.yt,.05*clamp((M3-Y0)/1.8),CL.ig)
  if(rect){pv.style.display='block'; pv.style.left=rect[0]+'px'; pv.style.top=rect[1]+'px'; pv.style.width=rect[2]+'px'; pv.style.height=rect[3]+'px'; pv.style.borderRadius=rect[4]+'px'}
  else pv.style.display='none'
@@ -186,30 +185,30 @@ function render(tt){ t=tt
  if(t<SPLIT){
    // Reel plays the cut at its stage
    stg(reel,STAGE.reel)
-   op(reel, t<R0-.15?0: t<R0? lin(t,R0-.15,.15): t<M2? 1: 1-lin(t,M2,.12))
+   op(reel, t<R0-.12?0: t<R0? lin(t,R0-.12,.12): t<M2? 1: 1-lin(t,M2,.1))
    const ri=t<R1?0:t<R2?1:2, cs=[R0,R1,R2][ri]
    bg($('rimg'),CL.reel[ri],200,356,.05*clamp((t-cs)/2))
-   ln.innerHTML=LINES[ri]; ln.style.opacity=ri===0?1:eo((t-cs-.05)/.15)
+   ln.innerHTML=LINES[ri]; ln.style.opacity=1
    $('rpb').style.width=clamp((t-R0)/15,0,1)*100+'%'
    // YouTube plays at its own spot
    yt.style.transform='none'
-   op(yt, t<Y0-.15?0: t<Y0? lin(t,Y0-.15,.15): t<M3? 1: 1-lin(t,M3,.12))
+   op(yt, t<Y0-.12?0: t<Y0? lin(t,Y0-.12,.12): t<M3? 1: 1-lin(t,M3,.1))
    bg($('ytimg'),CL.yt,564,317,.05*clamp((t-Y0)/1.8))
    $('ytcap').style.opacity=1
    const pk=clamp((t-Y0)/(M3-Y0)); $('ytem').style.width=lerp(14,19.4,pk)+'%'
    $('ytdot').style.left=(12+540*.28+2+540*.36*lerp(.14,.194,pk)-5)+'px'
    const sec=201+Math.floor(2.4*pk); $('yttime').textContent=`3:${String(sec-180).padStart(2,'0')} / 9:40`
    // carousel lands at its stage
-   stg(ig,STAGE.ig); op(ig, t<I0-.15?0: lin(t,I0-.15,.15))
-   const kc=eo((t-(I0-.05))/.3), cv=$('cv'); cv.style.opacity=kc; cv.style.transform=`translateY(${(1-kc)*8}px)`
+   stg(ig,STAGE.ig); op(ig, t<I0-.12?0: lin(t,I0-.12,.12))
+   const kc=eo((t-(I0-.05))/.25), cv=$('cv'); cv.style.opacity=kc; cv.style.transform=`translateY(${(1-kc)*8}px)`
  } else {
-   const ki=eio((t-SPLIT)/.55); stg(ig,STAGE.ig,1-ki); op(ig,1); $('cv').style.opacity=1; $('cv').style.transform='none'
-   op(yt,lin(t,SPLIT+.15,.2)); yt.style.transformOrigin='50% 50%'; yt.style.transform=`scale(${.96+.04*eo((t-SPLIT-.15)/.5)})`
+   const ki=eio((t-SPLIT)/.5); stg(ig,STAGE.ig,1-ki); op(ig,1); $('cv').style.opacity=1; $('cv').style.transform='none'
+   op(yt,lin(t,SPLIT+.1,.2)); yt.style.transformOrigin='50% 50%'; yt.style.transform=`scale(${.96+.04*eo((t-SPLIT-.1)/.45)})`
    bg($('ytimg'),CL.yt,564,317,0); $('ytcap').style.opacity=1; $('ytem').style.width='19.4%'; $('ytdot').style.left='198px'; $('yttime').textContent='3:23 / 9:40'
-   op(reel,lin(t,SPLIT+.3,.2)); reel.style.transform=`translateX(${(1-eq((t-SPLIT-.3)/.55))*90}px)`
+   op(reel,lin(t,SPLIT+.2,.2)); reel.style.transform=`translateX(${(1-eq((t-SPLIT-.2)/.5))*90}px)`
    bg($('rimg'),CL.reel[0],200,356,0); ln.innerHTML=LINES[0]; ln.style.opacity=1; $('rpb').style.width='9%'
  }
- ;[['tig',SPLIT+.6],['tyt',SPLIT+.75],['treel',SPLIT+.9]].forEach(([id,s])=>op($(id),eo((t-s)/.3)))
+ ;[['tig',SPLIT+.5],['tyt',SPLIT+.6],['treel',SPLIT+.7]].forEach(([id,s])=>op($(id),eo((t-s)/.25)))
 }
 const qs=new URLSearchParams(location.search)
 let run=0
