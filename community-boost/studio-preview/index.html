@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=1260"><title>Studio card preview</title><!-- v18 fast --><meta charset=utf-8><style>
+<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=1260"><title>Studio card preview</title><!-- v20 raw --><meta charset=utf-8><style>
 @font-face{font-family:Geist;src:url(Geist-Variable.woff2) format('woff2');font-weight:100 900}
 *{box-sizing:border-box;margin:0;padding:0}html,body{background:#fff}body{font-family:Geist,system-ui;-webkit-font-smoothing:antialiased;padding:40px}
 .card{position:relative;width:1180px;height:600px;border-radius:28px;overflow:hidden;background:#f6f8f4;color:#071407;box-shadow:0 0 0 1px rgba(22,25,26,.07),0 30px 60px -40px rgba(7,20,7,.35)}
@@ -8,7 +8,7 @@ h3{left:56px;top:40px;font-size:30px;line-height:34px;font-weight:600;letter-spa
 /* the Studio window */
 .win{left:56px;top:132px;width:420px;height:428px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #dde6d9,0 1px 2px rgba(7,20,7,.04),0 30px 60px -36px rgba(7,20,7,.45);overflow:hidden}
 .bar{position:absolute;left:0;right:0;top:0;height:44px;border-bottom:1px solid #edf1eb;display:flex;align-items:center;gap:8px;padding:0 10px 0 16px;font-size:14px;font-weight:600;background:linear-gradient(#fff,#fbfcfa)}
-.bar .crumb{font-weight:400;font-size:12.5px;color:#7a8a80;white-space:nowrap} .bar .crumb b{font-weight:500;color:#3b4a40}
+.bar .crumb{margin-right:auto;font-weight:400;font-size:12.5px;color:#7a8a80;white-space:nowrap} .bar .crumb b{font-weight:500;color:#3b4a40}
 .faces{margin-left:auto;margin-right:2px;display:flex} .faces img{width:22px;height:22px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff} .faces img+img{margin-left:-6px}
 .apv{flex:none;white-space:nowrap;height:30px;padding:0 11px;border-radius:9px;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;background:#e4ece1;color:#6b7a72}
 .meta{position:absolute;font-size:10.5px;color:#93a198;white-space:nowrap}
@@ -55,8 +55,12 @@ h3{left:56px;top:40px;font-size:30px;line-height:34px;font-weight:600;letter-spa
 .ig .act{height:30px;display:flex;align-items:center;gap:11px;padding:0 9px;position:relative} .ig .act .dts{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:3px} .ig .act .sv{margin-left:auto}
 .ig .capn{padding:0 9px;font-size:10.5px;line-height:14px;color:#000} .ig .capn b{font-weight:600} .ig .capn .g{color:#737373}
 .ig .kk{position:absolute;left:13px;top:14px;font-size:9.5px;line-height:12px;font-weight:600;color:#f6b75a}
-.ig .cv{position:absolute;left:13px;right:14px;top:14px;font-size:15px;line-height:18px;font-weight:600;letter-spacing:-.025em;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.ig .cv{position:absolute;left:13px;right:14px;top:13px;font-size:16.5px;line-height:19px;font-weight:700;letter-spacing:-.025em;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45),0 0 12px rgba(0,0,0,.25)}
 .ig .cvs{position:absolute;left:13px;top:100px;font-size:10.5px;line-height:13px;font-weight:500;color:rgba(255,255,255,.88)}
+.ig .cv.tape{left:9px;top:11px;font-size:13.5px;line-height:16px;font-weight:700;letter-spacing:-.01em;color:#1d1a14;text-shadow:none;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
+.ig .cv.tape span{display:table!important;margin-bottom:3px;padding:3px 9px 3px 8px;background:linear-gradient(180deg,rgba(246,235,206,.97),rgba(232,216,178,.97));clip-path:polygon(0 0,100% 0,calc(100% - 3px) 25%,100% 50%,calc(100% - 3px) 75%,100% 100%,0 100%,3px 75%,0 50%,3px 25%)}
+.ig .cv.tape span:nth-child(1){transform:rotate(-2.2deg)} .ig .cv.tape span:nth-child(2){transform:rotate(1.4deg) translateX(7px)} .ig .cv.tape span:nth-child(3){transform:rotate(-1deg) translateX(2px)}
+.ig .tg{position:absolute;right:6px;top:40px;width:62px;transform:rotate(-13deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
 .reel{background:#000;color:#fff;font-family:-apple-system,Geist,system-ui}
 .reel .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 55%,rgba(0,0,0,.6))}
 .reel .rt{position:absolute;left:10px;right:10px;top:8px;display:flex;align-items:center;font-size:14px;font-weight:700} .reel .rt span{margin-left:auto}
@@ -71,7 +75,7 @@ h3{left:56px;top:40px;font-size:30px;line-height:34px;font-weight:600;letter-spa
 .reel .pb{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.3)} .reel .pb i{display:block;width:9%;height:100%;background:#fff}
 .post{transform-origin:0 0} .sbf,.lt,#intro,#cur,#close,#chk,#sgs{will-change:opacity,transform} #apv{transition:none}.replay{position:fixed;left:40px;top:12px;font:12px Geist,system-ui;color:#7a8a80}</style></head><body><p class=replay>Click anywhere to replay</p><div class=card>
 <h3 class=ab><span>Your story, in every format,</span><span><em>in your voice.</em></span></h3>
-<p class="ab lede">Studio writes your ads, emails and captions and makes images, short videos and voiceovers to match. Each piece is resized for every channel, checked against your brand, voice and donor-empathy rules, and saved to Content Assets.</p>
+<p class="ab lede">Creative Studio writes your ads, emails and captions and makes images, short videos and voiceovers to match. Each piece is resized for every channel, checked against your brand, voice and donor-empathy rules, and saved to Content Assets.</p>
 
 <div id=pv style="position:absolute;overflow:hidden;background:#000 no-repeat;box-shadow:0 30px 60px -28px rgba(7,20,7,.6),0 0 0 1px rgba(7,20,7,.08)"><i id=pv2 style="position:absolute;inset:0;display:block;opacity:0"></i></div>
 <p class=tag id=rawtag style='left:524px;top:457px'><i style='width:14px;height:8px'></i><span id=rawtxt>drive.mov · raw footage</span></p>
@@ -94,9 +98,9 @@ h3{left:56px;top:40px;font-size:30px;line-height:34px;font-weight:600;letter-spa
  <div class=phd><span style='flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:conic-gradient(from 210deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75)'><span style='display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#fff'><svg width='22' height='22' viewBox='0 0 64 64' style='flex:none;display:block'><rect width='64' height='64' rx='32' fill='#0f4c5c'/><circle cx='21' cy='40' r='8' fill='#f2a33a'/><path d='M6 19C30 19 30 45 58 45' fill='none' stroke='#fbf8f1' stroke-width='7' stroke-linecap='round'/></svg></span></span><div class=u><b>riverbendfood</b><span>Riverbend</span></div><span class=m><svg width=16 height=16 viewBox='0 0 24 24' fill='none' stroke='#262626' stroke-width=0 stroke-linecap=round stroke-linejoin=round style='flex:none;display:block'><circle cx=5 cy=12 r=1.3 fill='currentColor'></circle><circle cx=12 cy=12 r=1.3 fill='currentColor'></circle><circle cx=19 cy=12 r=1.3 fill='currentColor'></circle></svg></span></div>
  <div style="position:relative;height:280px;overflow:hidden">
   <div style="position:absolute;inset:0;background:url(packing-line.jpg) -74.6px 0.0px/373.1px auto no-repeat"></div>
-  <i style="position:absolute;left:0;right:0;top:0;height:90px;background:linear-gradient(180deg,rgba(10,14,12,.5),rgba(10,14,12,.22) 55%,rgba(10,14,12,0))"></i>
+  <i style="position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(180deg,rgba(10,14,12,.66),rgba(10,14,12,.34) 50%,rgba(10,14,12,0))"></i>
   <span style='position:absolute;right:8px;top:8px;padding:2px 7px;border-radius:10px;background:rgba(0,0,0,.55);color:#fff;font-size:9.5px;font-weight:600'>1/6</span>
-  <p class=cv id=cv><span style="display:block;white-space:nowrap">Our Saturday crew,</span><span style="display:block;white-space:nowrap">ranked by tape gun skills</span></p>
+  <p class='cv' id=cv><span style="display:block;white-space:nowrap">Our Saturday crew,</span><span style="display:block;white-space:nowrap">ranked by</span><span style="display:block;white-space:nowrap">tape gun skills</span></p><img class=tg src=tapegun.png alt="">
  </div>
  <div class=act><svg width=19 height=19 viewBox='0 0 24 24' fill='none' stroke='#262626' stroke-width=1.8 stroke-linecap=round stroke-linejoin=round style='flex:none;display:block'><path d='M12 20s-7-4.4-9.3-9A5.2 5.2 0 0 1 12 6.6 5.2 5.2 0 0 1 21.3 11C19 15.6 12 20 12 20z'></path></svg><svg width=19 height=19 viewBox='0 0 24 24' fill='none' stroke='#262626' stroke-width=1.8 stroke-linecap=round stroke-linejoin=round style='flex:none;display:block'><path d='M20.5 12a8.5 8.5 0 1 1-3.4-6.8 8.5 8.5 0 0 1 3.4 6.8zM20.5 20.5l-2.6-2.6'></path></svg><svg width=19 height=19 viewBox='0 0 24 24' fill='none' stroke='#262626' stroke-width=1.8 stroke-linecap=round stroke-linejoin=round style='flex:none;display:block'><path d='M22 3 9.5 13.5M22 3l-7 19-4-8.5L2 9.5z'></path></svg><span class=dts><i style='width:5px;height:5px;border-radius:50%;background:#0095f6'></i><i style='width:5px;height:5px;border-radius:50%;background:#c7c7c7'></i><i style='width:5px;height:5px;border-radius:50%;background:#c7c7c7'></i><i style='width:5px;height:5px;border-radius:50%;background:#c7c7c7'></i><i style='width:5px;height:5px;border-radius:50%;background:#c7c7c7'></i><i style='width:5px;height:5px;border-radius:50%;background:#c7c7c7'></i></span><span class=sv><svg width=19 height=19 viewBox='0 0 24 24' fill='none' stroke='#262626' stroke-width=1.8 stroke-linecap=round stroke-linejoin=round style='flex:none;display:block'><path d='M19 21l-7-5-7 5V3h14z'></path></svg></span></div>
  <p class=capn style='white-space:nowrap;overflow:hidden;text-overflow:ellipsis'><b>riverbendfood</b> Results are final. Comment MEAL if you’d rather fill a box than tape one</p>
@@ -117,7 +121,7 @@ h3{left:56px;top:40px;font-size:30px;line-height:34px;font-weight:600;letter-spa
 
 <!-- the Studio window -->
 <div class="ab win">
- <div class=bar><svg width=18 height=18 viewBox='0 0 24 24' fill=none stroke='#009b27' stroke-width=1.8 style='flex:none;display:block'><circle cx=12 cy=12 r=10></circle><circle cx=12 cy=12 r=6.5></circle><circle cx=12 cy=12 r=3></circle></svg>Studio<span class=crumb>/ <b>Holiday meals</b></span><span class=faces><img src=hero-meera-p.webp><img src=hero-ruth-p.webp></span><span class=apv id=apv><svg width=11 height=11 viewBox='0 0 16 16' fill=none stroke='#8aa090' stroke-width=2.4 stroke-linecap=round stroke-linejoin=round style='flex:none;display:block'><path d='m3.5 8.3 3 3 6-6.3'></path></svg>Approve edit</span></div>
+ <div class=bar><svg width=18 height=18 viewBox='0 0 24 24' fill=none stroke='#009b27' stroke-width=1.8 style='flex:none;display:block'><circle cx=12 cy=12 r=10></circle><circle cx=12 cy=12 r=6.5></circle><circle cx=12 cy=12 r=3></circle></svg><span style='white-space:nowrap'>Creative Studio</span><span class=crumb>/ <b>Holiday meals</b></span><span class=apv id=apv><svg width=11 height=11 viewBox='0 0 16 16' fill=none stroke='#8aa090' stroke-width=2.4 stroke-linecap=round stroke-linejoin=round style='flex:none;display:block'><path d='m3.5 8.3 3 3 6-6.3'></path></svg>Approve edit</span></div>
  <div class=me><p>Cut this like the Reel I sent, 15 seconds for lapsed donors. End by asking them to comment MEAL. Stick to our guide.</p>
   <div class=ats>
    <div class=at><div class=th style="background:url(fooddrive-full.jpg) -20.4px -15.8px/90.9px auto no-repeat"><span class=bdg style='background:rgba(0,0,0,.65);color:#fff'>0:24</span></div><div><p class=nm>drive.mov</p><p class=mt>Video · 0:24</p></div></div>
@@ -139,6 +143,7 @@ const LINES=["What we have<br>way too much of<br>in December", "Canned corn", "L
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), lerp=(a,b,k)=>a+(b-a)*k
 const eo=x=>{x=clamp(x);return 1-Math.pow(1-x,3)}
 const eq=x=>{x=clamp(x);return 1-Math.pow(1-x,5)}
+const eob=x=>{x=clamp(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)}
 const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
 const lin=(t,a,d)=>clamp((t-a)/d)
 const $=id=>document.getElementById(id)
@@ -201,8 +206,10 @@ function render(tt){ t=tt
    // carousel lands at its stage
    stg(ig,STAGE.ig); op(ig, t<I0-.12?0: lin(t,I0-.12,.12))
    const kc=eo((t-(I0-.05))/.25), cv=$('cv'); cv.style.opacity=kc; cv.style.transform=`translateY(${(1-kc)*8}px)`
+   const tg=document.querySelector('.ig .tg'); if(tg){const kt=eob((t-(I0+.12))/.35); tg.style.opacity=clamp((t-(I0+.12))/.1); tg.style.transform=`rotate(-13deg) scale(${.4+.6*kt})`}
  } else {
    const ki=eio((t-SPLIT)/.5); stg(ig,STAGE.ig,1-ki); op(ig,1); $('cv').style.opacity=1; $('cv').style.transform='none'
+   const tg=document.querySelector('.ig .tg'); if(tg){tg.style.opacity=1; tg.style.transform='rotate(-13deg)'}
    op(yt,lin(t,SPLIT+.1,.2)); yt.style.transformOrigin='50% 50%'; yt.style.transform=`scale(${.96+.04*eo((t-SPLIT-.1)/.45)})`
    bg($('ytimg'),CL.yt,564,317,0); $('ytcap').style.opacity=1; $('ytem').style.width='19.4%'; $('ytdot').style.left='198px'; $('yttime').textContent='3:23 / 9:40'
    op(reel,lin(t,SPLIT+.2,.2)); reel.style.transform=`translateX(${(1-eq((t-SPLIT-.2)/.5))*90}px)`
