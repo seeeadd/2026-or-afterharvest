@@ -2012,6 +2012,30 @@ footer .mark-big svg{margin-inline:auto}
 .stalls .rn .nf{text-align:center}
 .stalls .nots li{flex-direction:column;align-items:center;gap:10px}
 .stalls .nots .xk{margin-top:0}
+
+
+.stalls .fit{max-width:1040px;margin:0 auto}
+.stalls .fl2{display:grid;row-gap:48px}
+.stalls .fcol{width:fit-content;max-width:100%;margin-inline:auto}
+.stalls .fh{font:700 24px/30px Supreme,sans-serif;color:var(--ground)}
+.stalls .fls{list-style:none;margin-top:20px}
+.stalls .fls li{display:flex;gap:14px;align-items:flex-start}
+.stalls .fls li+li{margin-top:16px;padding-top:16px;border-top:1px solid rgba(244,242,236,.2)}
+.stalls .fls .fm{flex:none;width:28px;height:28px;padding:6px;border-radius:50%}
+.stalls .fno .fm{background:var(--ground);color:var(--ink)}
+.stalls .fyes .fm{background:var(--accent);color:var(--ink)}
+.stalls .fls p{font:700 20px/28px Supreme,sans-serif;color:var(--ground);text-wrap:pretty}
+.stalls .fls .say{margin-top:2px;font-weight:500;opacity:.8}
+.stalls .f315{margin:64px auto 0;max-width:820px;text-align:center;color:var(--ground);font-size:36px;line-height:1}
+.stalls .f315 em{font-style:normal;color:var(--accent)}
+.stalls .f315s{margin:16px auto 0;max-width:620px;text-align:center;font:500 20px/30px Supreme,sans-serif;color:var(--ground);text-wrap:pretty}
+@media (min-width:1024px){
+  .stalls .fl2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:64px}
+  .stalls .fh{font-size:28px;line-height:34px}
+  .stalls .fls p{font-size:22px;line-height:30px}
+  .stalls .f315{margin-top:80px;font-size:56px}
+  .stalls .f315s{font-size:22px;line-height:32px}
+}
 </style>
 </head>
 <body>
@@ -2040,13 +2064,7 @@ footer .mark-big svg{margin-inline:auto}
   </div>
   <div class="rpb rpbg"><div class="rpbv"><video class="lv" data-src="img/v12_reels.mp4" data-src-m="img/v12_reelm.mp4" data-poster-m="img/v12_reelm.webp" poster="img/v12_reels.webp" width="676" height="676" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><div class="wrap"><figure class="rp rpx" aria-label="A comment and Joey’s reply"><div class="rpt"><div class="rp-c"><span class="rp-av rp-anon" aria-hidden="true"></span><div><p class="rp-n">A viewer</p><p class="rp-t">I just hit 315 for 3 and felt pretty cool until watching this</p></div></div><div class="rp-c rp-j"><img class="rp-av" src="img/joey_yt_avatar.jpg" width="96" height="96" alt="" loading="lazy"><div><p class="rp-n">@JosephTumbarello</p><blockquote class="rp-r"><p class="head">You are still cool!</p></blockquote></div></div></div></figure></div></div>
   <div class="wrap">
-    <div class="rn"><div class="nfc">
-      <h3 class="nf">Not for</h3>
-      <ul class="nots">
-        <li><svg class="xk" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><div><p>Guys who want a <span class="nw">full-body</span> program.</p><p class="say">Plenty of good full body programs out there though.</p></div></li>
-        
-      </ul>
-    </div></div>
+    <div class="rn"><div class="fit"><div class="fl2"><div class="fcol fno"><h3 class="fh">This is not for you if</h3><ul class="fls"><li><svg class="fm" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg><div><p>You want a <span class="nw">full-body</span> program.</p><p class="say">Plenty of good full body programs out there though.</p></div></li><li><svg class="fm" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg><div><p>You want an app.</p><p class="say">It’s a PDF and a spreadsheet.</p></div></li><li><svg class="fm" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg><div><p>You want me checking every set.</p><p class="say">That’s coaching. DM me BENCH.</p></div></li></ul></div><div class="fcol fyes"><h3 class="fh">This is FOR you if</h3><ul class="fls"><li><svg class="fm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><div><p>You want to specialize in bench.</p></div></li><li><svg class="fm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><div><p>You can bench 2 days a week and train back 1.</p></div></li><li><svg class="fm" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><div><p>You’re ready to stop maxing out every week.</p></div></li></ul></div></div><p class="f315 head">You <em>don’t</em> need to bench 315 for this program.</p><p class="f315s">Even if you only bench 1 plate, this works. This is for beginners, intermediates and advanced lifters; there are stages for each.</p></div></div>
     <div class="cta12"><a class="btn buy roll" href="#" data-checkout="payhip.com/b/FrLAc"><span class="pw"><svg class="pi" viewBox="0 0 100 100" width="24" height="24" aria-hidden="true" focusable="false"><mask id="pi101"><circle cx="50" cy="50" r="50" fill="#fff"/><path d="M34.5 24.3A30 30 0 0 1 65.5 24.3M80.0 49.5A30 30 0 0 1 64.5 76.2M35.5 76.2A30 30 0 0 1 20.0 49.5" stroke="#000" stroke-width="15" stroke-linecap="round" fill="none"/><circle cx="50" cy="50" r="6"/></mask><g mask="url(#pi101)"><circle cx="50" cy="50" r="50" fill="#2A2B29"/><circle cx="50" cy="50" r="45.5" fill="none" stroke="#4A4C48" stroke-width="4"/><circle cx="50" cy="50" r="14" fill="#A7AAA5"/></g></svg><svg class="pi" viewBox="0 0 100 100" width="24" height="24" aria-hidden="true" focusable="false"><mask id="pi102"><circle cx="50" cy="50" r="50" fill="#fff"/><path d="M34.5 24.3A30 30 0 0 1 65.5 24.3M80.0 49.5A30 30 0 0 1 64.5 76.2M35.5 76.2A30 30 0 0 1 20.0 49.5" stroke="#000" stroke-width="15" stroke-linecap="round" fill="none"/><circle cx="50" cy="50" r="6"/></mask><g mask="url(#pi102)"><circle cx="50" cy="50" r="50" fill="#2A2B29"/><circle cx="50" cy="50" r="45.5" fill="none" stroke="#4A4C48" stroke-width="4"/><circle cx="50" cy="50" r="14" fill="#A7AAA5"/></g></svg></span><span>Get the 10-week program · $40</span><span class="ld" aria-hidden="true"><i></i></span><span class="ld r" aria-hidden="true"><i></i></span></a></div>
   </div>
 </section>
