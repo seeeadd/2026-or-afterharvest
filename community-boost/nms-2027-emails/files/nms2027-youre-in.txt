@@ -1,13 +1,13 @@
-[You’re in. Your free seat for the Nonprofit Marketing Summit 2027 is saved: Day 1, The Blueprint, Tuesday, Feb 23, and Day 2, The Build, Wednesday, Feb 24 (PT).]
+[You’re in. Your free seat for the Nonprofit Marketing Summit 2027 is saved: Day 1, The Blueprint, Wednesday, Mar 10, and Day 2, The Build, Thursday, Mar 11 (PT).]
 
 Hi {{ contact.firstname }},
 You’re in. Your free seat for the Nonprofit Marketing Summit 2027 is saved.
 
 Day 1: The Blueprint
-Tuesday, February 23, 2027
+Wednesday, March 10, 2027
 
 Day 2: The Build
-Wednesday, February 24, 2027
+Thursday, March 11, 2027
 
 9:00 am to 2:30 pm PT each day (12:00 to 5:30 pm ET), live online
 Not on Pacific time? See every session by time and stage, in your own time zone: https://2026-or-afterharvest.vercel.app/community-boost/nms-2027/schedule/.
@@ -15,9 +15,9 @@ Not on Pacific time? See every session by time and stage, in your own time zone:
 Three things to do now:
 
 1. Put both days in your calendar. One tap holds both days before anything else lands on them.
-Add both days to Google Calendar: https://calendar.google.com/calendar/render?action=TEMPLATE&text=Nonprofit%20Marketing%20Summit%202027%20%28live%20online%29&dates=20270223T170000Z/20270223T223000Z&ctz=America/Los_Angeles&recur=RRULE%3AFREQ%3DDAILY%3BCOUNT%3D2&details=Free%20and%20live%20online%2C%20hosted%20by%20Community%20Boost.%20Your%20link%20to%20join%20comes%20by%20email%20before%20the%20summit.%20Full%20schedule%3A%20https%3A//2026-or-afterharvest.vercel.app/community-boost/nms-2027/schedule/%20%20Questions%3A%20summit%40communityboost.org&location=Online%20%28your%20link%20to%20join%20comes%20by%20email%20before%20the%20summit%29
+Add both days to Google Calendar: https://calendar.google.com/calendar/render?action=TEMPLATE&text=Nonprofit%20Marketing%20Summit%202027%20%28live%20online%29&dates=20270310T170000Z/20270310T223000Z&ctz=America/Los_Angeles&recur=RRULE%3AFREQ%3DDAILY%3BCOUNT%3D2&details=Free%20and%20live%20online%2C%20hosted%20by%20Community%20Boost.%20Your%20link%20to%20join%20comes%20by%20email%20before%20the%20summit.%20Full%20schedule%3A%20https%3A//2026-or-afterharvest.vercel.app/community-boost/nms-2027/schedule/%20%20Questions%3A%20summit%40communityboost.org&location=Online%20%28your%20link%20to%20join%20comes%20by%20email%20before%20the%20summit%29
 
-Google Calendar shows the times in your own time zone. If they look off, check the time zone in your Google Calendar settings. Using Outlook or Apple Calendar? Add it with this file: https://2026-or-afterharvest.vercel.app/community-boost/nms-2027/assets/email/nms-2027.ics?v=373de33e.
+Google Calendar shows the times in your own time zone. If they look off, check the time zone in your Google Calendar settings. Using Outlook or Apple Calendar? Add it with this file: https://2026-or-afterharvest.vercel.app/community-boost/nms-2027/assets/email/nms-2027.ics?v=75ee5a5e.
 
 2. Watch for your link to join. We’ll email your personal link to join before the summit starts. To make sure it reaches you, add this address to your contacts, and if this email landed in Promotions or Spam, move it to your inbox.
 
@@ -28,7 +28,7 @@ Or copy your invite link: https://2026-or-afterharvest.vercel.app/community-boos
 
 Day 2 marks the debut of our new AI platform, so plan to stay for the whole day.
 Need a yes from your manager? There’s a note you can send as it is on your You’re in page: https://2026-or-afterharvest.vercel.app/community-boost/nms-2027/youre-in/.
-See you on February 23,
+See you on March 10,
 
 Cameron Ripley
 Founder and CEO, Community Boost
