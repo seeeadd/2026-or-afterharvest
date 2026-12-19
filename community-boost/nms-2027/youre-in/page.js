@@ -116,13 +116,23 @@ each('[data-week-start]', function(el){ el.textContent = L ? L.longDay(first) + 
 
 /* ---- calendar links: one Google entry repeating daily, a hosted file for Outlook, Apple and the rest ---- */
 function z(d){ return d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''); }
-var details = 'Free and live online, hosted by Community Boost. Your personal link to join comes by email before the summit: search your inbox for "Nonprofit Marketing Summit". Questions: ' + EVENT.contact;
+/* Sean 2026-12-19: a standby join link in the calendar (the /live/ page sends them into the meeting once its link is
+   pasted there), laid out in short lines so they know exactly where to join */
+var joinUrl = EVENT.optinUrl + 'live/';
+var details = 'Free & live online, hosted by Community Boost.\n\n'
+  + 'JOIN HERE: ' + joinUrl + '\n'
+  + 'The same link opens the summit on both days.\n\n'
+  + '\u2022 Day 1, The Blueprint: Wed, March 10\n'
+  + '\u2022 Day 2, The Build: Thu, March 11\n'
+  + '\u2022 9:00 AM to 2:30 PM PT, both days\n\n'
+  + 'Full schedule: ' + EVENT.optinUrl + 'schedule/\n'
+  + 'Questions: ' + EVENT.contact;
 var gcal = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
   + '&text=' + encodeURIComponent(EVENT.name + ' (live online)')
   + '&dates=' + z(start1) + '/' + z(at(first.date, EVENT.endPT)) + '&ctz=America/Los_Angeles'
   + (D.length > 1 ? '&recur=' + encodeURIComponent('RRULE:FREQ=DAILY;COUNT=' + D.length) : '')
   + '&details=' + encodeURIComponent(details)
-  + '&location=' + encodeURIComponent('Online (your link to join comes by email)');
+  + '&location=' + encodeURIComponent(joinUrl);
 each('[data-cal="google"]', function(a){ a.href = gcal; });
 each('[data-cal="ics"]', function(a){ a.href = EVENT.icsUrl; });
 /* opening a calendar is not saving it: only "It's in my calendar" marks the step done */

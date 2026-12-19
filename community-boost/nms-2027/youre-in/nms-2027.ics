@@ -6,45 +6,57 @@ METHOD:PUBLISH
 X-WR-CALNAME:Nonprofit Marketing Summit 2027
 BEGIN:VEVENT
 UID:nms2027-day1@communityboost.org
-DTSTAMP:20261214T000000Z
-SEQUENCE:1
+DTSTAMP:20261219T000000Z
+SEQUENCE:2
 DTSTART:20270310T170000Z
 DTEND:20270310T223000Z
 SUMMARY:Nonprofit Marketing Summit 2027\, Day 1: The Blueprint
-DESCRIPTION:Free and live online\, hosted by Community Boost.\nYour persona
- l link to join comes by email before the summit: search your inbox for "No
- nprofit Marketing Summit".\nQuestions: summit@communityboost.org
-LOCATION:Online (your link to join comes by email)
+DESCRIPTION:Free & live online\, hosted by Community Boost.\n\nJOIN HERE: h
+ ttps://nonprofitmarketingsummit.org/live/\nThe same link opens the summit 
+ on both days.\n\n• Day 1\, The Blueprint: Wed\, March 10\n• Day 2\, Th
+ e Build: Thu\, March 11\n• 9:00 AM to 2:30 PM PT\, both days\n\nFull sch
+ edule: https://nonprofitmarketingsummit.org/schedule/\nQuestions: summit@c
+ ommunityboost.org
+LOCATION:https://nonprofitmarketingsummit.org/live/
+URL:https://nonprofitmarketingsummit.org/live/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:The summit is tomorrow. Your link to join is in your email.
+DESCRIPTION:The summit is tomorrow. Join here: https://nonprofitmarketingsu
+ mmit.org/live/
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:The summit starts in 15 minutes.
+DESCRIPTION:The summit starts in 15 minutes. Join here: https://nonprofitma
+ rketingsummit.org/live/
 TRIGGER:-PT15M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nms2027-day2@communityboost.org
-DTSTAMP:20261214T000000Z
-SEQUENCE:1
+DTSTAMP:20261219T000000Z
+SEQUENCE:2
 DTSTART:20270311T170000Z
 DTEND:20270311T223000Z
 SUMMARY:Nonprofit Marketing Summit 2027\, Day 2: The Build
-DESCRIPTION:Free and live online\, hosted by Community Boost.\nYour persona
- l link to join comes by email before the summit: search your inbox for "No
- nprofit Marketing Summit".\nQuestions: summit@communityboost.org
-LOCATION:Online (your link to join comes by email)
+DESCRIPTION:Free & live online\, hosted by Community Boost.\n\nJOIN HERE: h
+ ttps://nonprofitmarketingsummit.org/live/\nThe same link opens the summit 
+ on both days.\n\n• Day 1\, The Blueprint: Wed\, March 10\n• Day 2\, Th
+ e Build: Thu\, March 11\n• 9:00 AM to 2:30 PM PT\, both days\n\nFull sch
+ edule: https://nonprofitmarketingsummit.org/schedule/\nQuestions: summit@c
+ ommunityboost.org
+LOCATION:https://nonprofitmarketingsummit.org/live/
+URL:https://nonprofitmarketingsummit.org/live/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:The summit is tomorrow. Your link to join is in your email.
+DESCRIPTION:The summit is tomorrow. Join here: https://nonprofitmarketingsu
+ mmit.org/live/
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:The summit starts in 15 minutes.
+DESCRIPTION:The summit starts in 15 minutes. Join here: https://nonprofitma
+ rketingsummit.org/live/
 TRIGGER:-PT15M
 END:VALARM
 END:VEVENT
