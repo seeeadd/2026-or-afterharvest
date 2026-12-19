@@ -1,4 +1,4 @@
-[You’re in. Your free seat for the Nonprofit Marketing Summit 2027 is saved: Day 1, The Blueprint, Wednesday, Mar 10, and Day 2, The Build, Thursday, Mar 11 (PT).]
+[Nonprofit Marketing Summit 2027. You’re in: your free seat is saved. Day 1, The Blueprint, Wed, Mar 10, and Day 2, The Build, Thu, Mar 11, 9:00 AM to 2:30 PM PT both days. Join at nonprofitmarketingsummit.org/live.]
 
 Hi {{ contact.firstname }},
 You’re in. Your free seat for the Nonprofit Marketing Summit 2027 is saved.
