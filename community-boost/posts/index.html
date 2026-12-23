@@ -113,7 +113,7 @@ nav a:not([aria-current]):hover{background:var(--card)}
 .row{border-top:1px solid var(--line)}
 .rm{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 20px}
 .ro{display:grid;grid-template-columns:104px 60px minmax(0,1fr) 20px;align-items:center;gap:16px;border:0;background:none;padding:0;text-align:left}
-.row .ro .im,.row .ro .f{width:60px;border-radius:10px}
+.row .ro .im{width:60px;border-radius:10px;background-image:url(t.jpg?v=a010ecfd);background-size:2000% auto}
 .ro .dt{font-weight:600}.ro .again{font-weight:500;color:var(--soft)}.now .dt{justify-self:start;white-space:nowrap;margin-left:-8px;background:#fc7540;color:#2a0c00;border-radius:8px;padding:1px 8px}
 .ro>svg{color:var(--go);transition:transform .16s}.ro[aria-expanded=true]>svg{transform:rotate(180deg)}
 .ro .tt{display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px;line-height:1.25;letter-spacing:-.01em}
@@ -124,7 +124,7 @@ nav a:not([aria-current]):hover{background:var(--card)}
 .rm .q{display:flex;gap:8px}
 .rb{padding:4px 20px 22px}
 @media(min-width:1100px){.rm{grid-template-columns:minmax(0,1fr) 416px}.rm .q{justify-content:flex-end}}
-@media(max-width:899px){.list{margin-inline:-8px;border-radius:20px}.rm{grid-template-columns:minmax(0,1fr);padding:12px}.rm .q{display:none}.ro{grid-template-columns:60px minmax(0,1fr) 20px;gap:4px 12px;align-items:start}.ro>svg{grid-area:1/3/3/4;align-self:center}.ro .dt{grid-column:2;font-size:15px;margin-left:0!important}.ro .im,.ro .f{grid-row:1/3;grid-column:1}.ro .bd{grid-column:2}.rb{padding:4px 12px 18px}.lh{padding:14px 12px 8px}}
+@media(max-width:899px){.list{margin-inline:-8px;border-radius:20px}.rm{grid-template-columns:minmax(0,1fr);padding:12px}.rm .q{display:none}.ro{grid-template-columns:60px minmax(0,1fr) 20px;gap:4px 12px;align-items:start}.ro>svg{grid-area:1/3/3/4;align-self:center}.ro .dt{grid-column:2;font-size:15px;margin-left:0!important}.ro .im{grid-row:1/3;grid-column:1}.ro .bd{grid-column:2}.rb{padding:4px 12px 18px}.lh{padding:14px 12px 8px}}
 
 /* one day, or one kind */
 .dayh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 8px;padding-block:12px 18px}
@@ -293,7 +293,7 @@ function dl(txt,sets,name,cls){const b=btn('b dl '+(cls||''),'down',txt);b.hidde
 const dlOne=(s,cls)=>{const n=count(s);return n?dl(s.kind==='reel'&&n===1?'Download the cover':'Download '+(n===1?'the picture':n+' pictures'),[s],label(s),cls):''};
 
 /* one set of pictures with its texts */
-const crop=(s,i,cls)=>{const w=el('div',cls),im=el('img');im.loading='lazy';im.src=s.src;im.alt=(s.alts&&s.alts[i])||s.title+', '+(i+1)+' of '+s.n;im.width=s.w*s.n;im.height=s.h;im.style.width=s.n*100+'%';im.style.marginLeft=-i*100+'%';w.append(im);return w};
+const crop=(s,i,cls)=>{const w=el('div',cls),im=el('img');im.loading='lazy';im.src=s.src;im.onerror=()=>{const n=im.n=(im.n||0)+1;if(n<3)setTimeout(()=>im.src=s.src+'?again='+n,n>1?31e3:4e3)};im.alt=(s.alts&&s.alts[i])||s.title+', '+(i+1)+' of '+s.n;im.width=s.w*s.n;im.height=s.h;im.style.width=s.n*100+'%';im.style.marginLeft=-i*100+'%';w.append(im);return w};
 const idea=s=>s.kind==='reel'&&!s.filmed,kindOf=s=>s.cb?'Story, better with your own photo':NAME[s.kind]+(idea(s)?', not filmed yet':'');
 const about=s=>s.about||(s.kind==='story'?s.n+(s.n===1?' frame':' frames')+(s.stickers?(k=>k.length?', with a '+k.join(' and a '):'')([...new Set(s.stickers.flatMap(f=>f.parts.map(p=>p[0].toLowerCase())).filter(k=>k!=='type in'))]):''):s.src?(s.n===1?'1 picture':s.n+' pictures'):'');
 const small=(t,n)=>{const p=el('p',n);p.append(ic(n==='need'?'look':'bulb'),el('span','',t));return p};
@@ -336,7 +336,7 @@ function calendar(){const by=Object.fromEntries(DAYS.map(d=>[d.date,d])),today=i
 function table(){const today=iso(new Date),p=lead('calendar','These dates only work if sign-ups open on Tue, Jan 12','If that day moves, we’ll move them all. Tap a row for its captions, comments and pictures.');const out=[p,keyRow()];
  for(const[w,ds]of weeks()){const c=el('section','list pan'),h=el('div','lh');c.dataset.w=w;h.append(wh(w,ds),dl('Download the week',ds.flatMap(d=>d.sets),'Summit '+w.toLowerCase()));c.append(h);
   for(const d of ds)d.sets.forEach((s,j)=>{const r=el('div','row '+s.kind+(d.date===today?' now':'')),m=el('div','rm'),o=el('button','ro'),bd=el('span','bd'),tt=el('span','tt');o.setAttribute('aria-expanded','false');tt.append(tile(s.kind),el('span','',cap(s.title)));bd.append(tt,el('span','ab',(idea(s)?'Not filmed yet. ':'')+about(s)));if(s.need){const q=el('span','lk1');q.append(tile('look'),el('span','',s.need));bd.append(q)}
-   const pic=crop(s,0,'f');pic.style.aspectRatio='4/5';o.append(el('span','dt'+(j?' again':''),nice(d.date)),pic,bd,ic('open'));const q=el('div','q'),cp=(s.texts||[]).find(t=>/^Instagram/.test(t[0]));if(cp){const b=cbtn(cp[1],cp[0],'Copy the caption');if(idea(s))b.classList.remove('go');q.append(b)};const g=dlOne(s,'');if(g)q.append(g);
+   const pic=el('span','im');pic.style.backgroundPosition=s.t%20/19*100+'% '+Math.floor(s.t/20)/Math.max(1,Math.ceil(ALL.filter(x=>x.t!=null).length/20)-1)*100+'%';o.append(el('span','dt'+(j?' again':''),nice(d.date)),pic,bd,ic('open'));const q=el('div','q'),cp=(s.texts||[]).find(t=>/^Instagram/.test(t[0]));if(cp){const b=cbtn(cp[1],cp[0],'Copy the caption');if(idea(s))b.classList.remove('go');q.append(b)};const g=dlOne(s,'');if(g)q.append(g);
    m.append(o,q);const b=el('div','rb');b.hidden=true;o.onclick=()=>{const x=b.hidden;if(x&&!b.firstChild)b.append(body(s));b.hidden=!x;o.setAttribute('aria-expanded',x)};r.dataset.d=d.date;r.append(m,b);c.append(r)});out.push(c)}
  M.replaceChildren(...out)}
 const lead=(k,a,b)=>{const p=el('div','lead pan'),q=el('div');if(a)q.append(el('b','',a));q.append(el('p','',b));p.append(I[k]&&!NAME[k]?(()=>{const s=el('span','k big look');s.append(ic(k));return s})():tile(k,1),q);return p};
@@ -374,7 +374,7 @@ $('#vd').onclick=async()=>{const b=$('#vd'),s=cur,i=at;b.disabled=true;say(b,'Sa
 addEventListener('keydown',e=>{if(!cur)return;if(e.key==='Escape')shut();if(e.key==='ArrowRight')go(at+1);if(e.key==='ArrowLeft')go(at-1);if(e.key==='Tab'){const f=[...$('#v').querySelectorAll('button')].filter(b=>!b.hidden&&!b.disabled),i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
 
 let wide=innerWidth>=1000;addEventListener('resize',()=>{if((innerWidth>=1000)!==wide){wide=!wide;if(view==='calendar'){calendar();jump()}}});
-(async()=>{try{ALL=await(await fetch('data.json?v=1fbf1e83')).json()}catch{M.replaceChildren(el('p','empty','The posts didn’t load. Reload the page to try again.'));return}
+(async()=>{try{ALL=await(await fetch('data.json?v=807dbe32')).json()}catch{M.replaceChildren(el('p','empty','The posts didn’t load. Reload the page to try again.'));return}
  const by={};for(const s of ALL)if(s.kind!=='linkedin')(by[s.date]??=[]).push(s);DAYS=Object.keys(by).sort().map(date=>({date,week:by[date][0].week,sets:by[date]}));nextUp();route()})();
 (async()=>{try{saver=window.claude?.use?await window.claude.use('downloads'):own}catch{}if(!saver){$('#ft').textContent='The download buttons don’t work here. To save a picture, tap it, then hold it on a phone or right-click it on a computer.';return}for(const b of document.querySelectorAll('.dl'))b.hidden=false;if(cur)tell()})();
 }
